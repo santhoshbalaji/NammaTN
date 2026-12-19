@@ -1,0 +1,5440 @@
+{
+  "reviewedOn": "2026-10-13",
+  "policy": "Only current official confirmation may update appointments. Undated conflicting directories and news-only transfer reports are review leads, not confirmed postings.",
+  "confirmedPostings": [
+    {
+      "name": "A. Udhayan",
+      "service": "IFS",
+      "batchYear": 1991,
+      "designation": "Principal Chief Conservator of Forests and Head of Forest Force",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "Rakesh Kumar Dogra",
+      "service": "IFS",
+      "batchYear": 1991,
+      "designation": "Principal Chief Conservator of Forests and Chief Wildlife Warden",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "T. Ritto Cyriac",
+      "service": "IFS",
+      "batchYear": 2007,
+      "designation": "Director",
+      "currentPosting": "Arignar Anna Zoological Park, Vandalur",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "Kulal Yogesh Vilas",
+      "service": "IFS",
+      "batchYear": 2020,
+      "designation": "Wildlife Warden",
+      "currentPosting": "Chennai Wildlife Division",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "Anurag Mishra",
+      "service": "IFS",
+      "batchYear": 1993,
+      "designation": "Chairman",
+      "currentPosting": "Tamil Nadu Pollution Control Board",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "H. Venuprasad",
+      "service": "IFS",
+      "batchYear": 1996,
+      "designation": "Principal Chief Conservator of Forests (Administration)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "I. Anwardeen",
+      "service": "IFS",
+      "batchYear": 1994,
+      "designation": "Principal Chief Conservator of Forests (Research and Education)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "V. Karunapriya",
+      "service": "IFS",
+      "batchYear": 1996,
+      "designation": "Principal Chief Conservator of Forests (Planning and Budget)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-08",
+      "reviewStatus": "dated-primary-source",
+      "note": "Role identified in the government release covering the 8 October event; this is not a transfer effective date."
+    },
+    {
+      "name": "M. Govinda Rao",
+      "service": "IAS",
+      "batchYear": 0,
+      "designation": "Managing Director",
+      "currentPosting": "Tamil Nadu Power Generation Corporation Limited (TNPGCL)",
+      "departmentSlug": "energy",
+      "sourceURL": "https://www.tnpdcl.org/en/tnpdcl/about-us/board-director/",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Current utility board directory reviewed. Appointment effective date is not supplied."
+    },
+    {
+      "name": "P. N. Sridhar",
+      "service": "IAS",
+      "batchYear": 0,
+      "designation": "Managing Director",
+      "currentPosting": "Tamil Nadu Green Energy Corporation Limited (TNGECL)",
+      "departmentSlug": "energy",
+      "sourceURL": "https://www.tnpdcl.org/en/tnpdcl/about-us/board-director/",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Current utility board directory reviewed. Appointment effective date is not supplied."
+    },
+    {
+      "name": "I. S. Mercy Ramya",
+      "service": "IAS",
+      "batchYear": 0,
+      "designation": "Joint Managing Director (Finance); Managing Director, TANTRANSCO (FAC)",
+      "currentPosting": "TNPDCL / TANTRANSCO",
+      "departmentSlug": "energy",
+      "sourceURL": "https://www.tnpdcl.org/en/tnpdcl/about-us/board-director/",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Current utility board directory reviewed. Appointment effective date is not supplied."
+    },
+    {
+      "name": "Mahesh Kumar Aggarwal",
+      "service": "IPS",
+      "batchYear": 1994,
+      "designation": "Director General of Police",
+      "currentPosting": "Head of Police Force, Tamil Nadu",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls",
+      "checkedOn": "2026-10-13",
+      "asOf": "2026-10-12",
+      "reviewStatus": "dated-primary-source",
+      "note": "Official police homepage profile last updated 12 October. This is the profile update date, not a transfer effective date."
+    }
+  ],
+  "civilListCoverage": {
+    "asOf": "2026-01-01",
+    "IPS": 260,
+    "IFS": 116
+  },
+  "civilIdentities": [
+    {
+      "name": "Seema Agrawal",
+      "batchYear": 1990,
+      "service": "IPS"
+    },
+    {
+      "name": "Rajeev Kumar",
+      "batchYear": 1992,
+      "service": "IPS"
+    },
+    {
+      "name": "Sandeep Rai Rathore",
+      "batchYear": 1992,
+      "service": "IPS"
+    },
+    {
+      "name": "Abhay Kumar Singh",
+      "batchYear": 1992,
+      "service": "IPS"
+    },
+    {
+      "name": "K Vanniaperumal",
+      "batchYear": 1992,
+      "service": "IPS"
+    },
+    {
+      "name": "Mahesh Kumar Aggarwal",
+      "batchYear": 1994,
+      "service": "IPS"
+    },
+    {
+      "name": "G Venkataraman",
+      "batchYear": 1994,
+      "service": "IPS"
+    },
+    {
+      "name": "Vinit Dev Wankhede",
+      "batchYear": 1994,
+      "service": "IPS"
+    },
+    {
+      "name": "Sanjay Mathur",
+      "batchYear": 1994,
+      "service": "IPS"
+    },
+    {
+      "name": "S Davidson Devasirvatham",
+      "batchYear": 1995,
+      "service": "IPS"
+    },
+    {
+      "name": "Sandeep Mittal",
+      "batchYear": 1995,
+      "service": "IPS"
+    },
+    {
+      "name": "B. Bala Naga Devi",
+      "batchYear": 1995,
+      "service": "IPS"
+    },
+    {
+      "name": "K Shankar",
+      "batchYear": 1996,
+      "service": "IPS"
+    },
+    {
+      "name": "A Amalraj",
+      "batchYear": 1996,
+      "service": "IPS"
+    },
+    {
+      "name": "H M Jayaram",
+      "batchYear": 1996,
+      "service": "IPS"
+    },
+    {
+      "name": "Ayush Mani Tiwari",
+      "batchYear": 1997,
+      "service": "IPS"
+    },
+    {
+      "name": "Maheshwar Dayal",
+      "batchYear": 1997,
+      "service": "IPS"
+    },
+    {
+      "name": "Sumit Sharan",
+      "batchYear": 1997,
+      "service": "IPS"
+    },
+    {
+      "name": "Abhin Dinesh Modak",
+      "batchYear": 1997,
+      "service": "IPS"
+    },
+    {
+      "name": "Sanjay Kumar",
+      "batchYear": 1997,
+      "service": "IPS"
+    },
+    {
+      "name": "R Dhinakaran",
+      "batchYear": 1998,
+      "service": "IPS"
+    },
+    {
+      "name": "Avi Prakash",
+      "batchYear": 1998,
+      "service": "IPS"
+    },
+    {
+      "name": "Vidya Jayant Kulkarni",
+      "batchYear": 1998,
+      "service": "IPS"
+    },
+    {
+      "name": "Kalpana Nayak D",
+      "batchYear": 1998,
+      "service": "IPS"
+    },
+    {
+      "name": "A Arun",
+      "batchYear": 1998,
+      "service": "IPS"
+    },
+    {
+      "name": "Anand Kumar Somani",
+      "batchYear": 1999,
+      "service": "IPS"
+    },
+    {
+      "name": "Sonal V Misra",
+      "batchYear": 2000,
+      "service": "IPS"
+    },
+    {
+      "name": "T S Anbu",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "Prem Anand Sinha",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "Deepak M Damor",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "T Senthil Kumar",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "Anisa Husain",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "Mahender Kumar Rathore",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "Najmul Hoda",
+      "batchYear": 2001,
+      "service": "IPS"
+    },
+    {
+      "name": "J Loganathan",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "Kapilkumar C Saratkar",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "N Kannan",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "Santosh Kumar",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "P C Thenmozhi",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "G Karthikeyan",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "K Joshi Nirmal Kumar",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "K Bhavaneeswari",
+      "batchYear": 2002,
+      "service": "IPS"
+    },
+    {
+      "name": "Amit Kumar Singh",
+      "batchYear": 2003,
+      "service": "IPS"
+    },
+    {
+      "name": "Ashwin M Kotnis",
+      "batchYear": 2003,
+      "service": "IPS"
+    },
+    {
+      "name": "Balakrishnan V",
+      "batchYear": 2003,
+      "service": "IPS"
+    },
+    {
+      "name": "Pradip Kumar",
+      "batchYear": 2003,
+      "service": "IPS"
+    },
+    {
+      "name": "R Sudhakar",
+      "batchYear": 2003,
+      "service": "IPS"
+    },
+    {
+      "name": "K A Senthil Velan",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "Avinash Kumar",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "Asra Garg",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "A G Babu",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "P K Senthilkumari",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "V Jeyashri",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "A T Duraikumar",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "C Mageswari",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "A Radhika",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "S Mallika",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "B Vijayakumari",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "M V Jaya Gauri",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "N Kamini",
+      "batchYear": 2004,
+      "service": "IPS"
+    },
+    {
+      "name": "Praveen Kumar Abhinapu",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "Vijayendra Bidari",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "K S Narenthiran Nayar",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "Rupesh Kumar Meena",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "Z Annie Vijaya",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "M Sathiya Priya",
+      "batchYear": 2005,
+      "service": "IPS"
+    },
+    {
+      "name": "Abhishek Dixit",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "B Shamoondeswari",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "S Lakshmi",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "S Rajeswari",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "S Rajendran",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "N M Mylvahanan",
+      "batchYear": 2006,
+      "service": "IPS"
+    },
+    {
+      "name": "A Saravanan SUNDAR",
+      "batchYear": 2007,
+      "service": "IPS"
+    },
+    {
+      "name": "S Xavier Dhanaraj",
+      "batchYear": 2007,
+      "service": "IPS"
+    },
+    {
+      "name": "Pravesh Kumar",
+      "batchYear": 2007,
+      "service": "IPS"
+    },
+    {
+      "name": "Anil Kumar Giri",
+      "batchYear": 2007,
+      "service": "IPS"
+    },
+    {
+      "name": "R V Ramya Bharati",
+      "batchYear": 2008,
+      "service": "IPS"
+    },
+    {
+      "name": "Ponni R",
+      "batchYear": 2008,
+      "service": "IPS"
+    },
+    {
+      "name": "Sonal Chandra",
+      "batchYear": 2008,
+      "service": "IPS"
+    },
+    {
+      "name": "A Kayalvizhi",
+      "batchYear": 2008,
+      "service": "IPS"
+    },
+    {
+      "name": "Disha Mittal",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "M Durai",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "J Mahesh",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "G Dharmarajan",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "Abhinav Kumar",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "M R Sibichakravarthi",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "S R Rajendra",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "Ziaul Haque",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "P Vijay kumar",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Pakalavan",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Santhi",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "M. Vijayalakshmi",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "Pa. Moorthy",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "M. Manohar",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "P. R. Venmathi",
+      "batchYear": 2009,
+      "service": "IPS"
+    },
+    {
+      "name": "P Aravindhan",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "V Vikraman",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "Saroj Kumar Thakur",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "D. Magesh Kumar",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "N. Devarani",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "E. S. Uma",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "R. Thirunavukkarasu",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "R. Jayanthi",
+      "batchYear": 2010,
+      "service": "IPS"
+    },
+    {
+      "name": "R V Varun Kumar",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Santosh Hadimani",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Nisha Parthiban",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Bandi Gangadhar",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Sasimohan V",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Murali Rambha",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Vandita Pandey",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Pakerla Cephas Kalyan",
+      "batchYear": 2011,
+      "service": "IPS"
+    },
+    {
+      "name": "Georgy George",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "C Kalaichelvan",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "P VE",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "Aravind Menon",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "Deshmukh Shekhar Sanjay",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "Om Prakash Meena",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "G Shashank Sai",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "Deepa Ganiger S",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "N. Manivannan",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "Ara. Arularasu",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Maheswaran",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Saravanan",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Saminathan",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "T. K. Rajasekaran",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "A. Jayalakshmi",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "R. Sivakumar",
+      "batchYear": 2012,
+      "service": "IPS"
+    },
+    {
+      "name": "S Sarvesh Raj",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Sakthi Ganesan S",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Suguna Singh G",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Shreenatha N",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Rohit Nathan Rajagopal",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Arun Balagopalan",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Sujit Kumar",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "Amanat Mann",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Kannammal",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "E. T. Samson",
+      "batchYear": 2013,
+      "service": "IPS"
+    },
+    {
+      "name": "E Sai Charan Tejaswi",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "S Selvanagarathinam",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "M Sree Abhinav",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "E Karthik",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "Ravali Priya Gandhapuneni",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "Nisha N S",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "Ashish Rawat",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Mani",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Selvakumar",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "Dr. M. Sudhakar",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "S. R. Senthil Kumar",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "J. Mutharasi",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "K. Feroze Khan Abdullah",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "R. Sakthivel",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "G. Nagajothi",
+      "batchYear": 2014,
+      "service": "IPS"
+    },
+    {
+      "name": "V Badrenarayanan",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "Rajesh Kannan S",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "Krishnaraj R",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "Deepa Sathyan",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "M. Rajarajan",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Vimala",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "T. P. Suresh Kumar",
+      "batchYear": 2015,
+      "service": "IPS"
+    },
+    {
+      "name": "R Shiva Prasad",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Dongare Pravin Umesh",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "D N Hari Kiran Prasad",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Allatipalli Pavan Kumar",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Jawahar G",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Sundaravathanam E",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "V. Baskaran",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "D. Shanmuga Priya",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Jeyakumar",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "A. Myilvaganan",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "H. Jayalakshmi",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Sundaravadivel",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "G. Umaiyal",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Saravanan",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Dr. T. Senthil Kumar",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Mahendran",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "G. Subulakshmi",
+      "batchYear": 2016,
+      "service": "IPS"
+    },
+    {
+      "name": "Vishwesh B Shastri",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Pradeep A",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Albert John",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Bhukya Sneha Priya",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Karthikeyan K",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Samay Singh Meena",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Adarsh Pachera",
+      "batchYear": 2017,
+      "service": "IPS"
+    },
+    {
+      "name": "Kiran Shruthi D V",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "Rajat R Chaturvedi",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "G Chandeesh",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "V V Sai Praneeth",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "Ankit Jain",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "Deepak Siwach",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "Harsh Singh",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "P. Rajan",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "S. Selvaraj",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "G. Stalin",
+      "batchYear": 2018,
+      "service": "IPS"
+    },
+    {
+      "name": "Shreya Gupta",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Abhishek Gupta",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Yadav Girish Ashok",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Gautam Goyal",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Arvind B K",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Arun Kabilan A K",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Brinda S",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Ayman Jamal",
+      "batchYear": 2019,
+      "service": "IPS"
+    },
+    {
+      "name": "Ragupathi B.",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Vivekananda Shukla",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Madhu Kumari",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Kelkar Subhramanya",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Kambham Samuel Praveen",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Stalin R",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Garad Karun Uddhavrao",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "Balveer Singh",
+      "batchYear": 2020,
+      "service": "IPS"
+    },
+    {
+      "name": "SIVA RAMAN N U",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "PRASSANNAKUMAR V",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "SHAHNAZ I",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "SIBIN P",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "UTHAYAKUMAR R",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "RAVINDRA KUMAR",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "KUNAL UTTAM SHROTE",
+      "batchYear": 2021,
+      "service": "IPS"
+    },
+    {
+      "name": "Banavath Aravind",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Rekha R Nanglot",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Shristi Singh",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Madhan C",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Wakhare Akshay Anil",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Lalith Kumar V",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Ankit Singh",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Arpita Rajput",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Akash Joshi",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Satish Kumar V",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Madhivanan S",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Anshul Nagar",
+      "batchYear": 2022,
+      "service": "IPS"
+    },
+    {
+      "name": "Meera P R",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Chathriya Kavin DJ",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Priyanka Bhargav",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Aswini G",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Dhanush Kumar B S",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Tanoo Singh",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Ashish Puniya",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Subhash Chand Meena",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Saindane Swapnila Anil",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Shubham Dhiman",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Mannam Sujith Sampath",
+      "batchYear": 2023,
+      "service": "IPS"
+    },
+    {
+      "name": "Manjima P",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Neel Sharma",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Biswajit Panda",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Inba S",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Nidhi",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Aswini S",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Anjit A Nayar",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Nehaa K",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Rahul V Gopal",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Potupureddi Bhargav",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Ankita P",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "Sivaranjini V",
+      "batchYear": 2024,
+      "service": "IPS"
+    },
+    {
+      "name": "B Sivachandran",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Lalit Kumar",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Tarun Kumar Yadav",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Rohit Garg",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Chaudhary Vipulbhai",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Mulagani Udaya Krishna",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Kavinmozhi M V",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "P Aswin",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "Sagar",
+      "batchYear": 2025,
+      "service": "IPS"
+    },
+    {
+      "name": "MITA BANERJEE",
+      "batchYear": 1990,
+      "service": "IFS"
+    },
+    {
+      "name": "A. UDHAYAN",
+      "batchYear": 1991,
+      "service": "IFS"
+    },
+    {
+      "name": "SRINIVAS R. REDDY",
+      "batchYear": 1991,
+      "service": "IFS"
+    },
+    {
+      "name": "RAKESH KUMAR DOGRA",
+      "batchYear": 1991,
+      "service": "IFS"
+    },
+    {
+      "name": "JAYANTHI M.",
+      "batchYear": 1992,
+      "service": "IFS"
+    },
+    {
+      "name": "SEWA SINGH",
+      "batchYear": 1992,
+      "service": "IFS"
+    },
+    {
+      "name": "ANURAG MISHRA",
+      "batchYear": 1993,
+      "service": "IFS"
+    },
+    {
+      "name": "I. ANWARDEEN",
+      "batchYear": 1994,
+      "service": "IFS"
+    },
+    {
+      "name": "H. VENUPRASAD",
+      "batchYear": 1996,
+      "service": "IFS"
+    },
+    {
+      "name": "V. KARUNAPRIYA",
+      "batchYear": 1996,
+      "service": "IFS"
+    },
+    {
+      "name": "V. NAGANATHAN",
+      "batchYear": 1996,
+      "service": "IFS"
+    },
+    {
+      "name": "DINKAR KUMAR",
+      "batchYear": 1996,
+      "service": "IFS"
+    },
+    {
+      "name": "A.K. SRIVASTAVA",
+      "batchYear": 1997,
+      "service": "IFS"
+    },
+    {
+      "name": "V. THIRUNAVUKARASU",
+      "batchYear": 1997,
+      "service": "IFS"
+    },
+    {
+      "name": "SAMPAT LAL GUPTA",
+      "batchYear": 1997,
+      "service": "IFS"
+    },
+    {
+      "name": "S. RAMASUBRAMANIAN",
+      "batchYear": 1998,
+      "service": "IFS"
+    },
+    {
+      "name": "NIHAR RANJAN",
+      "batchYear": 2001,
+      "service": "IFS"
+    },
+    {
+      "name": "R.K. JAGENIA",
+      "batchYear": 2002,
+      "service": "IFS"
+    },
+    {
+      "name": "N. SATHEESH",
+      "batchYear": 2003,
+      "service": "IFS"
+    },
+    {
+      "name": "R. PADMAWATHE",
+      "batchYear": 2005,
+      "service": "IFS"
+    },
+    {
+      "name": "K. GEETHANJALI",
+      "batchYear": 2005,
+      "service": "IFS"
+    },
+    {
+      "name": "A. PERIASAMY",
+      "batchYear": 2006,
+      "service": "IFS"
+    },
+    {
+      "name": "DEEPAK SIDDAPPA BILG",
+      "batchYear": 2006,
+      "service": "IFS"
+    },
+    {
+      "name": "RITTO CYRIAC T.",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "A. S. MARIMUTHU",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "D. VENKATESH",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "K. RAJKUMAR",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "D. SUJATHA",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "S. GURUSAMY",
+      "batchYear": 2007,
+      "service": "IFS"
+    },
+    {
+      "name": "C. H. PADMA",
+      "batchYear": 2008,
+      "service": "IFS"
+    },
+    {
+      "name": "RAHUL V. C.",
+      "batchYear": 2009,
+      "service": "IFS"
+    },
+    {
+      "name": "THEJASVI S. N.",
+      "batchYear": 2009,
+      "service": "IFS"
+    },
+    {
+      "name": "KIRUBASHANKKAR R.",
+      "batchYear": 2010,
+      "service": "IFS"
+    },
+    {
+      "name": "KANCHANA R.",
+      "batchYear": 2010,
+      "service": "IFS"
+    },
+    {
+      "name": "ANAND S.",
+      "batchYear": 2011,
+      "service": "IFS"
+    },
+    {
+      "name": "VISMIJU VISWANATHAN",
+      "batchYear": 2011,
+      "service": "IFS"
+    },
+    {
+      "name": "MUHAMMED SHABAB P.",
+      "batchYear": 2011,
+      "service": "IFS"
+    },
+    {
+      "name": "S. KALANITHI",
+      "batchYear": 2011,
+      "service": "IFS"
+    },
+    {
+      "name": "DILEEP P. K.",
+      "batchYear": 2011,
+      "service": "IFS"
+    },
+    {
+      "name": "R. MURUGAN",
+      "batchYear": 2012,
+      "service": "IFS"
+    },
+    {
+      "name": "SUMESH SOMAN",
+      "batchYear": 2012,
+      "service": "IFS"
+    },
+    {
+      "name": "VIDHYA C.",
+      "batchYear": 2012,
+      "service": "IFS"
+    },
+    {
+      "name": "SAMARTHA J. R.",
+      "batchYear": 2012,
+      "service": "IFS"
+    },
+    {
+      "name": "S. SUDHA",
+      "batchYear": 2013,
+      "service": "IFS"
+    },
+    {
+      "name": "ARUNLAL P. G.",
+      "batchYear": 2013,
+      "service": "IFS"
+    },
+    {
+      "name": "JAYARAJ N.",
+      "batchYear": 2013,
+      "service": "IFS"
+    },
+    {
+      "name": "S. SENBANGAPRIYA",
+      "batchYear": 2013,
+      "service": "IFS"
+    },
+    {
+      "name": "T. K. ASHOK KUMAR",
+      "batchYear": 2013,
+      "service": "IFS"
+    },
+    {
+      "name": "ABHISHEK TOMAR",
+      "batchYear": 2014,
+      "service": "IFS"
+    },
+    {
+      "name": "KIRAN G.",
+      "batchYear": 2014,
+      "service": "IFS"
+    },
+    {
+      "name": "BHOSALE SACHIN TUKARAM",
+      "batchYear": 2014,
+      "service": "IFS"
+    },
+    {
+      "name": "K. BHARGAVA TEJA",
+      "batchYear": 2015,
+      "service": "IFS"
+    },
+    {
+      "name": "NAGA SATHISH GIDIJALA",
+      "batchYear": 2015,
+      "service": "IFS"
+    },
+    {
+      "name": "GOWTHAM S.",
+      "batchYear": 2015,
+      "service": "IFS"
+    },
+    {
+      "name": "K. RAJANGAM",
+      "batchYear": 2015,
+      "service": "IFS"
+    },
+    {
+      "name": "KUMILI VENKATA APPALA N",
+      "batchYear": 2016,
+      "service": "IFS"
+    },
+    {
+      "name": "GURU SWAMY DABBALA",
+      "batchYear": 2016,
+      "service": "IFS"
+    },
+    {
+      "name": "KOMMU OMKARAM",
+      "batchYear": 2016,
+      "service": "IFS"
+    },
+    {
+      "name": "M. ANANDKUMAR",
+      "batchYear": 2016,
+      "service": "IFS"
+    },
+    {
+      "name": "KASHYAP SHASHANK RAVI",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "GOWTHAM R.",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "DILEEP KUMAR H.",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "BAKAN JAGDISH SUDHAKA",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "DEVENDRA KUMAR MEENA",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "ILAYARAJA M.",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "K. SUDHAGAR",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "M. MAHENDRAN",
+      "batchYear": 2017,
+      "service": "IFS"
+    },
+    {
+      "name": "KARTHIKEYANI K.",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "PRASANTH E.",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "PRINCE KUMAR",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "AKHIL THAMPI",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "YOGESH KUMAR MEENA",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "RAVI MEENA",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "A. ANBU",
+      "batchYear": 2018,
+      "service": "IFS"
+    },
+    {
+      "name": "VENGATESH PRABHU N.",
+      "batchYear": 2019,
+      "service": "IFS"
+    },
+    {
+      "name": "S. KRITHIGA",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "DEVARAJ P.",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "THERATIPALLY THARUN KUM",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "YOGESH KUMAR GARG",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "KULAL YOGESH VILAS",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "MANISH MEENA",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "REVTI RAMAN",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "M. G. GANESAN",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "P. ARUNKUMAR",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "V. PRIYADARSHINI",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "R. RAJMOHAN",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "D. RAMESHWARAN",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "S. PRABHA",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "V. SUBBAIAH",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "L. C. S. SRIKANTH",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "V. A. SARAVANAN",
+      "batchYear": 2020,
+      "service": "IFS"
+    },
+    {
+      "name": "MADHAVI YADAV",
+      "batchYear": 2021,
+      "service": "IFS"
+    },
+    {
+      "name": "R. VIDYADHAR",
+      "batchYear": 2021,
+      "service": "IFS"
+    },
+    {
+      "name": "VIVEKKUMAR PARASNATH Y",
+      "batchYear": 2021,
+      "service": "IFS"
+    },
+    {
+      "name": "AMBULKAR YASHWANT JAGD",
+      "batchYear": 2022,
+      "service": "IFS"
+    },
+    {
+      "name": "ARVIND T.",
+      "batchYear": 2022,
+      "service": "IFS"
+    },
+    {
+      "name": "PALWE GIRISH HARIBHAU",
+      "batchYear": 2022,
+      "service": "IFS"
+    },
+    {
+      "name": "AKELA CHAITANYA MADHAVU",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "BASAV SINGH",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "DV SAI CHARAN REDDY",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "LAVANYA S. P.",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "SHINDE TUSHAR SHRIHARI",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "MANOJ H. P.",
+      "batchYear": 2023,
+      "service": "IFS"
+    },
+    {
+      "name": "JATIN BABU S.",
+      "batchYear": 2024,
+      "service": "IFS"
+    },
+    {
+      "name": "SUCHET R. BALKAL",
+      "batchYear": 2024,
+      "service": "IFS"
+    },
+    {
+      "name": "BHUVANESH N. R.",
+      "batchYear": 2024,
+      "service": "IFS"
+    },
+    {
+      "name": "VIKRAM HIRE",
+      "batchYear": 2024,
+      "service": "IFS"
+    },
+    {
+      "name": "NITHIN H. R.",
+      "batchYear": 2024,
+      "service": "IFS"
+    },
+    {
+      "name": "ALAPATI GOPINATH",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "ANKIT ABHISHEK",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "ARVINDKUMAR R.",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "BHAVESH BHOJRAJ ROYAD",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "HEMRAJ MEENA",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "KAORE SHEERANG DEEPAK",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "LOCHAN BOPANNA M. S.",
+      "batchYear": 2025,
+      "service": "IFS"
+    },
+    {
+      "name": "SACHIN K. L.",
+      "batchYear": 2025,
+      "service": "IFS"
+    }
+  ],
+  "iasDirectoryAudit": [
+    {
+      "name": "ATULYA MISRA",
+      "service": "IAS",
+      "batchYear": 1988,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Youth Welfare and Sports Development Department Chennai",
+      "postingStartDate": "02-Dec-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VIKRAM KAPUR",
+      "service": "IAS",
+      "batchYear": 1988,
+      "designation": "ACS / DIRECTOR",
+      "currentPosting": "ANNA ADMINISTRATIVE STAFF COLLEGE AND DIRECTOR GENERAL OF TRAINING Chennai",
+      "postingStartDate": "24-Aug-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S KRISHNAN",
+      "service": "IAS",
+      "batchYear": 1989,
+      "designation": "SECRETARY (GOI)",
+      "currentPosting": "M/O ELECTRONICS AND IT New Delhi",
+      "postingStartDate": "08-Sep-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S K PRABAKAR",
+      "service": "IAS",
+      "batchYear": 1989,
+      "designation": "ACS / Commissioner",
+      "currentPosting": "REVENUE ADMINISTRATION AND DISASTER MANAGEMENT Chennai",
+      "postingStartDate": "12-Jun-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SANDEEP SAXENA",
+      "service": "IAS",
+      "batchYear": 1989,
+      "designation": "ACS / Chairman and Managing Director",
+      "currentPosting": "TN Newsprint and Papers Ltd. (TNPL) Chennai",
+      "postingStartDate": "01-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ANITA PRAVEEN",
+      "service": "IAS",
+      "batchYear": 1989,
+      "designation": "Secretary to GOI",
+      "currentPosting": "M/O FOOD PROCESSING INDUSTRIES New Delhi",
+      "postingStartDate": "31-Jan-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M SAI KUMAR",
+      "service": "IAS",
+      "batchYear": 1990,
+      "designation": "Chief Secretary to Government",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "08-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "C UMASHANKAR",
+      "service": "IAS",
+      "batchYear": 1990,
+      "designation": "ACS / DIRECTOR",
+      "currentPosting": "Entrepreneurship Development and Innovation Institute Chennai",
+      "postingStartDate": "08-Jul-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T S JAWAHAR",
+      "service": "IAS",
+      "batchYear": 1990,
+      "designation": "ADDITIONAL CHIEF SECRETARY / PROJECT DIRECTOR",
+      "currentPosting": "TAMIL NADU IRRIGATED AGRICULTURE MODERNISATION PROJECT (IAMWARM) Chennai",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VIBHU NAYAR",
+      "service": "IAS",
+      "batchYear": 1990,
+      "designation": "Secretary to GOI",
+      "currentPosting": "M/O TRIBAL AFFAIRS (GOI) New Delhi",
+      "postingStartDate": "01-Nov-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K PHANINDRA REDDY",
+      "service": "IAS",
+      "batchYear": 1990,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Transport Department Chennai",
+      "postingStartDate": "13-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T K RAMACHANDRAN",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "SECRETARY (GOI)",
+      "currentPosting": "M/O PORTS, SHIPPING AND WATERWAYS New Delhi",
+      "postingStartDate": "30-Jun-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RAMESH CHAND MEENA",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Planning and Development Department Chennai",
+      "postingStartDate": "16-Oct-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "N MURUGANANDAM",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "ADDITIONAL CHIEF SECRETARY / COMMISSIONER",
+      "currentPosting": "Commissionerate of Revenue Administration Chennai",
+      "postingStartDate": "12-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S GOPALAKRISHNAN",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "Chairman (GOI)",
+      "currentPosting": "Staff Selection Commission New Delhi",
+      "postingStartDate": "01-Nov-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SUPRIYA SAHU",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "ENVIRONMENT, CLIMATE CHANGE AND FOREST DEPARTMENT Chennai",
+      "postingStartDate": "10-Feb-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "CHANDRAKANT B KAMBLE",
+      "service": "IAS",
+      "batchYear": 1991,
+      "designation": "ACS / Managing Director",
+      "currentPosting": "New Tiruppur Area Development Corporation Ltd. Chennai",
+      "postingStartDate": "29-Dec-2021",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RAJENDRA KUMAR",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "Secretary to GOI",
+      "currentPosting": "M/O HOME AFFAIRS New Delhi",
+      "postingStartDate": "28-May-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "J RADHAKRISHNAN",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "Chairman and Managing Director",
+      "currentPosting": "Energy Department Chennai",
+      "postingStartDate": "10-Feb-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "KUMAR JAYANT",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "ACS / Chairman and Managing Director",
+      "currentPosting": "TN Newsprint and Papers Ltd. (TNPL) Chennai",
+      "postingStartDate": "13-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "NEERAJ MITTAL",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "SECRETARY (GOI)",
+      "currentPosting": "M/o Chemicals and Fertilzers GOI New Delhi",
+      "postingStartDate": "01-Jan-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "MANGAT RAM SHARMA",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "Chairman and Managing Director",
+      "currentPosting": "TN Power Finance and Infrastructure Development Corporation (POWERFIN) Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K GOPAL",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "ANIMAL HUSBANDRY, DAIRYING, FISHERIES AND FISHERMEN WELFARE DEPARTMENT Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RAJESH LAKHONI",
+      "service": "IAS",
+      "batchYear": 1992,
+      "designation": "COMMISSIONER (GOI)",
+      "currentPosting": "NAVODAYA VIDYALAYA SAMIT(NVS) New Delhi",
+      "postingStartDate": "20-Feb-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K MANIVASAN",
+      "service": "IAS",
+      "batchYear": 1993,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "Home, Prohibition and Excise Department Chennai",
+      "postingStartDate": "11-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "DHEERAJ KUMAR",
+      "service": "IAS",
+      "batchYear": 1993,
+      "designation": "ACS / Commissioner",
+      "currentPosting": "Entrepreneurship Development and Innovation Institute Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "GAGANDEEP SINGH BEDI",
+      "service": "IAS",
+      "batchYear": 1993,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Municipal Administration and Water Supply Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S VIJAYAKUMAR",
+      "service": "IAS",
+      "batchYear": 1993,
+      "designation": "ACS / Commissioner",
+      "currentPosting": "INDUSTRIES, INVESTMENT PROMOTION & COMMERCE DEPARTMENT Chennai",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SUNIL PALIWAL",
+      "service": "IAS",
+      "batchYear": 1993,
+      "designation": "Chairman (GOI)",
+      "currentPosting": "M/O PORTS, SHIPPING AND WATERWAYS Uttar Pradesh",
+      "postingStartDate": "02-Dec-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "KAKARLA USHA",
+      "service": "IAS",
+      "batchYear": 1994,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Housing and Urban Development Department Chennai",
+      "postingStartDate": "28-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Apoorva",
+      "service": "IAS",
+      "batchYear": 1994,
+      "designation": "APC AND PRINCIPAL SECRETARY TO GOVERNMENT",
+      "currentPosting": "AGRICULTURE - FARMERS WELFARE DEPARTMENT Chennai",
+      "postingStartDate": "16-Oct-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ATUL ANAND",
+      "service": "IAS",
+      "batchYear": 1994,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "Micro Small and Medium Enterprises Department Chennai",
+      "postingStartDate": "12-Nov-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "P AMUDHA",
+      "service": "IAS",
+      "batchYear": 1994,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Co-operation, Food and Consumer Protection Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "HITESH KUMAR S MAKWANA",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "Additional Secretary to GOI",
+      "currentPosting": "M/O HOME AFFAIRS New Delhi",
+      "postingStartDate": "02-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T UDHAYACHANDRAN",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "ACS / Chairman and Managing Director",
+      "currentPosting": "TN Industrial Investment Corporation Ltd. (TIIC) Chennai",
+      "postingStartDate": "13-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SANDHYA VENUGOPAL SHARMA",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "Additional Chief Secretary to Government",
+      "currentPosting": "Planning and Development Department Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R JAYA",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "ACS/CHIEF RESIDENT COMMISSIONER",
+      "currentPosting": "Tamil Nadu House New Delhi",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "P SENTHIL KUMAR",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "ACS / SECRETARY-I TO CHIEF MINISTER",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "10-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M A SIDDIQUE",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "12-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "B. Chandra Mohan",
+      "service": "IAS",
+      "batchYear": 1995,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "School Education Department Chennai",
+      "postingStartDate": "10-Feb-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Dharmendra Pratap Yadav",
+      "service": "IAS",
+      "batchYear": 1996,
+      "designation": "Principal Secretary / Chairman and Managing Director",
+      "currentPosting": "TN Small Industries Corporation Ltd. (TANSI) Chennai",
+      "postingStartDate": "18-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A. Karthik",
+      "service": "IAS",
+      "batchYear": 1996,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "TANSIDCO Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "D Karthikeyan",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "Principal Secretary / Chairman and Managing Director",
+      "currentPosting": "TN Industrial Development Corporation Ltd. (TIDCO) Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() BEELA VENKATESAN",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Energy Department Chennai",
+      "postingStartDate": "19-Jun-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Har Sahay Meena",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "Principal Secretary / Commissioner",
+      "currentPosting": "Land Reforms Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Pankaj Kumar Bansal",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "ACS / Additional Secretary to Government",
+      "currentPosting": "M/O COOPERATION New Delhi",
+      "postingStartDate": "17-May-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Satyabrata Sahoo",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "WATER RESOURCES DEPARTMENT Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Satyabrata Sahoo",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "Chairman and Managing Director",
+      "currentPosting": "TAMIL NADU WATER RESOURCES CONSERVATION AND RIVERS RESTORATION CORPORATION Chennai",
+      "postingStartDate": "01-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() S SWARNA",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "EX-OFFICIO CHAIRMAN",
+      "currentPosting": "Tourism and TTDC Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Ashish Vachhani",
+      "service": "IAS",
+      "batchYear": 1997,
+      "designation": "ADDITIONAL SECRETARY TO GOI (BUDGET)",
+      "currentPosting": "D/o Economic Affairs M/o Finance New Delhi",
+      "postingStartDate": "21-Nov-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Anand Rao Vishnu Patil",
+      "service": "IAS",
+      "batchYear": 1998,
+      "designation": "Joint Secretary to GOI",
+      "currentPosting": "D/o School Education and Literacy, M/o HRD New Delhi",
+      "postingStartDate": "15-Sep-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "C. Vijayaraj Kumar",
+      "service": "IAS",
+      "batchYear": 1998,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "BC, MBC and Minorities Welfare Department Chennai",
+      "postingStartDate": "13-Jun-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Brajendra Navnit",
+      "service": "IAS",
+      "batchYear": 1999,
+      "designation": "Additional Secretary to GOI",
+      "currentPosting": "D/O EXPENDITURE New Delhi",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Shunchonngam Jatak Chiru",
+      "service": "IAS",
+      "batchYear": 1999,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Highways and Minor Ports Department Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Ashish Chatterjee",
+      "service": "IAS",
+      "batchYear": 1999,
+      "designation": "Additional Secretary and Financial Adviser (GOI)",
+      "currentPosting": "M/o Finance GOI New Delhi",
+      "postingStartDate": "24-Apr-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Dev Raj Dev",
+      "service": "IAS",
+      "batchYear": 1999,
+      "designation": "Principal Secretary / Managing Director",
+      "currentPosting": "TN Salt Corporation Ltd. Chennai",
+      "postingStartDate": "02-Jan-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "G. Prakash",
+      "service": "IAS",
+      "batchYear": 2000,
+      "designation": "Principal Secretary / Additional Commissioner",
+      "currentPosting": "REVENUE ADMINISTRATION AND DISASTER MANAGEMENT Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Anil Meshram",
+      "service": "IAS",
+      "batchYear": 2000,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Energy Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R. Lalvena",
+      "service": "IAS",
+      "batchYear": 2001,
+      "designation": "Commissioner",
+      "currentPosting": "FOOD SAFETY AND DRUG ADMINISTRATION Chennai",
+      "postingStartDate": "12-Jun-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Rajendra Ratnoo",
+      "service": "IAS",
+      "batchYear": 2001,
+      "designation": "Executive Director (GOI)",
+      "currentPosting": "NATIONAL INSTITUTE OF DISASTER MANAGEMENT New Delhi",
+      "postingStartDate": "10-Feb-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R. Kirlosh Kumar",
+      "service": "IAS",
+      "batchYear": 2001,
+      "designation": "Secretary to Government",
+      "currentPosting": "Housing and Urban Development Department Chennai",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T.N. Venkatesh",
+      "service": "IAS",
+      "batchYear": 2001,
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Handlooms,Handicrafts,Textiles and Khadi Department Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "C. Samayamoorthy",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Commissioner and Managing Director",
+      "currentPosting": "Tourism and MD TTDC Chennai",
+      "postingStartDate": "28-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Archana Patnaik",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Chief Electoral Officer and Principal Secretary to Government",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "11-Nov-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M S SHANMUGAM",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Commissioner",
+      "currentPosting": "Tourism Chennai",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Anu George",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Secretary to Government",
+      "currentPosting": "Animal Husbandry, Dairying and Fisheries Department Chennai",
+      "postingStartDate": "13-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Pooja Kulkarni",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "TN INFRASTRUCTURE DEVELOPMENT BOARD (TNIDB) Chennai",
+      "postingStartDate": "01-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R. Anandakumar",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Commissioner",
+      "currentPosting": "Rural Development and Panchayat Raj Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V. Arun Roy",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Secretary to Government",
+      "currentPosting": "Higher Education Chennai",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "J. Kumaragurubaran",
+      "service": "IAS",
+      "batchYear": 2004,
+      "designation": "Secretary to Government",
+      "currentPosting": "COMMERCIAL TAXES, REGISTRATION AND RELIGIOUS ENDOWNMENTS DEPARTMENT Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Anshul Mishra",
+      "service": "IAS",
+      "batchYear": 2004,
+      "designation": "Member Secretary",
+      "currentPosting": "Chennai Metropolitan Development Authority (CMDA) Chennai",
+      "postingStartDate": "13-Jun-2021",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Ashish Kumar",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "RESIDENT COMMISSIONER",
+      "currentPosting": "Tamil Nadu House New Delhi",
+      "postingStartDate": "19-Aug-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M BALAJI",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "DEPUTY CHIEF OF MISSION (DCM)",
+      "currentPosting": "EMBASSY OF INDIA (BELGIUM, LUXEMBOURG & THE EUROPEAN UNION) ABROAD",
+      "postingStartDate": "26-Apr-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S. Nagarajan",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Secretary to Government (Expenditure)",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "13-Jun-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Darez Ahamed",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Secretary to Government",
+      "currentPosting": "Health and Family Welfare Department Chennai",
+      "postingStartDate": "13-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Hanish Chhabra",
+      "service": "IAS",
+      "batchYear": 2006,
+      "designation": "Managing Director",
+      "currentPosting": "New Tiruppur Area Development Corporation Ltd. Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "G. Laxmi Priya",
+      "service": "IAS",
+      "batchYear": 2006,
+      "designation": "SECRETARY-II TO CHIEF MINISTER",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "10-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K. Nanthakumar",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Managing Director",
+      "currentPosting": "TN State Marketing Corporation Ltd. (TASMAC) Chennai",
+      "postingStartDate": "12-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K Veera Raghava Rao",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Secretary to Government",
+      "currentPosting": "LABOUR WELFARE AND SKILL DEVELOPMENT DEPARTMENT Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Sajjansingh R Chavan",
+      "service": "IAS",
+      "batchYear": 2008,
+      "designation": "Secretary to Government",
+      "currentPosting": "Youth Welfare and Sports Development Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Mariam Pallavi Baldev",
+      "service": "IAS",
+      "batchYear": 2008,
+      "designation": "Secretary to Government",
+      "currentPosting": "SOCIAL WELFARE AND WOMEN EMPOWERMENT DEPARTMENT Chennai",
+      "postingStartDate": "13-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Rohini R Bhajibhakare",
+      "service": "IAS",
+      "batchYear": 2008,
+      "designation": "PRIVATE SECRETARY TO UNION MINISTER OF STATE FOR EDUCATION",
+      "currentPosting": "M/o Education GOI New Delhi",
+      "postingStartDate": "21-Oct-2021",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Prashant M Wadnere",
+      "service": "IAS",
+      "batchYear": 2008,
+      "designation": "Secretary to Government",
+      "currentPosting": "Rural Development and Panchayat Raj Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Sandeep Nanduri",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Secretary to Government",
+      "currentPosting": "Youth Welfare and Sports Development Department Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "G.K. Arun Sundar Thayalan",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Inspector General Registration",
+      "currentPosting": "Registration Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T. Anand",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB) Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Kiran Gurala",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Commissioner",
+      "currentPosting": "Town and Country Planning Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Shilpa Prabhakar Satish",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Commissioner",
+      "currentPosting": "Labour Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "N. Venkatesh",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Executive Director (GOI)",
+      "currentPosting": "NATIONAL FISHERIES DEVELOPMENT BOARD Hyderabad",
+      "postingStartDate": "05-May-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T.G. Vinay",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Commissioner",
+      "currentPosting": "HINDU RELIGIOUS AND CHARITABLE ENDOWMENTS Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Praveen P Nair",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "JOINT SECRETARY (GOI)",
+      "currentPosting": "M/o Education GOI New Delhi",
+      "postingStartDate": "27-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R. Lalitha",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Secretary to Government",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Rashmi Siddharth Zagade",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Special Secretary to Government",
+      "currentPosting": "Higher Education Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Shankar Lal Kumawat",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "ADDITIONAL CHIEF ELECTORAL OFFICER AND ADDITIONAL SECRETARY TO GOVERNMENT",
+      "currentPosting": "Public (Elections) Department Chennai",
+      "postingStartDate": "10-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Subodh Kumar",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Director",
+      "currentPosting": "M/O AYUSH New Delhi",
+      "postingStartDate": "15-May-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AJAY YADAV JR",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Commissioner",
+      "currentPosting": "Milk Production and Dairy Development Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V. Jaya Chandra Bhanu Reddy",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "ADDITIONAL COMMISSIONER (HEALTH)",
+      "currentPosting": "GREATER CHENNAI CORPORATION Chennai",
+      "postingStartDate": "14-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "P. Madhusudhan Reddy",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Survey and Settlement Chennai",
+      "postingStartDate": "16-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M. Arvind",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Managing Director",
+      "currentPosting": "TN Medical Services Corporation Ltd. (TNMSC) Chennai",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Chandra Sekhar Sakhamuri",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Agricultural Marketing and Agri Business Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K. Vijayakarthikeyan",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director of Fisheries and Managing Director",
+      "currentPosting": "FISHERIES Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S. Aneesh Sekhar",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Mission Director",
+      "currentPosting": "National Health Mission Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S. Divyadharshini",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Managing Director",
+      "currentPosting": "TN Corporation for Development of Women Ltd. (TNCDW) Chennai",
+      "postingStartDate": "12-Jun-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M. Govinda Rao",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "DIRECTOR/CEO",
+      "currentPosting": "e-Governance Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "G S SAMEERAN",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Commissioner",
+      "currentPosting": "GREATER CHENNAI CORPORATION Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "P N SRIDHAR",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Managing Director",
+      "currentPosting": "TAMIL NADU GREEN ENERGY CORPORATION Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AMAR KUSHAWHA",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Co-operation, Food and Consumer Protection Department Chennai",
+      "postingStartDate": "14-Aug-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A.R. Rahul Nadh",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Member Secretary",
+      "currentPosting": "Chennai Metropolitan Development Authority (CMDA) Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V. Vishnu",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Additional Secretary to Chief Minister",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "12-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() M AARTHI",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Managing Director",
+      "currentPosting": "TN Corporation for Development of Women Ltd. (TNCDW) Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S. Gopala Sundara Raj",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Secretary",
+      "currentPosting": "TN Public Service Commission (TNPSC) Chennai",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K SENTHIL RAJ",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Director",
+      "currentPosting": "Adi Dravidar Welfare Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S. Vineeth",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Managing Director",
+      "currentPosting": "TN Co-op. Milk Producers' Federation Ltd. (TCMPF) Chennai",
+      "postingStartDate": "22-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "B. Gayathri Krishnan",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "DIRECTOR (SOCIAL SECURITY SCHEMES)",
+      "currentPosting": "COMMISSIONER OF REVENUE ADMINISTRATION AND DISASTER MANAGEMENT Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A. Arun Thamburaj",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Director",
+      "currentPosting": "INFORMATION AND PUBLIC RELATIONS Chennai",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "J. Meghanatha Reddy",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Member Secretary",
+      "currentPosting": "Sports Development Authority of Tamil Nadu Chennai",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Alby John Varghese",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Managing Director",
+      "currentPosting": "METROPOLITAN TRANSPORT CORPORATION (CHENNAI) LTD. Chennai",
+      "postingStartDate": "11-Oct-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S P AMRITH",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Home, Prohibition and Excise Department Chennai",
+      "postingStartDate": "14-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() J U CHANDRAKALA",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Managing Director",
+      "currentPosting": "TN Cements Corporation Ltd. (TANCEM) Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SHREYA P SINGH",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Executive Officer",
+      "currentPosting": "TN Corporation for Development of Women Ltd. (TNCDW) Chennai",
+      "postingStartDate": "16-Nov-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T. Prabhushankar",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Collector",
+      "currentPosting": "Tiruvallur District Tiruvallur",
+      "postingStartDate": "11-Oct-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V P JEYASEELAN",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Collector",
+      "currentPosting": "Virudhunagar District Virudhunagar",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K P KARTHIKEYAN",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Collector",
+      "currentPosting": "Tirunelveli District Tirunelveli",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "DEEPAK JACOB",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Managing Director and Chief Executive Officer",
+      "currentPosting": "GUIDANCE Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SRAVAN KUMAR JATAVATH",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Housing and Urban Development Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M PRADEEP KUMAR",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Director",
+      "currentPosting": "BACKWARD CLASSES WELFARE Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Johny Tom Varghese",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Director",
+      "currentPosting": "CHILDREN WELFARE AND SPECIAL SERVICES Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "GRACE LALRINDIKI PACHUAU",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Collector",
+      "currentPosting": "PERAMBALUR Perambalur",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "T. Charusree",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Director",
+      "currentPosting": "Treasuries and Accounts Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "LAKSHMI BHAVYA TANNEERU",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Collector",
+      "currentPosting": "THE NILGIRIS DISTRICT The Nilgiris District",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Raja Gopal Sunkara",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Collector",
+      "currentPosting": "Erode District Erode",
+      "postingStartDate": "16-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K M SARAYU",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Collector",
+      "currentPosting": "Krishnagiri District Krishnagiri",
+      "postingStartDate": "16-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "B PRIYANKA",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Director",
+      "currentPosting": "Town Panchayats Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "Kranthi Kumar Pati",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Collector",
+      "currentPosting": "Coimbatore District Coimbatore",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ASHA AJIT",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Director",
+      "currentPosting": "ENVIRONMENT AND CLIMATE CHANGE Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "I S MERCY RAMYA",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "JOINT MANAGING DIRECTOR (FINANCE)",
+      "currentPosting": "TNPDCL & TANTRANSCO Chennai",
+      "postingStartDate": "15-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S ARUNRAJ",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Collector",
+      "currentPosting": "CHENGALPATTU DISTRICT Chengalpattu",
+      "postingStartDate": "27-Jan-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "B VISHNU CHANDRAN",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Public and Rehabilitation Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A.K. Kamal Kishore",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M S PRASANTH",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RANJEET SINGH",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "TENKASI DISTRICT Tenkasi",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SHARANYA ARI",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "PERAMBALUR DISTRICT Perambalur",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K ELAMBAHAVATH",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "Salem District Salem",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "NARNAWARE MANISH SHANKARRAO",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF ERODE Erode",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "PAVANKUMAR G GIRIYAPPANAVAR",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "Coimbatore District Coimbatore",
+      "postingStartDate": "13-Feb-2025",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SIMRANJEET SINGH KAHLON",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Member Secretary",
+      "currentPosting": "CHENNAI RIVERS RESTORATION TRUST Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VISHU MAHAJAN",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "Thoothukudi District Thoothukudi",
+      "postingStartDate": "02-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SIBI ADHITHYA SENTHIL KUMAR",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "Cuddalore District Cuddalore",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "H S SRIKANTH",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF HOSUR Hosur",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R VAITHINATHAN",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "THENI DISTRICT Theni",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S SARAVANAN",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Joint Commissioner (Works)",
+      "currentPosting": "GREATER CHENNAI CORPORATION Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "PRATIK TAYAL",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "Tiruchirappalli District Tiruchirappalli",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K J PRAVEEN KUMAR",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "NAGAPATTINAM DISTRICT Nagapattinam",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V SARAVANAN",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "Dharmapuri District Dharmapuri",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M PRATHAP",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "Kanniyakumari District Kanniyakumari",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "C DINESH KUMAR",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Madurai Madurai",
+      "postingStartDate": "10-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S ANU",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF CUDDALORE Cuddalore",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "D SNEHA",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Executive Director",
+      "currentPosting": "STATE INDUSTRIES PROMOTION CORPORATION OF TAMIL NADU LTD. (SIPCOT) Chennai",
+      "postingStartDate": "23-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VANDANA GARG",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "Tiruvannamalai District Tiruvannamalai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "J E PADMAJA",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Collector",
+      "currentPosting": "KALLAKURICHI Kallakurichi",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "N O SUKHAPUTRA",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Tirunelveli Tirunelveli District",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S SHEIK ABDUL RAHAMAN",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Joint Commissioner",
+      "currentPosting": "Municipal Administration Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V SIVAKRISHNAMURTHY",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Joint Managing Director",
+      "currentPosting": "TN Water Supply and Drainage Board Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S BALACHANDER",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF TAMBARAM Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() MONIKA RANA",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "District Rural Development Agency Madurai",
+      "postingStartDate": "19-Aug-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ANAND MOHAN",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Collector",
+      "currentPosting": "Tirunelveli District Tirunelveli",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M SIVAGURU PRABAKARAN",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Collector",
+      "currentPosting": "Ramanathapuram District Ramanathapuram",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "NISHANT KRISHNA",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Collector",
+      "currentPosting": "SIVAGANGAI DISTRICT Sivagangai",
+      "postingStartDate": "16-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "() P ALARMELMANGAI",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Executive Director",
+      "currentPosting": "GUIDANCE Chennai",
+      "postingStartDate": "13-Jun-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M P AMITH",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Regional Deputy Commissioner (South)",
+      "currentPosting": "GREATER CHENNAI CORPORATION Chennai",
+      "postingStartDate": "14-Oct-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "CHITRA VIJAYAN",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Deputy Commissioner (Revenue and Finance)",
+      "currentPosting": "GREATER CHENNAI CORPORATION Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "C A RISHAB",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Deputy Secretary to Government",
+      "currentPosting": "Finance Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "M BIRATHIVIRAJ",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF KARUR Karur",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VEER PRATAP SINGH",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Tiruchirappalli Tiruchirappalli",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "LALITADITYA NEELAM",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Commissioner",
+      "currentPosting": "Municipal Coporation Salem",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V DEEPANA VISVESWARI",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF THANJAVUR Thanjavur",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "THAKARE SHUBHAM DNYANDEORAO",
+      "service": "IAS",
+      "batchYear": 2019,
+      "designation": "Joint Commissioner",
+      "currentPosting": "Commercial Taxes Erode",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "H R KOUSHIK",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "District Rural Development Agency Udhagamandalam",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AFTAB RASOOL",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "District Rural Development Agency Pudukkottai",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "GAURAV KUMAR",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Madurai Madurai",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "KATTA RAVI TEJA",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Coimbatore Coimbatore",
+      "postingStartDate": "30-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "BANOTH MRUGENDER LAL",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "JOINT COMMISSIONER (STATE TAXES)",
+      "currentPosting": "Commercial Taxes Coimbatore",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R SARANYA",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) AND PROJECT DIRECTOR",
+      "currentPosting": "District Rural Development Agency Cuddalore",
+      "postingStartDate": "16-Oct-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SWETA SUMAN",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "District Rural Development Agency Coimbatore",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R ISHWARYA",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Commissioner",
+      "currentPosting": "Corporation of Nagercoil Nagercoil",
+      "postingStartDate": "16-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "MD SHABBIR ALAM",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "District Rural Development Agency Mayiladuthurai",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R ANAMIKA",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Joint Managing Director",
+      "currentPosting": "TN URBAN HABITAT DEVELOPMENT BOARD Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S PRIYANKA",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Additional Director",
+      "currentPosting": "Rural Development and Panchayat Raj Chennai",
+      "postingStartDate": "14-Aug-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SRUTANJAY NARAYANAN",
+      "service": "IAS",
+      "batchYear": 2020,
+      "designation": "Deputy Secretary to Government",
+      "currentPosting": "Public Department Chennai",
+      "postingStartDate": "04-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A CATHERINE SARANYA",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Coimbatore District Pollachi",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S GOKUL",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "PERAMBALUR DISTRICT Perambalur",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RASHMI RANI",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Cuddalore District Chidambaram",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R A PRIYANGA",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Additional Collector (Development) and Project Officer",
+      "currentPosting": "Cuddalore District Cuddalore",
+      "postingStartDate": "25-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "V S NARAYANA SHARMA",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "CHENGALPATTU DISTRICT Chengalpattu",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "DIVYANSHU NIGAM",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "TINDIVANAM Viluppuram",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "N PONMANI",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Salem District Mettur",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SAUMYA ANAND",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Cadre Transfer",
+      "currentPosting": "Government of Madhya Pradesh Maharastra",
+      "postingStartDate": "09-Sep-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "WAGHE SANKET BALWANT",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Tiruvallur District Ponneri",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ARPIT JAIN",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Tirunelveli District Cheranmadevi, Tirunelveli",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ABHILASHA KOUR",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Ramanathapuram District Paramakudi",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "PALLAVI VERMA",
+      "service": "IAS",
+      "batchYear": 2021,
+      "designation": "Sub Collector",
+      "currentPosting": "Tiruvannamalai District Cheyyar",
+      "postingStartDate": "14-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AYUSH VENKAT VATS",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "Additional Collector (Development) and Project Officer",
+      "currentPosting": "SIVAGANGAI DISTRICT Sivagangai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "RAJAT BEETON",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "THENI DISTRICT Theni",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VINAY KUMAR MEENA",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "Tirunelveli District Tirunelveli",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "P I ASHIK ALI",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "Kancheepuram District Kancheepuram",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S KISHAN KUMAR",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "Commissioner",
+      "currentPosting": "CORPORATION OF CUDDALORE Cuddalore",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ANAND KUMAR SINGH",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "Viluppuram District Viluppuram",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "S SIVANANDHAM",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "ADDITIONAL COLLECTOR (DEVELOPMENT) / PROJECT OFFICER",
+      "currentPosting": "Erode District Erode",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "K SANGEETHA",
+      "service": "IAS",
+      "batchYear": 2022,
+      "designation": "Project Director",
+      "currentPosting": "SPECIAL AREA DEVELOPMENT PROGRAMME, UDHAGAMANDALAM Udhagamandalam",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AMIT GUPTA",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Tiruchirappalli District Tiruchirappalli District",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "VAISHNAVI PAUL",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Madurai District Madurai",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "A L AKASH",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Cuddalore District Cuddalore",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "MOHD IRFAN",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Ramanathapuram District Ramanathapuram",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "UTKARSH KUMAR",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Thanjavur District Thanjavur",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AYUSH GUPTA",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Tiruvallur District Tiruvallur",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "ANKIT KUMAR JAIN",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Coimbatore District Coimbatore",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "R RAMAKRISHNASAMY",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Erode District Erode",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "AAKRITI SETHI",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Salem District Salem",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "SUSHREE SUVANGI KHUNTIA",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Kanniyakumari District Kanniyakumari",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "L AMBICA JAIN",
+      "service": "IAS",
+      "batchYear": 2023,
+      "designation": "Assistant Collector (Training)",
+      "currentPosting": "Tirunelveli District Tirunelveli",
+      "postingStartDate": "07-Mar-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php"
+    },
+    {
+      "name": "MYTHILI K RAJENDRAN",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Commissioner",
+      "currentPosting": "Indian Medicine and Homeopathy Chennai",
+      "postingStartDate": "13-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "Reeta Harish Thakkar",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Secretary to Government",
+      "currentPosting": "Public and Rehabilitation Department Chennai",
+      "postingStartDate": "13-Jun-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "Jayashree Muralidharan",
+      "service": "IAS",
+      "batchYear": 2002,
+      "designation": "Secretary to Government",
+      "currentPosting": "SOCIAL WELFARE AND WOMEN EMPOWERMENT DEPARTMENT Chennai",
+      "postingStartDate": "20-Jan-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "T.N. Hariharan",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Commissioner",
+      "currentPosting": "Land Reforms Chennai",
+      "postingStartDate": "01-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Madumathi",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Secretary to Government",
+      "currentPosting": "Welfare of Differently Abled Persons Department Chennai",
+      "postingStartDate": "29-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A. Suganthi",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Secretary",
+      "currentPosting": "State Human Rights Commission Chennai",
+      "postingStartDate": "14-Feb-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Shobana",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Commissioner",
+      "currentPosting": "TEXTILES Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M VALLALAR",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Secretary to Government",
+      "currentPosting": "Transport Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "T. Abraham",
+      "service": "IAS",
+      "batchYear": 2003,
+      "designation": "Commissioner",
+      "currentPosting": "Technical Education Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Kalaiarasi",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Special Secretary to Government",
+      "currentPosting": "Health and Family Welfare Department Chennai",
+      "postingStartDate": "19-Aug-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Amuthavalli",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Commissioner",
+      "currentPosting": "Rural Development Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R. Selvaraj",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Secretary to Government",
+      "currentPosting": "Public Works Department Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K.S. Palanisamy",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Secretary to Government",
+      "currentPosting": "REVENUE ADMINISTRATION AND DISASTER MANAGEMENT Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Sampath",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Commissioner",
+      "currentPosting": "Most Backward Classes and Denotified Communities Chennai",
+      "postingStartDate": "11-Feb-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R. Lilly",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Special Secretary to Government",
+      "currentPosting": "TRANSPORT Chennai",
+      "postingStartDate": "01-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Rajaraman",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Secretary to Government",
+      "currentPosting": "Tamil Development and Information Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "B Maheswari",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "TN Khadi and Village Industries Board (TNKVIB) Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "N VENKATACHALAM",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Commissioner",
+      "currentPosting": "Land Reforms Chennai",
+      "postingStartDate": "08-Jul-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R. Nanthagopal",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Commissioner",
+      "currentPosting": "TN ARCHIVES AND HISTORICAL RESEARCH Chennai",
+      "postingStartDate": "07-Sep-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Natarajan",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Vice Chairman and Chief Executive Officer",
+      "currentPosting": "Tamil Nadu Maritime Board Chennai",
+      "postingStartDate": "12-Jun-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "C.N. Maheswaran",
+      "service": "IAS",
+      "batchYear": 2005,
+      "designation": "Managing Director",
+      "currentPosting": "TN Salt Corporation Ltd. Chennai",
+      "postingStartDate": "01-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P. Shankar",
+      "service": "IAS",
+      "batchYear": 2006,
+      "designation": "Agricultural Production Commissioner and Principal Secretary to Government",
+      "currentPosting": "AGRICULTURE - FARMERS WELFARE DEPARTMENT Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Jayandhi",
+      "service": "IAS",
+      "batchYear": 2006,
+      "designation": "Special Secretary to Government",
+      "currentPosting": "School Education Department Chennai",
+      "postingStartDate": "30-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "E. Saravanavelraj",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Managing Director",
+      "currentPosting": "TN Minerals Ltd. (TAMIN) Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "N. Subbaiyan",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Secretary to Government",
+      "currentPosting": "Adi Dravidar and Tribal Welfare Department Chennai",
+      "postingStartDate": "14-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "G. Latha",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Registrar",
+      "currentPosting": "Co-operative Societies Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "E. Sundaravalli",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Special Secretary to Government",
+      "currentPosting": "Public and Rehabilitation Department Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V. Dakshinamoorthy",
+      "service": "IAS",
+      "batchYear": 2007,
+      "designation": "Secretary to Government",
+      "currentPosting": "BC, MBC and Denotified Communities Department Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R. Gajalakshmi",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Director",
+      "currentPosting": "FISHERIES Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M. Lakshmi",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Director",
+      "currentPosting": "WELFARE OF DIFFERENTLY ABLED PERSONS Chennai",
+      "postingStartDate": "27-Jan-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Prabhakar",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "TN URBAN HABITAT DEVELOPMENT BOARD Chennai",
+      "postingStartDate": "24-Nov-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Ganesh",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Director",
+      "currentPosting": "ECONOMICS AND STATISTICS Chennai",
+      "postingStartDate": "13-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K.S. Kandasamy",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "TN Adi Dravidar Housing and Development Corporation Ltd. (TAHDCO) Chennai",
+      "postingStartDate": "12-Jun-2022",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M. Asia Mariam",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "Directorate of Minorities Welfare Chennai",
+      "postingStartDate": "19-Jun-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Malarvizhi",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Additional Secretary to Government",
+      "currentPosting": "WATER RESOURCES DEPARTMENT Chennai",
+      "postingStartDate": "08-Jul-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Palanisamy",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "TN Warehousing Corporation Ltd. Chennai",
+      "postingStartDate": "08-Jul-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "J Innocent Divya",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Managing Director",
+      "currentPosting": "TN Skill Development Corporation Chennai",
+      "postingStartDate": "02-Dec-2021",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S SURESH KUMAR",
+      "service": "IAS",
+      "batchYear": 2009,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "TN Khadi and Village Industries Board (TNKVIB) Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S NATARAJAN",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "ADDITIONAL COMMISSIONER (ADMIN)",
+      "currentPosting": "Revenue Administration Chennai",
+      "postingStartDate": "27-Jan-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Senthamarai",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "ADDITIONAL COMMISSIONER (CINEMA)",
+      "currentPosting": "Revenue Administration Chennai",
+      "postingStartDate": "01-Jan-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A. Annadurai",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "SECRETARY-III TO CHIEF MINISTER",
+      "currentPosting": "Government of Tamil Nadu Chennai",
+      "postingStartDate": "12-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R KANNAN",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Commissioner",
+      "currentPosting": "SUGAR Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "L. Nirmalraj",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Industries Commissioner and Director",
+      "currentPosting": "Industries and Commerce Chennai",
+      "postingStartDate": "25-Sep-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A. Sivagnanam",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "Chennai Metropolitan Development Authority (CMDA) Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S.A. Raman",
+      "service": "IAS",
+      "batchYear": 2010,
+      "designation": "Managing Director",
+      "currentPosting": "STATE INDUSTRIES PROMOTION CORPORATION OF TAMIL NADU LTD. (SIPCOT) Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Amirtha Jothi",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Managing Director",
+      "currentPosting": "TN Handicrafts Development Corporation Ltd. (TNHDC) Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P. Uma Maheswari",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Handlooms Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P. Sri Venkata Priya",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Chairperson",
+      "currentPosting": "Teachers' Recruitment Board Chennai",
+      "postingStartDate": "19-Aug-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R. Seethalakshmi",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Project Director and Member Secretary",
+      "currentPosting": "TN AIDS Control Society Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A. Shanmuga Sundram",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Commissioner",
+      "currentPosting": "Handlooms Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "D. Rathna",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Additional Secretary to Government",
+      "currentPosting": "Rural Development and Panchayat Raj Department Chennai",
+      "postingStartDate": "07-Dec-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S. Sivarasu",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Municipal Administration Chennai",
+      "postingStartDate": "06-Jul-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "KAVITHA RAMU",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Museums Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "Maheswari Ravikumar",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Director",
+      "currentPosting": "Social Welfare Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A. John Louis",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Managing Director",
+      "currentPosting": "TN Warehousing Corporation Ltd. Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "T. Anbalagan",
+      "service": "IAS",
+      "batchYear": 2011,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "TN MARITIME BOARD Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K V MURALIDHARAN",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Director",
+      "currentPosting": "Agriculture Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "B MURUGESH",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Secretary",
+      "currentPosting": "State Human Rights Commission Chennai",
+      "postingStartDate": "15-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "KALAISELVI MOHAN",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Collector",
+      "currentPosting": "Kancheepuram District Kancheepuram",
+      "postingStartDate": "16-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "D MOHAN",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Director",
+      "currentPosting": "Civil Supplies and Consumer Protection Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K BALASUBRAMANIAM",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Director",
+      "currentPosting": "Indian Medicine and Homeopathy Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S VALARMATHI",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Collector",
+      "currentPosting": "Ranipet District Ranipet",
+      "postingStartDate": "03-Feb-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S P KARTHIKAA",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Chief Executive Officer",
+      "currentPosting": "Chennai Metropolitan Development Authority (CMDA) Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "DINESH PONRAJ OLIVER",
+      "service": "IAS",
+      "batchYear": 2012,
+      "designation": "Managing Director",
+      "currentPosting": "TN Water Supply and Drainage Board Chennai",
+      "postingStartDate": "18-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P RAMANA SARASWATHI",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Managing Director",
+      "currentPosting": "TN FibreNet Corporation Ltd. (TANFINET) Chennai",
+      "postingStartDate": "24-May-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "() J VIJAYA RANI",
+      "service": "IAS",
+      "batchYear": 2013,
+      "designation": "Director",
+      "currentPosting": "Horticulture and Plantation Crops Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "D BASKARA PANDIAN",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Director",
+      "currentPosting": "TRANSPORT AND ROAD SAFETY DEPARTMENT Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "S VISAKAN",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Vice Chairman",
+      "currentPosting": "Science City Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P KUMARAVEL PANDIAN",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Member Secretary",
+      "currentPosting": "State Planning Commission Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "J ANNE MARY SWARNA",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Home, Prohibition and Excise Department Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K KARPAGAM",
+      "service": "IAS",
+      "batchYear": 2014,
+      "designation": "Joint Secretary to Government",
+      "currentPosting": "Municipal Administration and Water Supply Department Chennai",
+      "postingStartDate": "22-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K SANTHI",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Director cum Mission Director",
+      "currentPosting": "INTEGRATED CHILD DEVELOPMENT SERVICES CHENNAI Chennai",
+      "postingStartDate": "15-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "D RAVICHANDRAN",
+      "service": "IAS",
+      "batchYear": 2015,
+      "designation": "Deputy Secretary to Government",
+      "currentPosting": "Higher Education Department Chennai",
+      "postingStartDate": "27-Jan-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M N POONGODI",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "Dindigul District Dindigul",
+      "postingStartDate": "16-May-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M S SANGEETHA",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Director",
+      "currentPosting": "Social Welfare Chennai",
+      "postingStartDate": "20-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M ARUNA",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Collector",
+      "currentPosting": "PUDUKKOTTAI DISTRICT Pudukkottai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "T CHRISTURAJ",
+      "service": "IAS",
+      "batchYear": 2016,
+      "designation": "Director",
+      "currentPosting": "Survey and Settlement Chennai",
+      "postingStartDate": "22-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "A SANKAR",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Director",
+      "currentPosting": "Land Reforms Chennai",
+      "postingStartDate": "16-Jul-2024",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "K THARPAGARAJ",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Additional Registrar",
+      "currentPosting": "Co-operative Societies Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "M THANGAVEL",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Director",
+      "currentPosting": "Museums Chennai",
+      "postingStartDate": "01-Apr-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "T MOHANRAJ",
+      "service": "IAS",
+      "batchYear": 2017,
+      "designation": "Deputy Secretary to Government",
+      "currentPosting": "Co-operation, Food and Consumer Protection Department Chennai",
+      "postingStartDate": "22-Sep-2023",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "V R SUBBULAXMI",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Chief Operating Officer",
+      "currentPosting": "TN Rural Transformation Project Chennai",
+      "postingStartDate": "29-May-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "R ALAGUMEENA",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Chairperson",
+      "currentPosting": "Medical Services Recruitment Board Chennai",
+      "postingStartDate": "09-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    },
+    {
+      "name": "P RATHINASAMY",
+      "service": "IAS",
+      "batchYear": 2018,
+      "designation": "Director",
+      "currentPosting": "Technical Education Chennai",
+      "postingStartDate": "02-Jun-2026",
+      "sourceURL": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php"
+    }
+  ],
+  "undatedPostingAudit": [
+    {
+      "name": "Sandeep Rai Rathore",
+      "service": "IPS",
+      "batchYear": 1992,
+      "designation": "Director General of Police / Director General of Prisons and Correctional Services",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Bandi Gangadhar",
+      "service": "IPS",
+      "batchYear": 2011,
+      "designation": "DGP / Chief Vigilance Officer, (TCMPF)",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "K Vanniaperumal",
+      "service": "IPS",
+      "batchYear": 1992,
+      "designation": "DGP, Railways",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "B. Bala Naga Devi",
+      "service": "IPS",
+      "batchYear": 1995,
+      "designation": "DGP, Cyber Crime Wing",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Maheshwar Dayal",
+      "service": "IPS",
+      "batchYear": 1997,
+      "designation": "ADGP, Administration",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "K Shankar",
+      "service": "IPS",
+      "batchYear": 1996,
+      "designation": "ADGP, Enforcement Bureau CID",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "H M Jayaram",
+      "service": "IPS",
+      "batchYear": 1996,
+      "designation": "ADGP, Home Guards",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "T S Anbu",
+      "service": "IPS",
+      "batchYear": 2001,
+      "designation": "ADGP, Law and Order",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Kalpana Nayak D",
+      "service": "IPS",
+      "batchYear": 1998,
+      "designation": "ADGP, Idol Wing CID",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "E. S. Uma",
+      "service": "IPS",
+      "batchYear": 2010,
+      "designation": "DIGP , GCP",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Abhin Dinesh Modak",
+      "service": "IPS",
+      "batchYear": 1997,
+      "designation": "ADGP, CB CID",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Anil Kumar Giri",
+      "service": "IPS",
+      "batchYear": 2007,
+      "designation": "IGP, Idol Wing CID",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Ayush Mani Tiwari",
+      "service": "IPS",
+      "batchYear": 1997,
+      "designation": "ADGP, Headquarters, DGP/HOPF, Chennai",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Anisa Husain",
+      "service": "IPS",
+      "batchYear": 2001,
+      "designation": "ADGP , Crime against Women and Children",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Najmul Hoda",
+      "service": "IPS",
+      "batchYear": 2001,
+      "designation": "ADGP, Operations",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Santosh Kumar",
+      "service": "IPS",
+      "batchYear": 2002,
+      "designation": "IGP, EOW",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "A T Duraikumar",
+      "service": "IPS",
+      "batchYear": 2004,
+      "designation": "IGP, Establishment",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "G Karthikeyan",
+      "service": "IPS",
+      "batchYear": 2002,
+      "designation": "IGP, Enforcement; IGP, Social Justice and Human Rights",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Asra Garg",
+      "service": "IPS",
+      "batchYear": 2004,
+      "designation": "IGP, Intelligence",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "J Loganathan",
+      "service": "IPS",
+      "batchYear": 2002,
+      "designation": "IGP, Technical Services",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Praveen Kumar Abhinapu",
+      "service": "IPS",
+      "batchYear": 2005,
+      "designation": "IGP, North Zone",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "A Radhika",
+      "service": "IPS",
+      "batchYear": 2004,
+      "designation": "IGP, Administration ,",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "V Jeyashri",
+      "service": "IPS",
+      "batchYear": 2004,
+      "designation": "IGP, Home Guards",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Avinash Kumar",
+      "service": "IPS",
+      "batchYear": 2004,
+      "designation": "IGP, General",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Sonal Chandra",
+      "service": "IPS",
+      "batchYear": 2008,
+      "designation": "IGP, State Crime Records Bureau",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "M Durai",
+      "service": "IPS",
+      "batchYear": 2009,
+      "designation": "DIGP, Headquarters",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "P. Saravanan",
+      "service": "IPS",
+      "batchYear": 2012,
+      "designation": "DIGP, CID Intelligence",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "S. Santhi",
+      "service": "IPS",
+      "batchYear": 2009,
+      "designation": "DIGP, Administration",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "A. Jayalakshmi",
+      "service": "IPS",
+      "batchYear": 2012,
+      "designation": "DIGP, Technical services",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Pakerla Cephas Kalyan",
+      "service": "IPS",
+      "batchYear": 2011,
+      "designation": "DIGP, Intelligence - Internal Security",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "G Dharmarajan",
+      "service": "IPS",
+      "batchYear": 2009,
+      "designation": "DIGP, Intelligence (Security),",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "A. Myilvaganan",
+      "service": "IPS",
+      "batchYear": 2016,
+      "designation": "SP, SSB I",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Arun Kabilan A K",
+      "service": "IPS",
+      "batchYear": 2019,
+      "designation": "AIG, Headquarters",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "Garad Karun Uddhavrao",
+      "service": "IPS",
+      "batchYear": 2020,
+      "designation": "SP, Organised Crime Intelligence Unit",
+      "currentPosting": "Tamil Nadu Police",
+      "departmentSlug": "home",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "RAKESH KUMAR DOGRA",
+      "service": "IFS",
+      "batchYear": 1991,
+      "designation": "PCCF and Chief Wildlife Warden; PCCF (Project Tiger) (FAC)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "H. VENUPRASAD",
+      "service": "IFS",
+      "batchYear": 1996,
+      "designation": "APCCF (Administration); APCCF (WL)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "V. NAGANATHAN",
+      "service": "IFS",
+      "batchYear": 1996,
+      "designation": "APCCF (Planning and Budgeting)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "DINKAR KUMAR",
+      "service": "IFS",
+      "batchYear": 1996,
+      "designation": "APCCF (FCA)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "S. RAMASUBRAMANIAN",
+      "service": "IFS",
+      "batchYear": 1998,
+      "designation": "PCCF (IT) (FAC)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "D. SUJATHA",
+      "service": "IFS",
+      "batchYear": 2007,
+      "designation": "CF (Budget)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "RAHUL V. C.",
+      "service": "IFS",
+      "batchYear": 2009,
+      "designation": "APCCF (PV and FWLCB) (FAC)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "BHOSALE SACHIN TUKARAM",
+      "service": "IFS",
+      "batchYear": 2014,
+      "designation": "DCF (HRD - 1)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "ABHISHEK TOMAR",
+      "service": "IFS",
+      "batchYear": 2014,
+      "designation": "DCF (HRD-2)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "GOWTHAM R.",
+      "service": "IFS",
+      "batchYear": 2017,
+      "designation": "DCF (Codes Manual)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "PRINCE KUMAR",
+      "service": "IFS",
+      "batchYear": 2018,
+      "designation": "DCF (Budget)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    },
+    {
+      "name": "DEVARAJ P.",
+      "service": "IFS",
+      "batchYear": 2020,
+      "designation": "DCF (WL); DCF (GIS) (FAC)",
+      "currentPosting": "Tamil Nadu Forest Department",
+      "departmentSlug": "environment-forests",
+      "sourceURL": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "checkedOn": "2026-10-13",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Published official directory; the directory provides no posting update date."
+    }
+  ],
+  "auditWarning": "Audit rows are source claims awaiting resolution. They were not applied as current appointments. Civil-list identities describe January 2026 and do not establish current active-service status.",
+  "sources": [
+    {
+      "url": "https://sansad.in/api_ls/member?loksabha=18&sitting=1&locale=en&page=1&size=600",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b0bf8766a3fb1017e2959cfcd7b11394e4c7f97b7c6faf4c7847ad7ac1478282"
+    },
+    {
+      "url": "https://ips.gov.in/Empanelment/CivilList2026.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8c4b324210f94c5eb20ff8799e5a1e326bf7c361417bfe31791225790e9e3693"
+    },
+    {
+      "url": "https://moef.gov.in/uploads/pdf-uploads/pdf_69f324f1307ba4.44249630.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "43cbb36792cbb8c21d103592ffae47d007f253b7f4e0c219968e4ee713b2c357"
+    },
+    {
+      "url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "retrievedOn": "2026-10-13",
+      "sha256": "56c038ddec2bfcea2a3636930620042daaeb3c3c9a3b5e1910954e6bf1b6e197"
+    },
+    {
+      "url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4f685303d2db7bd6c7f0aaa3d69fbf4c94f4a84200d385ce2cf4e4504d74ff80"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a429e0ee36238a455ceb80744232173cf2a0fa5c564b729e314c53769c817acf"
+    },
+    {
+      "url": "https://www.tnpdcl.org/en/tnpdcl/about-us/board-director/",
+      "retrievedOn": "2026-10-13",
+      "sha256": "46c3875a22afbaa8505b4c35b6dfe956dce1cae23d50b1651b36852fa9179fcd"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a18e4551445ed00a079ba42983b1f24ea44c3fc1088901a057a219c7d4269332"
+    },
+    {
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c5990c82f981654586bfae0789f19e0b0dc217fab8e55dd048e0cc80ac9cd05b"
+    },
+    {
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "aa7596e654b087a6eeef25112d0e03640d5d2af7b93975e6f99d5b0a3e1c28e8"
+    }
+  ]
+}

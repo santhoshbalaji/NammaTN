@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Static preview shown in the widget picker (a stylised mock of the live widget). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="90dp"
+    android:viewportWidth="180"
+    android:viewportHeight="90">
+    <path
+        android:fillColor="#A00000"
+        android:pathData="M12,0 L168,0 A12,12 0 0 1 180,12 L180,78 A12,12 0 0 1 168,90 L12,90 A12,12 0 0 1 0,78 L0,12 A12,12 0 0 1 12,0 Z" />
+    <!-- Two stat tiles -->
+    <path
+        android:fillColor="#7A0000"
+        android:pathData="M16,38 L86,38 A8,8 0 0 1 94,46 L94,74 A8,8 0 0 1 86,82 L16,82 A8,8 0 0 1 8,74 L8,46 A8,8 0 0 1 16,38 Z M16,38 m-8,0" />
+    <path
+        android:fillColor="#7A0000"
+        android:pathData="M98,38 L164,38 A8,8 0 0 1 172,46 L172,74 A8,8 0 0 1 164,82 L98,82 A8,8 0 0 1 90,74 L90,46 A8,8 0 0 1 98,38 Z" />
+    <!-- Sand count bars -->
+    <path android:fillColor="#CBD5E1" android:pathData="M20,48 h22 v10 h-22 z" />
+    <path android:fillColor="#CBD5E1" android:pathData="M102,48 h22 v10 h-22 z" />
+    <!-- Header dot (logo) + label bar -->
+    <path android:fillColor="#CBD5E1" android:pathData="M16,14 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M30,11 h70 v7 h-70 z" />
+</vector>

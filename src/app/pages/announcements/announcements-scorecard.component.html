@@ -1,0 +1,333 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head"
+    [title]="i18n.t('Commitments & delivery')"
+    [subtitle]="i18n.lang() === 'ta' ? '' : 'வாக்குறுதிகளும் நிறைவேற்றமும்'"
+    [description]="i18n.t('What the Government of Tamil Nadu promised, and each step it has taken since, with a dated official document behind every step.')">
+    <ui-source-note meta [asOf]="scorecard()?.latestEvidenceDate || selectedYear()" [asOfLabel]="i18n.t(scorecard()?.latestEvidenceDate ? 'Latest official step' : 'Financial year')"
+      [coverage]="i18n.t('Government documents only · no scores or grades')" />
+    @if (years().length) {
+      <label actions class="db-context">
+        <span>{{ i18n.t('Financial year') }}</span>
+        <select hlmSelect (change)="onYearChange($any($event.target).value)">
+          @for (year of years(); track year) { <option [value]="year" [selected]="year === selectedYear()">{{ year }}</option> }
+        </select>
+      </label>
+    }
+    <a actions hlmBtn variant="outline" size="sm" class="db-link" routerLink="/announcements/map" [queryParams]="{ year: selectedYear() || null }">
+      <svg lucideMap class="h-3.5 w-3.5" aria-hidden="true"></svg>{{ i18n.t('District map') }}
+    </a>
+  </ui-page-header>
+
+  <!-- Overview · Pledges · Budget · Schemes · How we track. -->
+  <ui-tab-nav class="db-tabs" [tabs]="tabNav()" [active]="typeFilter()" queryParamsHandling="merge"
+    [ariaLabel]="i18n.t('Commitments and delivery sections')" />
+
+  @if (warnings().length) {
+    <ui-notice class="db-notice" tone="warn" [icon]="icons.alert" live>
+      @for (warning of warnings(); track warning) { <span class="dt-warning-line">{{ i18n.t(warning) }}</span> }
+    </ui-notice>
+  }
+
+  @if (loading() && (typeFilter() === 'overview' || typeFilter() === 'commitment')) {
+    <ui-async state="loading" skeleton="cards" [skeletonRows]="3" />
+  } @else if (typeFilter() === 'overview') {
+    <app-commitments-overview class="db-body" [commitments]="commitments()" [year]="selectedYear()"
+      [budgetCount]="budgetAnnouncements().length" [provisionCount]="currentYearProvisionCount()" [budgetStepCount]="budgetStepTotal()" [schemeCount]="schemes().length"
+      (openStage)="openStage($event)" (openTab)="openTab($event)" />
+  } @else if (typeFilter() === 'commitment') {
+    <div #listTop class="dt-list-top"></div>
+    <app-commitments-pledges class="db-body" [commitments]="commitments()" [stage]="stageFilter()" [department]="departmentFilter()" [q]="query()"
+      [page]="list.page()" [pageSize]="list.pageSize()" [pageSizes]="pageSizes"
+      (stageChange)="setStage($event)" (departmentChange)="setDepartmentFilter($event)" (qChange)="onSearch($event)"
+      (pageChange)="go($event)" (pageSizeChange)="list.setPageSize($event)" />
+  }
+
+  <!-- ── How we track: method, sources, register quality and the reviewed links ── -->
+  @if (typeFilter() === 'sources') {
+    <section class="db-body dt-stack" aria-labelledby="method-title">
+      <div hlmCard class="dt-method">
+        <h2 id="method-title" class="dt-h">{{ i18n.t('How a step is counted') }}</h2>
+        <ol class="dt-stages">
+          @for (s of stageDefs; track s.key) {
+            <li><i [style.background]="s.color" aria-hidden="true"></i><b>{{ i18n.lang() === 'ta' ? s.labelTa : s.label }}</b><span>{{ i18n.lang() === 'ta' ? s.meansTa : s.means }}</span></li>
+          }
+        </ol>
+        <p class="dt-muted">{{ i18n.t('Each document is read and checked before it is added. News reports are never used as evidence. When a document covers only part of a pledge (one component, one area or a first phase), the pledge is marked “covers part of the pledge”. Where the official terms differ from the pledge, both are shown side by side.') }}</p>
+      </div>
+      <div hlmCard class="dt-method">
+        <h2 class="dt-h">{{ i18n.t('Where the records come from') }}</h2>
+        <ul class="dt-srcs">
+          <li><b>{{ i18n.t('Pledges') }}</b><span>{{ i18n.t('The 2026 manifesto of the governing party. Used only for what was promised, never as proof of delivery.') }}</span></li>
+          <li><b>{{ i18n.t('Official steps') }}</b><span>{{ i18n.t("Government Orders, the Tamil Nadu Government Gazette, Assembly statements, the Governor's Address, the budget speech and Citizen Budget, and government press releases (DIPR).") }}</span></li>
+          <li><b>{{ i18n.tf('Budget {year}', { year: selectedYear() }) }}</b><span>{{ i18n.t('Every announcement in the Revised Budget speech, with the paragraph it comes from and the money in this year’s budget.') }}</span></li>
+          <li><b>{{ i18n.t('Schemes') }}</b><span>{{ i18n.t('The major ongoing schemes printed in the Citizen Budget, with this year’s allocation.') }}</span></li>
+        </ul>
+      </div>
+      <div hlmCard class="dt-method">
+        <h2 class="dt-h">{{ i18n.t('Checked every day') }}</h2>
+        <p class="dt-muted">{{ i18n.t('Every day we read these official listings for documents about a pledge. A person checks each match against the document before it is added; nothing is added automatically.') }}</p>
+        <ul class="dt-srcs">
+          @for (w of watchSources(); track w.key) {
+            <li><b><a class="dt-ext" [href]="w.url" target="_blank" rel="noopener">{{ w.name }}</a></b><span>{{ i18n.tf('Last checked {when}', { when: checkedWhen(w.lastSuccessAt) }) }}</span></li>
+          } @empty {
+            <li><span>{{ i18n.t('Government press releases and the Tamil Nadu Government Gazette.') }}</span></li>
+          }
+        </ul>
+      </div>
+      @if (audit(); as quality) {
+        <div hlmCard class="dt-method">
+          <h2 class="dt-h">{{ i18n.t('Budget register quality') }}</h2>
+          <p class="dt-muted">{{ i18n.tf('{resolved} of {total} items found in the budget speech are in the register; {gaps} lower-priority items are still being checked and {critical} known errors are open.', { resolved: quality.resolvedAuditCandidateCount, total: quality.auditCandidateCount, gaps: quality.gapCandidateCount, critical: quality.criticalRowDefectCount }) }}</p>
+        </div>
+      }
+      @if (relationships().length > 0) {
+      <div class="dt-stack" aria-labelledby="linked-view-title">
+        <h2 id="linked-view-title" class="dt-h">{{ i18n.t('How the records connect') }}</h2>
+        <p class="dt-muted">{{ i18n.t('Where a pledge, a budget announcement and a scheme are about the same thing, we link them. Each link keeps both records and their money separate. Open a line for the reasoning and source.') }}</p>
+        <p class="dt-note">{{ i18n.t('A link is not proof of delivery. A “funding match” means both records state the same amount for the same programme; a “policy overlap” means a shared aim.') }}</p>
+
+        <ui-filter-chips controlled [options]="relationshipChips()" [value]="relationshipFilter()"
+          [ariaLabel]="i18n.t('Filter reviewed relationships')" (picked)="setRelationshipFilter($event)" />
+
+                @if (relView().total) {
+          <hlm-accordion type="multiple" class="dt-links">
+            @for (relationship of relView().items; track relationship.id) {
+              <hlm-accordion-item class="dt-link">
+                <hlm-accordion-trigger class="dt-link-trigger">
+                  <span class="dt-link-row">
+                    <span class="dt-endpoint">
+                      <span hlmBadge [variant]="recordTypeBadge(relationship.sourceType)">{{ i18n.t(recordTypeLabel(relationship.sourceType)) }}</span>
+                      <span class="dt-endpoint-label">{{ relationshipRecordLabel(relationship, 'source') }}</span>
+                    </span>
+                    <span class="dt-bridge">{{ i18n.t(relationshipTypeLabel(relationship.relationshipType)) }} →</span>
+                    <span class="dt-endpoint">
+                      <span hlmBadge [variant]="recordTypeBadge(relationship.targetType)">{{ i18n.t(recordTypeLabel(relationship.targetType)) }}</span>
+                      <span class="dt-endpoint-label">{{ relationshipRecordLabel(relationship, 'target') }}</span>
+                    </span>
+                    <span hlmBadge [variant]="relationship.confidence === 'high' ? 'resolved' : 'outline'" class="dt-confidence">{{ i18n.t(relationship.confidence + ' confidence') }}</span>
+                  </span>
+                </hlm-accordion-trigger>
+                <hlm-accordion-content>
+                  <div class="dt-link-body">
+                    <div>
+                      <p class="dt-kicker">{{ i18n.t('Why these records are connected') }}</p>
+                      <h3 class="dt-h dt-h--sm">{{ relationship.matchBasis }}</h3>
+                      @if (relationship.note) { <p class="dt-muted">{{ relationship.note }}</p> }
+                    </div>
+                    <a class="dt-ext" [href]="relationship.sourceUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('Open evidence source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                  </div>
+                </hlm-accordion-content>
+              </hlm-accordion-item>
+            }
+          </hlm-accordion>
+          <ng-container [ngTemplateOutlet]="pager" [ngTemplateOutletContext]="{ $implicit: relView(), label: i18n.t('Links per page') }" />
+        } @else {
+          <ui-async state="empty" [emptyText]="i18n.t('No reviewed links match this filter.')" />
+        }
+      </div>
+      }
+    </section>
+  }
+
+
+  <!-- ── Registers ───────────────────────────────────────────────────────── -->
+  @if (typeFilter() === 'budget' || typeFilter() === 'scheme') {
+    <section class="db-body" [attr.aria-labelledby]="typeFilter() + '-overview-title'">
+      @switch (typeFilter()) {
+        @case ('budget') {
+          <p class="db-lead"><strong id="budget-overview-title">{{ i18n.tf('Budget announcements for {year}', { year: selectedYear() }) }}</strong> —
+            {{ i18n.t('Every announcement in the budget speech, with the money set aside this year and any pledge or scheme it relates to.') }}</p>
+          <div class="db-kpis" role="list">
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="filteredBudget().length" [label]="i18n.t('Announcements')" />
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="currentYearProvisionCount()" [label]="i18n.t('Money this year')" />
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="budgetWithOfficialStep()" [label]="i18n.t('Official step after the speech')" />
+          </div>
+        }
+        @default {
+          <p class="db-lead"><strong id="scheme-overview-title">{{ i18n.tf('Major ongoing schemes in {year}', { year: selectedYear() }) }}</strong> —
+            {{ i18n.t("Only schemes printed in the Citizen Budget's major ongoing schemes section are included. Annual allocations remain separate from estimated or total costs.") }}</p>
+          <div class="db-kpis" role="list">
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="filteredSchemes().length" [label]="i18n.t('Schemes')" />
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="nonAnnualSchemeAmountCount()" [label]="i18n.t('Qualified cost figures')" />
+            <ui-stat-tile role="listitem" wrap [loading]="loading()" [value]="formatCr(schemeAllocation())" [label]="i18n.t('Annual allocation in view')" />
+          </div>
+        }
+      }
+    </section>
+
+    <section class="dt-controls" [attr.aria-label]="i18n.t('Filter this register')">
+      <div class="dt-controls-head">
+        <div>
+          <h2 class="dt-h dt-h--sm">{{ i18n.t('Find a record') }}</h2>
+          <p class="dt-meta">{{ i18n.t('Search within the selected register') }}</p>
+        </div>
+        <p class="dt-meta dt-count" aria-live="polite">{{ countText() }}</p>
+      </div>
+      <div class="dt-toolbar">
+        <div class="dt-search">
+          <svg lucideSearch class="dt-search-icon" aria-hidden="true"></svg>
+          <input hlmInput type="search" class="dt-search-input" [value]="query()" (input)="onSearch($any($event.target).value)"
+            [placeholder]="i18n.t(searchPlaceholder())" [attr.aria-label]="i18n.t('Search this register')" />
+        </div>
+        <label class="dt-field">
+          <span>{{ i18n.t('Department') }}</span>
+          <select hlmSelect (change)="setDepartmentFilter($any($event.target).value)">
+            <option value="" [selected]="!departmentFilter()">{{ i18n.t('All departments') }}</option>
+            @for (department of activeDepartmentOptions(); track department.slug) {
+              <option [value]="department.slug" [selected]="department.slug === departmentFilter()">{{ department.name }}</option>
+            }
+          </select>
+        </label>
+        @if (typeFilter() === 'budget') {
+          <label class="dt-field">
+            <span>{{ i18n.t('Named district') }}</span>
+            <select hlmSelect (change)="setDistrictFilter($any($event.target).value)">
+              <option value="" [selected]="!districtFilter()">{{ i18n.t('All geographies') }}</option>
+              @for (district of districts(); track district) {
+                <option [value]="district" [selected]="district === districtFilter()">{{ districtLabel(district) }}</option>
+              }
+            </select>
+          </label>
+        }
+        @if (hasFilters()) {
+          <button hlmBtn variant="link" size="xs" type="button" class="dt-clear" (click)="clearFilters()">{{ i18n.t('Clear filters') }}</button>
+        }
+      </div>
+      @if (typeFilter() === 'budget' || typeFilter() === 'scheme') {
+        <div class="dt-facets">
+          <span class="dt-meta">{{ i18n.t('Quick view') }}</span>
+          <ui-filter-chips controlled [options]="facetChips()" [value]="recordFacet()"
+            [ariaLabel]="i18n.t(typeFilter() === 'budget' ? 'Narrow budget announcements' : 'Narrow government schemes')"
+            (picked)="setRecordFacet($event)" />
+        </div>
+      }
+    </section>
+
+    <div #listTop class="dt-list-top"></div>
+    @if (loading()) {
+      <ui-async state="loading" skeleton="cards" [skeletonRows]="4" />
+    } @else {
+      @if (!hasVisibleRecords()) {
+        <ui-async state="empty" [emptyText]="i18n.t('No source record matches these filters. Clear the filters or choose another register.')">
+          @if (hasFilters()) {
+            <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="clearFilters()">{{ i18n.t('Clear filters') }}</button>
+          }
+        </ui-async>
+      }
+
+      <!-- Budget announcements -->
+      @if (showBudget() && filteredBudget().length) {
+        <ui-panel plain [level]="2" [title]="i18n.t('Announcement records')"
+          [description]="i18n.t('Open a record for its targets and what to track')">
+          <p class="dt-range"><strong>{{ budgetView().start }}–{{ budgetView().end }}</strong> {{ i18n.t('of') }} <strong>{{ budgetView().total }}</strong></p>
+          <ul class="dt-cards">
+            @for (item of budgetView().items; track item.registryId) {
+              <li>
+                <ui-list-card [level]="3" [title]="item.title"
+                  [description]="item.departmentName + (item.demandNo ? ' · ' + i18n.t('Demand') + ' ' + item.demandNo : '')">
+                  <ng-container badges>
+                    <span hlmBadge variant="outline" class="dt-stage"><i [style.background]="budgetStage(item).color" aria-hidden="true"></i>{{ budgetStage(item).label }}</span>
+                    @if (item.stagePartial) { <span hlmBadge variant="pending">{{ i18n.t('Covers part of the announcement') }}</span> }
+                    @for (l of links('budget_announcement', item.registryId); track l.label) {
+                      <span hlmBadge variant="civic" class="dt-linkbadge"><svg lucideLink2 class="h-3 w-3" aria-hidden="true"></svg>{{ linkPrefix(l.type) }}: {{ l.label }}</span>
+                    }
+                  </ng-container>
+                  <ng-container meta>
+                    <span>{{ geographyLabel(item) }}</span>
+                  </ng-container>
+                  <div aside class="dt-aside">
+                    <strong class="dt-aside-value">{{ budgetAmount(item).value }}</strong>
+                    <span class="dt-meta">{{ budgetAmount(item).label }}</span>
+                  </div>
+                  @if (item.evidence?.length) {
+                    <div class="dt-steps">
+                      <span class="dt-meta">{{ i18n.tf('Latest official step · {date}', { date: fmtDay(item.evidence!.at(-1)!.date) }) }}</span>
+                      <span>{{ item.evidence!.at(-1)!.summary }}</span>
+                      <a class="dt-ext" [href]="item.evidence!.at(-1)!.url" target="_blank" rel="noopener">{{ item.evidence!.at(-1)!.publisher }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                    </div>
+                  }
+                  <hlm-collapsible class="dt-more">
+                    <button hlmCollapsibleTrigger hlmBtn variant="ghost" size="xs" type="button" class="dt-more-btn">{{ i18n.t('Targets and what to track') }}</button>
+                    <hlm-collapsible-content>
+                      <div class="dt-detail">
+                        <dl class="dt-facts">
+                          <div><dt>{{ i18n.t('Geography') }}</dt><dd>{{ geographyLabel(item) }}</dd>@if (item.districtAllocation != null) { <dd class="dt-meta">{{ formatCr(item.districtAllocation) }}</dd> }</div>
+                          <div><dt>{{ i18n.t('Total stated in the speech') }}</dt><dd>{{ formatCr(reportedAmount(item)) }}</dd><dd class="dt-meta">{{ amountTypeLabel(item.amountType) }}</dd></div>
+                        </dl>
+                        <p><strong>{{ i18n.t('Target') }}:</strong> {{ item.targetScope }}</p>
+                        <p><strong>{{ i18n.t('Track') }}:</strong> {{ item.trackingFields }}</p>
+                        @if (item.reconciliationNote) { <p class="dt-note">{{ item.reconciliationNote }}</p> }
+                        @if (item.districtMappingNote) { <p class="dt-note">{{ item.districtMappingNote }}</p> }
+                        @if ((item.evidence?.length ?? 0) > 1) {
+                          <p><strong>{{ i18n.t('Official steps') }}</strong></p>
+                          <ol class="dt-timeline">
+                            @for (e of item.evidence; track e.id) {
+                              <li><b>{{ stageLabel(e.stage) }} · {{ fmtDay(e.date) }}</b> {{ e.summary }} <a class="dt-ext" [href]="e.url" target="_blank" rel="noopener">{{ i18n.t('Source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a></li>
+                            }
+                          </ol>
+                        }
+                      </div>
+                    </hlm-collapsible-content>
+                  </hlm-collapsible>
+                  <div class="dt-foot">
+                    <span>{{ i18n.t('Budget speech') }}, {{ item.speechReference }} · {{ item.registryId }}</span>
+                    <a class="dt-ext" [href]="item.sourceUrl" target="_blank" rel="noopener">{{ i18n.t('Source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                    @if (item.evidenceUrl) {
+                      <a class="dt-ext" [href]="item.evidenceUrl" target="_blank" rel="noopener">{{ i18n.t('Evidence') }} <svg lucideCircleCheck aria-hidden="true"></svg></a>
+                    }
+                  </div>
+                </ui-list-card>
+              </li>
+            }
+          </ul>
+          <ng-container [ngTemplateOutlet]="pager" [ngTemplateOutletContext]="{ $implicit: budgetView(), label: i18n.t('Announcements per page') }" />
+        </ui-panel>
+      }
+
+      <!-- Schemes -->
+      @if (showSchemes() && filteredSchemes().length) {
+        <ui-panel plain [level]="2" [title]="i18n.t('Programme records')"
+          [description]="i18n.t('This year’s allocation, unless the record says it is an estimated or total cost')">
+          <p class="dt-range"><strong>{{ schemeView().start }}–{{ schemeView().end }}</strong> {{ i18n.t('of') }} <strong>{{ schemeView().total }}</strong></p>
+          <ul class="dt-cards">
+            @for (scheme of schemeView().items; track scheme.id) {
+              <li>
+                <ui-list-card [level]="3" [title]="scheme.name">
+                  <ng-container badges>
+                    <span hlmBadge variant="outline">{{ i18n.t(schemeStatusLabel(scheme.status)) }}</span>
+                    @for (l of links('scheme', scheme.slug); track l.label) {
+                      <span hlmBadge variant="civic" class="dt-linkbadge"><svg lucideLink2 class="h-3 w-3" aria-hidden="true"></svg>{{ linkPrefix(l.type) }}: {{ l.label }}</span>
+                    }
+                  </ng-container>
+                  <p class="dt-muted dt-desc">{{ scheme.description || i18n.t('No public description has been added to this register.') }}</p>
+                  <ng-container meta>
+                    <span>{{ scheme.departmentName }}</span>
+                    <span>{{ scheme.sector }}</span>
+                    <button hlmBtn variant="link" size="xs" type="button" class="dt-inline-btn" (click)="selectDepartment(scheme.departmentSlug)">{{ i18n.t('Show department') }}</button>
+                    @if (scheme.sourceUrl) {
+                      <a class="dt-ext" [href]="scheme.sourceUrl" target="_blank" rel="noopener">{{ i18n.t('Open source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                    } @else { <em>{{ i18n.t('Source not linked') }}</em> }
+                  </ng-container>
+                  <div aside class="dt-aside">
+                    <strong class="dt-aside-value">{{ formatCr(scheme.allocation) }}</strong>
+                    <span class="dt-meta">{{ schemeAmountLabel(scheme) }}</span>
+                  </div>
+                </ui-list-card>
+              </li>
+            }
+          </ul>
+          <ng-container [ngTemplateOutlet]="pager" [ngTemplateOutletContext]="{ $implicit: schemeView(), label: i18n.t('Schemes per page') }" />
+        </ui-panel>
+      }
+    }
+  }
+</ui-dashboard-page>
+
+<ng-template #pager let-v let-label="label">
+  @if (hasPager(v)) {
+    <ui-pager class="dt-pager" [page]="v.page" [hasMore]="v.page < v.pageCount" [lastPage]="v.pageCount"
+      [pageSize]="list.pageSize()" [pageSizes]="pageSizes" [sizeLabel]="label"
+      (first)="go(1)" (prev)="go(v.page - 1)" (next)="go(v.page + 1)" (last)="go(v.pageCount)"
+      (pageSizeChange)="list.setPageSize($event)" />
+  }
+</ng-template>

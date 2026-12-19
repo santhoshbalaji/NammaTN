@@ -1,0 +1,56 @@
+name: 🐛 Bug report
+description: Something isn't working as expected
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        ⚠️ **Do not report security vulnerabilities here** — see our [Security Policy](https://github.com/santhoshbalaji/NammaTN/security/policy).
+        🔒 Please **do not include any real personal data** (names, phone numbers, exact addresses) in this report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend (Angular UI)
+        - Backend (Go API)
+        - Map / geodata
+        - Auth / login
+        - Data accuracy (officers, districts, jurisdiction)
+        - Deployment / Docker
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser + OS, or backend version / how you're running it (Docker, local).
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / screenshots
+      description: Paste any console or server logs. Redact anything sensitive.
+      render: shell
+    validations:
+      required: false

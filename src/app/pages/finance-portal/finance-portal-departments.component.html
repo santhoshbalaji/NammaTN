@@ -1,0 +1,233 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Department allocations —') + ' ' + (store.selectedYear() || '…')"
+    [description]="headDescription()" />
+
+  <!-- Search / filter bar -->
+  <div class="fp-toolbar">
+    <label class="fp-search">
+      <span class="sr-only">{{ i18n.t('Filter departments by name or sector') }}</span>
+      <svg lucideSearch class="fp-search-icon" aria-hidden="true"></svg>
+      <input hlmInput type="search" [placeholder]="i18n.t('Filter departments…')" [value]="filter()" (input)="onFilter($event)" />
+    </label>
+    <span class="fp-count" role="status">
+      @if (filter()) {
+        {{ filteredRows().length }} {{ i18n.t('of') }} {{ rows().length }} {{ i18n.t('departments') }}
+      } @else {
+        {{ rows().length }} {{ i18n.t('departments') }}
+      }
+    </span>
+  </div>
+
+  @if (store.loading() && !rows().length) {
+    <ui-async state="loading" [skeletonRows]="6" />
+  } @else if (!rows().length) {
+    <ui-async state="empty" [emptyText]="emptyText()" />
+  }
+
+  <!-- Table -->
+  @if (rows().length) {
+    <div hlmTableContainer class="fp-table-wrap">
+      <table hlmTable class="fpd-table" [attr.aria-label]="i18n.t('Department budget allocations')">
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh class="fpd-name" scope="col">{{ i18n.t('Department') }}</th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Demand no.') }}</th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Alloc. revenue') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Alloc. capital') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num fp-derived" scope="col">{{ i18n.t('Total allocated') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Revised est.') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Spent to date') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Opening debt') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fpd-src" scope="col">{{ i18n.t('Actuals source') }}<br><span class="fp-unit">{{ i18n.t('link · as of') }}</span></th>
+            <th hlmTh uiActionsCell scope="col">{{ i18n.t('Action') }}</th>
+          </tr>
+        </thead>
+
+        <tbody hlmTBody>
+          @for (row of pagedRows().items; track trackBySlug($index, row)) {
+            <tr hlmTr
+              class="fpd-row"
+              uiEditableRow [editing]="row.editing" [saving]="row.saving" (cancel)="cancelRow(row)"
+              [class.fp-saved]="row.saved"
+            >
+              <!-- Department name + sector (always read-only) -->
+              <td hlmTd class="fpd-name">
+                <span class="fp-row-name">{{ row.dept.departmentName }}</span>
+                @if (row.dept.sector) {
+                  <span class="fp-row-sub">{{ row.dept.sector }}</span>
+                }
+                @if (row.saved) {
+                  <span hlmBadge variant="resolved" role="status">{{ i18n.t('Saved') }}</span>
+                }
+              </td>
+
+              <!-- Demand no. -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput="sm"
+                    type="number"
+                    min="1"
+                    step="1"
+                    placeholder="—"
+                    [value]="row.demandNo"
+                    (input)="onField(row, 'demandNo', $event)"
+                    [attr.aria-label]="i18n.t('Demand number for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ row.demandNo || '—' }}</span>
+                }
+              </td>
+
+              <!-- Allocated revenue -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.allocatedRevenue"
+                    (input)="onField(row, 'allocatedRevenue', $event)"
+                    [attr.aria-label]="i18n.t('Allocated revenue for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ formatCr(row.dept.allocatedRevenue) }}</span>
+                }
+              </td>
+
+              <!-- Allocated capital -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.allocatedCapital"
+                    (input)="onField(row, 'allocatedCapital', $event)"
+                    [attr.aria-label]="i18n.t('Allocated capital for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ formatCr(row.dept.allocatedCapital) }}</span>
+                }
+              </td>
+
+              <!-- Total allocated (derived, always read-only) -->
+              <td hlmTd class="fp-num fp-derived">
+                @if (row.editing) {
+                  <span class="fp-strong">{{ formatCr(rowTotal(row)) }}</span>
+                } @else {
+                  <span class="fpd-val">{{ formatCr(row.dept.allocated) }}</span>
+                }
+              </td>
+
+              <!-- Revised estimate -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="—"
+                    [value]="row.revisedEstimate"
+                    (input)="onField(row, 'revisedEstimate', $event)"
+                    [attr.aria-label]="i18n.t('Revised estimate for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ row.dept.revisedEstimate != null ? formatCr(row.dept.revisedEstimate) : '—' }}</span>
+                }
+              </td>
+
+              <!-- Spent to date -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.spentToDate"
+                    (input)="onField(row, 'spentToDate', $event)"
+                    [attr.aria-label]="i18n.t('Spent to date for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ formatCr(row.dept.spentToDate) }}</span>
+                }
+              </td>
+
+              <!-- Opening debt -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.openingDebt"
+                    (input)="onField(row, 'openingDebt', $event)"
+                    [attr.aria-label]="i18n.t('Opening debt for') + ' ' + row.dept.departmentName"
+                  />
+                } @else {
+                  <span class="fpd-val">{{ formatCr(row.dept.openingDebt) }}</span>
+                }
+              </td>
+
+              <!-- Actuals source: what the revised estimate / spent figures come from -->
+              <td hlmTd class="fpd-src">
+                @if (row.editing) {
+                  <input hlmInput uiCellInput="text" type="url" inputmode="url" placeholder="https://…"
+                    [value]="row.sourceUrl" (input)="onField(row, 'sourceUrl', $event)"
+                    [attr.aria-label]="i18n.t('Actuals source link for') + ' ' + row.dept.departmentName" />
+                  <input hlmInput uiCellInput type="month"
+                    [value]="row.asOf" (input)="onField(row, 'asOf', $event)"
+                    [attr.aria-label]="i18n.t('Actuals as-of month for') + ' ' + row.dept.departmentName" />
+                } @else if (row.dept.actualsSourceUrl) {
+                  <a class="fpd-src__link" [href]="row.dept.actualsSourceUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('Source') }} ↗</a>
+                  @if (row.dept.asOfDate) { <span class="fp-row-sub">{{ i18n.tf('as of {month}', { month: row.dept.asOfDate.slice(0, 7) }) }}</span> }
+                } @else if (hasActuals(row)) {
+                  <span hlmBadge variant="pending">{{ i18n.t('No source: not public') }}</span>
+                } @else {
+                  <span class="fp-row-sub">—</span>
+                }
+              </td>
+
+              <!-- Action buttons -->
+              <td hlmTd uiActionsCell>
+                <ui-row-edit-actions [editing]="row.editing" [saving]="row.saving" [error]="row.error"
+                  [rowLabel]="row.dept.departmentName" (edit)="editRow(row)" (save)="saveRow(row)" (cancel)="cancelRow(row)" />
+              </td>
+            </tr>
+          }
+        </tbody>
+
+        <!-- Totals footer -->
+        <tfoot hlmTFoot>
+          <tr hlmTr class="fp-totals">
+            <th hlmTh class="fpd-name" scope="row">
+              {{ i18n.t('Totals') }}
+              @if (filter()) {
+                <span class="fp-unit">{{ i18n.t('(all rows, incl. filtered)') }}</span>
+              }
+            </th>
+            <td hlmTd class="fp-num">—</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().allocRev) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().allocCap) }}</td>
+            <td hlmTd class="fp-num fp-derived">{{ formatCr(totals().allocated) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().revisedEstimate) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().spentToDate) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().openingDebt) }}</td>
+            <td hlmTd></td>
+            <td hlmTd class="fp-num"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    @if (pagedRows().pageCount > 1) {
+      <ui-pager [page]="pagedRows().page" [lastPage]="pagedRows().pageCount" [hasMore]="pagedRows().page < pagedRows().pageCount"
+        (first)="page.set(1)" (prev)="page.set(pagedRows().page - 1)" (next)="page.set(pagedRows().page + 1)" (last)="page.set(pagedRows().pageCount)" />
+    }
+  }
+</ui-dashboard-page>

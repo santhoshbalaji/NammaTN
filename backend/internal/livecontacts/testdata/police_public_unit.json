@@ -1,0 +1,9 @@
+{
+ "messages": null,
+ "msgDisplay": 0,
+ "data": {
+  "headerTmpltCon": null,
+  "contentTmpltCon": "<table><tr><th>S.No</th><th>DESIGNATION</th><th>OFFICER NAME</th><th>ADDRESS</th><th>CONTACT NUMBER</th><th>EMAIL ID</th></tr>\n<tr><td>1</td><td>DGP CB CID</td><td>Tmt. B. Devi IPS</td><td>No.1, Test Road, Chennai-8.</td><td>044-20000001</td><td>dgp.test@tn.gov.in</td></tr>\n<tr><td>2</td><td>Control Room</td><td>-</td><td>No.1, Test Road</td><td>044-20000009</td><td>-</td></tr></table>",
+  "footerTmpltCon": null
+ }
+}

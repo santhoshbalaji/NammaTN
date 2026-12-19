@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+
+# Signing — never commit keystores or their passwords
+*.jks
+*.keystore
+keystore.properties
+
+# Firebase — per-environment config, kept out of the public repo. Drop it into
+# app/ to activate FCM (the google-services plugin then applies automatically).
+google-services.json
+app/google-services.json

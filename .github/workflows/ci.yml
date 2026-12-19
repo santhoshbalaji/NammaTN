@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 3 * * 1' # Mondays 03:23 UTC
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the older run.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}', github.ref) || format('ci-run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    name: CI gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      CI_EVENT: ${{ github.event_name }}
+      CI_BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Secret scans need commit history.
+          persist-credentials: false
+      # Dependabot cannot sign off. Exempt only PRs that Dependabot itself opened
+      # from this repository's own branches (the PR opener cannot be spoofed);
+      # commit author metadata is never trusted for this.
+      - name: DCO
+        if: >-
+          github.event_name == 'pull_request' &&
+          !(github.event.pull_request.user.login == 'dependabot[bot]' &&
+            github.event.pull_request.head.repo.full_name == github.repository)
+        shell: bash
+        env:
+          DCO_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          BASE=$DCO_BASE_SHA
+          HEAD_SHA=$DCO_HEAD_SHA
+          if [[ ! "$BASE" =~ ^[0-9a-fA-F]{40}$ || ! "$HEAD_SHA" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo '::error::Invalid pull request commit SHA.'
+            exit 1
+          fi
+          if ! DCO_BASE_SHA=$(git merge-base "$BASE" "$HEAD_SHA"); then
+            echo '::error::Cannot determine the pull request merge base.'
+            exit 1
+          fi
+          export DCO_BASE_SHA
+          checker=scripts/ci/dco-check.sh
+          base_checker=$(git ls-tree --name-only "$BASE" -- "$checker")
+          if [[ -n "$base_checker" ]]; then
+            git show "$BASE:$checker" > "$RUNNER_TEMP/dco-check.sh"
+          else
+            echo '::error::The base commit lacks the required DCO checker.'
+            exit 1
+          fi
+          bash "$RUNNER_TEMP/dco-check.sh"
+      # Every applicable gate runs even if an earlier one failed.
+      - name: Backend
+        if: ${{ !cancelled() && github.event_name != 'schedule' }}
+        run: scripts/ci/gate.sh backend
+      - name: Frontend
+        if: ${{ !cancelled() && github.event_name != 'schedule' }}
+        run: scripts/ci/gate.sh frontend
+      - name: Dependency Security
+        if: ${{ !cancelled() && (github.event_name != 'schedule' || github.repository_owner == 'santhoshbalaji') }}
+        run: scripts/ci/gate.sh deps
+      - name: Secret Scan
+        if: ${{ !cancelled() && (github.event_name != 'schedule' || github.repository_owner == 'santhoshbalaji') }}
+        run: scripts/ci/gate.sh secrets

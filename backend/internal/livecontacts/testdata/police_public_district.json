@@ -1,0 +1,9 @@
+{
+ "messages": null,
+ "msgDisplay": 0,
+ "data": {
+  "headerTmpltCon": null,
+  "contentTmpltCon": "<meta charset=\"UTF-8\"><style type=\"text/css\">td{border:1px}</style>\n<table>\n<tr><th>S.No</th><th>Officer Name</th><th>District Name</th><th>Contact Number</th><th>Email</th></tr>\n<tr><td colspan=\"5\">SUPERINTENDENT OF POLICE - SP</td></tr>\n<tr><td>1</td><td>Thiru N. Arunkumar</td><td>Testpur</td><td>0400-2000001</td><td>sp.test@tncctns.gov.in</td></tr>\n<tr><td colspan=\"5\">ADDITIONAL SUPERINTENDENT OF POLICE &ndash; ADSP</td></tr>\n<tr><td>1</td><td>Thiru.Venu</td><td>Testpur</td><td>9000000201</td><td>-</td></tr>\n<tr><td>2</td><td>VACANT</td><td>Testpur</td><td></td><td></td></tr>\n<tr><td>3</td><td>Public Information Officer</td><td>ADSP - Hqrs</td><td>0400-2000001</td><td>sp.test@tncctns.gov.in</td></tr>\n<tr><td colspan=\"5\">DEPUTY SUPERINTENDENT OF POLICE DSP</td></tr>\n<tr><td>1</td><td>Selvi Meena R IPS</td><td>Northtown</td><td>9000000301, 94981-00000</td><td>dsp.north@tncctns.gov.in</td></tr>\n<tr><td>2</td><td>Vacant</td><td>PEW</td><td></td><td>dsp.pew@tncctns.gov.in</td></tr>\n</table>\n<table>\n<tr><th>Sr.No.</th><th>Police Station</th><th>Officer Name</th><th>Landline Number</th><th>Mobile Number</th><th>Email</th></tr>\n<tr><td colspan=\"6\">NORTHTOWN SUB DIVISION POLICE STATIONS</td></tr>\n<tr><td>1</td><td>Northtown</td><td>Tmt Kala S</td><td>94981-00401</td><td>9000000402</td><td>sho.north@tncctns.gov.in</td></tr>\n<tr><td>2</td><td>Southtown</td><td>Thiru Ravi K</td><td></td><td>9000000403</td><td>sho.south@tncctns.gov.in</td></tr>\n</table>",
+  "footerTmpltCon": null
+ }
+}

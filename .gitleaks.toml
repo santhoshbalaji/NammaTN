@@ -1,0 +1,33 @@
+title = "NammaTN gitleaks config"
+
+# Extend the default gitleaks rule set rather than replacing it.
+[extend]
+useDefault = true
+
+# Allowlist identifiers that are intentionally public / client-side and are
+# not secrets in the traditional sense:
+#   - OAuth 2.0 web client IDs (Google Sign-In) are meant to be embedded
+#     in client code and are not confidential.
+#   - The Google Maps JavaScript API key is restricted (HTTP referrer / bundle
+#     id) at the Google Cloud project level, not by keeping it secret.
+# Any *new* secret matching these patterns will still need explicit review —
+# this only covers the specific known values already committed to the repo.
+[allowlist]
+# Exact reviewed values only — never whole files, so a real secret added to
+# any of these files later still fails the scan.
+regexes = [
+  '''875300393873-qgmb17nhrb5rr5e6vvi7jem67vkm764g\.apps\.googleusercontent\.com''',
+  # Firebase web API keys identify the project in public client configuration.
+  '''AIzaSyDfedy2TqhPiNklw0waSjMxaaZlDhKVc-k''',
+  # Seed/source keys that look like tokens (industries_seed.go, social-agencies JSON).
+  '''^des-district-income-2023-24$''',
+  '''^tnie-vettri-conclave-2026$''',
+  '''^tn-x2-ceo-tamil-nadu$''',
+  # CocoaPods checksums and a cache key in the retired Flutter app.
+  '''ef4da5a3fc2e10b90c09a0a94a9baeaedc0341d5''',
+  '''217a876b249c3c585a54fd6f73e6b58c4f5c4238''',
+  '''nammatn-categories-v1''',
+]
+paths = [
+  '''^android-native/app/build/.*''',
+]

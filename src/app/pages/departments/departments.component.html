@@ -1,0 +1,96 @@
+<!-- The directory pattern (ui-directory-page) inside the Government hub:
+     level-2 header · KPI strip · category chips · search · count · record
+     grid (the richer department card on the ui-list-card anatomy) · pager. -->
+<ui-directory-page inHub>
+  <ui-page-header class="dp-head" [level]="2" [bordered]="false" [title]="i18n.t('Departments')"
+    [description]="i18n.t('Every department with its Minister and senior officers. Open a department for its full structure, commitments and reported issues.')" />
+
+  <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Departments')">
+    <ui-stat-tile role="listitem" [value]="totalDepartments()" [label]="i18n.t('Departments')" [loading]="loading()" />
+    <ui-stat-tile role="listitem" [value]="mappedDepartments()" [label]="i18n.t('With org structure')" [loading]="loading()" />
+    <ui-stat-tile role="listitem" [value]="personnel()" [label]="i18n.t('Personnel mapped')" [loading]="loading()" />
+    <ui-stat-tile role="listitem" [value]="officersIdentified()" [label]="i18n.t('Officers identified')" [loading]="loading()" />
+  </div>
+
+  <ui-filter-chips class="dp-chips" controlled [options]="chipOptions()" [value]="category() || ALL" (picked)="selectCategory($event)"
+    [ariaLabel]="i18n.t('Category')" />
+
+  @if (query() || category()) {
+    <div class="dp-applied">
+      @if (query(); as q) { <ui-filter-tag (remove)="setQuery('')">"{{ q }}"</ui-filter-tag> }
+      @if (category(); as c) { <ui-filter-tag (remove)="selectCategory(ALL)">{{ i18n.t(c) }}</ui-filter-tag> }
+      <button hlmBtn variant="link" size="xs" type="button" (click)="list.clear()">{{ i18n.t('Clear all') }}</button>
+    </div>
+  }
+
+  <ui-directory-toolbar class="dp-toolbar" [query]="query()" (queryChange)="setQuery($event)"
+    [placeholder]="i18n.t('Search a department, minister or officer…')" [searchLabel]="i18n.t('Search the government directory')" />
+
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="6"
+    [emptyText]="i18n.t('No departments, ministers or officers match your search.')"
+    [errorText]="error()" (retry)="load()">
+    @if (query() || category()) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="list.clear()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <ui-result-count id="departments-list-head" class="dp-count" [start]="view().start" [end]="view().end" [total]="view().total" [noun]="i18n.t('departments')" />
+    <ul class="dp-grid" data-grid="people">
+      @for (c of view().items; track c.dept.id) {
+        <li>
+          <ui-list-card [title]="i18n.pick(c.dept.name, c.dept.nameLocal)" [description]="c.dept.description || ''" [link]="['/departments', c.dept.id]" [level]="3" asideCompact>
+            <ng-container badges>
+              <!-- Category pill: the /issues category badge (tinted fill, category icon). -->
+              <span hlmBadge variant="outline" class="cat-badge" [style.--cc]="catStyle(c.dept.category).color" [style.--ccbg]="catStyle(c.dept.category).bg">
+                <svg [lucideIcon]="catStyle(c.dept.category).icon" aria-hidden="true"></svg> {{ i18n.t(c.dept.category) }}
+              </span>
+            </ng-container>
+
+            <!-- Richer body: the portfolio Minister and the lead officer. -->
+            <div class="people">
+              <div class="person">
+                <hlm-avatar class="avatar">
+                  @if (c.minister?.photoUrl) { <img hlmAvatarImage [src]="c.minister!.photoUrl!" [alt]="c.minister!.name" loading="lazy" decoding="async" /> }
+                  <span hlmAvatarFallback class="avatar-fb avatar-fb--min">@if (c.minister) { {{ initials(c.minister.name) }} } @else { <svg lucideCrown class="h-3.5 w-3.5" aria-hidden="true"></svg> }</span>
+                </hlm-avatar>
+                <div class="person-body">
+                  <span class="person-label">{{ i18n.t('Minister') }}</span>
+                  @if (c.minister; as m) {
+                    <a class="person-name" [routerLink]="['/government/ministers', ministerSlug(m.name)]">{{ m.name }}</a>
+                    @if (m.constituency) { <span class="person-sub">{{ i18n.t('MLA') }} · {{ m.constituency }}</span> }
+                  } @else {
+                    <span class="person-empty">{{ i18n.t('Not on record') }}</span>
+                  }
+                </div>
+              </div>
+              <div class="person">
+                <hlm-avatar class="avatar"><span hlmAvatarFallback class="avatar-fb">@if (c.lead) { {{ initials(c.lead.name) }} } @else { <svg lucideIdCard class="h-3.5 w-3.5" aria-hidden="true"></svg> }</span></hlm-avatar>
+                <div class="person-body">
+                  <span class="person-label">{{ i18n.t('Officers') }}</span>
+                  @if (c.lead; as o) {
+                    <span class="person-name">{{ o.name | displayCase }}@if (o.cadre) { <span hlmBadge variant="outline" class="cadre">{{ o.cadre }}</span> }</span>
+                    <span class="person-sub">{{ o.sub | displayCase }}</span>
+                  } @else {
+                    <span class="person-empty">{{ i18n.t('Not yet identified') }}</span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <ng-container stats>
+              <span><strong>{{ c.officerCount }}</strong> {{ i18n.t('officers') }}</span>
+              <span><strong>{{ c.personnel }}</strong> {{ i18n.t('Personnel mapped') }}</span>
+            </ng-container>
+
+            <a aside hlmBtn variant="outline" size="sm" class="dash-link" [routerLink]="['/departments', c.dept.id, 'dashboard']">{{ i18n.t('Public dashboard') }}</a>
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+
+    @if (view().total > list.pageSizes[0]) {
+      <ui-pager class="dp-pager" [page]="view().page" [lastPage]="view().pageCount" [hasMore]="view().page < view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="list.pageSizes" [sizeLabel]="i18n.t('Departments per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+</ui-directory-page>

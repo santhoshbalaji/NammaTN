@@ -1,0 +1,72 @@
+<!-- The directory pattern (ui-directory-page) inside the Tamil Nadu hub:
+     level-2 header (the hub owns the h1 + tagline) · one KPI strip · sector
+     chips · search + sort toolbar (the old "highlights" row is now the sort:
+     most populous, highest literacy, largest, most taluks) · count · place
+     grid · pager. -->
+<ui-directory-page inHub>
+  <ui-page-header class="dp-head" [level]="2" [bordered]="false" [title]="i18n.t('Districts')"
+    [description]="i18n.t('Profiles of all 38 districts of Tamil Nadu — demographics, what each is known for, its economy and leading revenue-driving department, and its famous places. Select a district to dive in.')" />
+
+  <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Districts')">
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="totalDistricts()" [label]="i18n.t('Districts')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="totalDivisions()" [label]="i18n.t('Revenue Divisions')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="totalTaluks()" [label]="i18n.t('Taluks')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="fmt(totalVillages())" [label]="i18n.t('Revenue Villages')" />
+  </div>
+
+  <ui-filter-chips class="dp-chips" controlled [options]="sectorOptions()" [value]="list.get('sector') || 'all'"
+    (picked)="pickSector($event)" [ariaLabel]="i18n.t('Leading sector')" />
+
+  @if (list.get('q') || list.get('sector')) {
+    <div class="dp-applied">
+      @if (list.get('q'); as q) { <ui-filter-tag (remove)="list.setFilters({ q: '' })">"{{ q }}"</ui-filter-tag> }
+      @if (list.get('sector'); as sc) { <ui-filter-tag (remove)="list.setFilters({ sector: '' })">{{ i18n.t(sc) }}</ui-filter-tag> }
+      <button hlmBtn variant="link" size="xs" type="button" (click)="list.clear()">{{ i18n.t('Clear all') }}</button>
+    </div>
+  }
+
+  <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="setQuery($event)"
+    [placeholder]="i18n.t('Search district, HQ, or what it\'s known for…')">
+    <select hlmSelect [attr.aria-label]="i18n.t('Sort districts')" (change)="list.setFilters({ sort: $any($event.target).value })">
+      @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="o.key === list.get('sort')">{{ i18n.t(o.label) }}</option> }
+    </select>
+  </ui-directory-toolbar>
+
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="6"
+    [emptyText]="i18n.t('No districts found') + ' — ' + i18n.t('Try a different search or sector filter.')"
+    [errorText]="i18n.t('Could not load districts. Please try again.')" (retry)="load()">
+    @if (list.get('q') || list.get('sector')) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="list.clear()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <ui-result-count id="districts-list-head" class="dp-count" [start]="view().start" [end]="view().end" [total]="view().total" [noun]="i18n.t('districts')" />
+    <ul class="dp-grid" data-grid="places">
+      @for (d of view().items; track d.id) {
+        <li>
+          <ui-list-card [title]="d.name" [link]="['/districts', d.slug]" [level]="3" chevron
+            [description]="d.knownFor.slice(0, 3).join(' · ')">
+            <ng-container badges>
+              @if (d.region) { <span hlmBadge variant="secondary" class="wrap-badge">{{ d.region }}</span> }
+              @if (d.leadingSector) { <span hlmBadge variant="outline" class="wrap-badge">{{ i18n.t(d.leadingSector) }}</span> }
+            </ng-container>
+            <ng-container meta>
+              @if (d.headquarters) { <span><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('HQ:') }} {{ d.headquarters }}</span> }
+              @if (showLocal(d)) { <span [attr.lang]="localLang(d.nameLocal)">{{ d.nameLocal }}</span> }
+            </ng-container>
+            <ng-container stats>
+              <span><strong>{{ fmt(d.population) }}</strong> {{ i18n.t('people') }}</span>
+              <span><strong>{{ d.literacyRate ? d.literacyRate + '%' : '—' }}</strong> {{ i18n.t('literacy') }}</span>
+              <span><strong>{{ d.taluks }}</strong> {{ i18n.t('taluks') }}</span>
+              <span><strong>{{ fmt(d.villages) }}</strong> {{ i18n.t('villages') }}</span>
+            </ng-container>
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+    @if (view().total > list.pageSizes[0]) {
+      <ui-pager class="dp-pager" [page]="view().page" [lastPage]="view().pageCount" [hasMore]="view().page < view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="list.pageSizes" [sizeLabel]="i18n.t('Districts per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+</ui-directory-page>

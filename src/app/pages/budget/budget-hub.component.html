@@ -1,0 +1,34 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head"
+    [title]="i18n.t('Tamil Nadu budget — where the money goes')"
+    [subtitle]="i18n.lang() === 'ta' ? '' : 'தமிழ்நாடு பட்ஜெட்'"
+    [description]="i18n.tf('Published {stage} figures, mapped demand allocations and evidence-linked delivery updates. Unverified reports are excluded from public totals.', { stage: i18n.t(store.estimateStage()) })">
+    <!-- One source note: the year's stage + official documents; the figure-type key. -->
+    <ui-source-note meta [asOf]="store.selectedYear() ? store.estimateStageShort() + ' ' + store.selectedYear() : ''"
+      [sources]="sources()">
+      <div class="bh-key">
+        <span>{{ i18n.t('Figure types:') }}</span>
+        <ui-chart-legend layout="inline" [items]="figureTypes()" [ariaLabel]="i18n.t('Budget evidence legend')" />
+      </div>
+    </ui-source-note>
+
+    <!-- FY filter lives on the hub so it persists across tab switches -->
+    @if (store.years().length) {
+      <label actions class="db-context" for="bh-fy">
+        <span>{{ i18n.t('Financial year') }}</span>
+        <select hlmSelect id="bh-fy" (change)="onYearChange($any($event.target).value)">
+          @for (y of store.years(); track y) { <option [value]="y" [selected]="y === store.selectedYear()">{{ y }}</option> }
+        </select>
+      </label>
+    }
+    <!-- One canonical tracker for announcements, schemes and delivery evidence. -->
+    <a actions hlmBtn variant="outline" size="sm" class="db-link" routerLink="/announcements"
+      [queryParams]="{ type: 'budget', year: store.selectedYear() }"
+      [title]="i18n.t('The consolidated tracker also includes departmental commitments and government schemes')">{{ i18n.t('Track budget announcements and delivery') }}</a>
+  </ui-page-header>
+
+  <ui-tab-nav class="db-tabs" [tabs]="tabs()" [ariaLabel]="i18n.t('Budget sections')" />
+
+  <!-- Active tab content -->
+  <router-outlet />
+</ui-dashboard-page>

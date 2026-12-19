@@ -1,0 +1,161 @@
+<!-- The directory pattern (ui-directory-page) inside the Government hub:
+     level-2 header (the hub owns the h1) · KPI strip · section chips ·
+     search + zone toolbar · count · office grid · pager, then the state
+     leadership and the specialised wings as further sections. Stations have
+     their own directory (/police/stations, same toolbar + Near me): the
+     header's primary action goes there instead of a second search box here. -->
+<ui-directory-page inHub>
+  <ui-page-header class="dp-head" [level]="2" [bordered]="false" [title]="i18n.t('Police')"
+    [description]="i18n.t('Find your local station, report an issue, or browse the command structure and officers.')">
+    <a actions hlmBtn routerLink="/police/stations">
+      <svg lucideMapPin class="h-4 w-4" aria-hidden="true"></svg> {{ i18n.t('Find your police station') }}
+    </a>
+    @if (placeCtx.place(); as p) {
+      <a actions hlmBtn variant="outline" routerLink="/police/stations" [queryParams]="{ districtId: p.districtId }">
+        {{ i18n.t('Police stations in') }} {{ p.districtName }}
+      </a>
+    }
+  </ui-page-header>
+
+  @if (error()) {
+    <ui-notice class="dp-notice" tone="critical" [icon]="alertIcon">{{ error() }}</ui-notice>
+  }
+
+  <!-- Primary entry: how the force is organised (official structure). -->
+  <div class="dp-section">
+    <ui-list-card class="ps-entry" [title]="i18n.t('How Tamil Nadu Police is organised')" link="/police/structure" chevron [level]="3"
+      [description]="i18n.t('Zones, ranges, districts, commissionerates, wings and sanctioned strength, from the Police Policy Note 2026-27.')" />
+  </div>
+
+  <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Police directory')">
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="units().length" [label]="i18n.t('Offices')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="officerTotal() | number" [label]="i18n.t('Officers')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="ipsTotal() | number" [label]="i18n.t('IPS officers')" />
+    <ui-stat-tile role="listitem" [loading]="structureLoading()" [unavailable]="!structureLoading() && !stationsInfo()"
+      [value]="stationsInfo()?.mapped | number" [label]="i18n.t('Stations mapped on NammaTN')"
+      [hint]="stationsInfo() ? i18n.t('Official total') + ': ' + (stationsInfo()!.official | number) : ''" />
+  </div>
+  <!-- The two station numbers are different counts: say which is which, with the official source. -->
+  @if (stationsInfo(); as st) {
+    <ui-source-note class="dp-station-note" compact
+      [sources]="[{ label: i18n.t('Police Policy Note') + ' ' + st.noteYear + (st.page ? ' · ' + i18n.t('p.') + ' ' + st.page : ''), href: st.url }]"
+      [coverage]="i18n.t('Stations mapped on NammaTN counts the distinct police stations on our map. The official total is the number of police stations the Police Policy Note reports; not every station is on our map yet.')" />
+  }
+
+  <ui-filter-chips class="dp-chips" controlled [options]="sectionOptions()" [value]="list.get('section') || 'all'"
+    (picked)="setSection($event)" [ariaLabel]="i18n.t('Office type')" />
+
+  @if (anyFilter()) {
+    <div class="dp-applied">
+      @if (list.get('q'); as q) { <ui-filter-tag (remove)="list.setFilters({ q: '' })">"{{ q }}"</ui-filter-tag> }
+      @if (list.get('zone'); as z) { <ui-filter-tag [icon]="pinIcon" (remove)="list.setFilters({ zone: '' })">{{ i18n.t(z + ' Zone') }}</ui-filter-tag> }
+      @if (sectionLabel(); as sl) { <ui-filter-tag (remove)="list.setFilters({ section: '' })">{{ i18n.t(sl) }}</ui-filter-tag> }
+      <button hlmBtn variant="link" size="xs" type="button" (click)="list.clear()">{{ i18n.t('Clear all') }}</button>
+    </div>
+  }
+
+  <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="list.setFilters({ q: $event }, { replace: true })"
+    [placeholder]="i18n.t('Search offices…')">
+    <select hlmSelect [attr.aria-label]="i18n.t('Zone')" (change)="list.setFilters({ zone: $any($event.target).value })">
+      <option value="" [selected]="!list.get('zone')">{{ i18n.t('All zones') }}</option>
+      @for (z of zones; track z) { <option [value]="z" [selected]="list.get('zone') === z">{{ i18n.t(z + ' Zone') }}</option> }
+    </select>
+  </ui-directory-toolbar>
+
+  <ui-async [state]="officesState()" skeleton="cards" [skeletonRows]="6"
+    [emptyText]="units().length ? i18n.t('No offices match your search.') : i18n.t('No police offices on record yet. Run the police sync from the admin console.')">
+    @if (anyFilter()) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="list.clear()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <ui-result-count #listTop class="dp-count" [start]="view().start" [end]="view().end" [total]="view().total" [noun]="i18n.t('offices')" />
+    <ul class="dp-grid" data-grid="places">
+      @for (u of view().items; track u.id) {
+        <li>
+          <ui-list-card [title]="u.name | displayCase" [link]="['/police/offices', u.id]" [level]="3" chevron>
+            <ng-container badges>
+              <span hlmBadge [variant]="u.unitType === 'Special Unit' ? 'civic' : 'secondary'">{{ i18n.t(unitKind(u)) }}</span>
+              @if (u.abbreviation) { <span hlmBadge variant="outline">{{ u.abbreviation }}</span> }
+              @if (u.zone) { <span hlmBadge variant="outline">{{ i18n.t(u.zone + ' Zone') }}</span> }
+            </ng-container>
+            <ng-container meta>
+              @if (u.head) {
+                <span><svg lucideUser aria-hidden="true"></svg>{{ u.head.rankAbbr || (u.head.designation | displayCase) }} · {{ u.head.name | displayCase }}</span>
+              }
+              @if (u.districtName && !sameText(u.districtName, u.name)) {
+                <span><svg lucideMapPin aria-hidden="true"></svg>{{ u.districtName | displayCase }}</span>
+              }
+            </ng-container>
+            <ng-container stats>
+              <span><strong>{{ u.officerCount }}</strong> {{ i18n.t('officers') }}</span>
+              @if (u.stationCount > 0) { <span><strong>{{ u.stationCount }}</strong> {{ i18n.t('stations') }}</span> }
+            </ng-container>
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+    @if (view().total > list.pageSizes[0]) {
+      <ui-pager class="dp-pager" [page]="view().page" [lastPage]="view().pageCount" [hasMore]="view().page < view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="list.pageSizes" [sizeLabel]="i18n.t('Offices per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+
+  <!-- State leadership: the posts from the official structure (rank + title); a name only where the portal has a plausible holder. -->
+  @if (leadership().length) {
+    <section class="dp-section" aria-labelledby="lead-title">
+      <h3 id="lead-title" class="dp-section-title">{{ i18n.t('State leadership') }}</h3>
+      <p class="dp-section-note">{{ i18n.t('The posts that lead Tamil Nadu Police, from the Police Policy Note 2026-27. A name shows only where an official source names the holder.') }}</p>
+      <ul class="dp-grid" data-grid="places">
+        @for (n of leadership(); track n.slug) {
+          <li>
+            <ui-list-card [title]="n.name" [description]="postTitle(n)" [link]="n.kind === 'state_hq' ? '/police/structure' : ['/police/structure', n.slug]" [level]="4" chevron>
+              <ng-container badges>
+                @if (n.headRank) { <span hlmBadge variant="secondary">{{ n.headRank }}</span> }
+                @if (n.abbr) { <span hlmBadge variant="outline">{{ n.abbr }}</span> }
+              </ng-container>
+              <ng-container meta>
+                @if (n.head; as h) {
+                  <span><svg lucideUser aria-hidden="true"></svg>{{ h.rankAbbr || (h.designation | displayCase) }} · {{ h.name | displayCase }}</span>
+                  @if (h.curated) { <span class="lead-src">{{ i18n.t('as of') }} {{ h.asOf | date: 'd MMM y' }} · {{ h.sourceLabel }}</span> }
+                } @else {
+                  <span class="lead-unknown">{{ i18n.t('officer not published') }}</span>
+                }
+              </ng-container>
+            </ui-list-card>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <!-- Specialised wings & directorates (curated routing targets). -->
+  @if (wings().length) {
+    <section class="dp-section" aria-labelledby="wings-title">
+      <h3 id="wings-title" class="dp-section-title">{{ i18n.t('Specialised wings & directorates') }}</h3>
+      <p class="dp-section-note">{{ i18n.t('Where reports route by type — and the official helplines. Directorates (DVAC, recruitment, forensics) sit outside the police force.') }}</p>
+      <ul class="dp-grid" data-grid="places">
+        @for (w of wings(); track w.slug) {
+          <li>
+            <ui-list-card [title]="i18n.pick(w.name, w.nameLocal)" [description]="w.function" [level]="4">
+              <ng-container badges>
+                <span hlmBadge [variant]="w.kind === 'directorate' ? 'civic' : 'secondary'">{{ i18n.t(w.kind === 'directorate' ? 'Directorate' : 'Police wing') }}</span>
+                @if (w.abbr) { <span hlmBadge variant="outline">{{ w.abbr }}</span> }
+              </ng-container>
+              @if (w.helpline || w.url) {
+                <ng-container meta>
+                  @if (w.helpline) {
+                    <a class="tel-link" [href]="'tel:' + w.helpline" [attr.aria-label]="i18n.t('Call') + ' ' + w.helpline">
+                      <svg lucidePhone aria-hidden="true"></svg>{{ w.helpline }}
+                    </a>
+                  }
+                  @if (w.url) { <a class="wing-link" [href]="w.url" target="_blank" rel="noopener noreferrer">{{ i18n.t('Official site') }}</a> }
+                </ng-container>
+              }
+            </ui-list-card>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</ui-directory-page>

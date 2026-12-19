@@ -1,0 +1,191 @@
+<div class="ov">
+  <!-- 1 · At a glance: three dated facts + the district finder -->
+  <section class="ov-glance" aria-labelledby="ov-glance-h">
+    <div class="ov-head">
+      <h2 id="ov-glance-h" class="ov-h2">{{ i18n.t('Tamil Nadu at a glance') }}</h2>
+      @if (lastChecked()) {
+        <span class="ov-fresh"><span class="ov-dot" aria-hidden="true"></span>{{ i18n.tf('Udyam and SIPCOT checked daily · last {date}', { date: lastChecked() }) }}</span>
+      }
+    </div>
+    <div class="ov-glance-grid">
+      @for (f of facts(); track f.key) {
+        <a hlmCard class="ov-card ov-fact" [routerLink]="[]" [queryParams]="{ view: 'compare', measure: f.measure, page: null }" queryParamsHandling="merge">
+          <span class="ov-label">{{ f.label }}</span>
+          <span class="ov-fact-row"><span class="ov-fig">{{ f.value }}</span><span class="ov-period">{{ f.period }}</span></span>
+          <span class="ov-meaning">{{ f.meaning }}</span>
+          <span class="ov-foot"><span>{{ f.source }}</span><span class="ov-cta">{{ i18n.t('Compare') }} →</span></span>
+        </a>
+      }
+      <div hlmCard class="ov-card ov-finder">
+        <span class="ov-label">{{ i18n.t('Find your district') }}</span>
+        <span class="ov-meaning">{{ i18n.t('Businesses, economy, land and export strengths for each of the 38 districts.') }}</span>
+        <label class="ov-sr" for="ov-district">{{ i18n.t('District') }}</label>
+        <select hlmSelect id="ov-district" class="ov-select" (change)="pickedDistrictLgd.set(+$any($event.target).value)">
+          <option value="0">{{ i18n.t('Choose a district') }}…</option>
+          @for (o of districtOptions(); track o.lgdCode) { <option [value]="o.lgdCode">{{ o.label }}</option> }
+        </select>
+        <button hlmBtn type="button" class="ov-primary" (click)="openPicked()">{{ i18n.t('Open district profile') }}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Latest official update -->
+  @if (latest(); as l) {
+    <a hlmCard class="ov-card ov-latest" [routerLink]="[]" [queryParams]="{ view: 'investment', page: null }" queryParamsHandling="merge">
+      <span class="ov-latest-tag">{{ i18n.t('Latest') }} · {{ l.date }}</span>
+      <span class="ov-latest-text"><strong>{{ l.name }}:</strong> {{ i18n.tf('the Government reported {items}.', { items: l.text }) }}</span>
+      <span class="ov-cta">{{ i18n.t('See the update') }} →</span>
+    </a>
+  }
+
+  <!-- 3 · How Tamil Nadu compares -->
+  <section hlmCard class="ov-card ov-compare" aria-labelledby="ov-cmp-h">
+    <div class="ov-compare-lead">
+      <h2 id="ov-cmp-h" class="ov-h2">{{ i18n.t('How Tamil Nadu compares') }}</h2>
+      <p class="ov-meaning">{{ i18n.t('Against Maharashtra, Gujarat, Karnataka, Uttar Pradesh, Telangana, Andhra Pradesh and Kerala, on the same year and definition.') }}</p>
+      @let g = growth();
+      <div class="ov-bars" role="group" [attr.aria-label]="i18n.t('Economic growth') + ' ' + g.period">
+        <span class="ov-label">{{ i18n.t('Economic growth') }} · {{ g.period }}</span>
+        <strong class="ov-bars-rank">{{ i18n.tf('{rank} of 8 states compared', { rank: g.rank }) }}</strong>
+        <div class="ov-bar-row"><strong>{{ i18n.t('Tamil Nadu') }}</strong><span class="ov-bar ov-bar--tn" aria-hidden="true"><i></i></span><strong class="ov-num">{{ g.tn }}</strong></div>
+        <div class="ov-bar-row"><span>{{ i18n.t('India') }}</span><span class="ov-bar" aria-hidden="true"><i [style.width.%]="g.indiaWidth"></i></span><span class="ov-num">{{ g.india }}</span></div>
+        <span class="ov-note">{{ i18n.t('India: GDP growth, 2011-12 price base · MoSPI') }}</span>
+      </div>
+      <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'compare', page: null }" queryParamsHandling="merge">{{ i18n.t('See all state comparisons') }} →</a>
+    </div>
+    <div class="ov-ranks">
+      <span class="ov-label">{{ i18n.t('Where Tamil Nadu ranks among the 8 · latest common year') }}</span>
+      <ol class="ov-rank-grid">
+        @for (r of ranks(); track r.key) {
+          <li>
+            <a class="ov-rank" [routerLink]="[]" [queryParams]="{ view: 'compare', measure: r.key, page: null }" queryParamsHandling="merge">
+              <span class="ov-rank-badge" [attr.data-tone]="r.tone"><strong>{{ r.rankText }}</strong><small>{{ i18n.t('of 8') }}</small></span>
+              <span class="ov-rank-body"><span class="ov-rank-label">{{ r.label }}</span><span class="ov-rank-val">{{ r.value }} <small>· {{ r.period }}</small></span></span>
+            </a>
+          </li>
+        }
+      </ol>
+      <span class="ov-note">{{ i18n.t('Sources: MoSPI state accounts, ASI 2024-25, Commerce, PLFS 2025.') }}</span>
+    </div>
+  </section>
+
+  <div class="ov-pair">
+    <!-- 4 · Investment: announced vs in production -->
+    <section hlmCard class="ov-card ov-inv" aria-labelledby="ov-inv-h">
+      <h2 id="ov-inv-h" class="ov-h2">{{ i18n.t('Investment and project progress') }}</h2>
+      <p class="ov-meaning">{{ i18n.t('Announcements are promises; production is the result. They are counted separately.') }}</p>
+      @if (announced(); as a) {
+        <div class="ov-box">
+          <span class="ov-kicker">{{ i18n.t('Announced') }} · {{ i18n.t(a.periodLabel) }}</span>
+          <span class="ov-fig ov-fig--brand">{{ crore(a.investmentCrore) }}</span>
+          <span class="ov-meaning"><strong>{{ num(a.mouCount) }}</strong> {{ i18n.t('signed agreements') }} · <strong>{{ num(a.jobs) }}</strong> {{ i18n.t('potential jobs') }}</span>
+          @if (includedEvents().length) {
+            <ul class="ov-list">
+              @for (e of includedEvents(); track e.slug) {
+                <li>{{ i18n.tf('Includes {period}: {n} agreements · {amount}', { period: i18n.t(e.periodLabel), n: num(e.mouCount), amount: crore(e.investmentCrore) }) }}</li>
+              }
+            </ul>
+          }
+          <a class="ov-note ov-src" [href]="a.sourceUrl" target="_blank" rel="noopener">{{ i18n.t('Government-reported') }} · {{ a.sourceName }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+        </div>
+      }
+      @if (production(); as p) {
+        <div class="ov-box">
+          <span class="ov-kicker">{{ i18n.t('In production') }} · {{ i18n.t('as of') }} {{ date(p.agg.asOf) }}</span>
+          <span class="ov-meaning">{{ i18n.t('Small-business agreements from the 2024 Global Investors Meet') }}</span>
+          <div class="ov-progress-row">
+            <span class="ov-progress" role="img" [attr.aria-label]="i18n.tf('{n} of {total} in production', { n: num(p.agg.mouCount), total: num(p.agg.baseMouCount) })"><i [style.width.%]="p.pct"></i></span>
+            <strong>{{ num(p.agg.mouCount) }} / {{ num(p.agg.baseMouCount) }} · {{ p.pct }}%</strong>
+          </div>
+          <a class="ov-note ov-src" [href]="p.agg.sourceUrl" target="_blank" rel="noopener">{{ p.agg.sourceName }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+        </div>
+      }
+      <div class="ov-links">
+        <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'investment', page: null }" queryParamsHandling="merge">{{ i18n.t('See investments and project updates') }} →</a>
+        <a class="ov-link ov-link--quiet" [routerLink]="[]" [queryParams]="{ view: 'investment', page: null }" queryParamsHandling="merge">{{ i18n.tf('{n} company records', { n: data().mous.length }) }}</a>
+      </div>
+    </section>
+
+    <!-- 6 · Industrial land -->
+    <section hlmCard class="ov-card ov-land" aria-labelledby="ov-land-h">
+      <h2 id="ov-land-h" class="ov-h2">{{ i18n.t('Industrial land') }}</h2>
+      <span class="ov-fact-row"><span class="ov-fig">{{ num(data().headline.industrialAvailableAcres) }} {{ i18n.t('acres') }}</span><span class="ov-meaning">{{ i18n.t('listed for allotment') }}</span></span>
+      <span class="ov-meaning">
+        {{ i18n.tf('In {n} SIPCOT park and phase listings.', { n: data().headline.industrialSites }) }}
+        @if (data().parkRegister; as reg) { {{ i18n.tf('Separately, SIPCOT’s {n} parks cover {acres} acres in total.', { n: reg.parkCount, acres: num(reg.totalExtentAcres) }) }} }
+      </span>
+      @if (sipcotChecked()) { <span class="ov-note">{{ i18n.tf('SIPCOT · checked {date} · checked daily', { date: sipcotChecked() }) }}</span> }
+      <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'gis', page: null }" queryParamsHandling="merge">{{ i18n.t('Find land by district') }} →</a>
+    </section>
+  </div>
+
+  <!-- 5 · Where it's happening: a live district map -->
+  <section hlmCard class="ov-card ov-where" aria-labelledby="ov-where-h">
+    <div class="ov-head">
+      <div>
+        <h2 id="ov-where-h" class="ov-h2">{{ i18n.t('Where it’s happening') }}</h2>
+        <p class="ov-meaning">{{ i18n.t('Pick a measure; the map and the list update. Tap a district to open its profile.') }}</p>
+      </div>
+      <div hlmToggleGroup variant="segment" [spacing]="0" type="single" [nullable]="false" class="ov-seg"
+        [value]="mapMetric()" (valueChange)="setMapMetric($event)" [attr.aria-label]="i18n.t('Map measure')">
+        @for (o of mapOptions; track o.key) {
+          <button hlmToggleGroupItem type="button" [value]="o.key">{{ pick(o.label, o.labelTa) }}</button>
+        }
+      </div>
+    </div>
+    <div class="ov-where-grid">
+      <div class="ov-map">
+        <app-district-choropleth [metrics]="mapMetrics()" [metricLabel]="mapMetricLabel()" [selectedLgdCode]="mapDistrictLgd() ? mapDistrictLgd().toString() : ''"
+          [ariaLabel]="i18n.t('Tamil Nadu district map') + ': ' + mapMetricLabel()" (selectDistrict)="selectMapDistrict($event)" />
+      </div>
+      <div class="ov-top">
+        <span class="ov-label">{{ mapMetricLabel() }}</span>
+        <ol class="ov-top-list">
+          @for (r of topDistricts(); track r.lgdCode) {
+            <li>
+              <button hlmBtn variant="ghost" type="button" class="ov-top-row" [class.is-on]="r.lgdCode === mapDistrictLgd()" [attr.aria-pressed]="r.lgdCode === mapDistrictLgd()" (click)="mapDistrictLgd.set(r.lgdCode)">
+                <span class="ov-top-n">{{ r.rank }}</span>
+                <span class="ov-top-name">{{ r.name }}</span>
+                <span class="ov-bar" aria-hidden="true"><i [style.width.%]="r.width"></i></span>
+                <strong class="ov-num">{{ r.value }}</strong>
+              </button>
+            </li>
+          }
+        </ol>
+        <span class="ov-meaning">{{ i18n.tf('Tamil Nadu total: {total} across 38 districts.', { total: stateTotal() }) }}
+          @if (mapMetric() === 'udyamTotal' && udyamAsOf()) { {{ i18n.tf('data.gov.in update of {date}.', { date: udyamAsOf() }) }} }
+        </span>
+        @if (mapDistrict(); as d) {
+          <button hlmBtn type="button" class="ov-primary" (click)="openDistrict.emit(d.lgdCode)">{{ i18n.tf('Open {district} profile', { district: i18n.pick(d.name, d.nameLocal) }) }} →</button>
+        } @else {
+          <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'districts', page: null }" queryParamsHandling="merge">{{ i18n.t('Browse all 38 districts') }} →</a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Who does what -->
+  <section hlmCard class="ov-card ov-who" aria-labelledby="ov-who-h">
+    <div class="ov-head">
+      <div>
+        <h2 id="ov-who-h" class="ov-h2">{{ i18n.t('Who does what') }}</h2>
+        <p class="ov-meaning">{{ i18n.t('Two departments, their agencies, and a District Industries Centre in every district.') }}</p>
+      </div>
+      <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'structure', page: null }" queryParamsHandling="merge">{{ i18n.t('Find the right office or service') }} →</a>
+    </div>
+    <ul class="ov-tasks">
+      @for (s of services; track s.key) {
+        <li><a class="ov-task" [href]="s.href" target="_blank" rel="noopener"><strong>{{ pick(s.title, s.titleTa) }}</strong><span>{{ pick(s.agency, s.agencyTa) }} <svg lucideArrowUpRight aria-hidden="true"></svg></span></a></li>
+      }
+    </ul>
+  </section>
+
+  <!-- 8 · Sources and updates -->
+  <section class="ov-sources" aria-labelledby="ov-src-h">
+    <h2 id="ov-src-h" class="ov-h3">{{ i18n.t('Sources and updates') }}</h2>
+    <span><strong>{{ i18n.t('Checked daily') }}</strong> {{ i18n.t('Udyam (data.gov.in), SIPCOT land') }}</span>
+    <span><strong>{{ i18n.t('Once a year') }}</strong> {{ i18n.t('MoSPI state accounts and factory survey, DES district income') }}</span>
+    <span><strong>{{ i18n.t('When published') }}</strong> {{ i18n.t('DIPR press releases') }} ·
+      <a class="ov-link" [routerLink]="[]" [queryParams]="{ view: 'sources', page: null }" queryParamsHandling="merge">{{ i18n.t('All sources and dates') }} →</a></span>
+  </section>
+</div>

@@ -1,0 +1,92 @@
+{
+  "name": "front-end",
+  "version": "0.0.0",
+  "description": "NammaTN — a citizen civic-tech platform for Tamil Nadu: report and track public grievances, and follow government transparency data.",
+  "author": "Santhosh Balaji S",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/santhoshbalaji/NammaTN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santhoshbalaji/NammaTN.git"
+  },
+  "bugs": {
+    "url": "https://github.com/santhoshbalaji/NammaTN/issues"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "tokens:gen": "node scripts/design-tokens/generate.mjs",
+    "tokens:check": "bash scripts/design-tokens/check.sh",
+    "ui:lint": "node scripts/ui-lint/ui-lint.mjs",
+    "api:gen": "node scripts/openapi-codegen/generate.mjs",
+    "api:check": "bash scripts/openapi-codegen/check.sh",
+    "geo:build": "node scripts/geo/build-boundaries.mjs",
+    "geo:min": "node scripts/geo/simplify.mjs",
+    "geo:check": "node scripts/geo/simplify.mjs --check",
+    "serve:ssr:front-end": "node dist/front-end/server/server.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "dependencies": {
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-server": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@angular/service-worker": "^22.3.0",
+    "@angular/ssr": "^22.3.0",
+    "@fontsource/noto-sans-tamil": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@lucide/angular": "^1.84.0",
+    "@ng-icons/core": "^32.2.0",
+    "@ng-icons/lucide": "^32.2.0",
+    "@spartan-ng/brain": "^1.11.0",
+    "@types/leaflet": "^1.9.23",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "d3-geo": "^3.1.2",
+    "echarts": "^6.1.0",
+    "express": "^5.1.0",
+    "firebase": "^10.14.1",
+    "leaflet": "^1.9.4",
+    "ngx-scrollbar": "^19.1.5",
+    "rxjs": "~7.8.0",
+    "tailwind-merge": "^3.7.1",
+    "tslib": "^2.9.1",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/d3-geo": "^3.1.1",
+    "@types/express": "^5.0.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^20.17.19",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.3",
+    "vitest": "^4.1.11"
+  },
+  "optionalDependencies": {
+    "@emnapi/wasi-threads": "^1.0.0"
+  },
+  "overrides": {
+    "protobufjs@>=7 <7.6.5": "7.6.5",
+    "@grpc/grpc-js@<1.13.6": "1.13.6",
+    "undici@>=6 <6.29.1": "6.29.1",
+    "undici@>=7 <7.30.1": "7.30.1",
+    "glob@>=9 <14.0.2": "^14.0.2",
+    "minimatch@>=10 <11.0.1": "^11.0.1",
+    "vite@>=7 <7.3.7": "7.3.7"
+  }
+}

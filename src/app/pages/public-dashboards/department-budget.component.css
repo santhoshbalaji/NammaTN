@@ -1,0 +1,40 @@
+/* /departments/:slug/budget — layout, header, KPIs and panels come from the
+   detail-page pattern (ui-detail-page); these are only the in-panel bits:
+   tabular figures, citation links, the documents list. Token-only. */
+:host { display: block; }
+
+.db-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.db-strong { font-weight: 700; color: var(--text-primary); }
+.db-link {
+  display: inline-flex; align-items: center; gap: 0.25rem; min-width: 0;
+  color: var(--text-brand); font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
+}
+.db-link:hover { text-decoration: underline; }
+.db-link svg { width: 0.8rem; height: 0.8rem; flex-shrink: 0; }
+/* Long titles wrap inside table cells (helm cells don't wrap) instead of
+   pushing the last columns off the table. */
+.db-wrap { display: inline-block; min-width: min(16rem, 60vw); max-width: 32rem; white-space: normal; overflow-wrap: anywhere; }
+.db-wrap--narrow { min-width: 8rem; max-width: 12rem; }
+.db-links { display: inline-flex; flex-wrap: wrap; gap: var(--ds-space-2xs) var(--ds-space-sm); white-space: nowrap; }
+.db-badge { margin-inline-start: var(--ds-space-2xs); height: auto; white-space: normal; }
+.db-sub { display: block; font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading); color: var(--text-secondary); font-weight: 400; }
+.db-muted { color: var(--text-secondary); }
+.db-empty, .db-text { margin: 0; font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); color: var(--text-secondary); }
+.db-text { color: var(--text-primary); }
+.db-more { padding-inline: 0; height: auto; font-weight: 600; white-space: normal; }
+.db-table { display: block; margin-top: var(--ds-space-md); }
+
+/* Official documents: three short groups side by side (stacked on phones). */
+.db-docs { display: grid; gap: var(--ds-space-lg); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.db-doc { display: flex; flex-direction: column; gap: var(--ds-space-xs); min-width: 0; }
+.db-doc-title {
+  margin: 0; font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight);
+  line-height: var(--ds-text-card-title-leading); color: var(--text-primary);
+}
+.db-doc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.db-doc-inline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs) var(--ds-space-md); }
+
+/* Approved Policy Note tables */
+.db-pn { display: flex; flex-direction: column; gap: var(--ds-space-lg); min-width: 0; }
+.db-pn-item { display: flex; flex-direction: column; gap: var(--ds-space-xs); min-width: 0; }
+.db-defer { min-height: 14rem; border: 1px dashed var(--border-default); border-radius: var(--ds-radius-lg); background: var(--surface-muted); }

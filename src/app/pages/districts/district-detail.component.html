@@ -1,0 +1,451 @@
+<ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('District')">
+  <ui-breadcrumb [items]="[{ label: i18n.t('Districts'), link: '/tamil-nadu/districts' }, { label: district()?.name ?? '' }]" />
+
+  <ui-async class="dt-content" [state]="state()" skeleton="cards" [skeletonRows]="4"
+    [emptyText]="i18n.t('District not found') + ' — ' + i18n.t('We couldn\'t find that district. It may have been renamed.')"
+    [errorText]="i18n.t('Could not load this district. Please try again.')" (retry)="reload()">
+    <a hlmBtn variant="outline" size="sm" emptyActions routerLink="/tamil-nadu/districts">{{ i18n.t('Back to all districts') }}</a>
+
+    @if (district(); as d) {
+        <!-- Page head: title + Tamil name + lead, place meta line, known-for badges -->
+        <ui-page-header class="dt-head" [title]="d.name"
+          [subtitle]="showLocal(d) ? d.nameLocal! : ''" [subtitleLang]="localLang(d.nameLocal)"
+          [description]="d.overview || ''">
+          @if (d.headquarters || d.formedYear || d.region) {
+            <p meta class="dt-meta">
+              @if (d.region) { <span><svg lucideCompass aria-hidden="true"></svg>{{ d.region }}</span> }
+              @if (d.headquarters) { <span><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('HQ:') }} {{ d.headquarters }}</span> }
+              @if (d.formedYear) { <span><svg lucideCalendar aria-hidden="true"></svg>{{ i18n.t('District since') }} {{ d.formedYear }}</span> }
+            </p>
+          }
+          @if (d.knownFor.length) {
+            <div meta class="dt-badges">
+              @for (k of d.knownFor; track k) { <span hlmBadge variant="brand" class="tag">{{ k }}</span> }
+            </div>
+          }
+          @if (d.source) {
+            <ui-source-note meta [sources]="[{ label: sourceLabel(d.source), href: d.source }]"
+              [coverage]="i18n.t('Demographics from the Census of India 2011.')" />
+          }
+          <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/tamil-nadu/map" [queryParams]="{ district: d.name }">{{ i18n.t('Revenue jurisdiction & map') }}</a>
+          <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="{ districtId: d.id }">
+            <svg lucideMegaphone aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+          </a>
+        </ui-page-header>
+
+        <!-- Overview & demographics — the KPI strip -->
+        <div class="dt-kpis" role="group" [attr.aria-label]="i18n.t('Overview & demographics')">
+          <ui-stat-tile wrap [value]="fmt(d.population)" [label]="i18n.t('Population') + (d.populationYear ? ' · ' + d.populationYear + ' ' + i18n.t('census') : '')" />
+          <ui-stat-tile wrap [value]="d.areaSqKm ? fmt(d.areaSqKm) + ' km²' : '—'" [label]="i18n.t('Area')" />
+          <ui-stat-tile wrap [value]="d.density ? fmt(d.density) : '—'" [label]="i18n.t('Density / km²')" />
+          <ui-stat-tile wrap [value]="d.literacyRate ? d.literacyRate + '%' : '—'" [label]="i18n.t('Literacy')" />
+          <ui-stat-tile wrap [value]="d.sexRatio ? d.sexRatio : '—'" [label]="i18n.t('Sex ratio (♀/1000♂)')" />
+          <ui-stat-tile wrap [value]="d.revenueDivisions" [label]="i18n.t('Revenue divisions')" />
+          <ui-stat-tile wrap [value]="d.taluks" [label]="i18n.t('Taluks')" />
+          <ui-stat-tile wrap [value]="fmt(d.villages)" [label]="i18n.t('Revenue villages')" />
+        </div>
+
+        <div class="dt-body">
+          <div class="dt-main">
+        <!-- Citizen issues -->
+        @if (issueSummary(); as s) {
+          <ui-panel [title]="i18n.t('Citizen issues')" [level]="2">
+            @if (s.total > 0) {
+              <a actions hlmBtn variant="link" size="sm" class="more-link" routerLink="/issues" [queryParams]="{ districtId: d.id, context: d.name }">{{ i18n.t('See all issues in') }} {{ d.name }} <svg lucideArrowRight aria-hidden="true"></svg></a>
+            }
+            @if (s.total === 0) {
+              <p class="body-text">{{ i18n.t('No civic issues have been reported in') }} {{ d.name }} {{ i18n.t('yet — be the first to raise one.') }}</p>
+            } @else {
+              <div class="tiles tiles--issues">
+                <ui-stat-tile wrap [value]="s.total" [label]="i18n.t('Total')" />
+                <ui-stat-tile wrap tone="pending" [value]="s.unverified" [label]="i18n.t('Unverified')" />
+                <ui-stat-tile wrap tone="reported" [value]="s.verified" [label]="i18n.t('Verified')" />
+                <ui-stat-tile wrap tone="resolved" [value]="s.resolved" [label]="i18n.t('Resolved')" />
+              </div>
+
+              @if (s.byCategory.length) {
+                <div class="badges">
+                  @for (c of s.byCategory.slice(0, 6); track c.slug) {
+                    <a hlmBadge variant="outline" class="tag tag--link" [routerLink]="['/issues']" [queryParams]="{ districtId: d.id, category: c.slug, context: d.name }">
+                      <svg [lucideIcon]="c.icon || 'tag'" aria-hidden="true"></svg> {{ i18n.pick(c.name, c.nameLocal) }} · {{ c.count }}
+                    </a>
+                  }
+                </div>
+              }
+
+              @if (mapPoints().length) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ i18n.t('On the map') }}</h3>
+                  <!-- Definite-size wrapper: gives the absolutely-positioned map canvas a
+                       stable width/height inside this flex-column card (see .district-map). -->
+                  <div class="district-map">
+                    <app-issues-map [points]="mapPoints()" [compact]="true" [focus]="true" (selectPoint)="openIssue($event)" />
+                  </div>
+                </div>
+              }
+
+              @if (recentIssues().length) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ i18n.t('Recent reports') }}</h3>
+                  <div class="issue-list">
+                    @for (i of recentIssues(); track i.id) {
+                      <ui-list-card dense chevron [title]="i.title" [link]="['/issues', i.id]" [level]="4">
+                        <ng-container badges><app-issue-status-badge [status]="i.displayStatus" /></ng-container>
+                        <ng-container meta>
+                          @if (i.categoryName) { <span><svg [lucideIcon]="i.categoryIcon || 'tag'" aria-hidden="true"></svg>{{ i.categoryName }}</span> }
+                          @if (i.talukName) { <span><svg lucideMapPin aria-hidden="true"></svg>{{ i.talukName }}</span> }
+                        </ng-container>
+                      </ui-list-card>
+                    }
+                  </div>
+                </div>
+              }
+
+            }
+          </ui-panel>
+        }
+
+        <!-- Economy & revenue -->
+        @if (d.leadingSectors.length || d.keyIndustries.length || d.topRevenueDepartment) {
+          <ui-panel [title]="i18n.t('Economy & revenue')" [level]="2">
+
+            @if (d.leadingSectors.length) {
+              <div class="kv">
+                <h3 class="kv-key">{{ i18n.t('Leading sectors') }}</h3>
+                <div class="badges">
+                  @for (s of d.leadingSectors; track s) { <span hlmBadge variant="civic" class="tag">{{ s }}</span> }
+                </div>
+              </div>
+            }
+
+            @if (d.keyIndustries.length) {
+              <div class="kv">
+                <h3 class="kv-key">{{ i18n.t('Key industries') }}</h3>
+                <div class="badges">
+                  @for (i of d.keyIndustries; track i) { <span hlmBadge variant="secondary" class="tag">{{ i }}</span> }
+                </div>
+              </div>
+            }
+
+            @if (d.topRevenueDepartment) {
+              <ui-notice tone="civic" boxed [icon]="icons.rupee" [title]="i18n.t('Leading revenue-driving department')">
+                <span class="rev-dept">
+                  @if (d.topRevenueDepartmentSlug) {
+                    <a [routerLink]="['/departments', d.topRevenueDepartmentSlug]">{{ d.topRevenueDepartment }} <svg lucideExternalLink class="inline-icon" aria-hidden="true"></svg></a>
+                  } @else {
+                    {{ d.topRevenueDepartment }}
+                  }
+                </span>
+                @if (d.revenueNote) { <span class="rev-note">{{ d.revenueNote }}</span> }
+              </ui-notice>
+            }
+          </ui-panel>
+        }
+
+        <!-- Geography & connectivity -->
+        @if (d.rivers.length || d.terrain || d.highways.length || d.railHubs.length || d.airports.length || d.ports.length || d.geographyNote) {
+          <ui-panel [title]="i18n.t('Geography & connectivity')" [level]="2">
+
+            @if (d.terrain) {
+              <div class="kv">
+                <h3 class="kv-key">{{ i18n.t('Terrain') }}</h3>
+                <p class="body-text">{{ d.terrain }}</p>
+              </div>
+            }
+
+            @if (d.rivers.length) {
+              <div class="kv">
+                <h3 class="kv-key">{{ i18n.t('Rivers') }}</h3>
+                <div class="badges">
+                  @for (r of d.rivers; track r) { <span hlmBadge variant="civic" class="tag">{{ r }}</span> }
+                </div>
+              </div>
+            }
+
+            @if (d.highways.length || d.railHubs.length || d.airports.length || d.ports.length) {
+              <div class="kv">
+                <h3 class="kv-key">{{ i18n.t('Connectivity') }}</h3>
+                <dl class="conn">
+                  @if (d.highways.length) {
+                    <div class="conn-row">
+                      <dt class="conn-label"><svg lucideNavigation aria-hidden="true"></svg> {{ i18n.t('Highways') }}</dt>
+                      <dd class="badges">@for (h of d.highways; track h) { <span hlmBadge variant="secondary" class="tag">{{ h }}</span> }</dd>
+                    </div>
+                  }
+                  @if (d.railHubs.length) {
+                    <div class="conn-row">
+                      <dt class="conn-label"><svg lucideTrainFront aria-hidden="true"></svg> {{ i18n.t('Rail') }}</dt>
+                      <dd class="badges">@for (r of d.railHubs; track r) { <span hlmBadge variant="secondary" class="tag">{{ r }}</span> }</dd>
+                    </div>
+                  }
+                  @if (d.airports.length) {
+                    <div class="conn-row">
+                      <dt class="conn-label"><svg lucidePlane aria-hidden="true"></svg> {{ i18n.t('Air') }}</dt>
+                      <dd class="badges">@for (a of d.airports; track a) { <span hlmBadge variant="secondary" class="tag">{{ a }}</span> }</dd>
+                    </div>
+                  }
+                  @if (d.ports.length) {
+                    <div class="conn-row">
+                      <dt class="conn-label"><svg lucideAnchor aria-hidden="true"></svg> {{ i18n.t('Ports') }}</dt>
+                      <dd class="badges">@for (p of d.ports; track p) { <span hlmBadge variant="secondary" class="tag">{{ p }}</span> }</dd>
+                    </div>
+                  }
+                </dl>
+              </div>
+            }
+
+            @if (d.geographyNote) { <p class="body-text body-text--muted">{{ d.geographyNote }}</p> }
+          </ui-panel>
+        }
+
+        <!-- Famous places -->
+        @if (d.landmarks.length) {
+          <ui-panel [title]="i18n.t('Famous places')" [level]="2">
+            <ul class="places" role="list">
+              @for (lm of d.landmarks; track lm.name) {
+                <li class="place">
+                  <span class="place-icon"><svg [lucideIcon]="categoryIcon(lm.category)" aria-hidden="true"></svg></span>
+                  <div class="place-body">
+                    <h3 class="place-name">{{ lm.name }}</h3>
+                    <div class="place-meta">
+                      @if (lm.category) { <span hlmBadge variant="brand" class="tag">{{ lm.category }}</span> }
+                      @if (lm.location) { <span class="place-loc"><svg lucideMapPin aria-hidden="true"></svg> {{ lm.location }}</span> }
+                    </div>
+                    @if (lm.description) { <p class="place-desc">{{ lm.description }}</p> }
+                  </div>
+                </li>
+              }
+            </ul>
+          </ui-panel>
+        }
+
+        <!-- Heritage identity — geocoded sites + GI-registered products -->
+        @if (heritageSites().length || heritageIdentity()?.giProducts?.length) {
+          <ui-panel [title]="i18n.t('Heritage & identity')" [level]="2">
+
+            @if (heritageSites().length) {
+              <ul class="heritage" role="list">
+                @for (hs of heritageSites(); track hs.slug) {
+                  <li>
+                    <!-- --era is the heritage era's data colour (core/heritage eraMeta). -->
+                    <a class="hs" [routerLink]="['/heritage', hs.slug]" [style.--era]="eraMeta(hs.era).color">
+                      <span class="hs-dot" aria-hidden="true"></span>
+                      <span class="hs-body">
+                        <span class="hs-name">{{ i18n.lang() === 'ta' && hs.nameLocal ? hs.nameLocal : hs.name }}</span>
+                        <span class="hs-meta">{{ i18n.lang() === 'ta' ? eraMeta(hs.era).labelTa : eraMeta(hs.era).label }}@if (hs.protection) { · {{ hs.protection }} }</span>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+              <a hlmBtn variant="link" size="sm" class="more-link" routerLink="/heritage" [queryParams]="{ district: d.id }">
+                {{ i18n.t('See them on the heritage map') }} <svg lucideArrowRight aria-hidden="true"></svg>
+              </a>
+            }
+
+            @if (heritageIdentity()?.giProducts?.length) {
+              <div class="conn-row">
+                <span class="conn-label"><svg [lucideIcon]="'tag'" aria-hidden="true"></svg> {{ i18n.t('Made only here — GI registered') }}</span>
+                <div class="badges">
+                  @for (p of heritageIdentity()!.giProducts; track p) { <span hlmBadge variant="civic" class="tag">{{ p }}</span> }
+                </div>
+              </div>
+            }
+          </ui-panel>
+        }
+
+          </div>
+
+          <aside class="dt-rail" [attr.aria-label]="i18n.t('District administration')">
+        <!-- District administration -->
+        @if (offices(); as off) {
+          @if (off.collectorate || collector() || off.departments.length || off.rdoOffices.length) {
+            <ui-panel [title]="i18n.t('District administration')" [level]="2">
+
+              @if (collector() || off.collectorate) {
+                <div class="lead">
+                  <hlm-avatar class="lead-avatar"><span hlmAvatarFallback><svg lucideUser class="inline-icon" aria-hidden="true"></svg></span></hlm-avatar>
+                  <div class="lead-body">
+                    <div class="lead-role">{{ i18n.t('District Collector') }}</div>
+                    @if (collector(); as c) {
+                      <div class="lead-name">{{ c.name }}</div>
+                      <div class="lead-meta"><app-live-contact [set]="collectorContacts()" [name]="c.name" designation="District Collector" /></div>
+                      <app-live-source [set]="collectorContacts()" />
+                      @if (c.officerId) {
+                        <div class="lead-meta">
+                          <span hlmBadge variant="civic" class="tag"><svg lucideIdCard aria-hidden="true"></svg> {{ i18n.t('AIS officer profile linked') }}</span>
+                        </div>
+                      }
+                    } @else {
+                      <div class="lead-name lead-name--muted">{{ i18n.t('Office of the District Collector') }}</div>
+                    }
+                    @if (off.collectorate; as co) {
+                      @if (co.currentOfficerName && !collector()) {
+                        <div class="lead-name">{{ co.currentOfficerName }}</div>
+                        @if (co.currentOfficerDesignation) {
+                          <div class="lead-meta">{{ co.currentOfficerDesignation }}</div>
+                        }
+                      }
+                      @if (co.address) { <div class="lead-meta"><svg lucideMapPin aria-hidden="true"></svg><span class="lead-text">{{ addressLine(co) }}</span></div> }
+                      <div class="lead-links">
+                        @if (officialPage(co); as page) { <a [href]="page" target="_blank" rel="noopener noreferrer"><svg lucideExternalLink aria-hidden="true"></svg> {{ i18n.t('Contact details on the official site') }}</a> }
+                        @if (co.website && co.website !== officialPage(co)) { <a [href]="co.website" target="_blank" rel="noopener"><svg lucideExternalLink aria-hidden="true"></svg> {{ i18n.t('Website') }}</a> }
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+
+              <div class="tiles tiles--issues">
+                <ui-stat-tile wrap [value]="off.departments.length" [label]="i18n.t('Dept. HQs')" />
+                <ui-stat-tile wrap [value]="off.rdoOffices.length" [label]="i18n.t('RDO offices')" />
+                <ui-stat-tile wrap [value]="off.talukOffices.length" [label]="i18n.t('Taluk offices')" />
+                <ui-stat-tile wrap [value]="fmt(off.vaoOffices)" [label]="i18n.t('VAO / villages')" />
+              </div>
+
+              @if (off.rdoOffices.length) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ i18n.t('Revenue Divisional Offices') }}</h3>
+                  <ul class="office-list" role="list">
+                    @for (r of off.rdoOffices; track r.id) {
+                      <li class="office">
+                        <span class="office-name">{{ r.name }}</span>
+                        @if (r.currentOfficerName) {
+                          <span class="office-officer">{{ r.currentOfficerName }}@if (r.currentOfficerDesignation) { — {{ r.currentOfficerDesignation }} }</span>
+                        }
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </ui-panel>
+          }
+        }
+
+        <!-- Police leadership — district head only; the rest opens on the police page -->
+        @if (policeUnits().length) {
+          <ui-panel [title]="i18n.t('Police leadership')" [level]="2">
+
+            @for (unit of policeUnits(); track unit.id) {
+              @if (unit.head; as h) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ unit.name | displayCase }} <span hlmBadge variant="brand" class="unit-type">{{ unit.unitType }}</span></h3>
+                  <div class="lead">
+                    <hlm-avatar class="lead-avatar"><span hlmAvatarFallback><svg lucideShield class="inline-icon" aria-hidden="true"></svg></span></hlm-avatar>
+                    <div class="lead-body">
+                      <div class="lead-role">{{ h.designation | displayCase }}</div>
+                      <div class="lead-name">
+                        {{ h.name | displayCase }}
+                        @if (h.isIps) { <span hlmBadge variant="outline" class="party">IPS</span> }
+                      </div>
+                      @if (tidyAddress(h.address ?? ''); as addr) {
+                        <div class="lead-meta"><svg lucideMapPin aria-hidden="true"></svg><span class="lead-text">{{ addr }}</span></div>
+                      }
+                      <div class="lead-links">
+                        <app-live-contact [set]="policeContacts().get(unit.id)" [name]="h.name" [designation]="h.designation" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            }
+
+            <ul class="dt-list">
+              <li>
+                <ui-list-card dense chevron [title]="i18n.t('View all officers & stations in') + ' ' + d.name" link="/government/police" [queryParams]="{ district: d.id, name: d.name }" [level]="3"
+                  [description]="i18n.t('Command officers, sub-divisions and every police station — on the police directory.')" />
+              </li>
+              <li>
+                <ui-list-card dense chevron [title]="i18n.t('Find a police station in') + ' ' + d.name" link="/police/stations" [queryParams]="{ districtId: d.id }" [level]="3"
+                  [description]="i18n.t('Browse stations on the map, see what others reported, or report an issue about a station.')" />
+              </li>
+            </ul>
+            <app-live-source foot [set]="policeSource()" />
+          </ui-panel>
+        }
+        @if (policeUnits().length) {
+          <app-police-chain [slug]="policeOrgSlug()" title="Police chain of command"
+            [emptyText]="'This district’s police are not yet mapped to the structure.'" />
+        }
+
+        <!-- Elected representatives -->
+        @if (representatives(); as reps) {
+          @if (reps.assembly.length || reps.parliamentary.length) {
+            <ui-panel [title]="i18n.t('Elected representatives')" [level]="2">
+
+              @if (reps.assembly.length) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ i18n.t('Assembly constituencies') }} · {{ reps.assembly.length }}</h3>
+                  <ul class="rep-list" role="list">
+                    @for (ac of reps.assembly; track ac.number) {
+                      <!-- Each constituency row links to its own slice of the issue
+                           board — the district-wide stats can't tell 2–16 ACs apart. -->
+                      <li>
+                        <ng-template #acBody>
+                          <hlm-avatar class="rep-avatar">
+                            @if (ac.mlaPhotoUrl) {
+                              <img hlmAvatarImage [src]="ac.mlaPhotoUrl" [alt]="ac.mlaName || ac.name" loading="lazy" decoding="async" width="40" height="40" />
+                            }
+                            <span hlmAvatarFallback><svg lucideBookmark class="inline-icon" aria-hidden="true"></svg></span>
+                          </hlm-avatar>
+                          <span class="rep-main">
+                            <span class="rep-name">{{ ac.name }}</span>
+                            @if (ac.mlaName === 'Vacant') {
+                              <span class="rep-sub rep-sub--warn">{{ i18n.t('Vacant') }}</span>
+                            } @else if (ac.mlaName) {
+                              <span class="rep-sub">{{ ac.mlaName }}@if (ac.mlaParty) { <span hlmBadge variant="outline" class="party">{{ ac.mlaParty }}</span> }</span>
+                            } @else {
+                              <span class="rep-sub rep-sub--muted">{{ i18n.t('MLA — pending data sync') }}</span>
+                            }
+                          </span>
+                        </ng-template>
+                        @if (ac.id) {
+                          <a class="rep rep--link" [routerLink]="['/issues']" [queryParams]="{ acId: ac.id, context: ac.name }">
+                            <ng-container *ngTemplateOutlet="acBody" />
+                            <svg lucideChevronRight class="rep-chev" aria-hidden="true"></svg>
+                          </a>
+                        } @else {
+                          <div class="rep"><ng-container *ngTemplateOutlet="acBody" /></div>
+                        }
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              @if (reps.parliamentary.length) {
+                <div class="kv">
+                  <h3 class="kv-key">{{ i18n.t('Lok Sabha constituencies') }} · {{ reps.parliamentary.length }}</h3>
+                  <ul class="rep-list" role="list">
+                    @for (pc of reps.parliamentary; track pc.number) {
+                      <li class="rep">
+                        <hlm-avatar class="rep-avatar"><span hlmAvatarFallback><svg lucideFlag class="inline-icon" aria-hidden="true"></svg></span></hlm-avatar>
+                        <span class="rep-main">
+                          <span class="rep-name">{{ pc.name }}</span>
+                          @if (pc.mpName === 'Vacant') {
+                            <span class="rep-sub rep-sub--warn">{{ i18n.t('Vacant') }}</span>
+                          } @else if (pc.mpName) {
+                            <span class="rep-sub">{{ pc.mpName }}@if (pc.mpParty) { <span hlmBadge variant="outline" class="party">{{ pc.mpParty }}</span> }</span>
+                            @if (pc.mpSource) { <a class="rep-src" [href]="pc.mpSource" target="_blank" rel="noopener noreferrer">{{ i18n.t('MP source') }}</a> }
+                          } @else {
+                            <span class="rep-sub rep-sub--muted">{{ i18n.t('MP — pending data sync') }}</span>
+                          }
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+
+              <ui-notice tone="muted" [icon]="icons.info" class="fine">
+                {{ i18n.t("Constituency structure from the Election Commission delimitation. MLA/MP names use source-linked public records; sitting ministers are shown where known. MLA photographs, where shown, are from the party's official candidate listing.") }}
+              </ui-notice>
+            </ui-panel>
+          }
+        }
+
+          </aside>
+        </div>
+    }
+  </ui-async>
+</ui-detail-page>

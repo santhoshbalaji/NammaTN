@@ -1,0 +1,309 @@
+{
+ "_note": "Hand-checked placement of Appendix VI schemes in departments. Key = section and serial as printed (ce = Central Sector, css = Centrally Sponsored). Value = [first words of the scheme, as a guard; department slug; how it was placed (agency = the agency the source names is, or belongs to, one department; scheme name = the same scheme is placed by Publication No. 60 or CAG Appendix V(A), or named in a department's 2026-27 demand book or Policy Note); the evidence]. Schemes not listed are not placed: their agency and scheme do not identify one department (central institutions, companies, banks, federations, or several agencies).",
+ "ce-1": [
+  "Pradhan Mantri Garib Kalyan Anna",
+  "cooperation-food",
+  "agency",
+  "Agency is the Tamil Nadu Civil Supplies Corporation, the public distribution agency of the Co-operation, Food and Consumer Protection Department (Demands 12 and 13)."
+ ],
+ "ce-4": [
+  "Pradhan Mantri Kisan Samman Nidh",
+  "agriculture",
+  "agency",
+  "Agency named is the Department of Agriculture."
+ ],
+ "ce-11": [
+  "National AIDS and STD Control Pr",
+  "health",
+  "agency",
+  "Agency is the Tamil Nadu State AIDS Control Society, a society of the Health and Family Welfare Department (Demand 19)."
+ ],
+ "ce-14": [
+  "Sugar Subsidy Payable under PDS",
+  "cooperation-food",
+  "agency",
+  "Agency is the Tamil Nadu Civil Supplies Corporation; the subsidy is paid under the public distribution system."
+ ],
+ "ce-20": [
+  "Dairy Development (CS)",
+  "animal-husbandry",
+  "scheme name",
+  "Dairy development is Demand 8, which the department registry places with Animal Husbandry, Dairying, Fisheries (slug animal-husbandry)."
+ ],
+ "ce-22": [
+  "Promotion of Medical Device Park",
+  "industries",
+  "agency",
+  "Agency is SIPCOT, the State Industries Promotion Corporation, a body of the Industries, Investment Promotion and Commerce Department (Demand 27)."
+ ],
+ "ce-23": [
+  "Trade Infrastructure for Export ",
+  "industries",
+  "agency",
+  "Agency is TIDCO, an Industries, Investment Promotion and Commerce Department corporation (Demand 27)."
+ ],
+ "ce-25": [
+  "Micro and Small Enterprise Clust",
+  "msme",
+  "agency",
+  "Agency is TANSIDCO, the Tamil Nadu Small Industries Development Corporation, a body of the Micro, Small and Medium Enterprises Department (Demand 44)."
+ ],
+ "ce-27": [
+  "Promotion of Electronics and IT ",
+  "industries",
+  "agency",
+  "Agency is SIPCOT, the State Industries Promotion Corporation (Demand 27)."
+ ],
+ "ce-28": [
+  "Blood Transfusion Services",
+  "health",
+  "agency",
+  "Agency is the Tamil Nadu State AIDS Control Society (Health and Family Welfare Department, Demand 19)."
+ ],
+ "ce-30": [
+  "National Hydrology Project",
+  "water-resources",
+  "scheme name",
+  "Demand 40 (Water Resources Department) book 2026-27, PDF p. 141, provides for operating and maintaining equipment bought under the National Hydrology Project. The agency is printed as PWD, which the Water Resources Department was separated from."
+ ],
+ "ce-32": [
+  "Livestock Health and Disease Con",
+  "animal-husbandry",
+  "agency",
+  "Agency named is the Director, Animal Husbandry and Veterinary Services Department."
+ ],
+ "ce-34": [
+  "Scheme on Women Safety - RTH",
+  "transport",
+  "agency",
+  "Agency named is the Transport Commissionerate (Transport Department, Demand 48)."
+ ],
+ "ce-39": [
+  "National Digital Health Mission",
+  "health",
+  "agency",
+  "Agency is the Tamil Nadu Health Systems Project of the Health and Family Welfare Department (Demand 19)."
+ ],
+ "ce-41": [
+  "Scheme for Protection of the Han",
+  "handlooms",
+  "agency",
+  "Agency named is the Director of Handlooms and Textiles (Enforcement)."
+ ],
+ "ce-52": [
+  "Food Subsidy for Decentralized P",
+  "cooperation-food",
+  "agency",
+  "Agency is the Tamil Nadu Civil Supplies Corporation; the scheme is the National Food Security Act foodgrain subsidy, which Publication No. 60 books under Demand 12."
+ ],
+ "ce-54": [
+  "KHELO INDIA",
+  "youth-sports",
+  "agency",
+  "Agency is the Sports Development Authority of Tamil Nadu (Youth Welfare and Sports Development Department, Demand 49)."
+ ],
+ "ce-55": [
+  "Pradhan Mantri Kisan Sampada Yoj",
+  "agriculture",
+  "agency",
+  "Agency is the Tamil Nadu State Agricultural Marketing Board, part of the Agriculture and Farmers Welfare Department (Demand 5)."
+ ],
+ "ce-56": [
+  "National Tele Mental Health Prog",
+  "health",
+  "agency",
+  "Agency is the State Health Society, Tamil Nadu (Health and Family Welfare Department, Demand 19)."
+ ],
+ "ce-63": [
+  "Schemes for differently Abled pe",
+  "differently-abled",
+  "agency",
+  "Agency named is the State Commissionerate for Welfare of the Differently Abled."
+ ],
+ "ce-64": [
+  "Member of Parliament Local Area",
+  "rural-development",
+  "scheme name",
+  "The Rural Development and Panchayat Raj Department's 2026-27 Policy Note (section 5.9.2, PDF p. 144) lists MPLADS among its constituency development schemes."
+ ],
+ "ce-66": [
+  "Infrastructure Developoment and ",
+  "msme",
+  "agency",
+  "Agency is TANSIDCO, the Tamil Nadu Small Industries Development Corporation (Demand 44)."
+ ],
+ "ce-68": [
+  "Land Records Modernisation Progr",
+  "revenue-disaster-management",
+  "scheme name",
+  "The Revenue and Disaster Management Department's 2026-27 Policy Note (section 7.6, PDF p. 205) names its Director of Survey and Settlement as State Nodal Officer for the Digital India Land Records Modernisation Programme."
+ ],
+ "ce-72": [
+  "Grants Tointer States and Econom",
+  "highways",
+  "scheme name",
+  "Scheme is financed from the Central Road and Infrastructure Fund, which CAG Appendix V(A) maps to Highways and Minor Ports."
+ ],
+ "ce-81": [
+  "Integrated Management of Public ",
+  "cooperation-food",
+  "agency",
+  "Agency named is the Commissioner of Civil Supplies and Consumer Protection."
+ ],
+ "ce-90": [
+  "Scheme for Creation and Maintena",
+  "agriculture",
+  "agency",
+  "Agency is the Kallakurichi-I Co-operative Sugar Mill; the Agriculture and Farmers Welfare Department's 2026-27 Policy Note covers it under its Department of Sugar (section 2.15, PDF p. 101)."
+ ],
+ "ce-92": [
+  "Conservation, Development And Su",
+  "health",
+  "agency",
+  "Agency is a Government Siddha Medical College; the Health and Family Welfare Department's 2026-27 Policy Note (section 8.4, PDF p. 431) places the government AYUSH medical colleges under its Directorate of Indian Medicine and Homoeopathy."
+ ],
+ "ce-95": [
+  "Relief and Rehabilitation for mi",
+  "public",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) III-4, Relief and Rehabilitation for Migrants and Repatriates, which CAG maps to the Public Department; Publication No. 60 books it under Demand 38."
+ ],
+ "css-1": [
+  "Mahatma Gandhi National Rural Gu",
+  "rural-development",
+  "scheme name",
+  "Same scheme as MGNREGS in Publication No. 60 (Demand 42) and CAG Appendix V(A) I(a)-41."
+ ],
+ "css-2": [
+  "Jal Jeevan Mission(JJM)/National",
+  "municipal-admin",
+  "scheme name",
+  "The source names the National Rural Drinking Water Mission; Publication No. 60 books the National Rural Drinking Water Programme under Demand 34."
+ ],
+ "css-3": [
+  "Ayushman Bharat - Pradhan Mantri",
+  "health",
+  "agency",
+  "Agency is the Tamil Nadu Health Systems Project of the Health and Family Welfare Department (Demand 19)."
+ ],
+ "css-4": [
+  "Flexible Pool for RCH & Health S",
+  "health",
+  "scheme name",
+  "Same scheme as the Flexible Pool for RCH and Health System Strengthening, mapped to Health in CAG Appendix V(A) I(a)-26."
+ ],
+ "css-5": [
+  "Atal Vayo Abhyuday Yojana (AVYAY",
+  "revenue-disaster-management",
+  "scheme name",
+  "Publication No. 60 books Atal Vayo Abhyuday Yojana under Demand 41."
+ ],
+ "css-6": [
+  "National Action Plan for Drug De",
+  "social-welfare",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-16, which CAG maps to Social Welfare and Women Empowerment."
+ ],
+ "css-7": [
+  "PM Formalization of Micro Food P",
+  "agriculture",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-17 (PM FME), which CAG maps to Agriculture."
+ ],
+ "css-9": [
+  "Rashtriya Gram Swaraj Abhiyan (R",
+  "rural-development",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-12; Publication No. 60 books it under Demand 42."
+ ],
+ "css-13": [
+  "Pradhan Mantri Awas Yojana (PMAY",
+  "rural-development",
+  "agency",
+  "Agency named is the Directorate of Rural Development and Panchayat Raj; Publication No. 60 books PMAY (Rural) under Demand 42."
+ ],
+ "css-14": [
+  "Rashtriya Gokul Mission",
+  "animal-husbandry",
+  "agency",
+  "Agency is the Tamil Nadu Livestock Development Agency of the Animal Husbandry Department (Demand 6)."
+ ],
+ "css-16": [
+  "National Programme for Dairy Dev",
+  "animal-husbandry",
+  "scheme name",
+  "Dairy development is Demand 8, which the department registry places with Animal Husbandry, Dairying, Fisheries."
+ ],
+ "css-17": [
+  "Pradhan Mantri Matsya Sampada Yo",
+  "fisheries",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-18, which CAG maps to Fisheries."
+ ],
+ "css-18": [
+  "Other Items of Center Components",
+  "housing-urban",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-2 (PMAY Urban); Publication No. 60 books it under Demand 26."
+ ],
+ "css-19": [
+  "Rashtriya Krishi Vikas Yojna",
+  "agriculture",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-50, which CAG maps to Agriculture."
+ ],
+ "css-20": [
+  "Krishionnati Yojna",
+  "agriculture",
+  "agency",
+  "Agency named is the Director of Horticulture and Plantation Crops; Krishonnati Yojana is mapped to Agriculture in CAG Appendix V(A) I(a)-28."
+ ],
+ "css-21": [
+  "National Livestock Mission",
+  "animal-husbandry",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-31, which CAG maps to Animal Husbandry."
+ ],
+ "css-22": [
+  "SAMARTHYA (Shakti Sadan, (Swadha",
+  "social-welfare",
+  "agency",
+  "Agency is the Commissionerate of Social Welfare; Samarthya is mapped to Social Welfare in CAG Appendix V(A) I(a)-23."
+ ],
+ "css-23": [
+  "Agriculture Marketing",
+  "agriculture",
+  "agency",
+  "Agency named is the Department of Agricultural Marketing and Business, part of the Agriculture and Farmers Welfare Department (Demand 5)."
+ ],
+ "css-27": [
+  "Pradhan Mantri Ayushman Bharat H",
+  "health",
+  "agency",
+  "Agency is ABHIM Tamil Nadu; CAG Appendix V(A) I(a)-24 maps PM-ABHIM to Health."
+ ],
+ "css-28": [
+  "Incentivization of Panchayat",
+  "rural-development",
+  "agency",
+  "Agency is the village panchayats, which the Rural Development and Panchayat Raj Department administers (Demand 42)."
+ ],
+ "css-29": [
+  "SAMBAL (Beti Bachao Beti Padhao,",
+  "social-welfare",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-22 (SAMBAL), which CAG maps to Social Welfare."
+ ],
+ "css-30": [
+  "Integrated Development NOF Wildl",
+  "environment-forests",
+  "scheme name",
+  "Same scheme as CAG Appendix V(A) I(a)-40, which CAG maps to Environment and Forests; Publication No. 60 books it under Demand 54."
+ ],
+ "css-31": [
+  "Food and Nutrition Security (Kri",
+  "agriculture",
+  "scheme name",
+  "Krishonnati Yojana is mapped to Agriculture in CAG Appendix V(A) I(a)-28."
+ ]
+}

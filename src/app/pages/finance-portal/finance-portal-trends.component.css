@@ -1,0 +1,12 @@
+.fpt-stage { width: 9rem; }
+.fpt-req { color: var(--status-critical-fg); }
+.fpt-clone { display: flex; align-items: flex-end; gap: var(--ds-space-sm); flex-wrap: wrap; }
+.fpt-clone .fp-field { flex: 1 1 11rem; max-width: 16rem; }
+.fpt-arrow { padding-bottom: var(--ds-space-xs); color: var(--text-muted); }
+.fpt-ok-line { margin: 0 0 var(--ds-space-2xs); }
+.fpt-ok-list { margin: 0; padding-left: 1.1rem; }
+.fpt-feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fpt-feed li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); padding: var(--ds-space-xs) 0; border-top: 1px solid var(--border-soft); font-size: var(--ds-text-label); }
+.fpt-feed li:first-child { border-top: 0; }
+.fpt-src { color: var(--text-brand); font-weight: 600; text-decoration: none; }
+.fpt-src:hover { text-decoration: underline; }

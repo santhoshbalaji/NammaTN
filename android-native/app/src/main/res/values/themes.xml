@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base theme: an AppCompat (DayNight) style that hosts a Compose-only
+         activity. AppCompat is required for the per-app language switch
+         (AppCompatDelegate.setApplicationLocales) to apply + persist + recreate on
+         all API levels; Compose's setContent works under AppCompatActivity. -->
+    <style name="Theme.NammaTN" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Opaque window background so any region Compose hasn't repainted shows
+             the page colour, never stale pixels from a previous screen. -->
+        <item name="android:windowBackground">@color/page</item>
+    </style>
+
+    <!-- Splash screen (androidx.core.splashscreen) -->
+    <style name="Theme.NammaTN.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.NammaTN</item>
+    </style>
+</resources>

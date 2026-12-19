@@ -1,0 +1,13 @@
+/* Layout, spacing and the card grids come from ui-directory-page. */
+:host { display: block; }
+
+/* A leadership post with no published holder. */
+.lead-unknown { color: var(--text-muted); }
+/* "as of <date> · source" for a holder named in a curated official record. */
+.lead-src { color: var(--text-muted); }
+
+/* Wing helplines + official site (meta row links, above the card). */
+.tel-link { position: relative; z-index: 2; font-weight: 600; color: var(--brand); text-decoration: none; white-space: nowrap; }
+.tel-link:hover { text-decoration: underline; }
+.wing-link { position: relative; z-index: 2; color: var(--text-secondary); text-decoration: none; }
+.wing-link:hover { color: var(--text-primary); text-decoration: underline; }

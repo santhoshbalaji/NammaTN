@@ -1,0 +1,408 @@
+[
+ {
+  "departmentSlug": "public",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_elections_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 7,
+  "pdfPageEnd": 7,
+  "printedPage": "6",
+  "title": "Electoral roll changes in the 2025 special summary revision",
+  "titleIsDescriptive": true,
+  "unit": "",
+  "period": "01.01.2025",
+  "scope": "Special Summary Revision of Photo Electoral Rolls",
+  "columns": [
+   "",
+   "Male",
+   "Female",
+   "Third Gender",
+   "Total"
+  ],
+  "rows": [
+   [
+    "Additions",
+    "6,18,383",
+    "7,61,483",
+    "297",
+    "13,80,163"
+   ],
+   [
+    "Deletions",
+    "2,35,080",
+    "2,62,577",
+    "144",
+    "4,97,801"
+   ],
+   [
+    "Modifications",
+    "1,13,399",
+    "1,01,750",
+    "95",
+    "2,15,244"
+   ]
+  ],
+  "notes": "The first printed header cell is empty. The period is the qualifying date given on PDF p. 6.",
+  "sourceText": "                                                Third\n                        Male        Female                     Total\n                                               Gender\n\n Additions          6,18,383        7,61,483       297       13,80,163\n\n Deletions          2,35,080        2,62,577       144        4,97,801\n\n Modifications      1,13,399        1,01,750           95     2,15,244",
+  "checks": "3 rows verified against the rendered page. The three row totals match the printed component counts. Each printed row total matches its components."
+ },
+ {
+  "departmentSlug": "public",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_elections_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 7,
+  "pdfPageEnd": 7,
+  "printedPage": "6",
+  "title": "Electors by category and gender in the published roll",
+  "titleIsDescriptive": true,
+  "unit": "",
+  "period": "06.01.2025",
+  "scope": "Electoral Rolls",
+  "columns": [
+   "",
+   "Male",
+   "Female",
+   "Third Gender",
+   "Total"
+  ],
+  "rows": [
+   [
+    "General Electors",
+    "3,11,74,027",
+    "3,24,29,803",
+    "9,120",
+    "6,36,12,950"
+   ],
+   [
+    "Service Electors",
+    "67,265",
+    "1,945",
+    "0",
+    "69,210"
+   ],
+   [
+    "Total",
+    "3,12,41,292",
+    "3,24,31,748",
+    "9,120",
+    "6,36,82,160"
+   ]
+  ],
+  "notes": "The first printed header cell is empty.",
+  "sourceText": "                                              Third\n                 Male           Female                       Total\n                                             Gender\n\nGeneral\n             3,11,74,027       3,24,29,803     9,120        6,36,12,950\nElectors\n\nService\n                  67,265            1,945         0             69,210\nElectors\n\nTotal        3,12,41,292       3,24,31,748     9,120        6,36,82,160",
+  "checks": "3 rows verified against the rendered page. Printed column totals match the sum of their rows. Each printed row total matches its components."
+ },
+ {
+  "departmentSlug": "adi-dravidar",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 44,
+  "pdfPageEnd": 44,
+  "printedPage": "39",
+  "title": "Details of Adi Dravidar Welfare Schools 2024-2025",
+  "titleIsDescriptive": false,
+  "unit": "",
+  "period": "2024-2025",
+  "scope": "",
+  "columns": [
+   "Classification of schools",
+   "No of Schools",
+   "Boys",
+   "Girls",
+   "Total"
+  ],
+  "rows": [
+   [
+    "Primary schools",
+    "833",
+    "15,168",
+    "15,561",
+    "30,729"
+   ],
+   [
+    "Middle schools",
+    "99",
+    "4,274",
+    "4,298",
+    "8,572"
+   ],
+   [
+    "High schools",
+    "108",
+    "5,458",
+    "5,029",
+    "10,487"
+   ],
+   [
+    "Higher Secondary schools",
+    "98",
+    "14,448",
+    "13,147",
+    "27,595"
+   ],
+   [
+    "Total",
+    "1,138",
+    "39,348",
+    "38,035",
+    "77,383"
+   ]
+  ],
+  "notes": "",
+  "sourceText": "  Details of Adi Dravidar Welfare Schools\n                 2024-2025\n\nClassification  No of\n                          Boys       Girls    Total\n  of schools   Schools\n\n Primary\n                  833    15,168    15,561    30,729\n schools\n\n Middle\n                   99     4,274     4,298     8,572\n schools\n\n\n High schools     108     5,458     5,029    10,487\n\n Higher\n Secondary         98    14,448    13,147    27,595\n schools\n\n    Total       1,138    39,348    38,035    77,383",
+  "checks": "5 rows and 5 columns checked against the rendered page. Recomputed printed column totals. All match."
+ },
+ {
+  "departmentSlug": "adi-dravidar",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 48,
+  "pdfPageEnd": 48,
+  "printedPage": "43",
+  "title": "Details of Adi Dravidar Welfare Hostels (2024-2025)",
+  "titleIsDescriptive": false,
+  "unit": "",
+  "period": "2024-2025",
+  "scope": "",
+  "columns": [
+   "Type of the hostel",
+   "Number of hostels Boys",
+   "Number of hostels Girls",
+   "Number of hostels Total",
+   "Number of sanction students Boys",
+   "Number of sanction students Girls",
+   "Number of sanction students Total"
+  ],
+  "rows": [
+   [
+    "School Hostels",
+    "738",
+    "403",
+    "1,141",
+    "53,881",
+    "28,530",
+    "82,411"
+   ],
+   [
+    "College Hostels",
+    "71",
+    "81",
+    "152",
+    "7,881",
+    "5,849",
+    "13,730"
+   ],
+   [
+    "ITI Hostels",
+    "16",
+    "2",
+    "18",
+    "1,356",
+    "116",
+    "1,472"
+   ],
+   [
+    "Polytechnic Hostels",
+    "3",
+    "2",
+    "5",
+    "178",
+    "110",
+    "288"
+   ],
+   [
+    "Post Graduate College Hostels",
+    "9",
+    "6",
+    "15",
+    "693",
+    "315",
+    "1,008"
+   ],
+   [
+    "Total",
+    "837",
+    "494",
+    "1,331",
+    "63,989",
+    "34,920",
+    "98,909"
+   ]
+  ],
+  "notes": "",
+  "sourceText": "   Details of Adi Dravidar Welfare Hostels\n                     (2024-2025)\n\n   Type         Number of        Number of sanction\n  of the         hostels             students\n  hostel      Boys Girls Total Boys       Girls    Total\nSchool\n               738   403 1,141   53,881   28,530   82,411\nHostels\nCollege\n                71    81   152    7,881    5,849   13,730\nHostels\n\nITI Hostels     16     2    18    1,356     116     1,472\n\nPolytechnic\n                 3     2     5     178      110      288\nHostels\nPost\nGraduate\n                 9     6    15     693      315     1,008\nCollege\nHostels\n\n   Total       837   494 1,331   63,989 34,920     98,909",
+  "checks": "6 rows and 7 columns checked against the rendered page. Recomputed printed column totals. All match."
+ },
+ {
+  "departmentSlug": "adi-dravidar",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 95,
+  "pdfPageEnd": 95,
+  "printedPage": "90",
+  "title": "Government Tribal Residential Schools and Students Strength (2024-2025)",
+  "titleIsDescriptive": false,
+  "unit": "",
+  "period": "2024-2025",
+  "scope": "",
+  "columns": [
+   "Schools",
+   "No. of Schools",
+   "Boys",
+   "Girls",
+   "Total"
+  ],
+  "rows": [
+   [
+    "Primary School",
+    "212",
+    "4,312",
+    "4,097",
+    "8,409"
+   ],
+   [
+    "Middle School",
+    "49",
+    "2,052",
+    "1,906",
+    "3,958"
+   ],
+   [
+    "High School",
+    "31",
+    "1,983",
+    "1,538",
+    "3,521"
+   ],
+   [
+    "Higher Secondary School",
+    "28",
+    "4,530",
+    "4,021",
+    "8,551"
+   ],
+   [
+    "Total",
+    "320",
+    "12,877",
+    "11,562",
+    "24,439"
+   ]
+  ],
+  "notes": "",
+  "sourceText": "Government Tribal Residential Schools and\n       Students Strength (2024-2025)\n\n\n                 No. of\n  Schools                       Boys         Girls     Total\n                Schools\nPrimary\n                     212        4,312        4,097     8,409\nSchool\n\nMiddle School        49         2,052        1,906     3,958\n\nHigh School          31         1,983        1,538     3,521\n\nHigher\nSecondary            28         4,530        4,021     8,551\nSchool\n\n   Total             320    12,877 11,562 24,439",
+  "checks": "5 rows and 5 columns checked against the rendered page. Recomputed printed column totals. All match."
+ },
+ {
+  "departmentSlug": "adi-dravidar",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 98,
+  "pdfPageEnd": 98,
+  "printedPage": "93",
+  "title": "Details of Tribal Welfare Hostels and Students Strength (2024-2025):",
+  "titleIsDescriptive": false,
+  "unit": "",
+  "period": "2024-2025",
+  "scope": "",
+  "columns": [
+   "Hostels",
+   "No. of Hostels",
+   "Boys",
+   "Girls",
+   "Total"
+  ],
+  "rows": [
+   [
+    "School Hostels",
+    "38",
+    "1009",
+    "998",
+    "2007"
+   ],
+   [
+    "College Hostels",
+    "5",
+    "-",
+    "313",
+    "313"
+   ],
+   [
+    "ITI Hostels",
+    "6",
+    "437",
+    "-",
+    "437"
+   ],
+   [
+    "Total",
+    "49",
+    "1446",
+    "1311",
+    "2757"
+   ]
+  ],
+  "notes": "",
+  "sourceText": "    Details of Tribal Welfare Hostels and\n      Students Strength (2024-2025):\n\n               No. of\nHostels                      Boys       Girls     Total\n               Hostels\nSchool\n                  38          1009       998      2007\nHostels\nCollege\n                   5                -    313        313\nHostels\n\nITI Hostels        6              437       -       437\n\n  Total           49          1446      1311      2757",
+  "checks": "4 rows and 5 columns checked against the rendered page. Recomputed printed column totals. All match."
+ },
+ {
+  "departmentSlug": "adi-dravidar",
+  "noteUrl": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+  "noteYear": "2025-26",
+  "pdfPage": 146,
+  "pdfPageEnd": 146,
+  "printedPage": "141",
+  "title": "Works undertaken in Financial Year 2024-2025",
+  "titleIsDescriptive": false,
+  "unit": "Rs in crore",
+  "period": "2024-2025",
+  "scope": "",
+  "columns": [
+   "Schemes",
+   "Component",
+   "No. of Works",
+   "Estimate Amount (Rs in crore)"
+  ],
+  "rows": [
+   [
+    "Adi Dravidar Welfare (State)",
+    "Hostel, School, Community & Providing basic Infrastructure",
+    "595",
+    "515.43"
+   ],
+   [
+    "Tribal Welfare (State)",
+    "Hostel, School, Community & Providing basic Infrastructure",
+    "132",
+    "136.31"
+   ],
+   [
+    "NABARD INFRA",
+    "Hostel & Schools",
+    "250",
+    "329.38"
+   ],
+   [
+    "Tribal Welfare",
+    "Housing and Infra",
+    "2356",
+    "135.65"
+   ],
+   [
+    "PM-AJAY (BJRCY), EMRS, PM JANMAN",
+    "Hostels, Multipurpose Centre, Maintenance work at Schools",
+    "203",
+    "94.01"
+   ],
+   [
+    "TOTAL",
+    "",
+    "3536",
+    "1210.77"
+   ]
+  ],
+  "notes": "The printed estimated amount total is 1210.77 crore. The five displayed amounts sum to 1210.78 crore.",
+  "sourceText": "     Works undertaken in Financial Year\n               2024-2025\n\n                                               Estimate\n                                      No. of   Amount\n  Schemes         Component\n                                      Works     (Rs in\n                                                crore)\n               Hostel,     School,\nAdi Dravidar\n               Community         &\nWelfare                                  595    515.43\n               Providing      basic\n(State)\n               Infrastructure\n               Hostel,     School,\nTribal Welfare Community         &\n                                         132    136.31\n(State)        Providing      basic\n               Infrastructure\nNABARD\n               Hostel & Schools          250    329.38\nINFRA\nTribal Welfare Housing and Infra        2356    135.65\n                Hostels,\nPM-AJAY\n                Multipurpose\n(BJRCY),\n                Centre,                  203     94.01\nEMRS, PM\n                Maintenance work\nJANMAN\n                at Schools\n               TOTAL                    3536   1210.77",
+  "checks": "6 rows and 4 columns checked against the rendered page. Recomputed printed column totals. Estimate Amount (Rs in crore) rows sum to 1210.78 and the source prints 1210.77."
+ }
+]

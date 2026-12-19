@@ -1,0 +1,226 @@
+[
+ {
+  "shot": "detail-1440-dark-en",
+  "diffPct": 1.855,
+  "diffPx": 52399,
+  "heightBefore": 1963,
+  "heightAfter": 1962
+ },
+ {
+  "shot": "detail-1440-dark-ta",
+  "diffPct": 3.317,
+  "diffPx": 94574,
+  "heightBefore": 1981,
+  "heightAfter": 1980
+ },
+ {
+  "shot": "detail-1440-light-en",
+  "diffPct": 1.5,
+  "diffPx": 42373,
+  "heightBefore": 1963,
+  "heightAfter": 1962
+ },
+ {
+  "shot": "detail-1440-light-ta",
+  "diffPct": 2.916,
+  "diffPx": 83134,
+  "heightBefore": 1981,
+  "heightAfter": 1980
+ },
+ {
+  "shot": "detail-390-dark-en",
+  "diffPct": 3.436,
+  "diffPx": 44663,
+  "heightBefore": 3333,
+  "heightAfter": 3334
+ },
+ {
+  "shot": "detail-390-dark-ta",
+  "diffPct": 11.882,
+  "diffPx": 172381,
+  "heightBefore": 3737,
+  "heightAfter": 3720
+ },
+ {
+  "shot": "detail-390-light-en",
+  "diffPct": 3.102,
+  "diffPx": 40319,
+  "heightBefore": 3333,
+  "heightAfter": 3334
+ },
+ {
+  "shot": "detail-390-light-ta",
+  "diffPct": 10.136,
+  "diffPx": 147048,
+  "heightBefore": 3737,
+  "heightAfter": 3720
+ },
+ {
+  "shot": "issues-1440-dark-en",
+  "diffPct": 0.684,
+  "diffPx": 9852,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "issues-1440-dark-ta",
+  "diffPct": 1.051,
+  "diffPx": 15128,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "issues-1440-light-en",
+  "diffPct": 1.385,
+  "diffPx": 19947,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "issues-1440-light-ta",
+  "diffPct": 0.887,
+  "diffPx": 12767,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "issues-390-dark-en",
+  "diffPct": 6.583,
+  "diffPx": 147453,
+  "heightBefore": 5743,
+  "heightAfter": 5747
+ },
+ {
+  "shot": "issues-390-dark-ta",
+  "diffPct": 7.249,
+  "diffPx": 169906,
+  "heightBefore": 6026,
+  "heightAfter": 6010
+ },
+ {
+  "shot": "issues-390-light-en",
+  "diffPct": 4.523,
+  "diffPx": 101315,
+  "heightBefore": 5743,
+  "heightAfter": 5747
+ },
+ {
+  "shot": "issues-390-light-ta",
+  "diffPct": 5.123,
+  "diffPx": 120070,
+  "heightBefore": 6026,
+  "heightAfter": 6010
+ },
+ {
+  "shot": "map-1440-dark-en",
+  "diffPct": 0.956,
+  "diffPx": 13773,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "map-1440-dark-ta",
+  "diffPct": 1.527,
+  "diffPx": 21984,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "map-1440-light-en",
+  "diffPct": 0.852,
+  "diffPx": 12264,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "map-1440-light-ta",
+  "diffPct": 1.368,
+  "diffPx": 19703,
+  "heightBefore": 1000,
+  "heightAfter": 1000
+ },
+ {
+  "shot": "map-390-dark-en",
+  "diffPct": 1.318,
+  "diffPx": 4339,
+  "heightBefore": 844,
+  "heightAfter": 844
+ },
+ {
+  "shot": "map-390-dark-ta",
+  "diffPct": 2.827,
+  "diffPx": 9306,
+  "heightBefore": 844,
+  "heightAfter": 844
+ },
+ {
+  "shot": "map-390-light-en",
+  "diffPct": 1.247,
+  "diffPx": 4106,
+  "heightBefore": 844,
+  "heightAfter": 844
+ },
+ {
+  "shot": "map-390-light-ta",
+  "diffPct": 2.817,
+  "diffPx": 9272,
+  "heightBefore": 844,
+  "heightAfter": 844
+ },
+ {
+  "shot": "report-1440-dark-en",
+  "diffPct": 3.96,
+  "diffPx": 87750,
+  "heightBefore": 1545,
+  "heightAfter": 1539
+ },
+ {
+  "shot": "report-1440-dark-ta",
+  "diffPct": 4.896,
+  "diffPx": 122809,
+  "heightBefore": 1751,
+  "heightAfter": 1742
+ },
+ {
+  "shot": "report-1440-light-en",
+  "diffPct": 2.323,
+  "diffPx": 51473,
+  "heightBefore": 1545,
+  "heightAfter": 1539
+ },
+ {
+  "shot": "report-1440-light-ta",
+  "diffPct": 3.479,
+  "diffPx": 87278,
+  "heightBefore": 1751,
+  "heightAfter": 1742
+ },
+ {
+  "shot": "report-390-dark-en",
+  "diffPct": 9.28,
+  "diffPx": 89105,
+  "heightBefore": 2494,
+  "heightAfter": 2462
+ },
+ {
+  "shot": "report-390-dark-ta",
+  "diffPct": 10.948,
+  "diffPx": 120745,
+  "heightBefore": 2868,
+  "heightAfter": 2828
+ },
+ {
+  "shot": "report-390-light-en",
+  "diffPct": 5.814,
+  "diffPx": 55826,
+  "heightBefore": 2494,
+  "heightAfter": 2462
+ },
+ {
+  "shot": "report-390-light-ta",
+  "diffPct": 8.106,
+  "diffPx": 89403,
+  "heightBefore": 2868,
+  "heightAfter": 2828
+ }
+]

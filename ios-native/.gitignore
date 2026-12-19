@@ -1,0 +1,14 @@
+# Xcode / SwiftPM build + user state
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+ExportOptions.plist
+*.xcarchive
+*.ipa
+
+# macOS
+.DS_Store

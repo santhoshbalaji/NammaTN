@@ -1,0 +1,172 @@
+[
+ {
+  "name": "admin-login: one h1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "admin-login: bad password shows a critical notice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "login → /admin renders the console",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "users: search goes to ?q=",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "users: search narrows to 1 row",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "users: 15 rows on page 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "users: page 2 is in the URL",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "make admin: confirm dialog (alertdialog) appears",
+  "ok": true,
+  "detail": "Make this user an admin?  Arun Prakash — Admins can manage every account, role and data sync on the platform.  Cancel Make admin"
+ },
+ {
+  "name": "make admin: Cancel changes nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "make admin: confirm → success toast + admin badge",
+  "ok": true,
+  "detail": " Admin role granted  Arun Prakash "
+ },
+ {
+  "name": "revoke admin: destructive confirm",
+  "ok": true,
+  "detail": "true"
+ },
+ {
+  "name": "revoke admin: toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "crime insights: grant → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "cm dashboard: grant → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "delete user: confirm says it cannot be undone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "delete user: row gone + toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "officials: assign → toast",
+  "ok": true,
+  "detail": "Revenue and Disaster Management Department"
+ },
+ {
+  "name": "officials: listed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "officials: revoke asks first (destructive), Cancel keeps it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "reps: assign → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "reps: revoke now asks first (was silent)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "police: enrol → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "police: listed with rank",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "police: empty form → validation notice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: hide asks + toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: dismiss asks + toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "moderation: queue empty state",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "categories: deactivate → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "categories: activate → toast",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "categories: edit form opens",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "provision: create official → result notice",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "provision: reset password asks first",
+  "ok": true,
+  "detail": "Reset password?  Set a new password for Ramesh Babu? Their current sessions will be signed out.  Cancel Reset password"
+ },
+ {
+  "name": "தமிழ்: confirm dialog translated",
+  "ok": true,
+  "detail": "இந்தப் பயனரை நிர்வாகியாக்கவா?  Ramesh Babu — நிர்வாகிகள் தளத்திலுள்ள அனைத்துக் கணக்குகள், பங்குகள், தரவு ஒத்திசைவுகளையும் நிர்வகிக்க முடியும்.  ரத்து நிர்வாகியாக்கு"
+ },
+ {
+  "name": "no console errors during flows",
+  "ok": true,
+  "detail": ""
+ }
+]

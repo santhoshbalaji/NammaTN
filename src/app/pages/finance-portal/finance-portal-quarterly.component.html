@@ -1,0 +1,181 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Quarterly ledger —') + ' ' + (store.selectedYear() || '…')" [description]="headDescription()">
+    <div actions class="fp-field fpq-picker">
+      <label hlmLabel for="fpq-dept">{{ i18n.t('Department') }}</label>
+      @if (departments().length) {
+        <select hlmSelect id="fpq-dept" [ngModel]="selectedSlug()" (ngModelChange)="onDeptChange($event)">
+          <option value="">{{ i18n.t('— Select a department —') }}</option>
+          @for (d of departments(); track d.departmentSlug) {
+            <option [value]="d.departmentSlug">{{ d.departmentName }}</option>
+          }
+        </select>
+      } @else {
+        <span hlmSkeleton class="fpq-skel" [attr.aria-label]="i18n.t('Loading departments…')"></span>
+      }
+    </div>
+  </ui-page-header>
+
+  @if (!selectedSlug()) {
+    <ui-async state="empty" [emptyText]="i18n.t('Select a department above to view and edit its quarterly ledger for') + ' ' + (store.selectedYear() || i18n.t('this year')) + '.'" />
+  }
+
+  @if (selectedSlug() && loading()) {
+    <ui-async state="loading" [skeletonRows]="4" />
+  }
+
+  @if (selectedSlug() && !loading() && rows().length) {
+    <!-- Context: dept + opening / closing debt -->
+    <div class="db-kpis" role="list" [attr.aria-label]="selectedDept()?.departmentName || selectedSlug()">
+      <ui-stat-tile role="listitem" wrap [value]="selectedDept()?.departmentName || selectedSlug()" [label]="i18n.t('Department')" [hint]="selectedDept()?.sector || ''" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(openingDebt())" [label]="i18n.t('Opening debt')" />
+      <ui-stat-tile role="listitem" wrap [tone]="netBorrowing() > 0 ? 'critical' : netBorrowing() < 0 ? 'resolved' : 'default'"
+        [value]="netBorrowingLabel()" [label]="i18n.t('Net borrowing (YTD)')" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(closingDebt())" [label]="i18n.t('Year-end closing debt')" />
+    </div>
+
+    <div hlmTableContainer class="fp-table-wrap">
+      <table hlmTable class="fpq-table" [attr.aria-label]="i18n.t('Quarterly ledger')">
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh class="fpq-q" scope="col">{{ i18n.t('Quarter') }}</th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Income') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Expenditure') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Debt raised') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num" scope="col">{{ i18n.t('Debt repaid') }}<br><span class="fp-unit">₹ cr</span></th>
+            <th hlmTh class="fp-num fp-derived" scope="col">{{ i18n.t('Running debt') }}<br><span class="fp-unit">₹ cr · {{ i18n.t('live') }}</span></th>
+            <th hlmTh class="fpq-ev" scope="col">{{ i18n.t('Evidence') }}</th>
+            <th hlmTh uiActionsCell scope="col">{{ i18n.t('Action') }}</th>
+          </tr>
+        </thead>
+
+        <tbody hlmTBody>
+          @for (row of rows(); track trackByQ($index, row)) {
+            <tr hlmTr
+              class="fpq-row"
+              uiEditableRow [editing]="row.editing" [saving]="row.saving" (cancel)="cancelRow(row)"
+              [class.fp-saved]="row.saved"
+            >
+              <!-- Quarter label -->
+              <td hlmTd class="fpq-q">
+                <span hlmBadge variant="outline">Q{{ row.quarter }}</span>
+                @if (row.saved) {
+                  <span hlmBadge variant="resolved" role="status">{{ i18n.t('Saved') }}</span>
+                }
+              </td>
+
+              <!-- Income -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.income"
+                    (input)="onField(row, 'income', $event)"
+                    [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('income (₹ cr)')"
+                  />
+                } @else {
+                  <span class="fpq-val">{{ formatCr(+row.income) }}</span>
+                }
+              </td>
+
+              <!-- Expenditure -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.expenditure"
+                    (input)="onField(row, 'expenditure', $event)"
+                    [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('expenditure (₹ cr)')"
+                  />
+                } @else {
+                  <span class="fpq-val">{{ formatCr(+row.expenditure) }}</span>
+                }
+              </td>
+
+              <!-- Debt raised -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.debtRaised"
+                    (input)="onField(row, 'debtRaised', $event)"
+                    [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('debt raised (₹ cr)')"
+                  />
+                } @else {
+                  <span class="fpq-val">{{ formatCr(+row.debtRaised) }}</span>
+                }
+              </td>
+
+              <!-- Debt repaid -->
+              <td hlmTd class="fp-num">
+                @if (row.editing) {
+                  <input hlmInput
+                    uiCellInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="row.debtRepaid"
+                    (input)="onField(row, 'debtRepaid', $event)"
+                    [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('debt repaid (₹ cr)')"
+                  />
+                } @else {
+                  <span class="fpq-val">{{ formatCr(+row.debtRepaid) }}</span>
+                }
+              </td>
+
+              <!-- Running outstanding debt (always read-only, live-derived) -->
+              <td hlmTd class="fp-num fp-derived">
+                <span class="fp-strong">{{ formatCr(row.outstandingDebt) }}</span>
+              </td>
+
+              <td hlmTd class="fpq-ev">
+                @if (row.editing) {
+                  <input hlmInput uiCellInput="text" type="url" [value]="row.sourceUrl" (input)="onTextField(row, 'sourceUrl', $event)" placeholder="https://…" [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('public source URL')" />
+                  <input hlmInput uiCellInput="text" type="text" [value]="row.note" (input)="onTextField(row, 'note', $event)" [placeholder]="i18n.t('Source note')" [attr.aria-label]="'Q' + row.quarter + ' ' + i18n.t('source note')" />
+                } @else if (row.sourceUrl) {
+                  <a class="fpq-link" [href]="row.sourceUrl" target="_blank" rel="noopener">{{ i18n.t('Source-linked') }} ↗</a>
+                } @else {
+                  <span class="fp-row-error">{{ i18n.t('Not public') }}</span>
+                }
+              </td>
+
+              <!-- Action buttons -->
+              <td hlmTd uiActionsCell>
+                <ui-row-edit-actions [editing]="row.editing" [saving]="row.saving" [error]="row.error"
+                  [rowLabel]="'Q' + row.quarter" (edit)="editRow(row)" (save)="saveRow(row)" (cancel)="cancelRow(row)" />
+              </td>
+            </tr>
+          }
+        </tbody>
+
+        <!-- Summary footer -->
+        <tfoot hlmTFoot>
+          <tr hlmTr class="fp-totals">
+            <th hlmTh class="fpq-q" scope="row">{{ i18n.t('Year total') }}</th>
+            <td hlmTd class="fp-num">{{ formatCr(totals().income) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().expenditure) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().debtRaised) }}</td>
+            <td hlmTd class="fp-num">{{ formatCr(totals().debtRepaid) }}</td>
+            <td hlmTd class="fp-num fp-derived">{{ formatCr(closingDebt()) }}</td>
+            <td hlmTd class="fpq-ev"></td>
+            <td hlmTd class="fp-num"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <!-- Debt narrative -->
+    <p class="fp-muted">
+      {{ i18n.t('Running debt = opening debt') }} ({{ formatCr(openingDebt()) }}) {{ i18n.t('+ cumulative borrowed − repaid. Updated live as you edit; saved values are confirmed by the server.') }}
+    </p>
+  }
+</ui-dashboard-page>

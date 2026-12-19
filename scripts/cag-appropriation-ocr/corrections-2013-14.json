@@ -1,0 +1,116 @@
+[
+ {
+  "page": 10,
+  "find": "9- Backward Classes, Most    Charged            9,24,90                a]                 =.              9,27,49                =s                 - 2.",
+  "replace": "9- Backward Classes, Most    Charged   9,24,90   ..   ..   9,27,49   ..   ..",
+  "why": "Summary grant 9 Charged row: image shows 9,24,90 .. .. 9,27,49 .. .."
+ },
+ {
+  "page": 12,
+  "find": "14-Energy Department            Charged                       vi                   =.                    =s                    =.                     =.                    -_.",
+  "replace": "14-Energy Department            Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary grant 14 Charged row: image shows italic 1 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "31- Information Technology     Charged                     vi                  =.                   =.                   =.                   -.                   =.",
+  "replace": "31- Information Technology     Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary grant 31 Charged row: image shows italic 1 .. .. .. .. .."
+ },
+ {
+  "page": 16,
+  "find": "41- Revenue Department         Charged                     8                 ss                   ss                   2s                   =.                   =.",
+  "replace": "41- Revenue Department         Charged   8   ..   ..   ..   ..   ..",
+  "why": "Summary grant 41 Charged row: image shows italic 8 .. .. .. .. .."
+ },
+ {
+  "page": 16,
+  "find": "Voted        1,67,70,98,32             2,94,84,61                87,05,40        1,66,11,49,93             1,69,01,44                     -8,81",
+  "replace": "Voted        1,67,70,98,32             2,94,84,61                87,05,40        1,66,11,49,93             1,69,01,44                     (-)8,81",
+  "why": "Summary grant 43 Voted row: image prints the loan actual as -8,81 (a net recovery); written in the accounts' usual (-) form"
+ },
+ {
+  "page": 18,
+  "find": "49- Youth Welfare and           Charged                    i                =.                 =s                 =.                  =.                 =.",
+  "replace": "49- Youth Welfare and           Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary grant 49 Charged row: image shows italic 1 .. .. .. .. .."
+ },
+ {
+  "page": 18,
+  "find": "53 - Department of Special       Charged                    vi                -—.                 -_.                 -.                  -_.                 =.",
+  "replace": "53 - Department of Special       Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary grant 53 Charged row: image shows italic 1 .. .. .. .. .."
+ },
+ {
+  "page": 18,
+  "find": "54- Forests (Environment        Charged                   2                2.                 ==                 -s                  -—.                 -=.",
+  "replace": "54- Forests (Environment        Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary grant 54 Charged row: image shows italic 2 .. .. .. .. .."
+ },
+ {
+  "page": 18,
+  "find": "57- Public Debt -               Charged             +               -.       79,59,31,20             =.               =.       49,77,43,08",
+  "replace": "57- Public Debt -               Charged   ..   ..   79,59,31,20   ..   ..   49,77,43,08",
+  "why": "Summary Public Debt Charged row: image shows .. .. 79,59,31,20 .. .. 49,77,43,08"
+ },
+ {
+  "page": 18,
+  "find": "Voted               a0                  =.                 =.                 —.                  —.                 =.",
+  "replace": "Voted   ..   ..   ..   ..   ..   ..",
+  "why": "Summary Public Debt Voted row: image shows six .."
+ },
+ {
+  "page": 20,
+  "find": "Grand Total: — 12,73,40,74,78        2,51,39,94,21       1,12,27,85,25  11,30,36,81,69       1,74,36,11,46         72,19,58,18",
+  "replace": "Grand Total:  12,73,40,74,78        2,51,39,94,21       1,12,27,85,25  11,30,36,81,69       1,74,36,11,46         72,19,58,18",
+  "why": "Summary Grand Total: a rule mark OCR'd as a leading dash; the image shows the six totals as kept"
+ },
+ {
+  "page": 14,
+  "find": "33-Law Department              Charged                     2                 -.                   =                   2                   =.                   =.",
+  "replace": "33-Law Department              Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary grant 33 Charged row: image shows italic 2 .. .. .. .. .. (OCR read a '..' as 2)"
+ },
+ {
+  "page": 18,
+  "find": "48- Transport Department      Charged                   3                2                 =s                 =.                  =.                 -—.",
+  "replace": "48- Transport Department      Charged   3   ..   ..   ..   ..   ..",
+  "why": "Summary grant 48 Charged row: image shows italic 3 .. .. .. .. .. (OCR read a '..' as 2)"
+ },
+ {
+  "page": 150,
+  "find": "Original                                                                                 1,70,00,05",
+  "replace": "Original                    1,70,00,05\nSupplementary               12,80,19       1,82,80,24       1,63,86,19       -18,94,05",
+  "why": "Grant 26 Loans Voted: OCR dropped the Supplementary line; image shows Supplementary 12,80,19, total 1,82,80,24, actual 1,63,86,19, saving -18,94,05"
+ },
+ {
+  "page": 217,
+  "find": "Original                                                         1",
+  "replace": "Original                    1\nSupplementary               23,22       23,23       ..       -23,23",
+  "why": "Grant 39 Loans Voted: OCR dropped the Supplementary line; image shows Supplementary 23,22, total 23,23, actual .., saving -23,23"
+ },
+ {
+  "page": 83,
+  "find": "Supplementary                                                                          I                                 a                                -1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 11 Revenue Charged: image shows Supplementary .., total 1, actual .., saving -1 (OCR lost the supplementary '..')"
+ },
+ {
+  "page": 119,
+  "find": "Supplementary                                                                                                                                10                                                                                                                  -10",
+  "replace": "Supplementary   ..   10   ..   -10",
+  "why": "Grant 21 Revenue Charged: image shows Supplementary .., total 10, actual .., saving -10"
+ },
+ {
+  "page": 210,
+  "find": "Supplementary                                                                      5,00                                          12,26                                                              8s                                        -11,38",
+  "replace": "Supplementary   5,00   12,26   88   -11,38",
+  "why": "Grant 38 Revenue Charged: image shows actual 88 (OCR '8s')"
+ },
+ {
+  "page": 305,
+  "find": "Supplementary                             and                         1                        o-                        4",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 51 Loans Voted: image shows Supplementary .., total 1, actual .., saving -1 (OCR read -1 as 4)"
+ }
+]

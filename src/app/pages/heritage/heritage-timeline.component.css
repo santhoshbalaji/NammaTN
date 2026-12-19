@@ -1,0 +1,62 @@
+:host { display: block; }
+
+
+/* ── Era band (data graphic: one coloured bar per era, label in the era ink) ── */
+.band { margin-top: 0; }
+.band-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.2rem; }
+.band-item { flex: 1 1 0; min-width: 0; }
+.band-seg {
+  display: flex; flex-direction: column; gap: var(--ds-space-2xs); min-width: 0;
+  padding: 0 0 var(--ds-space-2xs); border-radius: var(--ds-radius-sm);
+  text-decoration: none; outline: none;
+}
+.band-bar { display: block; height: 0.6rem; border-radius: var(--ds-radius-pill); background: var(--era); transition: height 0.12s; }
+.band-name {
+  font-size: var(--ds-text-micro); font-weight: var(--ds-text-micro-weight); line-height: 1.2;
+  color: color-mix(in srgb, var(--era) 72%, var(--text-primary));
+  text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.band-seg:hover .band-bar { height: 0.8rem; }
+.band-seg:hover .band-name { text-decoration: underline; }
+.band-seg:focus-visible { box-shadow: var(--focus-ring); }
+.ticks {
+  display: flex; justify-content: space-between; margin-top: var(--ds-space-2xs);
+  font-size: var(--ds-text-micro); color: var(--text-muted); font-variant-numeric: tabular-nums;
+}
+
+/* ── Chapters: a vertical rail with an era-coloured dot per card ── */
+.chapters { list-style: none; margin: var(--ds-space-xs) 0 0; padding: 0; display: flex; flex-direction: column; }
+.chapter { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--ds-space-sm); }
+.rail { position: relative; }
+.rail::before {
+  content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px;
+  transform: translateX(-50%); background: var(--border-default);
+}
+.chapter:first-child .rail::before { top: 1.35rem; }
+.chapter:last-child .rail::before { bottom: auto; height: 1.35rem; }
+.dot {
+  position: absolute; left: 50%; top: 1.35rem; transform: translate(-50%, -50%);
+  width: 0.8rem; height: 0.8rem; border-radius: var(--ds-radius-pill); background: var(--era);
+  box-shadow: 0 0 0 2.5px var(--surface-page), 0 0 0 4px var(--era);
+}
+
+/* Unlayered: beats the helm card's --card-spacing / gap utilities. */
+.card { gap: var(--ds-space-sm); padding: var(--ds-space-md) var(--ds-space-lg); margin-bottom: var(--ds-space-md); }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ds-space-xs); flex-wrap: wrap; }
+.card-title {
+  margin: 0; font-size: var(--ds-text-section-title); font-weight: var(--ds-text-section-title-weight);
+  line-height: var(--ds-text-section-title-leading);
+  color: color-mix(in srgb, var(--era) 72%, var(--text-primary));
+}
+.range { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.events { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.events li { font-size: var(--ds-text-body); line-height: 1.6; color: var(--text-primary); max-width: 66ch; }
+.events li::marker { color: var(--era); }
+.cta { align-self: flex-start; white-space: normal; height: auto; text-align: left; }
+
+@media (max-width: 40rem) {
+  /* Seven labels don't fit at phone width: keep the bars, show labels on two rows. */
+  .band-list { flex-wrap: wrap; row-gap: var(--ds-space-xs); }
+  .band-item { flex: 1 1 calc(25% - 0.2rem); }
+  .ticks { display: none; }
+}

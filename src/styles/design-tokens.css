@@ -1,0 +1,368 @@
+@import './_tokens-generated.css';
+
+/* ============================================================
+   NAMMATN DESIGN TOKENS  v2
+   ────────────────────────────────────────────────────────────
+
+   Crimson × Slate × Grey civic identity. The gold accent was retired
+   (crimson + gold is a party pairing); slate keeps the crimson calm and
+   editorial. A visual design choice only — NammaTN is independent and not
+   aligned with any political party.
+
+   Palette philosophy  ──  "neutrals are the system, crimson is the punctuation"
+   ─────────────────────────────────────────────────────────
+   • Soft grey            = EVERY surface + chrome  (page, sidebar, nav, bands)
+   • Grey stone           = all text, borders, hover & selected states
+   • Pure white          = promoted to mean "focused card / modal / popover"
+   • Deep crimson         = brand accent ONLY — buttons, links, active, pins
+   • Slate                = secondary accent — tags, highlights, the flag stripe
+                            (slate fills carry DARK text — white fails on slate)
+
+   HARD RULE: crimson/slate are NEVER a large surface. All chrome (sidebar, headers,
+   hover, selected rows, map land) is grey-neutral. Hierarchy comes from
+   light/shade + whitespace + soft shadow — not from coloring backgrounds. The
+   mood is bold-but-restrained: grey neutrals own ~90% of every screen and the
+   crimson is spent like a precious ingredient.
+
+   NOTE: the brand primitive ramps are named by ROLE (--brand-50…950 and
+   --civic-50…900), never by hue, so a future palette change is a tokens.json
+   edit. The functional status hues (--status-*) and the earthy map
+   categorical (--earth-*) are SEPARATE families.
+
+   STRUCTURE
+   ─────────────────────────────────────────────────────────
+   1. COLOR PRIMITIVES
+      1a. Brand ramp       (crimson — deep → light wash)
+      1b. Civic ramp       (slate — deep → light wash)
+      1c. Stone family     (warm neutrals — text, borders, surfaces)
+      1d. Teal family      (verified status)
+      1e. Status palette   (amber, red, blue, green, orange)
+      1f. Map-domain       (terrain, water, earthy categorical, heat /
+                            interaction overlays, warm map-line stones)
+
+   SOURCE OF TRUTH: this file holds EVERY raw color value. maps-design-tokens.css
+   contains no color literals — its --map-* tokens reference the primitives below.
+   To change any color, edit THIS file only.
+
+   2. SEMANTIC COLOR TOKENS
+      2a. Surfaces
+      2b. Text / foreground
+      2c. Borders
+      2d. Brand  (interactive / primary — crimson)
+      2e. Civic accent  (slate)
+      2f. Sidebar
+      2g. Status badges
+
+   3. TYPOGRAPHY TOKENS
+   4. (spacing: the --ds-space-* scale in _tokens-generated.css)
+   5. BORDER RADIUS
+   6. SHADOW / ELEVATION
+   7. MOTION TOKENS
+   8. Z-INDEX TOKENS
+
+   USAGE RULES
+   ─────────────────────────────────────────────────────────
+   • Surfaces:  --surface-* (backgrounds only, never text)
+   • Text:      --text-*    (text + icons only, never borders)
+   • Borders:   --border-*  (borders only, never text/bg)
+   • Brand:     --brand-*   (interactive elements, links, focus)
+   • Civic:     --civic-*   (slate accents, CTAs, highlights)
+   • Status:    --status-*  (semantic signals only)
+
+   • Chrome (sidebar/header/hover/selected) MUST use --surface-* / --stone-*.
+     Never paint a background with --brand-* or --civic-* (badges/pins aside).
+
+   DO NOT hardcode hex/rgb/hsl values in components.
+   If a value is missing, add it here first.
+
+   LIGHT MODE ONLY (dark mode deferred).
+   ============================================================ */
+
+/* ============================================================
+   1. COLOR PRIMITIVES
+   ============================================================ */
+
+:root {
+
+  /* ── 1a+1b. Brand (crimson) + Civic (slate) PRIMITIVE RAMPS — single-sourced.
+     Definitions live in _tokens-generated.css (generated from design-tokens/tokens.json).
+     Run: node scripts/design-tokens/generate.mjs ── */
+
+  /* ── 1c. Stone family (NEUTRAL GREY — re-toned from the original warm beige.
+     Soft, faintly-cool grey (hue 220, low saturation); lightness of each step
+     is preserved so all text/border contrast relationships are unchanged. ── */
+  --stone-950: hsl(220 10% 10%);    /* deep grey */
+  --stone-900: hsl(220 9% 16%);     /* primary text */
+  --stone-800: hsl(220 8% 23%);     /* strong body */
+  --stone-700: hsl(220 7% 33%);     /* secondary strong */
+  --stone-600: hsl(220 6% 44%);     /* secondary text */
+  --stone-500: hsl(220 5% 56%);     /* muted text */
+  --stone-400: hsl(220 6% 68%);     /* placeholder */
+  --stone-300: hsl(220 8% 79%);     /* border strong */
+  --stone-200: hsl(220 10% 88%);    /* border default */
+  --stone-100: hsl(220 12% 93%);    /* surface muted */
+
+  /* ── 1d+1e. Teal + Status palette PRIMITIVE RAMPS — single-sourced.
+     Definitions live in _tokens-generated.css (generated from design-tokens/tokens.json).
+     Run: node scripts/design-tokens/generate.mjs ── */
+
+  /* ── 1f. Map-domain primitives ─────────────────────────────────────
+     Raw values that ONLY the map uses and have no general-UI equivalent.
+     They live HERE so design-tokens.css stays the single source of truth
+     for every color; the semantic --map-* tokens in maps-design-tokens.css
+     reference these via var(). ── */
+
+  /* Terrain — near-white land / canvas (matches the light UI surfaces; the
+     brand choropleth + highlights pop against it) */
+  --terrain-canvas: hsl(220 16% 97%);   /* map viewport */
+
+  /* Water — muted desaturated grey-teal (never bright blue) */
+  --water-2: hsl(188 16% 71%);   /* #ABBDBB — deeper */
+
+  /* Map-line stones — neutral greys for boundaries & village markers */
+  --mapline-strong: hsl(220 7% 46%);            /* state border */
+  --mapline:        hsl(220 7% 66%);            /* district border */
+  --mapline-marker: hsl(220 7% 46%);            /* VAO marker */
+  /* Opaque: consumers (Leaflet stroke opacity) apply their own alpha on top,
+     which would compound with any baked into the token. */
+  --mapline-faint:  hsl(220 7% 68%);            /* village border */
+
+  /* Earthy qualitative palette — categorical map fills (no inherent order) */
+  --earth-green: hsl(152 36% 38%);
+  --earth-teal:  hsl(174 40% 36%);
+  --earth-clay:  hsl(28 46% 52%);
+  --earth-ochre: hsl(42 52% 49%);
+  --earth-olive: hsl(84 30% 42%);
+  --earth-blue:  hsl(202 33% 52%);
+  --earth-plum:  hsl(338 26% 53%);
+  --earth-brown: hsl(18 34% 47%);
+
+  /* ==========================================================
+     2. SEMANTIC COLOR TOKENS
+     ========================================================== */
+
+  /* ── 2a. Surfaces  (GREY NEUTRAL is the whole system)
+     Hierarchy = light/shade + whitespace, not colored backgrounds.
+     Soft grey = ambient chrome (page, sidebar, bands).
+     Pure WHITE is promoted to mean "focused content surface"
+     (cards, modals, popovers, map tooltips).
+     GREEN IS NEVER A SURFACE — it only punctuates (see Brand / Civic). ── */
+  --surface-page:      hsl(222 24% 99%);  /* essentially white, the faintest cool cast — the default canvas */
+  --surface-muted:     hsl(216 24% 98%);  /* near-white tint — section band / nested well (matches nammakasa #F8F9FA) */
+  --surface-sand:      hsl(220 12% 92%);  /* light grey tier (tiles, thumbnails, image bg) */
+  --surface-card:      hsl(0 0% 100%);    /* #FFFFFF — focused content card (pops forward) */
+  --surface-raised:    hsl(0 0% 100%);    /* #FFFFFF — modal / popover / dropdown (pair w/ shadow) */
+  --surface-hover:     hsl(220 16% 95%);  /* light hover, still reads on white  (NOT brand) */
+  --surface-selected:  hsl(220 16% 93%);  /* light selected tint  (NOT brand) */
+  --surface-sidebar:   hsl(222 22% 98%);  /* sidebar / nav chrome — near-white, a hair darker than the page so the panel reads distinct */
+  --surface-backdrop:  rgba(17, 19, 24, 0.45); /* neutral dark modal scrim */
+
+  /* ── Interaction states ───────────────────────────────────────────
+     HOVER is ALWAYS warm-neutral (--surface-hover) — every component,
+     including chips / pickers / toggles. NEVER brand-coloured on hover.
+     SELECTED is brand-tinted where the context calls for it:
+       • CONTROLS (filter chips, pickers, segmented toggles): selected →
+         --control-selected (light red) + --brand border & text, or a
+         solid --brand-fill + white for the primary / active filter.
+       • SURFACES (rows, nav): selected → --surface-selected (warm) + a
+         brand text / 3px indicator accent. Brand never fills them.
+     See rules.md. */
+  --control-selected:  var(--brand-100);  /* light-red SELECTED fill for controls (+ --brand border/text) */
+
+  /* ── 2b. Text / foreground (grey charcoal) ── */
+  --text-primary:    var(--stone-900);    /* warm near-black — headings, key text */
+  --text-secondary:  var(--stone-600);    /* warm mid — body, secondary */
+  --text-muted:      hsl(220 5% 46%);     /* muted / caption on WHITE / light surfaces — darkened from stone-400 (#a9acb2, 2.3:1) to clear WCAG AA 4.5:1 for body text */
+  --text-muted-warm: hsl(220 6% 44%);     /* muted / caption on WARM cream/beige surfaces — one step darker (was stone-500 #898d94, 3.3:1) so it clears AA on the lower-contrast bg */
+  --text-inverse:    hsl(0 0% 100%);      /* white — text on brand / dark fills */
+  --text-brand:      var(--brand-700);    /* brand crimson links / labels (accent) */
+  --text-civic:      var(--civic-800);    /* deep-slate accent text — text-safe (7.6:1 on white) */
+
+  /* ── 2c. Borders (clean cool-grey hairlines, matching nammakasa #E5E7EB/#F1F3F5) ── */
+  --border-default:  hsl(220 13% 91%);   /* #E4E7EC — default card/divider hairline */
+  --border-soft:     hsl(214 16% 95%);   /* #EFF1F4 — faint hairline */
+  --border-strong:   var(--stone-300);   /* grey stone solid — emphasis */
+  --border-brand:    var(--brand-200);           /* red tint border (accent) */
+  --border-focus:    var(--brand-600);           /* crimson focus ring (accent) */
+
+  /* ── 2d. Brand (deep crimson — accent ONLY: buttons, links, active, focus)
+     Primary button fill is DEEP crimson (--brand-800), flat (no shadow). ── */
+  --brand:            var(--brand-700);   /* brand crimson — brand mark, links, active accent */
+  --brand-hover:      var(--brand-800);   /* darker on hover (text / links) */
+  --brand-fill:       var(--brand-800);   /* PRIMARY BUTTON fill — deep crimson */
+  --brand-fill-hover: var(--brand-900);   /* primary button hover */
+  --brand-mid:        var(--brand-600);   /* mid crimson — secondary accents */
+  --brand-light:      var(--brand-400);   /* light crimson — subtle indicators */
+  --brand-soft:       var(--brand-50);    /* softest red wash — use sparingly */
+  --brand-soft-hover: var(--brand-100);   /* red wash hover */
+  --brand-fg:         var(--text-inverse);/* white text on brand fill */
+
+  /* ── 2e. Civic accent (slate — secondary accent: tags, highlights, CTAs)
+     Slate is LIGHT — white text FAILS on it, so civic fills carry DARK ink
+     (--civic-fg). For slate-coloured TEXT or icons use --text-civic. ── */
+  --civic:            var(--civic-400);   /* slate — solid CTA fill (DARK text via --civic-fg) */
+  --civic-hover:      var(--civic-500);   /* deeper slate FILL on hover (still dark text) */
+  --civic-mid:        var(--civic-500);   /* mid slate — small accents / highlights */
+  --civic-soft:       var(--civic-50);    /* slate wash bg (small areas only) */
+  --civic-tint:       var(--civic-200);   /* pale slate — "selected" highlight, use sparingly */
+  --civic-fg:         var(--stone-950);   /* DARK ink on slate fill (white fails AA on slate) */
+
+  /* ── 2f. Sidebar tokens (LIGHT warm-neutral chrome)
+     The sidebar is warm-neutral like the page — NOT a dark or brand panel.
+     It recedes; white content cards pop forward. Brand appears only as the
+     active-item accent (label + indicator), never as a background fill. ── */
+  --sb-bg:          var(--surface-sidebar);  /* warm off-white panel */
+  --sb-bg-hover:    hsl(220 16% 94%);        /* light hover (same family as the near-white panel) */
+  --sb-text:        var(--stone-600);        /* resting nav label */
+  --sb-text-hover:  var(--stone-700);        /* hover label: gentle warm darken, not black */
+  --sb-text-strong: var(--stone-900);        /* heading / hovered label */
+  --sb-border:      var(--border-soft);      /* warm hairline divider */
+  --sb-active-bg:   var(--sb-bg-hover);      /* selected = same subtle tone as hover; brand text + bar mark it */
+  --sb-active-fg:   var(--brand);            /* brand-crimson active label (accent) */
+  --sb-indicator:   var(--brand);            /* brand-crimson active bar / dot (accent) */
+  --sb-muted:       var(--text-muted-warm);  /* section labels, muted (warm-surface muted) */
+
+  /* Darker amber for TEXT on the pale amber-50 tint — amber-600 (#D97706) only
+     reaches 3.0:1 there and fails WCAG AA; this ochre clears 4.8:1. Kept separate
+     from --amber-600 so the bright amber still drives map heat-ramps / fills. */
+  --amber-700:              hsl(32 95% 34%);
+
+  /* ── 2g. Status tokens ── */
+  --status-reported-fg:     var(--blue-600);
+  --status-reported-bg:     var(--blue-50);
+  --status-reported-border: var(--blue-100);
+
+  --status-verified-fg:     var(--teal-700);
+  --status-verified-bg:     var(--teal-50);
+  --status-verified-border: var(--teal-100);
+
+  --status-pending-fg:      var(--amber-700);
+  --status-pending-bg:      var(--amber-50);
+  --status-pending-border:  var(--amber-100);
+
+  --status-resolved-fg:     var(--status-green-700);
+  --status-resolved-bg:     var(--status-green-50);
+  --status-resolved-border: var(--status-green-100);
+
+  --status-disputed-fg:     var(--orange-600);
+  --status-disputed-bg:     var(--orange-50);
+  --status-disputed-border: var(--stone-200);
+
+  --status-critical-fg:     var(--red-600);
+  --status-critical-bg:     var(--red-50);
+  --status-critical-border: var(--red-100);
+
+  /* ==========================================================
+     3. TYPOGRAPHY TOKENS
+     ========================================================== */
+
+  /* ── 3a. Font families ── */
+  /* Noto Sans Tamil sits in the UI stack (after Jakarta) so Tamil glyphs render
+     in a designed face wherever --font-sans is used, while Latin stays Jakarta. */
+  --font-sans:  'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system,
+                BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-tamil: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+  --font-mono:  ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+                'Liberation Mono', monospace;
+
+  /* ── 3b. Font size scale ── */
+  --text-xs:   0.72rem;    /*  11.5px */
+  --text-sm:   0.875rem;   /*  14px */
+  --text-base: 1rem;       /*  16px */
+  --text-lg:   1.125rem;   /*  18px */
+  --text-xl:   1.25rem;    /*  20px */
+
+  /* ── 3d. Line height scale ── */
+  --leading-snug:    1.35;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* ── 3e. Letter spacing ── */
+  --tracking-tight:  -0.02em;
+
+  /* ==========================================================
+     5. BORDER RADIUS TOKENS
+     ──────────────────────────────────────────────────────────
+     Legacy radius steps (kept so existing pages render unchanged).
+     The /issues look — the spartan/ui default — is the --ds-radius-*
+     scale (sm .5 / md .7 / lg .9rem / pill), generated from
+     design-tokens/tokens.json "scale" with the --ds-text-*,
+     --ds-shadow-* and --ds-space-* scales (see rules.md §6a).
+     ========================================================== */
+
+  --radius-sm:   0.375rem;   /*  6px */
+  --radius-md:   0.5rem;     /*  8px */
+  --radius-lg:   0.75rem;    /* 12px */
+  --radius-xl:   1rem;       /* 16px */
+
+  /* ==========================================================
+     6. SHADOW / ELEVATION TOKENS
+     ========================================================== */
+
+  /* Warm-tinted shadows (brown-black base, not cold blue-black).
+     Inspired by HelloFresh's clean two-stop card shadow system. */
+
+  --shadow-xs:
+    0 1px 2px rgba(17, 18, 22, 0.05);
+
+  --shadow-sm:
+    0 1px 2px rgba(17, 18, 22, 0.04),
+    0 4px 8px -2px rgba(17, 18, 22, 0.08);
+
+  --shadow-md:
+    0 1px 2px rgba(17, 18, 22, 0.04),
+    0 8px 24px -8px rgba(17, 18, 22, 0.11);
+
+  --shadow-lg:
+    0 1px 2px rgba(17, 18, 22, 0.04),
+    0 18px 40px -12px rgba(17, 18, 22, 0.13);
+
+  --shadow-xl:
+    0 1px 2px rgba(17, 18, 22, 0.04),
+    0 32px 64px -16px rgba(17, 18, 22, 0.17);
+
+  /* Green-tinted brand elevation — RARE. Primary buttons are FLAT (no shadow)
+     in both reference apps. Reserve these for a floating brand surface (FAB,
+     active map pin, promoted CTA), never for ordinary buttons. */
+
+  --shadow-brand-sm:
+    0 2px 8px rgba(160, 0, 0, 0.14);
+
+  /* Slate-tinted civic elevation — equally rare */
+
+  /* Dropdown / popover — flat ambient */
+  --shadow-dropdown:
+    0 8px 24px rgba(17, 18, 22, 0.10),
+    0 2px 8px rgba(17, 18, 22, 0.06);
+
+  /* Map tooltip / small floating popover — soft warm float */
+  --shadow-tooltip:
+    0 4px 12px rgba(17, 18, 22, 0.08),
+    0 1px 3px rgba(17, 18, 22, 0.04);
+
+  /* Focus ring — 3px brand crimson glow, used on inputs/controls */
+  --focus-ring: 0 0 0 3px rgba(160, 0, 0, 0.22);
+
+  /* ==========================================================
+     7. MOTION TOKENS
+     ========================================================== */
+
+  --duration-fast:    120ms;
+  --duration-base:    180ms;
+  --duration-slow:    240ms;
+
+  --ease-out:    cubic-bezier(0.0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-colors:
+    color              var(--duration-fast) var(--ease-out),
+    background-color   var(--duration-base) var(--ease-out),
+    border-color       var(--duration-base) var(--ease-out);
+
+  /* ==========================================================
+     8. Z-INDEX TOKENS
+     ========================================================== */
+
+  --z-sticky:     20;
+  --z-dropdown:   50;
+}

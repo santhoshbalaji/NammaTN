@@ -1,0 +1,154 @@
+{
+ "title": "Detailed Budget Estimates of Revenue (test fixture)",
+ "publication": 60,
+ "edition": "2027-2028 (BE)",
+ "note": "TEST FIXTURE: invented numbers for tests only, not official data.",
+ "url": "https://example.invalid/test-fixture/Publication_No_60.pdf",
+ "indexUrl": "https://example.invalid/test-fixture/",
+ "unit": "INR thousand",
+ "years": {
+  "accounts": "2025-26",
+  "revised": "2026-27",
+  "budget": "2027-28"
+ },
+ "columns": [
+  {
+   "key": "accounts_2025_26",
+   "fiscalYear": "2025-26",
+   "stage": "accounts",
+   "label": "Accounts 2025-26"
+  },
+  {
+   "key": "be_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "be",
+   "label": "BE 2026-27"
+  },
+  {
+   "key": "re_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "re",
+   "label": "RE 2026-27"
+  },
+  {
+   "key": "be_2027_28",
+   "fiscalYear": "2027-28",
+   "stage": "be",
+   "label": "BE 2027-28"
+  }
+ ],
+ "abstractPage": 7,
+ "taxShareTotal": [
+  600000,
+  650000,
+  640000,
+  700000
+ ],
+ "grantsTotal": [
+  200000,
+  260000,
+  250000,
+  300000
+ ],
+ "grantsDetailedTotal": [
+  200000,
+  260000,
+  250000,
+  300000
+ ],
+ "taxShare": [
+  {
+   "code": "0005.00.901",
+   "name": "CENTRAL GOODS AND SERVICES TAX (CGST)",
+   "values": [
+    600000,
+    650000,
+    640000,
+    700000
+   ],
+   "pdfPage": 28
+  }
+ ],
+ "grants": [
+  {
+   "code": "1601.06",
+   "parent": "1601",
+   "level": "sub_major",
+   "name": "CENTRALLY SPONSORED SCHEMES",
+   "values": [
+    200000,
+    260000,
+    250000,
+    300000
+   ],
+   "pdfPage": 200
+  },
+  {
+   "code": "1601.06.101.AB",
+   "parent": "1601.06",
+   "level": "sub_head",
+   "name": "Test fixture health scheme [01901]",
+   "values": [
+    120000,
+    150000,
+    140000,
+    180000
+   ],
+   "pdfPage": 201,
+   "demandNo": 19,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "demandNumber",
+   "basis": ""
+  },
+  {
+   "code": "1601.06.101.AC",
+   "parent": "1601.06",
+   "level": "sub_head",
+   "name": "Test fixture school scheme [04301]",
+   "values": [
+    80000,
+    110000,
+    110000,
+    120000
+   ],
+   "pdfPage": 202,
+   "demandNo": 43,
+   "departmentSlugs": [
+    "school-education"
+   ],
+   "mappedBy": "demandNumber",
+   "basis": ""
+  }
+ ],
+ "supplementalUrls": [],
+ "notes": [
+  "TEST FIXTURE: invented numbers for tests only, not official data."
+ ],
+ "mapping": {
+  "key": "test",
+  "subHeads": 2,
+  "mappedRows": 2,
+  "unmappedRows": 0,
+  "mappedThousand": [
+   200000,
+   260000,
+   250000,
+   300000
+  ],
+  "unmappedThousand": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "totalThousand": [
+   200000,
+   260000,
+   250000,
+   300000
+  ],
+  "unmapped": []
+ }
+}

@@ -1,0 +1,90 @@
+/* Layout, list-column spacing, the sticky filter bar and the rail come from
+   ui-map-page (the /issues board); only the revenue-map content lives here. */
+:host { display: block; }
+.crumbs { margin-top: var(--ds-space-xs); }
+
+/* Search bar's Areas | Offices switch */
+.segment { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--ds-radius-md); overflow: hidden; }
+.segment-item { gap: 0.35rem; }
+.segment-item svg { width: 0.875rem; height: 0.875rem; }
+
+/* ── Officials in charge (list column, above the areas) ── */
+.officials { margin: 0.4rem 0 0.6rem; }
+.sec-title {
+  margin: 0 0 0.5rem; display: inline-flex; align-items: center; gap: var(--ds-space-xs);
+  font-size: var(--ds-text-label); font-weight: 700; color: var(--text-primary);
+}
+.sec-title svg { width: 1rem; height: 1rem; color: var(--text-brand); }
+
+/* ── Officer chain ── */
+.officer-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.officer {
+  display: flex; align-items: flex-start; gap: var(--ds-space-sm);
+  border: 1px solid var(--border-soft); border-radius: var(--ds-radius-md);
+  padding: var(--ds-space-sm); background: var(--surface-muted);
+}
+/* The innermost level of the drill: neutral selected tint + crimson accent bar. */
+.officer.is-current { background: var(--surface-selected); box-shadow: inset 3px 0 0 var(--brand); }
+.officer-avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 2rem; height: 2rem; border-radius: var(--ds-radius-sm);
+  background: var(--surface-sand); color: var(--text-secondary);
+}
+.officer-avatar svg { width: 1rem; height: 1rem; }
+.officer-avatar.is-known { background: var(--brand-soft); color: var(--text-brand); }
+.officer-body { min-width: 0; flex: 1; }
+.officer-level {
+  font-size: var(--ds-text-micro); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted);
+}
+.officer-designation { margin-top: 0.1rem; font-size: var(--ds-text-label); font-weight: 650; color: var(--text-primary); }
+.officer-name {
+  margin-top: 0.1rem; display: flex; align-items: center; gap: var(--ds-space-xs); flex-wrap: wrap;
+  font-size: var(--ds-text-body); font-weight: 700; color: var(--text-brand);
+}
+.officer-phone { margin-top: 0.1rem; font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.officer-unknown { margin-top: 0.1rem; font-size: var(--ds-text-meta); font-style: italic; color: var(--text-muted); }
+.ais-badge { margin-top: var(--ds-space-2xs); }
+.ais-badge svg { width: 0.75rem; height: 0.75rem; }
+.officer-office { margin-top: var(--ds-space-xs); padding-top: var(--ds-space-xs); border-top: 1px solid var(--border-soft); }
+.office-where {
+  display: flex; align-items: flex-start; gap: 0.35rem;
+  font-size: var(--ds-text-meta); line-height: 1.4; color: var(--text-secondary);
+}
+.office-where svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; margin-top: 0.1rem; color: var(--text-muted); }
+.map-action { margin-top: var(--ds-space-xs); }
+
+.skels { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.skel-row { display: block; height: 3.25rem; border-radius: var(--ds-radius-md); }
+.vao-badge svg { width: 0.75rem; height: 0.75rem; }
+.empty-copy { margin: 0.25rem 0; font-size: var(--ds-text-body); line-height: 1.5; color: var(--text-secondary); }
+
+.office-list { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.row-btn { width: 100%; height: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; padding: var(--ds-space-xs) var(--ds-space-sm); text-align: left; white-space: normal; }
+.row-main { font-weight: 600; min-width: 0; }
+.row-meta { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+/* ── Offices view (helm cards) ── */
+.office-group {
+  margin: var(--ds-space-sm) 0 0; padding: 0 var(--ds-space-2xs);
+  font-size: var(--ds-text-micro); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted);
+}
+.office { flex-shrink: 0; gap: var(--ds-space-2xs); padding: var(--ds-space-sm); border-radius: var(--ds-radius-md); box-shadow: none; }
+.office--lead { border-color: var(--border-brand); }
+.office-head { display: flex; align-items: center; gap: var(--ds-space-xs); }
+.office-badge {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 1.9rem; height: 1.9rem; border-radius: var(--ds-radius-sm); background: var(--brand-soft); color: var(--text-brand);
+}
+.office-badge svg { width: 1rem; height: 1rem; }
+.office-name { font-size: var(--ds-text-card-title); font-weight: 700; color: var(--text-primary); }
+.office-name.sm { font-size: var(--ds-text-body); }
+.office-desig { margin-top: 0.05rem; font-size: var(--ds-text-micro); font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-muted); }
+.office-addr { font-size: var(--ds-text-meta); line-height: 1.4; color: var(--text-secondary); }
+.office-links { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); margin-top: var(--ds-space-2xs); }
+.office-links a { white-space: normal; height: auto; min-height: 1.75rem; text-align: left; }
+.office-btn { min-height: 3rem; }
+.vao-note { --nt-size: var(--ds-text-meta); flex-shrink: 0; }
+
+/* Lucide icons inside the compact helm buttons / badges keep the label's scale. */
+.mp-head [hlmBtn] svg,
+.office-links [hlmBtn] svg,
+.map-action svg { width: 0.875rem; height: 0.875rem; flex-shrink: 0; }

@@ -1,0 +1,295 @@
+{
+  "_about": "Per-fiscal-year metadata for the budget ingestion scripts. See README.md.",
+  "listingUrl": "https://financedept.tn.gov.in/en/budget-publications/",
+  "years": {
+    "2026-27": {
+      "provisional": false,
+      "demandBooks": {
+        "version": "RBE",
+        "pageHeading": "REVISED BUDGET",
+        "format": "legacy",
+        "urls": [
+          {
+            "from": 1,
+            "to": 9,
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_{n}.pdf"
+          },
+          {
+            "from": 10,
+            "to": 55,
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_{n}-3.pdf"
+          },
+          {
+            "from": 56,
+            "to": 57,
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_{n}-3.pdf"
+          }
+        ],
+        "columns": [
+          {
+            "key": "accounts_2024_25",
+            "fiscalYear": "2024-25",
+            "stage": "accounts",
+            "header": "2024-2025 Accounts",
+            "legacyField": "accounts2024_25"
+          },
+          {
+            "key": "re_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "re",
+            "header": "2025-2026 Revised Estimate",
+            "legacyField": "re2025_26"
+          },
+          {
+            "key": "ibe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "ibe",
+            "header": "2026-2027 Interim Budget Estimate",
+            "legacyField": "ibe2026_27"
+          },
+          {
+            "key": "rbe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "rbe",
+            "header": "2026-2027 Revised Budget Estimate",
+            "legacyField": "rbe2026_27"
+          }
+        ]
+      },
+      "worksBooks": {
+        "format": "legacy",
+        "publications": [
+          {
+            "publication": "58",
+            "department": "public-works",
+            "title": "Public Works Department — Buildings",
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_58-3.pdf"
+          },
+          {
+            "publication": "59",
+            "department": "highways",
+            "title": "Highways and Minor Ports Department",
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_59-3.pdf"
+          },
+          {
+            "publication": "67",
+            "department": "water-resources",
+            "title": "Water Resources Department",
+            "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_67-3.pdf"
+          }
+        ],
+        "columns": [
+          {
+            "key": "estimate",
+            "fiscalYear": "",
+            "stage": "estimate",
+            "header": "Estimate Amount",
+            "legacyField": "estimate"
+          },
+          {
+            "key": "spent_to_2024_25",
+            "fiscalYear": "2024-25",
+            "stage": "spentToDate",
+            "header": "Expenditure upto 31-3-2025",
+            "legacyField": "spentTo2025"
+          },
+          {
+            "key": "re_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "re",
+            "header": "Revised Estimate 2025-26",
+            "legacyField": "re2025"
+          },
+          {
+            "key": "ibe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "ibe",
+            "header": "Interim Budget Estimate 2026-27",
+            "legacyField": "ibe2026"
+          },
+          {
+            "key": "rbe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "rbe",
+            "header": "Revised Budget Estimate 2026-27",
+            "legacyField": "rbe2026"
+          }
+        ]
+      },
+      "centralEstimates": {
+        "format": "legacy",
+        "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_60-3.pdf",
+        "sha256": "ffc1b4ef035081d0fb5b4958bdf3ed66ebfb3ecb2a319e2f174d1efc2dc9a065",
+        "extract": "pub60/central_transfers.json",
+        "overrides": "estimate_overrides.json",
+        "abstractGapThousand": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "columns": [
+          {
+            "key": "accounts_2024_25",
+            "fiscalYear": "2024-25",
+            "stage": "accounts",
+            "header": "2024-2025 Accounts"
+          },
+          {
+            "key": "re_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "re",
+            "header": "2025-2026 Revised Estimate"
+          },
+          {
+            "key": "ibe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "ibe",
+            "header": "2026-2027 Interim Budget Estimate"
+          },
+          {
+            "key": "rbe_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "rbe",
+            "header": "2026-2027 Revised Budget Estimate"
+          }
+        ],
+        "directTransfers": {
+          "extract": "appendix-vi/direct_transfers.json",
+          "map": "direct_map.json",
+          "accountsYear": "2024-25",
+          "prevYear": "2023-24"
+        }
+      }
+    },
+    "2027-28": {
+      "provisional": true,
+      "_note": "Not published yet. The columns are the expected normal-year layout (an assumption, not read from any book) and there are no URLs. Check every header against the real books, add the URLs from the listing page, then set provisional to false.",
+      "demandBooks": {
+        "version": "BE",
+        "pageHeading": "BUDGET ESTIMATE",
+        "filenamePatterns": [
+          "DemandBook_{n}*.pdf (demands 1-55)",
+          "Publication_No_{n}*.pdf (56, 57)"
+        ],
+        "columns": [
+          {
+            "key": "accounts_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "accounts",
+            "header": "2025-2026 Accounts"
+          },
+          {
+            "key": "be_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "be",
+            "header": "2026-2027 Budget Estimate"
+          },
+          {
+            "key": "re_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "re",
+            "header": "2026-2027 Revised Estimate"
+          },
+          {
+            "key": "be_2027_28",
+            "fiscalYear": "2027-28",
+            "stage": "be",
+            "header": "2027-2028 Budget Estimate"
+          }
+        ]
+      },
+      "worksBooks": {
+        "publications": [
+          {
+            "publication": "58",
+            "department": "public-works",
+            "title": "Public Works Department — Buildings",
+            "filenamePattern": "Publication_No_58*.pdf"
+          },
+          {
+            "publication": "59",
+            "department": "highways",
+            "title": "Highways and Minor Ports Department",
+            "filenamePattern": "Publication_No_59*.pdf"
+          },
+          {
+            "publication": "67",
+            "department": "water-resources",
+            "title": "Water Resources Department",
+            "filenamePattern": "Publication_No_67*.pdf"
+          }
+        ],
+        "columns": [
+          {
+            "key": "estimate",
+            "fiscalYear": "",
+            "stage": "estimate",
+            "header": "Estimate Amount"
+          },
+          {
+            "key": "spent_to_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "spentToDate",
+            "header": "Expenditure upto 31-3-2026"
+          },
+          {
+            "key": "be_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "be",
+            "header": "Budget Estimate 2026-27"
+          },
+          {
+            "key": "re_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "re",
+            "header": "Revised Estimate 2026-27"
+          },
+          {
+            "key": "be_2027_28",
+            "fiscalYear": "2027-28",
+            "stage": "be",
+            "header": "Budget Estimate 2027-28"
+          }
+        ]
+      },
+      "centralEstimates": {
+        "filenamePattern": "Publication_No_60*.pdf",
+        "extract": "pub60/central_transfers_2027_28.json",
+        "overrides": "estimate_overrides_2027_28.json",
+        "abstractGapThousand": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": [
+          {
+            "key": "accounts_2025_26",
+            "fiscalYear": "2025-26",
+            "stage": "accounts",
+            "header": "2025-2026 Accounts"
+          },
+          {
+            "key": "be_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "be",
+            "header": "2026-2027 Budget Estimate"
+          },
+          {
+            "key": "re_2026_27",
+            "fiscalYear": "2026-27",
+            "stage": "re",
+            "header": "2026-2027 Revised Estimate"
+          },
+          {
+            "key": "be_2027_28",
+            "fiscalYear": "2027-28",
+            "stage": "be",
+            "header": "2027-2028 Budget Estimate"
+          }
+        ]
+      }
+    }
+  }
+}

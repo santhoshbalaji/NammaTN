@@ -1,0 +1,51 @@
+<ui-dialog [open]="open()" (openChange)="$event ? null : close()" size="lg" [title]="targetLabel()"
+  [description]="i18n.t('Map AIS officer to post')" [closeLabel]="i18n.t('Close')">
+  <div class="op-toolbar">
+    <ui-filter-chips [options]="serviceOptions()" [value]="serviceFilter()" controlled (picked)="setServiceFilter($any($event))"
+      [ariaLabel]="i18n.t('Service')" />
+    <label class="op-search">
+      <span class="sr-only">{{ i18n.t('Search officers…') }}</span>
+      <svg lucideSearch class="op-search-icon" aria-hidden="true"></svg>
+      <input hlmInput uiDialogAutofocus type="search" [placeholder]="i18n.t('Search officers…')" [value]="query()" (input)="setQuery($any($event.target).value)" />
+    </label>
+    <span class="op-count" role="status">{{ filtered().length }} {{ i18n.t('officers') }}</span>
+  </div>
+
+  @if (filtered().length) {
+    <ul class="op-list">
+      @for (o of view().items; track o.id) {
+        <li>
+          <button hlmBtn variant="ghost" type="button" class="op-item" [class.op-item--current]="o.id === currentOfficerId()"
+            [attr.aria-current]="o.id === currentOfficerId() ? 'true' : null" (click)="choose(o)">
+            <span class="op-avatar" aria-hidden="true">{{ initials(o.name) }}</span>
+            <span class="op-body">
+              <span class="op-name">
+                {{ o.name }}
+                <span hlmBadge variant="outline">{{ o.service }}</span>
+                @if (o.batchYear) { <span class="op-batch">'{{ o.batchYear }}</span> }
+              </span>
+              <span class="op-meta">{{ o.designation }}@if (o.currentPosting) { · {{ o.currentPosting }}}</span>
+            </span>
+            @if (o.id === currentOfficerId()) { <svg lucideCheckCircle class="op-check" aria-hidden="true"></svg> }
+          </button>
+        </li>
+      }
+    </ul>
+    @if (view().pageCount > 1) {
+      <ui-pager [page]="view().page" [lastPage]="view().pageCount" [hasMore]="view().page < view().pageCount"
+        (first)="page.set(1)" (prev)="page.set(view().page - 1)" (next)="page.set(view().page + 1)" (last)="page.set(view().pageCount)" />
+    }
+  } @else {
+    <ui-async state="empty" [emptyText]="i18n.t('No officers match your search.')" />
+  }
+
+  <div uiDialogFooter>
+    @if (currentOfficerId()) {
+      <button hlmBtn variant="outline" type="button" class="op-clear" (click)="clear()">
+        <svg lucideCircleX class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Clear mapping') }}
+      </button>
+    }
+    <span class="op-spacer"></span>
+    <button hlmBtn variant="ghost" type="button" (click)="close()">{{ i18n.t('Cancel') }}</button>
+  </div>
+</ui-dialog>

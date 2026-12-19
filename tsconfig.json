@@ -1,0 +1,75 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "paths": {
+      "@spartan-ng/helm/utils": ["./src/app/ui/helm/utils/src/index.ts"],
+      "@spartan-ng/helm/button": ["./src/app/ui/helm/button/src/index.ts"],
+      "@spartan-ng/helm/input": ["./src/app/ui/helm/input/src/index.ts"],
+      "@spartan-ng/helm/native-select": ["./src/app/ui/helm/native-select/src/index.ts"],
+      "@spartan-ng/helm/dialog": ["./src/app/ui/helm/dialog/src/index.ts"],
+      "@spartan-ng/helm/alert-dialog": ["./src/app/ui/helm/alert-dialog/src/index.ts"],
+      "@spartan-ng/helm/autocomplete": ["./src/app/ui/helm/autocomplete/src/index.ts"],
+      "@spartan-ng/helm/popover": ["./src/app/ui/helm/popover/src/index.ts"],
+      "@spartan-ng/helm/input-group": ["./src/app/ui/helm/input-group/src/index.ts"],
+      "@spartan-ng/helm/textarea": ["./src/app/ui/helm/textarea/src/index.ts"],
+      "@spartan-ng/helm/combobox": ["./src/app/ui/helm/combobox/src/index.ts"],
+      "@spartan-ng/helm/switch": ["./src/app/ui/helm/switch/src/index.ts"],
+      "@spartan-ng/helm/skeleton": ["./src/app/ui/helm/skeleton/src/index.ts"],
+      "@spartan-ng/helm/card": ["./src/app/ui/helm/card/src/index.ts"],
+      "@spartan-ng/helm/alert": ["./src/app/ui/helm/alert/src/index.ts"],
+      "@spartan-ng/helm/empty": ["./src/app/ui/helm/empty/src/index.ts"],
+      "@spartan-ng/helm/tabs": ["./src/app/ui/helm/tabs/src/index.ts"],
+      "@spartan-ng/helm/badge": ["./src/app/ui/helm/badge/src/index.ts"],
+      "@spartan-ng/helm/table": ["./src/app/ui/helm/table/src/index.ts"],
+      "@spartan-ng/helm/pagination": ["./src/app/ui/helm/pagination/src/index.ts"],
+      "@spartan-ng/helm/select": ["./src/app/ui/helm/select/src/index.ts"],
+      "@spartan-ng/helm/tooltip": ["./src/app/ui/helm/tooltip/src/index.ts"],
+      "@spartan-ng/helm/sonner": ["./src/app/ui/helm/sonner/src/index.ts"],
+      "@spartan-ng/helm/field": ["./src/app/ui/helm/field/src/index.ts"],
+      "@spartan-ng/helm/label": ["./src/app/ui/helm/label/src/index.ts"],
+      "@spartan-ng/helm/separator": ["./src/app/ui/helm/separator/src/index.ts"],
+      "@spartan-ng/helm/checkbox": ["./src/app/ui/helm/checkbox/src/index.ts"],
+      "@spartan-ng/helm/radio-group": ["./src/app/ui/helm/radio-group/src/index.ts"],
+      "@spartan-ng/helm/dropdown-menu": ["./src/app/ui/helm/dropdown-menu/src/index.ts"],
+      "@spartan-ng/helm/sheet": ["./src/app/ui/helm/sheet/src/index.ts"],
+      "@spartan-ng/helm/spinner": ["./src/app/ui/helm/spinner/src/index.ts"],
+      "@spartan-ng/helm/toggle": ["./src/app/ui/helm/toggle/src/index.ts"],
+      "@spartan-ng/helm/toggle-group": ["./src/app/ui/helm/toggle-group/src/index.ts"],
+      "@spartan-ng/helm/accordion": ["./src/app/ui/helm/accordion/src/index.ts"],
+      "@spartan-ng/helm/collapsible": ["./src/app/ui/helm/collapsible/src/index.ts"],
+      "@spartan-ng/helm/breadcrumb": ["./src/app/ui/helm/breadcrumb/src/index.ts"],
+      "@spartan-ng/helm/avatar": ["./src/app/ui/helm/avatar/src/index.ts"],
+      "@spartan-ng/helm/progress": ["./src/app/ui/helm/progress/src/index.ts"],
+      "@spartan-ng/helm/scroll-area": ["./src/app/ui/helm/scroll-area/src/index.ts"],
+      "@spartan-ng/helm/hover-card": ["./src/app/ui/helm/hover-card/src/index.ts"],
+      "@spartan-ng/helm/calendar": ["./src/app/ui/helm/calendar/src/index.ts"],
+      "@spartan-ng/helm/date-picker": ["./src/app/ui/helm/date-picker/src/index.ts"],
+      "@spartan-ng/helm/command": ["./src/app/ui/helm/command/src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Budget overview —') + ' ' + (store.selectedYear() || i18n.t('Loading…'))"
+    [description]="i18n.t('Read-only snapshot of this financial year\'s data. Use the section editors (coming soon) to update figures.')">
+    <!-- What's in the system → the page's source note (as of · who · coverage). -->
+    @if (!store.loading() && systemSummary(); as s) {
+      <ui-source-note meta [asOf]="s.lastUpdatedAt" [sources]="[{ label: i18n.t('Last updated by') + ' ' + s.lastUpdatedByName }]"
+        [coverage]="s.departmentCount + ' ' + i18n.t('departments with data')" />
+    }
+  </ui-page-header>
+
+  @if (store.error()) {
+    <ui-notice tone="critical" live>{{ store.error() }}</ui-notice>
+  }
+
+  <!-- Headline tiles -->
+  <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('Budget overview —')">
+    @if (store.loading()) {
+      @for (n of [1, 2, 3, 4, 5]; track n) { <ui-stat-tile wrap role="listitem" loading /> }
+    } @else if (headlines(); as h) {
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(h.revenueReceipts)" [label]="i18n.t('Revenue receipts')"
+        [hint]="i18n.t('Own tax + central devolution + grants')" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(h.totalOutlay)" [label]="i18n.t('Total outlay')"
+        [hint]="i18n.t('Budget estimate (all departments)')" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(Math.abs(h.revenueDeficit))"
+        [label]="i18n.t('Revenue') + ' ' + deficitLabel(h.revenueDeficit)"
+        [hint]="isDeficit(h.revenueDeficit) ? i18n.t('Gap must be borrowed') : i18n.t('Revenue exceeds expenditure')" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(Math.abs(h.fiscalDeficit))"
+        [label]="i18n.t('Fiscal') + ' ' + deficitLabel(h.fiscalDeficit)" [hint]="i18n.t('Total borrowing requirement')" />
+      <ui-stat-tile role="listitem" wrap [value]="formatCr(h.outstandingDebt)" [label]="i18n.t('Outstanding debt')"
+        [hint]="i18n.t('Closing stock of government borrowings')" />
+    }
+  </div>
+
+  <!-- Quick-links to editors -->
+  <ui-panel plain [title]="i18n.t('Editors')" [description]="i18n.t('Budget editing tools for Finance staff.')">
+    <ul class="fph-editors">
+      @for (ql of quickLinks; track ql.link) {
+        <li>
+          <ui-list-card dense chevron [title]="ql.label" [description]="ql.desc" [link]="ql.link">
+            <span media class="fph-ic"><svg [lucideIcon]="ql.icon" aria-hidden="true"></svg></span>
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+  </ui-panel>
+
+  <!-- Recent changes feed -->
+  <ui-panel [title]="i18n.t('Recent changes')">
+    <ui-async [state]="activityLoading() ? 'loading' : activityError() ? 'error' : activity().length ? 'ready' : 'empty'"
+      [errorText]="activityError()" [emptyText]="i18n.t('No recent edits recorded yet.')" (retry)="reloadActivity()">
+      <ul class="fph-feed">
+        @for (e of activity(); track e.entity + e.label + e.updatedAt) {
+          <li>
+            <span hlmBadge variant="secondary">{{ e.entity }}</span>
+            <span class="fph-strong">{{ e.label }}</span>
+            <span hlmBadge variant="outline">{{ e.fiscalYear }}</span>
+            <span class="fph-muted">
+              @if (e.updatedByName) { {{ i18n.t('by') }} {{ e.updatedByName }} · }
+              <time [attr.datetime]="e.updatedAt">{{ formatDate(e.updatedAt) }}</time>
+            </span>
+          </li>
+        }
+      </ul>
+    </ui-async>
+  </ui-panel>
+</ui-dashboard-page>

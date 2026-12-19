@@ -1,0 +1,20 @@
+:host { display: block; }
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); }
+
+.contact { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.contact li { display: flex; align-items: flex-start; gap: var(--ds-space-xs); font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); color: var(--text-primary); min-width: 0; }
+.contact svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.15rem; color: var(--text-muted); }
+.link { color: var(--text-brand); text-decoration: none; overflow-wrap: anywhere; }
+.link:hover { text-decoration: underline; }
+/* Keep phone numbers whole. */
+.tel { white-space: nowrap; overflow-wrap: normal; }
+
+.staff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.staff-row {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-xs) var(--ds-space-md);
+  padding: var(--ds-space-sm) 0; border-bottom: 1px solid var(--border-soft);
+}
+.staff-row:last-child { border-bottom: 0; }
+.staff-name { font-size: var(--ds-text-body); font-weight: 600; color: var(--text-primary); }
+.staff-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }

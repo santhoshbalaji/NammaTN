@@ -1,0 +1,2474 @@
+{
+  "year": "2015-16",
+  "sourceUrl": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2015_16.pdf",
+  "listingUrl": "https://cag.gov.in/ae/tamil-nadu/en/state-accounts-report?defuat_account_report_type=358",
+  "unit": "INR thousand",
+  "generatedAt": "2026-12-04",
+  "readByOcr": true,
+  "grants": [
+    {
+      "key": "1",
+      "number": 1,
+      "name": "State Legislature",
+      "page": 31,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 408013,
+          "supplementary": 4,
+          "provision": 408017,
+          "actual": 372407,
+          "saving": 35610,
+          "surrendered": 33567
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3812,
+          "supplementary": 0,
+          "provision": 3812,
+          "actual": 2239,
+          "saving": 1573,
+          "surrendered": 1617
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 10556,
+          "provision": 10557,
+          "actual": 10557,
+          "saving": 0,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "2",
+      "number": 2,
+      "name": "Governor and Council of Ministers",
+      "page": 33,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 349634,
+          "supplementary": 1440,
+          "provision": 351074,
+          "actual": 270764,
+          "saving": 80310,
+          "surrendered": 83028
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 95863,
+          "supplementary": 251,
+          "provision": 96114,
+          "actual": 88351,
+          "saving": 7763,
+          "surrendered": 7769
+        }
+      ]
+    },
+    {
+      "key": "3",
+      "number": 3,
+      "name": "Administration of Justice",
+      "page": 36,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 6810429,
+          "supplementary": 184554,
+          "provision": 6994983,
+          "actual": 6651623,
+          "saving": 343360,
+          "surrendered": 358673
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1286530,
+          "supplementary": 253398,
+          "provision": 1539928,
+          "actual": 1322774,
+          "saving": 217154,
+          "surrendered": 216277
+        }
+      ]
+    },
+    {
+      "key": "4",
+      "number": 4,
+      "name": "Adi-Dravidar and Tribal Welfare Department",
+      "page": 38,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 19009770,
+          "supplementary": 7961100,
+          "provision": 26970870,
+          "actual": 21841706,
+          "saving": 5129164,
+          "surrendered": 5259160
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 42003,
+          "supplementary": 127233,
+          "provision": 169236,
+          "actual": 150,
+          "saving": 169086,
+          "surrendered": 3937
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 2011135,
+          "supplementary": 5,
+          "provision": 2011140,
+          "actual": 820856,
+          "saving": 1190284,
+          "surrendered": 1140128
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 11969,
+          "provision": 11970,
+          "actual": 4470,
+          "saving": 7500,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "5",
+      "number": 5,
+      "name": "Agriculture Department",
+      "page": 49,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 61419955,
+          "supplementary": 855050,
+          "provision": 62275005,
+          "actual": 59730750,
+          "saving": 2544255,
+          "surrendered": 2596858
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 523,
+          "provision": 526,
+          "actual": 524,
+          "saving": 2,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 3211840,
+          "supplementary": 164784,
+          "provision": 3376624,
+          "actual": 2230275,
+          "saving": 1146349,
+          "surrendered": 1131992
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 0,
+          "supplementary": 35210,
+          "provision": 35210,
+          "actual": 35210,
+          "saving": 0,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1505000,
+          "supplementary": 64012,
+          "provision": 1569012,
+          "actual": 1458912,
+          "saving": 110100,
+          "surrendered": 110100
+        }
+      ]
+    },
+    {
+      "key": "6",
+      "number": 6,
+      "name": "Animal Husbandry (Animal Husbandry, Dairying and Fisheries Department)",
+      "page": 54,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 10457045,
+          "supplementary": 80035,
+          "provision": 10537080,
+          "actual": 9765876,
+          "saving": 771204,
+          "surrendered": 698477
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 0,
+          "provision": 3,
+          "actual": 0,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 517166,
+          "supplementary": 511857,
+          "provision": 1029023,
+          "actual": 982672,
+          "saving": 46351,
+          "surrendered": 35904
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 3939,
+          "provision": 3940,
+          "actual": 3940,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "7",
+      "number": 7,
+      "name": "Fisheries (Animal Husbandry, Dairying and Fisheries Department)",
+      "page": 60,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 4359279,
+          "supplementary": 21,
+          "provision": 4359300,
+          "actual": 3674516,
+          "saving": 684784,
+          "surrendered": 687289
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 2927512,
+          "supplementary": 5,
+          "provision": 2927517,
+          "actual": 2319259,
+          "saving": 608258,
+          "surrendered": 608258
+        }
+      ]
+    },
+    {
+      "key": "8",
+      "number": 8,
+      "name": "Dairy Development (Animal Husbandry, Dairying and Fisheries Department)",
+      "page": 66,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 420339,
+          "supplementary": 295323,
+          "provision": 715662,
+          "actual": 638693,
+          "saving": 76969,
+          "surrendered": 79843
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 586464,
+          "supplementary": 0,
+          "provision": 586464,
+          "actual": 576464,
+          "saving": 10000,
+          "surrendered": 10000
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 2,
+          "supplementary": 0,
+          "provision": 2,
+          "actual": 0,
+          "saving": 2,
+          "surrendered": 2
+        }
+      ]
+    },
+    {
+      "key": "9",
+      "number": 9,
+      "name": "Backward Classes, Most Backward Classes and Minorities Welfare Department",
+      "page": 68,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 9158664,
+          "supplementary": 153601,
+          "provision": 9312265,
+          "actual": 7722358,
+          "saving": 1589907,
+          "surrendered": 1591898
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 10009,
+          "supplementary": 18670,
+          "provision": 28679,
+          "actual": 25135,
+          "saving": 3544,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 851122,
+          "supplementary": 7,
+          "provision": 851129,
+          "actual": 621150,
+          "saving": 229979,
+          "surrendered": 242641
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 999,
+          "provision": 1000,
+          "actual": 1000,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "10",
+      "number": 10,
+      "name": "Commercial Taxes (Commercial Taxes and Registration Department)",
+      "page": 77,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 3384030,
+          "supplementary": 10,
+          "provision": 3384040,
+          "actual": 2955903,
+          "saving": 428137,
+          "surrendered": 394686
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 499,
+          "provision": 500,
+          "actual": 499,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 3999,
+          "provision": 4000,
+          "actual": 3250,
+          "saving": 750,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "11",
+      "number": 11,
+      "name": "Stamps and Registration (Commercial Taxes and Registration Department)",
+      "page": 80,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 3153210,
+          "supplementary": 220234,
+          "provision": 3373444,
+          "actual": 2462259,
+          "saving": 911185,
+          "surrendered": 897486
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "12",
+      "number": 12,
+      "name": "Co-operation (Co-operation, Food and Consumer Protection Department)",
+      "page": 82,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 5108575,
+          "supplementary": 610901,
+          "provision": 5719476,
+          "actual": 5591920,
+          "saving": 127556,
+          "surrendered": 128121
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 0,
+          "provision": 3,
+          "actual": 0,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1467733,
+          "supplementary": 0,
+          "provision": 1467733,
+          "actual": 455050,
+          "saving": 1012683,
+          "surrendered": 980131
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 124283,
+          "supplementary": 0,
+          "provision": 124283,
+          "actual": 8403,
+          "saving": 115880,
+          "surrendered": 113380
+        }
+      ]
+    },
+    {
+      "key": "13",
+      "number": 13,
+      "name": "Food and Consumer Protection (Co-operation, Food and Consumer Protection Department)",
+      "page": 84,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 55084594,
+          "supplementary": 27327,
+          "provision": 55111921,
+          "actual": 54402012,
+          "saving": 709909,
+          "surrendered": 756481
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 247,
+          "provision": 250,
+          "actual": 64,
+          "saving": 186,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 5375602,
+          "supplementary": 4,
+          "provision": 5375606,
+          "actual": 3047300,
+          "saving": 2328306,
+          "surrendered": 2328306
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "14",
+      "number": 14,
+      "name": "Energy Department",
+      "page": 86,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 54980625,
+          "supplementary": 30002,
+          "provision": 55010627,
+          "actual": 39236818,
+          "saving": 15773809,
+          "surrendered": 13137307
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 20000003,
+          "supplementary": 12956397,
+          "provision": 32956400,
+          "actual": 32936400,
+          "saving": 20000,
+          "surrendered": 20000
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 14720006,
+          "supplementary": 5200,
+          "provision": 14725206,
+          "actual": 5820660,
+          "saving": 8904546,
+          "surrendered": 7957936
+        }
+      ]
+    },
+    {
+      "key": "15",
+      "number": 15,
+      "name": "Environment (Environment and Forests Department)",
+      "page": 90,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 164855,
+          "supplementary": 39050,
+          "provision": 203905,
+          "actual": 158325,
+          "saving": 45580,
+          "surrendered": 47655
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 500001,
+          "supplementary": 1,
+          "provision": 500002,
+          "actual": 224269,
+          "saving": 275733,
+          "surrendered": 278802
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 200001,
+          "supplementary": 0,
+          "provision": 200001,
+          "actual": 14712,
+          "saving": 185289,
+          "surrendered": 175528
+        }
+      ]
+    },
+    {
+      "key": "16",
+      "number": 16,
+      "name": "Finance Department",
+      "page": 93,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 9656848,
+          "supplementary": 29073,
+          "provision": 9685921,
+          "actual": 6846912,
+          "saving": 2839009,
+          "surrendered": 2881154
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 5,
+          "supplementary": 27,
+          "provision": 32,
+          "actual": 13,
+          "saving": 19,
+          "surrendered": 5
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 20000000,
+          "supplementary": 0,
+          "provision": 20000000,
+          "actual": 200000,
+          "saving": 19800000,
+          "surrendered": 19800000
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1061023,
+          "supplementary": 44421,
+          "provision": 1105444,
+          "actual": 1082821,
+          "saving": 22623,
+          "surrendered": 19652
+        }
+      ]
+    },
+    {
+      "key": "17",
+      "number": 17,
+      "name": "Handlooms and Textiles (Handlooms,Handicrafts,Textiles and Khadi Department)",
+      "page": 101,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 10439256,
+          "supplementary": 400555,
+          "provision": 10839811,
+          "actual": 10630898,
+          "saving": 208913,
+          "surrendered": 202875
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 566436,
+          "supplementary": 1,
+          "provision": 566437,
+          "actual": 111198,
+          "saving": 455239,
+          "surrendered": 455238
+        }
+      ]
+    },
+    {
+      "key": "18",
+      "number": 18,
+      "name": "Khadi, Village Industries and Handicrafts (Handlooms,Handicrafts, Textiles and Khadi Department)",
+      "page": 103,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 1691362,
+          "supplementary": 72947,
+          "provision": 1764309,
+          "actual": 1718776,
+          "saving": 45533,
+          "surrendered": 46400
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 0,
+          "provision": 2,
+          "actual": 0,
+          "saving": 2,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 49,
+          "provision": 50,
+          "actual": 50,
+          "saving": 0,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 8507,
+          "provision": 8508,
+          "actual": 8506,
+          "saving": 2,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "19",
+      "number": 19,
+      "name": "Health and Family Welfare Department",
+      "page": 104,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 81183248,
+          "supplementary": 4167732,
+          "provision": 85350980,
+          "actual": 82164659,
+          "saving": 3186321,
+          "surrendered": 3256053
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 11121,
+          "supplementary": 25391,
+          "provision": 36512,
+          "actual": 33478,
+          "saving": 3034,
+          "surrendered": 2804
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1259705,
+          "supplementary": 1287966,
+          "provision": 2547671,
+          "actual": 2617894,
+          "saving": -70223,
+          "surrendered": 246124
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 3799,
+          "provision": 3800,
+          "actual": 2899,
+          "saving": 901,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "20",
+      "number": 20,
+      "name": "Higher Education Department",
+      "page": 106,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 35357109,
+          "supplementary": 2109,
+          "provision": 35359218,
+          "actual": 31843705,
+          "saving": 3515513,
+          "surrendered": 3438176
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 264,
+          "provision": 266,
+          "actual": 265,
+          "saving": 1,
+          "surrendered": 0
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1611043,
+          "supplementary": 53947,
+          "provision": 1664990,
+          "actual": 1546115,
+          "saving": 118875,
+          "surrendered": 50793
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 67,
+          "provision": 68,
+          "actual": 52,
+          "saving": 16,
+          "surrendered": 15
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "21",
+      "number": 21,
+      "name": "Highways and Minor Ports Department",
+      "page": 119,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 13082237,
+          "supplementary": 119322,
+          "provision": 13201559,
+          "actual": 13016825,
+          "saving": 184734,
+          "surrendered": 77009
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 7,
+          "supplementary": 3351,
+          "provision": 3358,
+          "actual": 3083,
+          "saving": 275,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 69200192,
+          "supplementary": 807127,
+          "provision": 70007319,
+          "actual": 54112810,
+          "saving": 15894509,
+          "surrendered": 16044715
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 0,
+          "supplementary": 68431,
+          "provision": 68431,
+          "actual": 63607,
+          "saving": 4824,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 2,
+          "supplementary": 800000,
+          "provision": 800002,
+          "actual": 800000,
+          "saving": 2,
+          "surrendered": 2
+        }
+      ]
+    },
+    {
+      "key": "22",
+      "number": 22,
+      "name": "Police (Home, Prohibition and Excise Department)",
+      "page": 128,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 50081218,
+          "supplementary": 4308694,
+          "provision": 54389912,
+          "actual": 49303471,
+          "saving": 5086441,
+          "surrendered": 4006128
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 22010,
+          "supplementary": 12082,
+          "provision": 34092,
+          "actual": 31034,
+          "saving": 3058,
+          "surrendered": 3133
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 5384902,
+          "supplementary": 475072,
+          "provision": 5859974,
+          "actual": 5466827,
+          "saving": 393147,
+          "surrendered": 393145
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 200003,
+          "supplementary": 93181,
+          "provision": 293184,
+          "actual": 214370,
+          "saving": 78814,
+          "surrendered": 57333
+        }
+      ]
+    },
+    {
+      "key": "23",
+      "number": 23,
+      "name": "Fire and Rescue Services (Home, Prohibition and Excise Department)",
+      "page": 139,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 1989480,
+          "supplementary": 672480,
+          "provision": 2661960,
+          "actual": 2548753,
+          "saving": 113207,
+          "surrendered": 65703
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 100,
+          "supplementary": 2800,
+          "provision": 2900,
+          "actual": 1852,
+          "saving": 1048,
+          "surrendered": 1046
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 2,
+          "supplementary": 110562,
+          "provision": 110564,
+          "actual": 110561,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 0,
+          "supplementary": 0,
+          "provision": 0,
+          "actual": 77717,
+          "saving": -77717,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "24",
+      "number": 24,
+      "name": "Prisons (Home, Prohibition and Excise Department)",
+      "page": 140,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 2066622,
+          "supplementary": 450640,
+          "provision": 2517262,
+          "actual": 2291002,
+          "saving": 226260,
+          "surrendered": 214562
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 4,
+          "supplementary": 668,
+          "provision": 672,
+          "actual": 668,
+          "saving": 4,
+          "surrendered": 103
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 203626,
+          "supplementary": 34555,
+          "provision": 238181,
+          "actual": 238180,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "25",
+      "number": 25,
+      "name": "Motor Vehicles Acts - Administration (Home, Prohibition and Excise Department)",
+      "page": 143,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 2106264,
+          "supplementary": 476940,
+          "provision": 2583204,
+          "actual": 1655995,
+          "saving": 927209,
+          "surrendered": 631925
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 306956,
+          "supplementary": 286757,
+          "provision": 593713,
+          "actual": 538249,
+          "saving": 55464,
+          "surrendered": 121267
+        }
+      ]
+    },
+    {
+      "key": "26",
+      "number": 26,
+      "name": "Housing and Urban Development Department",
+      "page": 146,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 10757539,
+          "supplementary": 1834921,
+          "provision": 12592460,
+          "actual": 8207423,
+          "saving": 4385037,
+          "surrendered": 4368005
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 0,
+          "provision": 2,
+          "actual": 0,
+          "saving": 2,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 3111603,
+          "supplementary": 1078797,
+          "provision": 4190400,
+          "actual": 4190400,
+          "saving": 0,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 5720001,
+          "supplementary": 0,
+          "provision": 5720001,
+          "actual": 1269558,
+          "saving": 4450443,
+          "surrendered": 4391092
+        }
+      ]
+    },
+    {
+      "key": "27",
+      "number": 27,
+      "name": "Industries Department",
+      "page": 152,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 16286175,
+          "supplementary": 10,
+          "provision": 16286185,
+          "actual": 11829310,
+          "saving": 4456875,
+          "surrendered": 4442239
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 4,
+          "supplementary": 0,
+          "provision": 4,
+          "actual": 0,
+          "saving": 4,
+          "surrendered": 4
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 733661,
+          "supplementary": 1,
+          "provision": 733662,
+          "actual": 701444,
+          "saving": 32218,
+          "surrendered": 31105
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 3248509,
+          "supplementary": 6,
+          "provision": 3248515,
+          "actual": 2645655,
+          "saving": 602860,
+          "surrendered": 602860
+        }
+      ]
+    },
+    {
+      "key": "28",
+      "number": 28,
+      "name": "Information and Publicity (Tamil Development and Information Department)",
+      "page": 158,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 627836,
+          "supplementary": 328126,
+          "provision": 955962,
+          "actual": 892171,
+          "saving": 63791,
+          "surrendered": 62024
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 40000,
+          "supplementary": 0,
+          "provision": 40000,
+          "actual": 39826,
+          "saving": 174,
+          "surrendered": 173
+        }
+      ]
+    },
+    {
+      "key": "29",
+      "number": 29,
+      "name": "Tourism - Art and Culture (Tourism, Culture and Religious Endowments Department)",
+      "page": 160,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 914073,
+          "supplementary": 71372,
+          "provision": 985445,
+          "actual": 905821,
+          "saving": 79624,
+          "surrendered": 79759
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 6,
+          "supplementary": 0,
+          "provision": 6,
+          "actual": 0,
+          "saving": 6,
+          "surrendered": 6
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1704517,
+          "supplementary": 6,
+          "provision": 1704523,
+          "actual": 355880,
+          "saving": 1348643,
+          "surrendered": 1278030
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "30",
+      "number": 30,
+      "name": "Stationery and Printing (Tamil Development and Information Department)",
+      "page": 164,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 1025021,
+          "supplementary": 78876,
+          "provision": 1103897,
+          "actual": 1097137,
+          "saving": 6760,
+          "surrendered": 12888
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1003,
+          "supplementary": 0,
+          "provision": 1003,
+          "actual": 1000,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 195933,
+          "supplementary": 65642,
+          "provision": 261575,
+          "actual": 277889,
+          "saving": -16314,
+          "surrendered": 10938
+        }
+      ]
+    },
+    {
+      "key": "31",
+      "number": 31,
+      "name": "Information Technology Department",
+      "page": 165,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 529373,
+          "supplementary": 278221,
+          "provision": 807594,
+          "actual": 787922,
+          "saving": 19672,
+          "surrendered": 18812
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 5000,
+          "provision": 5001,
+          "actual": 5000,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 300001,
+          "supplementary": 0,
+          "provision": 300001,
+          "actual": 0,
+          "saving": 300001,
+          "surrendered": 300001
+        }
+      ]
+    },
+    {
+      "key": "32",
+      "number": 32,
+      "name": "Labour and Employment Department",
+      "page": 167,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 9195789,
+          "supplementary": 10677,
+          "provision": 9206466,
+          "actual": 7027331,
+          "saving": 2179135,
+          "surrendered": 2000990
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 7,
+          "supplementary": 0,
+          "provision": 7,
+          "actual": 0,
+          "saving": 7,
+          "surrendered": 7
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 197485,
+          "supplementary": 126165,
+          "provision": 323650,
+          "actual": 315593,
+          "saving": 8057,
+          "surrendered": 32686
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 899,
+          "provision": 900,
+          "actual": 900,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "33",
+      "number": 33,
+      "name": "Law Department",
+      "page": 175,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 277253,
+          "supplementary": 4,
+          "provision": 277257,
+          "actual": 246737,
+          "saving": 30520,
+          "surrendered": 20241
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 0,
+          "supplementary": 3250,
+          "provision": 3250,
+          "actual": 3250,
+          "saving": 0,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "34",
+      "number": 34,
+      "name": "Municipal Administration and Water Supply Department",
+      "page": 177,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 65943956,
+          "supplementary": 3023,
+          "provision": 65946979,
+          "actual": 55563732,
+          "saving": 10383247,
+          "surrendered": 9736961
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 0,
+          "provision": 3,
+          "actual": 0,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 46468484,
+          "supplementary": 9,
+          "provision": 46468493,
+          "actual": 32764175,
+          "saving": 13704318,
+          "surrendered": 13705479
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 2700554,
+          "supplementary": 1,
+          "provision": 2700555,
+          "actual": 2368875,
+          "saving": 331680,
+          "surrendered": 331717
+        }
+      ]
+    },
+    {
+      "key": "35",
+      "number": 35,
+      "name": "Personnel and Administrative Reforms Department",
+      "page": 193,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 785312,
+          "supplementary": 32556,
+          "provision": 817868,
+          "actual": 720202,
+          "saving": 97666,
+          "surrendered": 100933
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 574713,
+          "supplementary": 50002,
+          "provision": 624715,
+          "actual": 564167,
+          "saving": 60548,
+          "surrendered": 60666
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 34643,
+          "provision": 34644,
+          "actual": 33775,
+          "saving": 869,
+          "surrendered": 930
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 0,
+          "supplementary": 5366,
+          "provision": 5366,
+          "actual": 5365,
+          "saving": 1,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 3750,
+          "supplementary": 1000,
+          "provision": 4750,
+          "actual": 4750,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "36",
+      "number": 36,
+      "name": "Planning, Development and Special Initiatives Department",
+      "page": 196,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 2284168,
+          "supplementary": 143021,
+          "provision": 2427189,
+          "actual": 2318163,
+          "saving": 109026,
+          "surrendered": 107609
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 4,
+          "supplementary": 0,
+          "provision": 4,
+          "actual": 0,
+          "saving": 4,
+          "surrendered": 4
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1758499,
+          "supplementary": 3,
+          "provision": 1758502,
+          "actual": 494937,
+          "saving": 1263565,
+          "surrendered": 1265632
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "37",
+      "number": 37,
+      "name": "Prohibition and Excise (Home, Prohibition and Excise Department)",
+      "page": 199,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 1024805,
+          "supplementary": 6,
+          "provision": 1024811,
+          "actual": 864827,
+          "saving": 159984,
+          "surrendered": 172777
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "38",
+      "number": 38,
+      "name": "Public Department",
+      "page": 201,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 3493777,
+          "supplementary": 905051,
+          "provision": 4398828,
+          "actual": 3868335,
+          "saving": 530493,
+          "surrendered": 581402
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1605,
+          "supplementary": 5600,
+          "provision": 7205,
+          "actual": 5560,
+          "saving": 1645,
+          "surrendered": 5
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 3,
+          "supplementary": 0,
+          "provision": 3,
+          "actual": 0,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 406500,
+          "supplementary": 1,
+          "provision": 406501,
+          "actual": 109602,
+          "saving": 296899,
+          "surrendered": 306245
+        }
+      ]
+    },
+    {
+      "key": "39",
+      "number": 39,
+      "name": "Buildings (Public Works Department)",
+      "page": 206,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 2779986,
+          "supplementary": 8,
+          "provision": 2779994,
+          "actual": 2253935,
+          "saving": 526059,
+          "surrendered": 484436
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 227,
+          "provision": 229,
+          "actual": 227,
+          "saving": 2,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 7988784,
+          "supplementary": 373881,
+          "provision": 8362665,
+          "actual": 9017075,
+          "saving": -654410,
+          "surrendered": 1150345
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 899,
+          "provision": 900,
+          "actual": 900,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "40",
+      "number": 40,
+      "name": "Irrigation (Public Works Department)",
+      "page": 216,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 17990491,
+          "supplementary": 28,
+          "provision": 17990519,
+          "actual": 17134258,
+          "saving": 856261,
+          "surrendered": 1644737
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 4,
+          "supplementary": 206,
+          "provision": 210,
+          "actual": 206,
+          "saving": 4,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 19273234,
+          "supplementary": 345830,
+          "provision": 19619064,
+          "actual": 7750198,
+          "saving": 11868866,
+          "surrendered": 11277491
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 10002,
+          "supplementary": 136686,
+          "provision": 146688,
+          "actual": 126352,
+          "saving": 20336,
+          "surrendered": 2246
+        }
+      ]
+    },
+    {
+      "key": "41",
+      "number": 41,
+      "name": "Revenue Department",
+      "page": 248,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 60359929,
+          "supplementary": 11848,
+          "provision": 60371777,
+          "actual": 54368893,
+          "saving": 6002884,
+          "surrendered": 6371075
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 14,
+          "supplementary": 7601,
+          "provision": 7615,
+          "actual": 7553,
+          "saving": 62,
+          "surrendered": 61
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 900348,
+          "supplementary": 0,
+          "provision": 900348,
+          "actual": 900052,
+          "saving": 296,
+          "surrendered": 30348
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 424197,
+          "provision": 424198,
+          "actual": 424197,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 1844,
+          "provision": 1845,
+          "actual": 1845,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "42",
+      "number": 42,
+      "name": "Rural Development and Panchayat Raj Department",
+      "page": 261,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 166230130,
+          "supplementary": 27558,
+          "provision": 166257688,
+          "actual": 156448872,
+          "saving": 9808816,
+          "surrendered": 9801893
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 5,
+          "supplementary": 52,
+          "provision": 57,
+          "actual": 56,
+          "saving": 1,
+          "surrendered": 0
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 18535602,
+          "supplementary": 2,
+          "provision": 18535604,
+          "actual": 14146773,
+          "saving": 4388831,
+          "surrendered": 4388830
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 2500,
+          "supplementary": 0,
+          "provision": 2500,
+          "actual": 2500,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "43",
+      "number": 43,
+      "name": "School Education Department",
+      "page": 273,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 205036990,
+          "supplementary": 9594540,
+          "provision": 214631530,
+          "actual": 203553101,
+          "saving": 11078429,
+          "surrendered": 15550413
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 16,
+          "supplementary": 2786,
+          "provision": 2802,
+          "actual": 2504,
+          "saving": 298,
+          "surrendered": 10
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 4327495,
+          "supplementary": 4352942,
+          "provision": 8680437,
+          "actual": 8594431,
+          "saving": 86006,
+          "surrendered": 97970
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 540,
+          "supplementary": 971499,
+          "provision": 972039,
+          "actual": 971500,
+          "saving": 539,
+          "surrendered": 419
+        }
+      ]
+    },
+    {
+      "key": "44",
+      "number": 44,
+      "name": "Micro, Small and Medium Enterprises Department",
+      "page": 285,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 3149066,
+          "supplementary": 16,
+          "provision": 3149082,
+          "actual": 2781037,
+          "saving": 368045,
+          "surrendered": 388133
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 510001,
+          "supplementary": 1,
+          "provision": 510002,
+          "actual": 59366,
+          "saving": 450636,
+          "surrendered": 450594
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "45",
+      "number": 45,
+      "name": "Social Welfare and Nutritious Meal Programme Department",
+      "page": 290,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 40812213,
+          "supplementary": 1936357,
+          "provision": 42748570,
+          "actual": 40104192,
+          "saving": 2644378,
+          "surrendered": 2880894
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 758,
+          "provision": 760,
+          "actual": 757,
+          "saving": 3,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 5,
+          "supplementary": 314380,
+          "provision": 314385,
+          "actual": 277070,
+          "saving": 37315,
+          "surrendered": 37111
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 2,
+          "supplementary": 0,
+          "provision": 2,
+          "actual": 0,
+          "saving": 2,
+          "surrendered": 2
+        }
+      ]
+    },
+    {
+      "key": "46",
+      "number": 46,
+      "name": "Tamil Development (Tamil Development and Information Department)",
+      "page": 305,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 467664,
+          "supplementary": 327554,
+          "provision": 795218,
+          "actual": 775327,
+          "saving": 19891,
+          "surrendered": 19949
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 4,
+          "supplementary": 0,
+          "provision": 4,
+          "actual": 0,
+          "saving": 4,
+          "surrendered": 4
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 4839,
+          "provision": 4840,
+          "actual": 4840,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "47",
+      "number": 47,
+      "name": "Hindu Religious and Charitable Endowments (Tourism, Culture and Religious Endowments Department)",
+      "page": 306,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 757918,
+          "supplementary": 922,
+          "provision": 758840,
+          "actual": 761719,
+          "saving": -2879,
+          "surrendered": 760
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 30000,
+          "supplementary": 0,
+          "provision": 30000,
+          "actual": 30000,
+          "saving": 0,
+          "surrendered": 0
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "48",
+      "number": 48,
+      "name": "Transport Department",
+      "page": 308,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 10651254,
+          "supplementary": 101429,
+          "provision": 10752683,
+          "actual": 8184385,
+          "saving": 2568298,
+          "surrendered": 2565836
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 3,
+          "supplementary": 0,
+          "provision": 3,
+          "actual": 0,
+          "saving": 3,
+          "surrendered": 3
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 3500006,
+          "supplementary": 0,
+          "provision": 3500006,
+          "actual": 1504623,
+          "saving": 1995383,
+          "surrendered": 2000005
+        },
+        {
+          "section": "capital",
+          "kind": "charged",
+          "original": 0,
+          "supplementary": 1700,
+          "provision": 1700,
+          "actual": 1699,
+          "saving": 1,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1250002,
+          "supplementary": 4759999,
+          "provision": 6010001,
+          "actual": 6010000,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "49",
+      "number": 49,
+      "name": "Youth Welfare and Sports Development Department",
+      "page": 311,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 1461955,
+          "supplementary": 274754,
+          "provision": 1736709,
+          "actual": 1689949,
+          "saving": 46760,
+          "surrendered": 38502
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 35000,
+          "supplementary": 21389,
+          "provision": 56389,
+          "actual": 56467,
+          "saving": -78,
+          "surrendered": 0
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "50",
+      "number": 50,
+      "name": "Pension and Other Retirement Benefits",
+      "page": 312,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 200722064,
+          "supplementary": 16,
+          "provision": 200722080,
+          "actual": 184880654,
+          "saving": 15841426,
+          "surrendered": 16528488
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 18943,
+          "supplementary": 9806,
+          "provision": 28749,
+          "actual": 28205,
+          "saving": 544,
+          "surrendered": 543
+        }
+      ]
+    },
+    {
+      "key": "51",
+      "number": 51,
+      "name": "Relief on account of Natural Calamities",
+      "page": 313,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 6797324,
+          "supplementary": 42630790,
+          "provision": 49428114,
+          "actual": 48037758,
+          "saving": 1390356,
+          "surrendered": 1581793
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "52",
+      "number": 52,
+      "name": "Department for the Welfare of Differently Abled Persons",
+      "page": 315,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 3646234,
+          "supplementary": 1135694,
+          "provision": 4781928,
+          "actual": 4554565,
+          "saving": 227363,
+          "surrendered": 229364
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 0,
+          "provision": 2,
+          "actual": 0,
+          "saving": 2,
+          "surrendered": 2
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 13918,
+          "provision": 13919,
+          "actual": 7721,
+          "saving": 6198,
+          "surrendered": 44
+        }
+      ]
+    },
+    {
+      "key": "53",
+      "number": 53,
+      "name": "Department of Special Programme Implementation",
+      "page": 316,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 31028707,
+          "supplementary": 0,
+          "provision": 31028707,
+          "actual": 31023689,
+          "saving": 5018,
+          "surrendered": 5328
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 1,
+          "supplementary": 0,
+          "provision": 1,
+          "actual": 0,
+          "saving": 1,
+          "surrendered": 1
+        }
+      ]
+    },
+    {
+      "key": "54",
+      "number": 54,
+      "name": "Forests (Environment and Forests Department)",
+      "page": 317,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "voted",
+          "original": 4896138,
+          "supplementary": 27130,
+          "provision": 4923268,
+          "actual": 3151972,
+          "saving": 1771296,
+          "surrendered": 975884
+        },
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 2,
+          "supplementary": 585,
+          "provision": 587,
+          "actual": 585,
+          "saving": 2,
+          "surrendered": 1
+        },
+        {
+          "section": "capital",
+          "kind": "voted",
+          "original": 1780829,
+          "supplementary": 25656,
+          "provision": 1806485,
+          "actual": 1199584,
+          "saving": 606901,
+          "surrendered": 612148
+        },
+        {
+          "section": "loan",
+          "kind": "voted",
+          "original": 0,
+          "supplementary": 300000,
+          "provision": 300000,
+          "actual": 300000,
+          "saving": 0,
+          "surrendered": 0
+        }
+      ]
+    },
+    {
+      "key": "debt-charges",
+      "name": "Debt Charges",
+      "page": 328,
+      "lines": [
+        {
+          "section": "revenue",
+          "kind": "charged",
+          "original": 174945506,
+          "supplementary": 3525567,
+          "provision": 178471073,
+          "actual": 177438244,
+          "saving": 1032829,
+          "surrendered": 748540
+        }
+      ]
+    },
+    {
+      "key": "public-debt-repayment",
+      "name": "Public Debt - Repayment",
+      "page": 329,
+      "lines": [
+        {
+          "section": "loan",
+          "kind": "charged",
+          "original": 75565267,
+          "supplementary": 14,
+          "provision": 75565281,
+          "actual": 66053425,
+          "saving": 9511856,
+          "surrendered": 9486275
+        }
+      ]
+    }
+  ],
+  "grandTotal": {
+    "provision": {
+      "capital": 270608770,
+      "loan": 114665985,
+      "revenue": 1573861392
+    },
+    "actual": {
+      "capital": 192396392,
+      "loan": 89367765,
+      "revenue": 1451119536
+    }
+  },
+  "summaryPage": 6,
+  "netBasisGrants": [
+    "21",
+    "39",
+    "40"
+  ]
+}

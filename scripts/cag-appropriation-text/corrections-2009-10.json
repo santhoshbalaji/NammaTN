@@ -1,0 +1,32 @@
+[
+ {
+  "page": 72,
+  "find": "65\n\n\n\n\n           Major Heads",
+  "replace": "65\n                Grant No. 7 - Fisheries (Animal Husbandry, Dairying and Fisheries Department)\n\n           Major Heads",
+  "why": "Printed page 65 opens grant 7's account with no heading (the image shows none); the contents list grant 7 (Fisheries) at page 65 and its table matches the summary's grant 7 row"
+ },
+ {
+  "page": 252,
+  "find": "Original                     2,69,97,71\n",
+  "replace": "Original                     2,69,97,71\nSupplementary                       ..          2,69,97,71          10,00,70         -2,59,97,01\n",
+  "why": "Printed page 245 ends grant 41's Capital Voted block after 'Original 2,69,97,71' and page 246 goes straight to the notes (the image shows no supplementary, total, actual or saving line). Added from the same edition: summary grant 41 Voted capital provision 2,69,97,71 / actual 10,00,70 and saving 2,59,97,01 (96.29 per cent, also stated in the grant's note 1); no surrender is printed, so none is recorded"
+ },
+ {
+  "page": 209,
+  "find": "Grant No. 37 - Prohibition and Ex\n                                                           cise (Home,Prohibition and Ex\n                                                                                       cise\n                                          Department)",
+  "replace": "Grant No. 37 - Prohibition and Excise (Home, Prohibition and Excise Department)",
+  "why": "Heading text layer splits 'Excise' across lines ('Ex' / 'cise'); the image reads 'Prohibition and Excise (Home, Prohibition and Excise Department)'"
+ },
+ {
+  "page": 182,
+  "find": "Grant No. 31 - Information Technolog\n                                                   y Department",
+  "replace": "Grant No. 31 - Information Technology Department",
+  "why": "Heading text layer splits 'Technology' across lines; the image reads 'Information Technology Department'"
+ },
+ {
+  "page": 133,
+  "find": "Amount surrendered during the year\n                                                                                                  Nil",
+  "replace": "Amount surrendered during the year   Nil",
+  "why": "Grant 21 capital charged: the page image prints the surrender \"Nil\" one line below its label"
+ }
+]

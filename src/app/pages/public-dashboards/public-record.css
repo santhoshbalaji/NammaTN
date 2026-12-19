@@ -1,0 +1,31 @@
+/* Shared bits of the three public-record pages (Minister · Assembly ·
+   Department) on `ui-detail-page`: the representative card in the rail, the
+   trend chart sizing, empty states and the portfolio department list.
+   Layout, header, panels and KPIs come from the detail-page pattern.
+   Token-only — no hex, no bare radii. */
+:host { display: block; }
+
+/* KPI strip: app-public-record-metrics lays its tiles out itself. */
+app-public-record-metrics { min-width: 0; }
+
+/* Representative card (MLA / Minister) in the rail. */
+.rec-person { display: flex; align-items: center; gap: var(--ds-space-sm); min-width: 0; }
+.rec-person-body { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.rec-person-body strong { color: var(--text-primary); font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight); overflow-wrap: anywhere; }
+.rec-photo { width: 3.5rem; height: 3.5rem; flex-shrink: 0; }
+.rec-photo img { object-position: top center; }
+.rec-photo [hlmAvatarFallback] { background: var(--brand-soft); color: var(--text-brand); font-weight: 700; font-size: var(--ds-text-label); }
+.rec-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-2xs); }
+.rec-links a { display: inline-flex; align-items: center; gap: 0.3rem; font-size: var(--ds-text-meta); font-weight: 600; color: var(--text-brand); text-decoration: none; }
+.rec-links a:hover { text-decoration: underline; }
+.rec-links svg { width: 0.85rem; height: 0.85rem; }
+.rec-text { margin: 0; font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); color: var(--text-secondary); }
+
+/* Trend chart + empty states. */
+.rec-trend { display: block; min-height: 11.5rem; }
+.rec-empty { margin: 0; color: var(--text-secondary); font-size: var(--ds-text-body); }
+.rec-trend-empty {
+  min-height: 11.5rem; display: grid; place-items: center; padding: var(--ds-space-md); text-align: center;
+  border: 1px dashed var(--border-strong); border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+.rec-more { padding-inline: 0; height: auto; font-weight: 600; white-space: normal; }

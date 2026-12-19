@@ -1,0 +1,30 @@
+/* /budget/spending — layout only; panels, tiles and legends are ui patterns. */
+
+.bsp-committed__tile { flex: 0 0 auto; }
+.bsp-strong { color: var(--text-primary); font-weight: 700; }
+.bsp-meter { display: flex; align-items: center; gap: var(--ds-space-sm); }
+.bsp-meter__bar { flex: 1; height: 0.5rem; }
+/* Committed share of receipts reads as pressure, not the brand. */
+.bsp-meter__fill { background: var(--status-pending-fg); }
+.bsp-meter__label { font-size: var(--ds-text-meta); color: var(--text-secondary); white-space: nowrap; }
+
+/* Outlay mix colours. Revenue spending is a neutral category, not a warning,
+   so it is deep slate (never red). Capital = the "resolved" green; loans = a
+   lighter slate. Dark mode lifts the slates so they read on dark cards. */
+.bsp-caprev {
+  --caprev-rev: var(--civic-800);
+  --caprev-cap: var(--status-resolved-fg);
+  --caprev-loans: var(--civic-600);
+}
+:host-context([data-theme='dark']) .bsp-caprev {
+  --caprev-rev: var(--civic-400);
+  --caprev-loans: var(--civic-700);
+}
+.bsp-split { display: flex; height: 1.1rem; border-radius: var(--ds-radius-sm); overflow: hidden; background: var(--surface-muted); }
+.bsp-split__seg { display: block; height: 100%; transition: width 0.4s ease; }
+.bsp-split__seg--rev { background: var(--caprev-rev); }
+.bsp-split__seg--cap { background: var(--caprev-cap); }
+.bsp-split__seg--loans { background: var(--caprev-loans); }
+
+/* The outlay mix legend: the shared ui-chart-legend, two-up on wide panels. */
+.bsp-mix { display: block; }

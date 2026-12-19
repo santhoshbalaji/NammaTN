@@ -1,0 +1,2286 @@
+{
+ "scheme": "jjm",
+ "departmentSlugs": [
+  "rural-development",
+  "municipal-admin"
+ ],
+ "asOf": "2026-12-02",
+ "source": {
+  "coverage": "https://ejalshakti.gov.in/jjmreport/JJMState.aspx",
+  "coverageReport": "https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_FHTCCoverage.aspx",
+  "districtSpend": "https://ejalshakti.gov.in/JJM/JJMReports/Physical/JJMRep_SchemewiseExpenditure_S.aspx",
+  "stateFinance": "https://ejalshakti.gov.in/JJM/JJMReports/Financial/JJMRep_StatewiseAllocationReleaseExpenditure.aspx",
+  "cag": "Finance Accounts 2024-25 Vol II, Appendix VI (central_direct_transfers_2024_25.json)"
+ },
+ "state": {
+  "households": 12522219,
+  "withTap": 11594000,
+  "withTapAtStart": 2176071,
+  "householdsApr2019": 14270324,
+  "householdsApr2020": 12689045,
+  "districtsFull": 18,
+  "districtsCertified": 16,
+  "villages": 11792,
+  "villagesFull": 8913,
+  "villagesCertified": 8635
+ },
+ "cumulative": {
+  "centralReleaseCr": 5899.54,
+  "expTotalCr": 14291.61
+ },
+ "years": [
+  {
+   "fy": "2019-20",
+   "openingCr": 1.49,
+   "allocationCr": 373.87,
+   "centralReleaseCr": 373.1,
+   "stateReleaseCr": null,
+   "expCentralCr": 114.58,
+   "expStateCr": 99.14,
+   "expTotalCr": 213.72,
+   "interestCr": 4.08,
+   "otherDepositsCr": 0.0,
+   "closingCr": 264.09,
+   "schemeSpendLakh": 20531.512,
+   "schemes": 397
+  },
+  {
+   "fy": "2020-21",
+   "openingCr": 264.09,
+   "allocationCr": 921.99,
+   "centralReleaseCr": 690.36,
+   "stateReleaseCr": null,
+   "expCentralCr": 576.87,
+   "expStateCr": 399.57,
+   "expTotalCr": 976.44,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 377.58,
+   "schemeSpendLakh": 96344.794,
+   "schemes": 11073
+  },
+  {
+   "fy": "2021-22",
+   "openingCr": 377.58,
+   "allocationCr": 3691.21,
+   "centralReleaseCr": 614.35,
+   "stateReleaseCr": null,
+   "expCentralCr": 457.63,
+   "expStateCr": 496.16,
+   "expTotalCr": 953.79,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 534.3,
+   "schemeSpendLakh": 92135.197,
+   "schemes": 8556
+  },
+  {
+   "fy": "2022-23",
+   "openingCr": 534.3,
+   "allocationCr": 4015.0,
+   "centralReleaseCr": 872.96,
+   "stateReleaseCr": 1568.54,
+   "expCentralCr": 593.71,
+   "expStateCr": 664.36,
+   "expTotalCr": 1258.07,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 813.55,
+   "schemeSpendLakh": 121381.804,
+   "schemes": 7836
+  },
+  {
+   "fy": "2023-24",
+   "openingCr": 813.55,
+   "allocationCr": 3615.56,
+   "centralReleaseCr": 2617.1,
+   "stateReleaseCr": 3374.03,
+   "expCentralCr": 2617.49,
+   "expStateCr": 2612.3,
+   "expTotalCr": 5229.79,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 813.16,
+   "schemeSpendLakh": 514422.612,
+   "schemes": 4904
+  },
+  {
+   "fy": "2024-25",
+   "openingCr": 813.15,
+   "allocationCr": 2438.89,
+   "centralReleaseCr": 731.67,
+   "stateReleaseCr": 4910.67,
+   "expCentralCr": 1333.23,
+   "expStateCr": 3343.47,
+   "expTotalCr": 4676.7,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 211.59,
+   "schemeSpendLakh": 462430.602,
+   "schemes": 3896
+  },
+  {
+   "fy": "2025-26",
+   "openingCr": 211.59,
+   "allocationCr": 0.0,
+   "centralReleaseCr": 0.0,
+   "stateReleaseCr": 1115.0,
+   "expCentralCr": 0.0,
+   "expStateCr": 983.1,
+   "expTotalCr": 983.1,
+   "interestCr": 0.0,
+   "otherDepositsCr": 0.0,
+   "closingCr": 211.59,
+   "schemeSpendLakh": 94819.249,
+   "schemes": 503
+  }
+ ],
+ "districts": [
+  {
+   "lgdCode": 610,
+   "name": "Ariyalur",
+   "sourceName": "Ariyalur",
+   "sourceCode": "616",
+   "households": 207503,
+   "withTap": 207503,
+   "withTapAtStart": 57549,
+   "villages": 179,
+   "villagesFull": 179,
+   "villagesCertified": 179,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 287,
+     "centralLakh": 991.453,
+     "stateLakh": 789.092
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 138,
+     "centralLakh": 383.321,
+     "stateLakh": 254.771
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 206,
+     "centralLakh": 317.538,
+     "stateLakh": 374.833
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 302,
+     "centralLakh": 386.236,
+     "stateLakh": 375.347
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 94,
+     "centralLakh": 274.488,
+     "stateLakh": 790.546
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 3,
+     "centralLakh": 0.0,
+     "stateLakh": 27.985
+    }
+   ]
+  },
+  {
+   "lgdCode": 730,
+   "name": "Chengalpattu",
+   "sourceName": "Chengalpattu",
+   "sourceCode": "787",
+   "households": 415800,
+   "withTap": 415800,
+   "withTapAtStart": 44156,
+   "villages": 350,
+   "villagesFull": 350,
+   "villagesCertified": 348,
+   "reportedFull": true,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 582,
+     "centralLakh": 2162.199,
+     "stateLakh": 2139.79
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 132,
+     "centralLakh": 239.309,
+     "stateLakh": 390.2
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 321,
+     "centralLakh": 855.386,
+     "stateLakh": 998.307
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 434,
+     "centralLakh": 2763.364,
+     "stateLakh": 2782.818
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 198,
+     "centralLakh": 881.075,
+     "stateLakh": 1761.094
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 28,
+     "centralLakh": 0.0,
+     "stateLakh": 455.443
+    }
+   ]
+  },
+  {
+   "lgdCode": 569,
+   "name": "Coimbatore",
+   "sourceName": "Coimbatore",
+   "sourceCode": "632",
+   "households": 372578,
+   "withTap": 372578,
+   "withTapAtStart": 187258,
+   "villages": 223,
+   "villagesFull": 223,
+   "villagesCertified": 223,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 2,
+     "centralLakh": 1033.755,
+     "stateLakh": 1077.885
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 241,
+     "centralLakh": 2966.683,
+     "stateLakh": 2553.332
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 243,
+     "centralLakh": 1104.092,
+     "stateLakh": 578.194
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 187,
+     "centralLakh": 258.742,
+     "stateLakh": 671.696
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 28,
+     "centralLakh": 728.126,
+     "stateLakh": 744.567
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 24,
+     "centralLakh": 399.843,
+     "stateLakh": 1024.385
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 570,
+   "name": "Cuddalore",
+   "sourceName": "Cuddalore",
+   "sourceCode": "617",
+   "households": 522440,
+   "withTap": 522440,
+   "withTapAtStart": 63172,
+   "villages": 657,
+   "villagesFull": 657,
+   "villagesCertified": 657,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 145,
+     "centralLakh": 1630.953,
+     "stateLakh": 821.428
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 138,
+     "centralLakh": 974.579,
+     "stateLakh": 798.463
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 156,
+     "centralLakh": 2097.31,
+     "stateLakh": 2562.893
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 580,
+     "centralLakh": 6632.29,
+     "stateLakh": 6872.074
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 167,
+     "centralLakh": 1525.515,
+     "stateLakh": 2348.863
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 2,
+     "centralLakh": 0.0,
+     "stateLakh": 945.331
+    }
+   ]
+  },
+  {
+   "lgdCode": 571,
+   "name": "Dharmapuri",
+   "sourceName": "Dharmapuri",
+   "sourceCode": "630",
+   "households": 342782,
+   "withTap": 209368,
+   "withTapAtStart": 2049,
+   "villages": 249,
+   "villagesFull": 10,
+   "villagesCertified": 8,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 63,
+     "centralLakh": 83.526,
+     "stateLakh": 791.661
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 6,
+     "centralLakh": 0.0,
+     "stateLakh": 81.71
+    }
+   ]
+  },
+  {
+   "lgdCode": 572,
+   "name": "Dindigul",
+   "sourceName": "Dindigul",
+   "sourceCode": "612",
+   "households": 452054,
+   "withTap": 432753,
+   "withTapAtStart": 102647,
+   "villages": 288,
+   "villagesFull": 143,
+   "villagesCertified": 134,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 7,
+     "centralLakh": 2533.144,
+     "stateLakh": 1639.086
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 260,
+     "centralLakh": 4157.083,
+     "stateLakh": 1091.677
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 219,
+     "centralLakh": 585.247,
+     "stateLakh": 716.895
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 119,
+     "centralLakh": 753.042,
+     "stateLakh": 865.196
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 69,
+     "centralLakh": 16317.622,
+     "stateLakh": 16430.73
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 67,
+     "centralLakh": 11895.912,
+     "stateLakh": 26018.555
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 6,
+     "centralLakh": 0.0,
+     "stateLakh": 8728.993
+    }
+   ]
+  },
+  {
+   "lgdCode": 573,
+   "name": "Erode",
+   "sourceName": "Erode",
+   "sourceCode": "610",
+   "households": 418973,
+   "withTap": 393980,
+   "withTapAtStart": 64441,
+   "villages": 221,
+   "villagesFull": 165,
+   "villagesCertified": 157,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 4,
+     "centralLakh": 3656.09,
+     "stateLakh": 2134.12
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 741,
+     "centralLakh": 4260.974,
+     "stateLakh": 2601.225
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 561,
+     "centralLakh": 7128.551,
+     "stateLakh": 7431.538
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 964,
+     "centralLakh": 8624.308,
+     "stateLakh": 9214.673
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 82,
+     "centralLakh": 12852.446,
+     "stateLakh": 12865.492
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 62,
+     "centralLakh": 3666.211,
+     "stateLakh": 11049.473
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 5,
+     "centralLakh": 0.0,
+     "stateLakh": 2078.95
+    }
+   ]
+  },
+  {
+   "lgdCode": 729,
+   "name": "Kallakurichi",
+   "sourceName": "Kallakurichi",
+   "sourceCode": "789",
+   "households": 301676,
+   "withTap": 257057,
+   "withTapAtStart": 2083,
+   "villages": 405,
+   "villagesFull": 166,
+   "villagesCertified": 153,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 168,
+     "centralLakh": 1324.998,
+     "stateLakh": 1155.53
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 121,
+     "centralLakh": 347.87,
+     "stateLakh": 827.213
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 62,
+     "centralLakh": 130.294,
+     "stateLakh": 620.778
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 22,
+     "centralLakh": 257.561,
+     "stateLakh": 251.35
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 62,
+     "centralLakh": 293.962,
+     "stateLakh": 667.155
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 5,
+     "centralLakh": 0.0,
+     "stateLakh": 55.078
+    }
+   ]
+  },
+  {
+   "lgdCode": 574,
+   "name": "Kanchipuram",
+   "sourceName": "Kancheepuram",
+   "sourceCode": "604",
+   "households": 216311,
+   "withTap": 216311,
+   "withTapAtStart": 58900,
+   "villages": 271,
+   "villagesFull": 271,
+   "villagesCertified": 271,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 36,
+     "centralLakh": 180.77,
+     "stateLakh": 185.952
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 954,
+     "centralLakh": 3994.665,
+     "stateLakh": 3604.447
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 600,
+     "centralLakh": 1626.021,
+     "stateLakh": 1571.252
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 887,
+     "centralLakh": 652.723,
+     "stateLakh": 2113.67
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 381,
+     "centralLakh": 640.403,
+     "stateLakh": 1044.779
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 71,
+     "centralLakh": 202.712,
+     "stateLakh": 297.745
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 575,
+   "name": "Kanniyakumari",
+   "sourceName": "Kanniyakumari",
+   "sourceCode": "629",
+   "households": 216738,
+   "withTap": 216738,
+   "withTapAtStart": 79464,
+   "villages": 81,
+   "villagesFull": 81,
+   "villagesCertified": 81,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 2,
+     "centralLakh": 111.117,
+     "stateLakh": 138.25
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 539,
+     "centralLakh": 1408.082,
+     "stateLakh": 1224.625
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 500,
+     "centralLakh": 375.34,
+     "stateLakh": 635.26
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 259,
+     "centralLakh": 382.848,
+     "stateLakh": 382.847
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 336,
+     "centralLakh": 683.853,
+     "stateLakh": 683.78
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 56,
+     "centralLakh": 62.379,
+     "stateLakh": 274.665
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 576,
+   "name": "Karur",
+   "sourceName": "Karur",
+   "sourceCode": "613",
+   "households": 204464,
+   "withTap": 200752,
+   "withTapAtStart": 41171,
+   "villages": 159,
+   "villagesFull": 144,
+   "villagesCertified": 94,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 66,
+     "centralLakh": 424.488,
+     "stateLakh": 537.12
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 205,
+     "centralLakh": 1321.501,
+     "stateLakh": 650.85
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 226,
+     "centralLakh": 9892.879,
+     "stateLakh": 10007.263
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 208,
+     "centralLakh": 4415.239,
+     "stateLakh": 4626.589
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 33,
+     "centralLakh": 9779.379,
+     "stateLakh": 9779.397
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 45,
+     "centralLakh": 4060.701,
+     "stateLakh": 15495.745
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 3,
+     "centralLakh": 0.0,
+     "stateLakh": 6421.352
+    }
+   ]
+  },
+  {
+   "lgdCode": 577,
+   "name": "Krishnagiri",
+   "sourceName": "Krishnagiri",
+   "sourceCode": "631",
+   "households": 409360,
+   "withTap": 328295,
+   "withTapAtStart": 5158,
+   "villages": 322,
+   "villagesFull": 79,
+   "villagesCertified": 73,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 4,
+     "centralLakh": 309.14,
+     "stateLakh": 328.07
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 126,
+     "centralLakh": 804.291,
+     "stateLakh": 516.35
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 112,
+     "centralLakh": 237.78,
+     "stateLakh": 305.895
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 72,
+     "centralLakh": 62.477,
+     "stateLakh": 237.999
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 30,
+     "centralLakh": 40.292,
+     "stateLakh": 42.808
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 47,
+     "centralLakh": 54.079,
+     "stateLakh": 741.055
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 12,
+     "centralLakh": 0.0,
+     "stateLakh": 183.419
+    }
+   ]
+  },
+  {
+   "lgdCode": 578,
+   "name": "Madurai",
+   "sourceName": "Madurai",
+   "sourceCode": "623",
+   "households": 448939,
+   "withTap": 442544,
+   "withTapAtStart": 55265,
+   "villages": 389,
+   "villagesFull": 325,
+   "villagesCertified": 286,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 331,
+     "centralLakh": 1068.261,
+     "stateLakh": 2299.252
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 299,
+     "centralLakh": 1246.746,
+     "stateLakh": 813.452
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 302,
+     "centralLakh": 2959.011,
+     "stateLakh": 3059.891
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 127,
+     "centralLakh": 20235.552,
+     "stateLakh": 20269.291
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 113,
+     "centralLakh": 13309.924,
+     "stateLakh": 25879.059
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 8,
+     "centralLakh": 0.0,
+     "stateLakh": 10561.06
+    }
+   ]
+  },
+  {
+   "lgdCode": 735,
+   "name": "Mayiladuthurai",
+   "sourceName": "Mayiladuthurai",
+   "sourceCode": "796",
+   "households": 202551,
+   "withTap": 202551,
+   "withTapAtStart": 16759,
+   "villages": 240,
+   "villagesFull": 240,
+   "villagesCertified": 240,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 12,
+     "centralLakh": 1.0,
+     "stateLakh": 20.666
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 26,
+     "centralLakh": 233.033,
+     "stateLakh": 292.135
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 2,
+     "centralLakh": 10740.297,
+     "stateLakh": 10740.297
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 96,
+     "centralLakh": 2351.113,
+     "stateLakh": 7665.81
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 32,
+     "centralLakh": 0.0,
+     "stateLakh": 4848.695
+    }
+   ]
+  },
+  {
+   "lgdCode": 579,
+   "name": "Nagapattinam",
+   "sourceName": "Nagapattinam",
+   "sourceCode": "618",
+   "households": 157116,
+   "withTap": 130992,
+   "withTapAtStart": 6064,
+   "villages": 188,
+   "villagesFull": 61,
+   "villagesCertified": 54,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 1,
+     "centralLakh": 0.0,
+     "stateLakh": 113.47
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 44,
+     "centralLakh": 432.465,
+     "stateLakh": 170.492
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 30,
+     "centralLakh": 93.243,
+     "stateLakh": 104.487
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 1,
+     "centralLakh": 2305.207,
+     "stateLakh": 2305.207
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 1,
+     "centralLakh": 17271.422,
+     "stateLakh": 17271.422
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 14,
+     "centralLakh": 10545.049,
+     "stateLakh": 16944.927
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 2,
+     "centralLakh": 0.0,
+     "stateLakh": 882.225
+    }
+   ]
+  },
+  {
+   "lgdCode": 580,
+   "name": "Namakkal",
+   "sourceName": "Namakkal",
+   "sourceCode": "609",
+   "households": 362228,
+   "withTap": 362228,
+   "withTapAtStart": 58650,
+   "villages": 294,
+   "villagesFull": 294,
+   "villagesCertified": 294,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 50,
+     "centralLakh": 204.55,
+     "stateLakh": 255.37
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 148,
+     "centralLakh": 521.572,
+     "stateLakh": 275.731
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 141,
+     "centralLakh": 363.926,
+     "stateLakh": 426.482
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 6,
+     "centralLakh": 3325.156,
+     "stateLakh": 3338.24
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 43,
+     "centralLakh": 21193.95,
+     "stateLakh": 21193.95
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 45,
+     "centralLakh": 3634.443,
+     "stateLakh": 6935.407
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 1,
+     "centralLakh": 0.0,
+     "stateLakh": 1271.64
+    }
+   ]
+  },
+  {
+   "lgdCode": 581,
+   "name": "Perambalur",
+   "sourceName": "Perambalur",
+   "sourceCode": "615",
+   "households": 146735,
+   "withTap": 136787,
+   "withTapAtStart": 19113,
+   "villages": 127,
+   "villagesFull": 100,
+   "villagesCertified": 99,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 58,
+     "centralLakh": 393.548,
+     "stateLakh": 347.431
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 43,
+     "centralLakh": 190.204,
+     "stateLakh": 190.205
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 53,
+     "centralLakh": 457.586,
+     "stateLakh": 411.495
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 39,
+     "centralLakh": 3531.945,
+     "stateLakh": 3547.32
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 51,
+     "centralLakh": 1617.456,
+     "stateLakh": 3490.7
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 10,
+     "centralLakh": 0.0,
+     "stateLakh": 102.242
+    }
+   ]
+  },
+  {
+   "lgdCode": 582,
+   "name": "Pudukkottai",
+   "sourceName": "Pudukkottai",
+   "sourceCode": "621",
+   "households": 367886,
+   "withTap": 295373,
+   "withTapAtStart": 52109,
+   "villages": 475,
+   "villagesFull": 100,
+   "villagesCertified": 56,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 1,
+     "centralLakh": 20.376,
+     "stateLakh": 29.419
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 527,
+     "centralLakh": 1497.461,
+     "stateLakh": 1474.372
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 207,
+     "centralLakh": 507.841,
+     "stateLakh": 629.338
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 158,
+     "centralLakh": 9.889,
+     "stateLakh": 667.77
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 74,
+     "centralLakh": 390.373,
+     "stateLakh": 393.919
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 99,
+     "centralLakh": 119.599,
+     "stateLakh": 629.107
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 48,
+     "centralLakh": 0.0,
+     "stateLakh": 276.131
+    }
+   ]
+  },
+  {
+   "lgdCode": 583,
+   "name": "Ramanathapuram",
+   "sourceName": "Ramanathapuram",
+   "sourceCode": "626",
+   "households": 332191,
+   "withTap": 159046,
+   "withTapAtStart": 30311,
+   "villages": 351,
+   "villagesFull": 22,
+   "villagesCertified": 13,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 142,
+     "centralLakh": 1076.931,
+     "stateLakh": 935.106
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 69,
+     "centralLakh": 119.444,
+     "stateLakh": 177.698
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 32,
+     "centralLakh": 1353.531,
+     "stateLakh": 1434.034
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 17,
+     "centralLakh": 17031.043,
+     "stateLakh": 16989.616
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 22,
+     "centralLakh": 10551.748,
+     "stateLakh": 36684.299
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 6,
+     "centralLakh": 0.0,
+     "stateLakh": 7434.272
+    }
+   ]
+  },
+  {
+   "lgdCode": 731,
+   "name": "Ranipet",
+   "sourceName": "Ranipet",
+   "sourceCode": "786",
+   "households": 189334,
+   "withTap": 189334,
+   "withTapAtStart": 85630,
+   "villages": 278,
+   "villagesFull": 278,
+   "villagesCertified": 278,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 287,
+     "centralLakh": 599.24,
+     "stateLakh": 287.159
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 257,
+     "centralLakh": 128.546,
+     "stateLakh": 347.978
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 110,
+     "centralLakh": 790.077,
+     "stateLakh": 799.805
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 150,
+     "centralLakh": 1449.005,
+     "stateLakh": 1449.068
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 242,
+     "centralLakh": 158.764,
+     "stateLakh": 398.83
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 9,
+     "centralLakh": 0.0,
+     "stateLakh": 33.835
+    }
+   ]
+  },
+  {
+   "lgdCode": 584,
+   "name": "Salem",
+   "sourceName": "Salem",
+   "sourceCode": "608",
+   "households": 645738,
+   "withTap": 616577,
+   "withTapAtStart": 52535,
+   "villages": 377,
+   "villagesFull": 214,
+   "villagesCertified": 208,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 17,
+     "centralLakh": 1059.303,
+     "stateLakh": 376.473
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 782,
+     "centralLakh": 3697.97,
+     "stateLakh": 2716.93
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 661,
+     "centralLakh": 1551.84,
+     "stateLakh": 1676.294
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 560,
+     "centralLakh": 5043.923,
+     "stateLakh": 5556.33
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 75,
+     "centralLakh": 6665.279,
+     "stateLakh": 6676.097
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 165,
+     "centralLakh": 1830.457,
+     "stateLakh": 8069.486
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 10,
+     "centralLakh": 0.0,
+     "stateLakh": 170.724
+    }
+   ]
+  },
+  {
+   "lgdCode": 585,
+   "name": "Sivaganga",
+   "sourceName": "Sivaganga",
+   "sourceCode": "622",
+   "households": 327234,
+   "withTap": 254004,
+   "withTapAtStart": 57739,
+   "villages": 397,
+   "villagesFull": 177,
+   "villagesCertified": 171,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 5,
+     "centralLakh": 25.58,
+     "stateLakh": 32.59
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 56,
+     "centralLakh": 257.387,
+     "stateLakh": 167.997
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 35,
+     "centralLakh": 43.562,
+     "stateLakh": 95.272
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 149,
+     "centralLakh": 21736.699,
+     "stateLakh": 21734.875
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 622,
+     "centralLakh": 12432.282,
+     "stateLakh": 25478.421
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 143,
+     "centralLakh": 0.0,
+     "stateLakh": 12216.941
+    }
+   ]
+  },
+  {
+   "lgdCode": 733,
+   "name": "Tenkasi",
+   "sourceName": "Tenkasi",
+   "sourceCode": "790",
+   "households": 342341,
+   "withTap": 265901,
+   "withTapAtStart": 64652,
+   "villages": 192,
+   "villagesFull": 78,
+   "villagesCertified": 74,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 337,
+     "centralLakh": 1905.63,
+     "stateLakh": 1034.32
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 298,
+     "centralLakh": 1001.612,
+     "stateLakh": 1313.112
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 227,
+     "centralLakh": 444.026,
+     "stateLakh": 1042.282
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 11,
+     "centralLakh": 140.593,
+     "stateLakh": 146.08
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 23,
+     "centralLakh": 0.0,
+     "stateLakh": 206.323
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 6,
+     "centralLakh": 0.0,
+     "stateLakh": 34.164
+    }
+   ]
+  },
+  {
+   "lgdCode": 586,
+   "name": "Thanjavur",
+   "sourceName": "Thanjavur",
+   "sourceCode": "620",
+   "households": 421955,
+   "withTap": 421955,
+   "withTapAtStart": 151249,
+   "villages": 594,
+   "villagesFull": 594,
+   "villagesCertified": 590,
+   "reportedFull": true,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 93,
+     "centralLakh": 255.376,
+     "stateLakh": 916.92
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 248,
+     "centralLakh": 3092.648,
+     "stateLakh": 1653.878
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 247,
+     "centralLakh": 3051.599,
+     "stateLakh": 3446.0
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 302,
+     "centralLakh": 1873.067,
+     "stateLakh": 2142.441
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 116,
+     "centralLakh": 16800.956,
+     "stateLakh": 16804.608
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 93,
+     "centralLakh": 6506.857,
+     "stateLakh": 12831.507
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 10,
+     "centralLakh": 0.0,
+     "stateLakh": 2017.859
+    }
+   ]
+  },
+  {
+   "lgdCode": 587,
+   "name": "The Nilgiris",
+   "sourceName": "The Nilgiris",
+   "sourceCode": "611",
+   "households": 96916,
+   "withTap": 96916,
+   "withTapAtStart": 4223,
+   "villages": 34,
+   "villagesFull": 34,
+   "villagesCertified": 34,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 1,
+     "centralLakh": 44.412,
+     "stateLakh": 48.691
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 110,
+     "centralLakh": 608.46,
+     "stateLakh": 257.664
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 80,
+     "centralLakh": 140.393,
+     "stateLakh": 190.171
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 262,
+     "centralLakh": 606.676,
+     "stateLakh": 668.849
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 421,
+     "centralLakh": 1752.27,
+     "stateLakh": 1752.434
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 358,
+     "centralLakh": 441.177,
+     "stateLakh": 627.413
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 588,
+   "name": "Theni",
+   "sourceName": "Theni",
+   "sourceCode": "624",
+   "households": 185013,
+   "withTap": 185013,
+   "withTapAtStart": 54638,
+   "villages": 82,
+   "villagesFull": 82,
+   "villagesCertified": 82,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 3,
+     "centralLakh": 104.79,
+     "stateLakh": 132.03
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 143,
+     "centralLakh": 1715.099,
+     "stateLakh": 729.0
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 146,
+     "centralLakh": 1016.023,
+     "stateLakh": 1250.42
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 303,
+     "centralLakh": 1645.459,
+     "stateLakh": 1810.405
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 343,
+     "centralLakh": 9095.883,
+     "stateLakh": 9111.723
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 212,
+     "centralLakh": 6601.673,
+     "stateLakh": 15596.268
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 4,
+     "centralLakh": 0.0,
+     "stateLakh": 1047.982
+    }
+   ]
+  },
+  {
+   "lgdCode": 589,
+   "name": "Thiruvallur",
+   "sourceName": "Thiruvallur",
+   "sourceCode": "602",
+   "households": 475915,
+   "withTap": 475915,
+   "withTapAtStart": 58409,
+   "villages": 452,
+   "villagesFull": 452,
+   "villagesCertified": 452,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 229,
+     "centralLakh": 758.289,
+     "stateLakh": 1287.183
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 206,
+     "centralLakh": 792.084,
+     "stateLakh": 806.915
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 232,
+     "centralLakh": 743.902,
+     "stateLakh": 1252.528
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 285,
+     "centralLakh": 2241.747,
+     "stateLakh": 2311.154
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 131,
+     "centralLakh": 62.239,
+     "stateLakh": 3329.231
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 30,
+     "centralLakh": 0.0,
+     "stateLakh": 1077.614
+    }
+   ]
+  },
+  {
+   "lgdCode": 590,
+   "name": "Thiruvarur",
+   "sourceName": "Thiruvarur",
+   "sourceCode": "619",
+   "households": 304730,
+   "withTap": 249038,
+   "withTapAtStart": 63898,
+   "villages": 436,
+   "villagesFull": 238,
+   "villagesCertified": 233,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 52,
+     "centralLakh": 15.7,
+     "stateLakh": 20.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 95,
+     "centralLakh": 638.712,
+     "stateLakh": 180.587
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 99,
+     "centralLakh": 383.183,
+     "stateLakh": 768.102
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 42,
+     "centralLakh": 3236.482,
+     "stateLakh": 3287.126
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 40,
+     "centralLakh": 15186.812,
+     "stateLakh": 15187.393
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 76,
+     "centralLakh": 12864.673,
+     "stateLakh": 24645.156
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 7,
+     "centralLakh": 0.0,
+     "stateLakh": 11367.116
+    }
+   ]
+  },
+  {
+   "lgdCode": 591,
+   "name": "Tiruchirappalli",
+   "sourceName": "Tiruchirappalli",
+   "sourceCode": "614",
+   "households": 472403,
+   "withTap": 456267,
+   "withTapAtStart": 128756,
+   "villages": 385,
+   "villagesFull": 324,
+   "villagesCertified": 322,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 3,
+     "centralLakh": 46.11,
+     "stateLakh": 140.46
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 370,
+     "centralLakh": 1691.477,
+     "stateLakh": 575.138
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 291,
+     "centralLakh": 327.024,
+     "stateLakh": 468.599
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 88,
+     "centralLakh": 6141.651,
+     "stateLakh": 6180.545
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 68,
+     "centralLakh": 11953.882,
+     "stateLakh": 12082.257
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 51,
+     "centralLakh": 2577.068,
+     "stateLakh": 9291.932
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 5,
+     "centralLakh": 0.0,
+     "stateLakh": 2281.305
+    }
+   ]
+  },
+  {
+   "lgdCode": 592,
+   "name": "Tirunelveli",
+   "sourceName": "Tirunelveli",
+   "sourceCode": "628",
+   "households": 280241,
+   "withTap": 280241,
+   "withTapAtStart": 40712,
+   "villages": 193,
+   "villagesFull": 193,
+   "villagesCertified": 193,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 5,
+     "centralLakh": 19.364,
+     "stateLakh": 191.334
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 160,
+     "centralLakh": 791.552,
+     "stateLakh": 931.941
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 122,
+     "centralLakh": 1413.395,
+     "stateLakh": 1365.099
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 53,
+     "centralLakh": 812.773,
+     "stateLakh": 874.194
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 97,
+     "centralLakh": 4225.463,
+     "stateLakh": 4204.494
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 26,
+     "centralLakh": 5285.276,
+     "stateLakh": 18106.448
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 4,
+     "centralLakh": 0.0,
+     "stateLakh": 6092.58
+    }
+   ]
+  },
+  {
+   "lgdCode": 732,
+   "name": "Tirupathur",
+   "sourceName": "Tirupathur",
+   "sourceCode": "788",
+   "households": 212012,
+   "withTap": 212012,
+   "withTapAtStart": 66713,
+   "villages": 160,
+   "villagesFull": 160,
+   "villagesCertified": 160,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 266,
+     "centralLakh": 857.254,
+     "stateLakh": 585.696
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 110,
+     "centralLakh": 4084.989,
+     "stateLakh": 4158.39
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 244,
+     "centralLakh": 2803.714,
+     "stateLakh": 2805.664
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 17,
+     "centralLakh": 408.875,
+     "stateLakh": 559.807
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 35,
+     "centralLakh": 277.296,
+     "stateLakh": 1956.551
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 3,
+     "centralLakh": 0.0,
+     "stateLakh": 866.549
+    }
+   ]
+  },
+  {
+   "lgdCode": 634,
+   "name": "Tiruppur",
+   "sourceName": "Tiruppur",
+   "sourceCode": "633",
+   "households": 456206,
+   "withTap": 437384,
+   "withTapAtStart": 156268,
+   "villages": 267,
+   "villagesFull": 217,
+   "villagesCertified": 203,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 3,
+     "centralLakh": 537.73,
+     "stateLakh": 822.622
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 304,
+     "centralLakh": 1465.136,
+     "stateLakh": 1130.594
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 299,
+     "centralLakh": 610.441,
+     "stateLakh": 860.194
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 63,
+     "centralLakh": 625.905,
+     "stateLakh": 794.852
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 31,
+     "centralLakh": 2003.525,
+     "stateLakh": 2003.557
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 4,
+     "centralLakh": 0.0,
+     "stateLakh": 1960.267
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 2,
+     "centralLakh": 0.0,
+     "stateLakh": 38.656
+    }
+   ]
+  },
+  {
+   "lgdCode": 593,
+   "name": "Tiruvannamalai",
+   "sourceName": "Tiruvannamalai",
+   "sourceCode": "606",
+   "households": 530392,
+   "withTap": 530392,
+   "withTapAtStart": 85300,
+   "villages": 823,
+   "villagesFull": 823,
+   "villagesCertified": 823,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 10,
+     "centralLakh": 54.243,
+     "stateLakh": 66.478
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 1191,
+     "centralLakh": 2162.77,
+     "stateLakh": 871.263
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 1127,
+     "centralLakh": 1258.819,
+     "stateLakh": 1638.484
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 556,
+     "centralLakh": 399.674,
+     "stateLakh": 399.856
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 175,
+     "centralLakh": 573.777,
+     "stateLakh": 573.998
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 95,
+     "centralLakh": 230.901,
+     "stateLakh": 753.74
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 15,
+     "centralLakh": 0.0,
+     "stateLakh": 177.33
+    }
+   ]
+  },
+  {
+   "lgdCode": 594,
+   "name": "Tuticorin",
+   "sourceName": "Thoothukkudi",
+   "sourceCode": "627",
+   "households": 365524,
+   "withTap": 322824,
+   "withTapAtStart": 36905,
+   "villages": 374,
+   "villagesFull": 221,
+   "villagesCertified": 218,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 3,
+     "centralLakh": 279.55,
+     "stateLakh": 349.969
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 228,
+     "centralLakh": 1941.375,
+     "stateLakh": 966.468
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 220,
+     "centralLakh": 759.738,
+     "stateLakh": 1405.779
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 246,
+     "centralLakh": 666.259,
+     "stateLakh": 763.171
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 90,
+     "centralLakh": 11896.193,
+     "stateLakh": 11897.721
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 36,
+     "centralLakh": 2934.993,
+     "stateLakh": 9916.829
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 26,
+     "centralLakh": 0.0,
+     "stateLakh": 4122.247
+    }
+   ]
+  },
+  {
+   "lgdCode": 595,
+   "name": "Vellore",
+   "sourceName": "Vellore",
+   "sourceCode": "605",
+   "households": 212528,
+   "withTap": 212528,
+   "withTapAtStart": 72771,
+   "villages": 241,
+   "villagesFull": 241,
+   "villagesCertified": 241,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 248,
+     "centralLakh": 1226.591,
+     "stateLakh": 1237.931
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 214,
+     "centralLakh": 939.68,
+     "stateLakh": 943.077
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 250,
+     "centralLakh": 870.13,
+     "stateLakh": 873.542
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 87,
+     "centralLakh": 766.674,
+     "stateLakh": 791.565
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 116,
+     "centralLakh": 63.25,
+     "stateLakh": 894.385
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 48,
+     "centralLakh": 0.0,
+     "stateLakh": 159.419
+    }
+   ]
+  },
+  {
+   "lgdCode": 596,
+   "name": "Villupuram",
+   "sourceName": "Viluppuram",
+   "sourceCode": "607",
+   "households": 437317,
+   "withTap": 437317,
+   "withTapAtStart": 5213,
+   "villages": 675,
+   "villagesFull": 675,
+   "villagesCertified": 675,
+   "reportedFull": true,
+   "certified": true,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 24,
+     "centralLakh": 18.02,
+     "stateLakh": 0.0
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 305,
+     "centralLakh": 2289.007,
+     "stateLakh": 1500.972
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 161,
+     "centralLakh": 310.029,
+     "stateLakh": 692.031
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 185,
+     "centralLakh": 489.012,
+     "stateLakh": 811.791
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 132,
+     "centralLakh": 949.298,
+     "stateLakh": 949.298
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 175,
+     "centralLakh": 381.722,
+     "stateLakh": 1855.794
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 0,
+     "centralLakh": 0.0,
+     "stateLakh": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 597,
+   "name": "Virudhunagar",
+   "sourceName": "Virudhunagar",
+   "sourceCode": "625",
+   "households": 468095,
+   "withTap": 447286,
+   "withTapAtStart": 44141,
+   "villages": 363,
+   "villagesFull": 302,
+   "villagesCertified": 258,
+   "reportedFull": false,
+   "certified": false,
+   "spend": [
+    {
+     "fy": "2019-20",
+     "schemes": 5,
+     "centralLakh": 26.956,
+     "stateLakh": 34.64
+    },
+    {
+     "fy": "2020-21",
+     "schemes": 216,
+     "centralLakh": 1130.49,
+     "stateLakh": 737.138
+    },
+    {
+     "fy": "2021-22",
+     "schemes": 192,
+     "centralLakh": 578.781,
+     "stateLakh": 1020.873
+    },
+    {
+     "fy": "2022-23",
+     "schemes": 94,
+     "centralLakh": 335.29,
+     "stateLakh": 418.833
+    },
+    {
+     "fy": "2023-24",
+     "schemes": 17,
+     "centralLakh": 7290.257,
+     "stateLakh": 7294.188
+    },
+    {
+     "fy": "2024-25",
+     "schemes": 40,
+     "centralLakh": 13081.809,
+     "stateLakh": 35761.597
+    },
+    {
+     "fy": "2025-26",
+     "schemes": 4,
+     "centralLakh": 0.0,
+     "stateLakh": 8760.402
+    }
+   ]
+  }
+ ]
+}

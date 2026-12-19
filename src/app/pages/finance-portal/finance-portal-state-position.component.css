@@ -1,0 +1,55 @@
+/* Section → helm-card-like panel; fields on the token scale. */
+/* Sections are ui-panels (level 3 under the view's h2). */
+.fpsp-section { scroll-margin-top: var(--ds-space-lg); }
+.fpsp-card { display: flex; flex-direction: column; gap: var(--ds-space-md); }
+.fpsp-field-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--ds-space-md); align-items: start; }
+@media (max-width: 760px) { .fpsp-field-group { grid-template-columns: minmax(0, 1fr); } }
+.fpsp-field { display: flex; flex-direction: column; gap: var(--ds-space-2xs); min-width: 0; }
+.fpsp-label { font-weight: 600; }
+.fpsp-field__hint, .fpsp-hint-inline { margin: 0; font-size: var(--ds-text-meta); color: var(--text-muted); }
+
+/* ₹ … cr adornments around a helm input. */
+.fpsp-input-wrap { position: relative; display: flex; align-items: center; max-width: 18rem; }
+.fpsp-input-wrap--sm { max-width: 13rem; }
+.fpsp-input-wrap .fpsp-input { padding-left: 1.6rem; padding-right: 2.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+.fpsp-input-prefix, .fpsp-input-suffix { position: absolute; top: 50%; translate: 0 -50%; font-size: var(--ds-text-meta); color: var(--text-muted); pointer-events: none; }
+.fpsp-input-prefix { left: 0.65rem; }
+.fpsp-input-suffix { right: 0.65rem; }
+.fpsp-input--text { max-width: none; }
+
+.fpsp-sub-grid { display: flex; flex-direction: column; gap: var(--ds-space-xs); padding: var(--ds-space-sm) var(--ds-space-md); background: var(--surface-muted); border: 1px solid var(--border-soft); border-radius: var(--ds-radius-md); }
+.fpsp-sub-grid__label { margin: 0; font-size: var(--ds-text-label); font-weight: 700; color: var(--text-muted); }
+.fpsp-sub-row { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-sm); flex-wrap: wrap; }
+.fpsp-sub-label { font-size: var(--ds-text-label); color: var(--text-secondary); }
+.fpsp-sub-sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); padding-top: var(--ds-space-xs); border-top: 1px solid var(--border-soft); font-size: var(--ds-text-label); color: var(--text-secondary); }
+.fpsp-sub-sum strong { color: var(--text-primary); }
+.fpsp-warn { color: var(--status-pending-fg); font-weight: 600; }
+.fpsp-ok { color: var(--status-resolved-fg); font-weight: 600; }
+
+/* Derived (read-only) values. */
+.fpsp-derived-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--ds-space-sm); }
+.fpsp-derived {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-sm); flex-wrap: wrap;
+  padding: var(--ds-space-sm) var(--ds-space-md); border-radius: var(--ds-radius-md);
+  background: var(--surface-muted); border: 1px solid var(--border-default);
+}
+.fpsp-derived--deficit { background: var(--status-critical-bg); border-color: var(--status-critical-border); }
+.fpsp-derived--surplus { background: var(--status-resolved-bg); border-color: var(--status-resolved-border); }
+.fpsp-derived__meta { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+.fpsp-derived__label { font-size: var(--ds-text-label); font-weight: 700; color: var(--text-primary); }
+.fpsp-derived__label em { font-weight: 400; color: var(--text-muted); }
+.fpsp-derived__hint { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.fpsp-derived__nums { display: flex; flex-direction: column; align-items: flex-end; }
+.fpsp-derived__value { font-size: var(--ds-text-stat); font-weight: var(--ds-text-stat-weight); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.fpsp-derived--deficit .fpsp-derived__value { color: var(--status-critical-fg); }
+.fpsp-derived--surplus .fpsp-derived__value { color: var(--status-resolved-fg); }
+.fpsp-derived__pct { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+
+/* Sticky save bar. */
+.fpsp-save-bar {
+  position: sticky; bottom: 0; z-index: var(--z-sticky);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-sm); flex-wrap: wrap;
+  padding: var(--ds-space-sm) var(--ds-space-md); background: var(--surface-card);
+  border: 1px solid var(--border-strong); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-md);
+}
+.fpsp-save-bar__fy { margin: 0; font-size: var(--ds-text-label); color: var(--text-secondary); }

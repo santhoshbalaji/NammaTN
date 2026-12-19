@@ -1,0 +1,58 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": ["/favicon.ico", "/index.html", "/manifest.webmanifest", "/*.css", "/*.js", "!/runtime-config.js"]
+      }
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"]
+      }
+    },
+    {
+      "name": "geodata",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": ["/geo/*.json", "/assets/geo/*.json"]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "api-reference",
+      "urls": [
+        "/api/v1/issues/categories",
+        "/api/v1/districts",
+        "/api/v1/jurisdiction/districts",
+        "/api/v1/departments/catalog",
+        "/api/v1/assembly-constituencies",
+        "/api/v1/assembly-constituency-boundaries"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "timeout": "4s",
+        "maxAge": "1d",
+        "maxSize": 30
+      }
+    },
+    {
+      "name": "api-live",
+      "urls": ["/api/v1/issues", "/api/v1/issues/**"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "timeout": "4s",
+        "maxAge": "1h",
+        "maxSize": 100
+      }
+    }
+  ]
+}

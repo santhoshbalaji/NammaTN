@@ -1,0 +1,23 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H8MS56JU2Z.in.nammatn.ios"],
+        "components": [
+          {
+            "/": "/issues/*",
+            "comment": "Open an issue's detail in the iOS app"
+          },
+          {
+            "/": "/i/*",
+            "comment": "X share links (/i/{id}) open the issue in the iOS app"
+          },
+          {
+            "/": "/report",
+            "comment": "Open the report flow in the iOS app"
+          }
+        ]
+      }
+    ]
+  }
+}

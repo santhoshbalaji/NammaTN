@@ -1,0 +1,536 @@
+<resources>
+    <string name="app_name">NammaTN</string>
+    <string name="default_web_client_id">@string/_google_web_client_id</string>
+    <string name="_google_web_client_id" translatable="false"></string>
+
+    <!-- ── Brand / common ─────────────────────────────────────────────── -->
+    <string name="brand_tagline">நம்ம தமிழ்நாடு</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_update">Update</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="error_generic_title">Something went wrong</string>
+    <string name="time_just_now">just now</string>
+
+    <!-- ── Activity / reputation screen ───────────────────────────────── -->
+    <string name="activity_points">points</string>
+    <string name="activity_points_to_next">%1$d points to %2$s</string>
+    <string name="activity_top_level">Top level reached</string>
+    <string name="activity_current_streak">Current streak</string>
+    <string name="activity_longest_streak">Longest streak</string>
+    <string name="activity_stat_reports_filed">Reports filed</string>
+    <string name="activity_stat_verified">Verified</string>
+    <string name="activity_stat_resolved">Resolved</string>
+    <string name="activity_stat_votes_cast">Votes cast</string>
+    <string name="activity_stat_updates">Updates</string>
+    <string name="activity_badges">Badges</string>
+    <string name="activity_badges_empty">Badges you earn will appear here.</string>
+    <string name="activity_leaderboard_optin">Opt in to add your name to the public leaderboard and see how you rank against other citizens.</string>
+    <string name="activity_leaderboard_empty">No ranked contributors yet. Keep reporting to climb the board.</string>
+    <string name="activity_anonymous_citizen">Anonymous citizen</string>
+
+    <!-- ── Staff sign-in (extra copy) ─────────────────────────────────── -->
+    <string name="staff_subtitle">For department officials and administrators. Citizens should use Continue with Google.</string>
+    <string name="staff_show_password">Show password</string>
+    <string name="staff_hide_password">Hide password</string>
+
+    <!-- ── Issue detail ───────────────────────────────────────────────── -->
+    <string name="detail_title">Issue</string>
+    <string name="detail_follow">Follow</string>
+    <string name="detail_unfollow">Unfollow</string>
+    <string name="detail_load_error">Could not load this issue.</string>
+    <string name="detail_following_count">%1$d following</string>
+    <string name="detail_sensitive_title">Sensitive report — Women &amp; Child Safety</string>
+    <string name="detail_sensitive_body">Call 112 for emergencies.</string>
+    <string name="detail_report_accurate">Is this report accurate?</string>
+    <string name="detail_vote_confirm">Confirm</string>
+    <string name="detail_vote_dispute">Dispute</string>
+    <string name="detail_resolution_claimed">Resolution claimed</string>
+    <string name="detail_has_been_fixed">Has this been fixed?</string>
+    <string name="detail_elected_rep">Elected representative</string>
+    <string name="detail_updates">Updates</string>
+    <string name="detail_no_updates">No updates yet</string>
+
+    <!-- ── Issue detail: Right-to-Service + police status ─────────────── -->
+    <string name="detail_service_title">Department service</string>
+    <string name="detail_service_status_received">Received</string>
+    <string name="detail_service_status_acknowledged">Acknowledged</string>
+    <string name="detail_service_status_in_progress">In progress</string>
+    <string name="detail_service_status_resolved">Resolved</string>
+    <string name="detail_service_status_rejected">Closed</string>
+    <string name="detail_sla_on_time">On track</string>
+    <string name="detail_sla_on_time_days">On track · %1$d days left</string>
+    <string name="detail_sla_due_soon">Due soon</string>
+    <string name="detail_sla_due_soon_days">Due in %1$d days</string>
+    <string name="detail_sla_breached">SLA breached</string>
+    <string name="detail_sla_breached_days">Breached · %1$d days over</string>
+    <string name="detail_sla_resolved">Resolved</string>
+    <string name="detail_sla_rejected">Closed</string>
+    <string name="detail_sla_open">Awaiting acknowledgement</string>
+    <string name="detail_service_escalated">Escalated to the department lead for breaching the service deadline.</string>
+    <string name="detail_rate_service">Rate this service</string>
+    <string name="detail_rated_service">You rated this service %1$d/5. Thank you.</string>
+    <string name="detail_police_title">Police status</string>
+    <string name="detail_police_status_acknowledged">Acknowledged</string>
+    <string name="detail_police_status_in_progress">Under investigation</string>
+    <string name="detail_police_status_action_taken">Action recorded</string>
+    <string name="detail_police_status_resolved">Resolved by police</string>
+    <string name="detail_police_fir_ref">FIR/CSR</string>
+
+    <!-- ── Activity screen ────────────────────────────────────────────── -->
+    <string name="activity_title">Your activity</string>
+    <string name="activity_top_contributors">Top contributors</string>
+
+    <!-- ── Staff sign-in ──────────────────────────────────────────────── -->
+    <string name="staff_title">Staff sign in</string>
+    <string name="staff_email">Email</string>
+    <string name="staff_password">Password</string>
+    <string name="staff_sign_in">Sign in</string>
+
+    <!-- ── Issues map ─────────────────────────────────────────────────── -->
+    <string name="map_title">Issues across Tamil Nadu</string>
+    <string name="map_close">Close map</string>
+    <string name="map_view_details">View details</string>
+    <string name="map_error_title">Could not load the map</string>
+    <string name="map_untitled_issue">Issue</string>
+    <string name="map_approx_suffix"> · approx.</string>
+
+    <!-- ── Bottom navigation ──────────────────────────────────────────── -->
+    <string name="tab_feed">Home</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_profile">Profile</string>
+    <string name="report_an_issue">Report an issue</string>
+
+    <!-- ── Issue status labels (mirror IssueDisplayStatus) ────────────── -->
+    <string name="status_reported">Reported</string>
+    <string name="status_verified">Verified</string>
+    <string name="status_disputed">Disputed</string>
+    <string name="status_fix_pending">Fix pending</string>
+    <string name="status_resolved">Resolved</string>
+    <string name="status_fix_disputed">Fix disputed</string>
+
+    <!-- ── Feed scopes + screen ───────────────────────────────────────── -->
+    <string name="scope_all">All</string>
+    <string name="scope_near">Near me</string>
+    <string name="scope_following">Following</string>
+    <string name="feed_subtitle_near">Civic issues near %1$s</string>
+    <string name="feed_subtitle_all">Civic issues across Tamil Nadu</string>
+    <string name="feed_stat_total">Total reports</string>
+    <string name="feed_stat_near">Near you</string>
+    <string name="feed_map">Map</string>
+    <string name="feed_search_hint">Search issues…</string>
+    <string name="feed_empty_title">No issues yet</string>
+    <string name="feed_empty_near">No reports near you right now. Be the first to report one.</string>
+    <string name="feed_empty_following">You\'re not following any issues yet.</string>
+    <string name="feed_empty_all">No civic issues match your search.</string>
+    <string name="feed_error">Could not load the feed.</string>
+    <string name="feed_offline_cached">You\'re offline — showing the last saved feed.</string>
+
+    <!-- ── Home sections (GET /home, shared web+iOS contract) ─────────── -->
+    <string name="home_stat_statewide">Statewide</string>
+    <string name="home_stat_near">Near you</string>
+    <string name="home_stat_near_open">Open near you</string>
+    <string name="home_report_intent_title">Report something</string>
+    <string name="home_my_reports_title">My open reports</string>
+    <string name="home_my_reports_count">%1$d open</string>
+    <string name="home_my_reports_cta">View all</string>
+    <string name="home_recent_title">Recent issues</string>
+    <string name="home_categories_title">Top issue types</string>
+    <string name="home_leaderboard_title">Top contributors</string>
+    <string name="home_leaderboard_points">%1$d pts</string>
+    <string name="home_representatives_title">Your representatives</string>
+    <string name="home_modules_title">Explore</string>
+    <string name="home_view_all">View all</string>
+
+    <!-- ── Report screen ──────────────────────────────────────────────── -->
+    <string name="report_title">Report an issue</string>
+    <string name="report_close">Close</string>
+    <string name="report_section_photo">Photo</string>
+    <string name="report_section_category">Category</string>
+    <string name="report_section_title">Title</string>
+    <string name="report_section_description">Description</string>
+    <string name="report_section_location">Location</string>
+    <string name="report_title_hint">Briefly, what\'s the issue?</string>
+    <string name="report_description_hint">Add details that help others understand and verify it (optional).</string>
+    <string name="report_photo_required">A photo is required</string>
+    <string name="report_take_photo">Take photo</string>
+    <string name="report_gallery">Gallery</string>
+    <string name="report_retake">Retake</string>
+    <string name="report_remove_photo">Remove photo</string>
+    <string name="report_photo_read_error">Could not read that image. Try another.</string>
+    <string name="report_sensitive_banner">Sensitive report — for emergencies call 112 immediately.</string>
+    <string name="report_locating">Getting your location…</string>
+    <string name="report_resolving">Resolving your area…</string>
+    <string name="report_location_captured">Location captured</string>
+    <string name="report_location_ac">AC: %1$s</string>
+    <string name="report_location_needed">We need the location of the issue to classify it and show it on the map.</string>
+    <string name="report_use_location">Use my location</string>
+    <string name="report_visibility_public">Public report</string>
+    <string name="report_visibility_anonymous">Anonymous report</string>
+    <string name="report_visibility_public_desc">Visible to the community so others can confirm it.</string>
+    <string name="report_visibility_anonymous_desc">Your name is hidden and it won\'t appear in the public feed.</string>
+    <string name="report_duplicates_title">Possible duplicates nearby</string>
+    <string name="report_duplicates_desc">Already reported? Tap an existing issue to support it instead.</string>
+    <string name="report_submit">Submit report</string>
+    <string name="report_submitting">Submitting…</string>
+    <string name="report_submit_error">Could not submit your report. Try again.</string>
+    <string name="report_queued_offline">No connection — your report is saved and will be sent automatically when you\'re back online.</string>
+
+    <!-- ── Notifications screen ───────────────────────────────────────── -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_mark_all_read">Mark all read</string>
+    <string name="notifications_empty_title">You\'re all caught up</string>
+    <string name="notifications_empty_message">Updates on issues you report, confirm or follow will show up here.</string>
+
+    <!-- ── Profile screen ─────────────────────────────────────────────── -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_my_reports">My reports</string>
+    <string name="profile_no_reports_title">No reports yet</string>
+    <string name="profile_no_reports_message">Issues you report will appear here.</string>
+    <string name="profile_about_legal">About &amp; legal</string>
+    <string name="profile_privacy">Privacy Policy</string>
+    <string name="profile_terms">Terms of Use</string>
+    <string name="profile_disclaimer">Disclaimer</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_citizen">NammaTN citizen</string>
+    <string name="profile_role_admin">Admin</string>
+    <string name="profile_role_official">Official</string>
+    <string name="profile_role_representative">Representative</string>
+    <string name="profile_your_location">Your location</string>
+    <string name="profile_no_location">No location set</string>
+    <string name="profile_location_ac">AC: %1$s</string>
+    <string name="profile_location_saved">Saved: %1$s</string>
+    <string name="profile_detect_location">Detect my location</string>
+    <string name="profile_detecting">Detecting…</string>
+    <string name="profile_language">Language</string>
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ்</string>
+
+    <!-- ── Profile: your data & account (DPDP data-rights) ────────────── -->
+    <string name="profile_data_account">Your data &amp; account</string>
+    <string name="profile_download_data">Download my data</string>
+    <string name="profile_download_data_desc">Get a copy of everything we hold about you as a JSON file.</string>
+    <string name="profile_downloading_data">Preparing your data…</string>
+    <string name="profile_export_saved">Saved to Downloads: %1$s</string>
+    <string name="profile_export_share">Share</string>
+    <string name="profile_export_failed">Could not download your data. Try again.</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_delete_account_desc">Permanently erase your account and your reports. This cannot be undone.</string>
+    <string name="profile_delete_dialog_title">Delete your account?</string>
+    <string name="profile_delete_dialog_body">This permanently erases your account and the reports you filed. This action cannot be undone.</string>
+    <string name="profile_delete_confirm">Delete account</string>
+    <string name="profile_delete_cancel">Cancel</string>
+    <string name="profile_delete_failed">Could not delete your account. Try again.</string>
+    <string name="profile_blocked_accounts">Blocked accounts</string>
+    <string name="profile_blocked_accounts_desc">Manage the accounts you\'ve blocked. Their content stays hidden from you.</string>
+
+    <!-- ── Content moderation: report content + blocked accounts ──────── -->
+    <string name="detail_more_actions">More actions</string>
+    <string name="report_content_action">Report content</string>
+    <string name="report_content_title">Report this content</string>
+    <string name="report_content_body">Tell us what\'s wrong. Our team will review it.</string>
+    <string name="report_content_note_hint">Add any details (optional)</string>
+    <string name="report_content_submit">Submit report</string>
+    <string name="report_content_thanks">Thanks — our team will review this.</string>
+    <string name="report_reason_spam">Spam</string>
+    <string name="report_reason_harassment">Harassment or bullying</string>
+    <string name="report_reason_hate_or_abuse">Hate speech or abuse</string>
+    <string name="report_reason_misinformation">False or misleading information</string>
+    <string name="report_reason_personal_info">Shares private personal information</string>
+    <string name="report_reason_other">Something else</string>
+    <string name="blocked_accounts_title">Blocked accounts</string>
+    <string name="blocked_accounts_empty_title">No blocked accounts</string>
+    <string name="blocked_accounts_empty_message">You haven\'t blocked anyone.</string>
+    <string name="blocked_accounts_blocked_user">Blocked user</string>
+    <string name="blocked_accounts_unblock">Unblock</string>
+
+    <!-- ── Auth / login ───────────────────────────────────────────────── -->
+    <string name="login_subtitle">Report civic issues. Track resolution.\nHold your government accountable.</string>
+    <string name="login_continue_google">Continue with Google</string>
+    <string name="login_continue_guest">Browse and report as a guest</string>
+    <string name="login_google_note">Continuing with Google creates your account if you\'re new.</string>
+    <string name="login_staff">Staff or admin? Sign in with email</string>
+    <string name="login_error_generic">Sign-in failed.</string>
+    <string name="guest_gate_title">Sign in to use this feature</string>
+    <string name="guest_gate_body">Alerts, activity, follows and your profile are tied to an account. Public issues and anonymous reporting remain available without signing in.</string>
+    <string name="guest_gate_action">Sign in or create an account</string>
+    <string name="report_anonymous_notice">You are reporting without an account. The report will be public unless it is a sensitive safety report. Photos and offline saving require an account.</string>
+    <string name="report_submit_anonymous">Submit anonymous report</string>
+
+    <!-- ── Update-required gate (/app-config upgradeRequired) ─────────── -->
+    <string name="update_required_title">Update required</string>
+    <string name="update_required_body">This version of NammaTN is no longer supported. Please update to the latest version to continue.</string>
+    <string name="update_required_cta">Update on Play Store</string>
+
+    <!-- ── Push notification channel ──────────────────────────────────── -->
+    <string name="notif_channel_issue_updates">Issue updates</string>
+    <string name="notif_channel_issue_updates_desc">Updates on issues you report, confirm or follow.</string>
+
+    <!-- ── Sensitive push redaction (lock screen) ─────────────────────── -->
+    <string name="notif_sensitive_redacted_title">New activity on your report</string>
+    <string name="notif_sensitive_redacted_body">Open the app to see the details.</string>
+
+    <!-- ── Notification actions (report-confirmation pushes) ──────────── -->
+    <string name="notif_action_confirm">Confirm</string>
+    <string name="notif_action_view">View</string>
+    <string name="notif_action_confirmed_toast">Thanks — your confirmation was recorded.</string>
+
+    <!-- ── Ward alerts (opt-in nearby-issue notifications) ────────────── -->
+    <string name="ward_alert_title">Ward alerts</string>
+    <string name="ward_alert_desc">Get notified when new civic issues are reported in your saved district. Off by default — turn it on to keep an eye on your ward.</string>
+    <string name="ward_alert_rationale">NammaTN checks for new issues near your saved location in the background and notifies you. You can turn this off any time.</string>
+    <string name="ward_alert_needs_location">Set your location first so we know which ward to watch.</string>
+    <string name="ward_alert_needs_notifications">Allow notifications to receive ward alerts.</string>
+    <string name="ward_alert_enabled_toast">Ward alerts on — we\'ll notify you about new issues nearby.</string>
+    <string name="ward_alert_notif_title">New issue in your ward</string>
+    <string name="ward_alert_notif_body_fallback">A new civic issue was reported near you.</string>
+
+    <!-- ── Home-screen widget ─────────────────────────────────────────── -->
+    <string name="widget_description">Your reports and nearby civic issues at a glance.</string>
+    <string name="widget_my_reports">My reports</string>
+    <string name="widget_near_me">Near me</string>
+    <string name="widget_near_label">Near %1$s</string>
+    <string name="widget_signed_out">Sign in to track your reports</string>
+    <string name="widget_tap_to_report">Tap to report an issue</string>
+    <string name="widget_action_report">Report</string>
+
+    <!-- ── Launcher App Shortcuts (long-press the icon) ───────────────── -->
+    <string name="shortcut_report_short">Report</string>
+    <string name="shortcut_report_long">Report an issue</string>
+    <string name="shortcut_my_reports_short">My reports</string>
+    <string name="shortcut_my_reports_long">My reports</string>
+    <string name="shortcut_women_safety_short">Women safety</string>
+    <string name="shortcut_women_safety_long">Report a women-safety issue</string>
+
+    <!-- ── Issue detail: reporter actions + community updates ─────────── -->
+    <string name="action_cancel">Cancel</string>
+    <string name="detail_mark_fixed">Mark as fixed</string>
+    <string name="detail_mark_fixed_title">Mark as fixed</string>
+    <string name="detail_mark_fixed_body">Add a note and a photo of the resolution. Your neighbours will verify it.</string>
+    <string name="detail_mark_fixed_note_hint">What was done? (optional)</string>
+    <string name="detail_mark_fixed_add_photo">Add evidence photo</string>
+    <string name="detail_mark_fixed_remove_photo">Remove photo</string>
+    <string name="detail_mark_fixed_submit">Submit</string>
+    <string name="detail_add_update">Add an update</string>
+    <string name="detail_add_update_hint">Share an update or comment…</string>
+    <string name="detail_post_update">Post</string>
+    <string name="detail_visibility_public">Visible to everyone</string>
+    <string name="detail_visibility_public_desc">Anyone can see and verify this report.</string>
+    <string name="detail_visibility_private">Hidden from public</string>
+    <string name="detail_visibility_private_desc">Only you and officials can see this report.</string>
+
+    <!-- ── Release readiness (P0-1, F-1…F-10) ─────────────────────────── -->
+    <string name="place_tamil_nadu">Tamil Nadu</string>
+    <string name="platform_disclaimer">NammaTN is an independent civic platform, not a government grievance portal. Reports are classified for public tracking and are not sent to or acknowledged by any department, Minister, MLA or their offices.</string>
+
+    <!-- Issue detail: public classification (replaces "Routed to") -->
+    <string name="detail_public_classification">Public classification</string>
+    <string name="detail_classification_disclosure">This is a NammaTN classification for public reference. This report was not sent to or acknowledged by the department, Minister, MLA or their offices.</string>
+    <string name="detail_classification_pending">Classification pending.</string>
+    <string name="detail_relevant_department">Relevant department</string>
+    <string name="detail_local_authority">Local authority</string>
+    <string name="detail_ward">Ward</string>
+    <string name="detail_responsible_official">Responsible official</string>
+    <string name="detail_service_agency">Service agency</string>
+    <string name="detail_call_helpline">Call helpline · %1$s</string>
+    <string name="detail_service_deadline">Service deadline</string>
+    <string name="detail_call_office">Call office</string>
+    <string name="local_body_corporation">Corporation</string>
+    <string name="local_body_municipality">Municipality</string>
+    <string name="local_body_town_panchayat">Town panchayat</string>
+
+    <!-- Issue detail: public accountability links -->
+    <string name="detail_public_accountability">Public accountability</string>
+    <string name="detail_related_public_records">Related public records</string>
+    <string name="detail_record_assembly">Assembly constituency</string>
+    <string name="detail_record_department">Department public record</string>
+    <string name="detail_record_minister">Minister portfolio</string>
+    <string name="detail_records_loading">Finding related public records…</string>
+    <string name="detail_records_note">Classification only. These links show public records associated with this report’s location and department. They do not mean an MLA, Minister or department received, acknowledged or acted on the report.</string>
+    <string name="detail_open_record">Open record</string>
+    <string name="detail_share">Share</string>
+
+    <!-- Community verification meter -->
+    <string name="verify_needs_verification">Needs verification</string>
+    <string name="verify_fix_reported">Fix reported</string>
+    <string name="verify_confirmations_count">%1$d/%2$d confirmations</string>
+    <string name="verify_help_verify">Help verify</string>
+    <string name="verify_confirm_fix">Confirm fix</string>
+    <string name="verify_help_verify_hint">Seen it yourself? Confirm or dispute what you know.</string>
+    <string name="verify_sign_in_hint">Sign in to confirm or dispute this report.</string>
+
+    <!-- Report form: resolved jurisdiction + links -->
+    <string name="report_location_local_body">Local body: %1$s</string>
+    <string name="report_location_ward">Ward: %1$s</string>
+    <string name="report_mining_linked_private">Linked to a quarry or lease. Mining reports are always private and stay off the public feed.</string>
+
+    <!-- Map: government facility layers -->
+    <string name="map_layer_facilities">Government facilities</string>
+    <string name="map_layer_hospitals">Hospitals</string>
+    <string name="map_layer_police">Police stations</string>
+    <string name="map_layer_offices">Govt. offices</string>
+    <string name="map_layer_zoom_in">Zoom in to see facilities.</string>
+    <string name="map_report_here">Report an issue here</string>
+
+    <!-- Product feedback (private, to the NammaTN team) -->
+    <string name="feedback_entry">Share feedback</string>
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_heading">Tell us what could be better.</string>
+    <string name="feedback_lede">Found a rough edge, an incorrect detail or a useful idea? Send it directly to the team building NammaTN.</string>
+    <string name="feedback_trust_title">This stays with the NammaTN team</string>
+    <string name="feedback_trust_body">It is not sent to any government department, Minister, MLA or their office.</string>
+    <string name="feedback_q_rating">How did NammaTN feel today?</string>
+    <string name="feedback_rating_none">Choose a rating</string>
+    <string name="feedback_rating_1">Very difficult</string>
+    <string name="feedback_rating_2">Difficult</string>
+    <string name="feedback_rating_3">Okay</string>
+    <string name="feedback_rating_4">Good</string>
+    <string name="feedback_rating_5">Excellent</string>
+    <string name="feedback_q_category">What is this about?</string>
+    <string name="feedback_cat_bug">Something is broken</string>
+    <string name="feedback_cat_bug_hint">A page or action did not work</string>
+    <string name="feedback_cat_suggestion">An idea</string>
+    <string name="feedback_cat_suggestion_hint">A way NammaTN could work better</string>
+    <string name="feedback_cat_content">Content correction</string>
+    <string name="feedback_cat_content_hint">Information looks wrong or outdated</string>
+    <string name="feedback_cat_accessibility">Accessibility</string>
+    <string name="feedback_cat_accessibility_hint">Something is difficult to see or use</string>
+    <string name="feedback_cat_other">Something else</string>
+    <string name="feedback_cat_other_hint">Anything that does not fit above</string>
+    <string name="feedback_q_message">What should we know?</string>
+    <string name="feedback_message_privacy">Please avoid passwords, Aadhaar numbers, phone numbers or other sensitive personal information.</string>
+    <string name="feedback_message_hint">Tell us what happened, what you expected, or what you would change…</string>
+    <string name="feedback_allow_contact">The NammaTN team may contact me about this feedback</string>
+    <string name="feedback_allow_contact_desc">We will use the email linked to your signed-in account only for this feedback.</string>
+    <string name="feedback_anonymous_title">Submitting anonymously</string>
+    <string name="feedback_anonymous_body">No account or email will be attached. Sign in first if you want status updates and a reply.</string>
+    <string name="feedback_err_rating">Please choose a rating.</string>
+    <string name="feedback_err_short">Please share at least a few words.</string>
+    <string name="feedback_err_long">Please keep your feedback under 4,000 characters.</string>
+    <string name="feedback_err_send">We could not send your feedback. Please try again.</string>
+    <string name="feedback_send">Send feedback</string>
+    <string name="feedback_sending">Sending…</string>
+    <string name="feedback_received_title">Thank you for helping us improve.</string>
+    <string name="feedback_reference_label">Your reference number is</string>
+    <string name="feedback_receipt_signed_in">We will notify you when the team responds.</string>
+    <string name="feedback_receipt_anonymous">Save this number for your records. Anonymous feedback cannot receive a reply in this first release.</string>
+    <string name="feedback_share_more">Share more feedback</string>
+
+    <!-- ── X accountability (docs/x-accountability-native-spec.md) ───────── -->
+    <string name="x_title">Hold officials accountable on X</string>
+    <string name="x_subtitle">Post from your own X account with the responsible officials tagged. The thread is tracked here and escalates if the issue stays unresolved.</string>
+    <string name="x_escalation_steps">Escalation steps</string>
+    <string name="x_stage_initial">Reported</string>
+    <string name="x_stage_followup">7-day follow-up</string>
+    <string name="x_stage_minister">Minister</string>
+    <string name="x_stage_cm">CM\'s Office</string>
+    <string name="x_stage_resolution">Resolved</string>
+    <string name="x_stage_supporter">Supporter</string>
+    <string name="x_stage_response">Official response</string>
+    <string name="x_row_posted">Posted</string>
+    <string name="x_row_due">Due now</string>
+    <string name="x_row_skipped">Skipped</string>
+    <string name="x_row_day0">Day 0</string>
+    <string name="x_ineligible_note">Confidential, private or disputed reports are not prepared for X, to protect reporters.</string>
+    <string name="x_next">Next:</string>
+    <string name="x_next_remind">We will remind you when it is time to post again.</string>
+    <string name="x_compose_supporter">Add your voice: post that this affects you too</string>
+    <string name="x_compose_initial">Share this report on X</string>
+    <string name="x_compose_resolution">Close the loop: share that it was resolved</string>
+    <string name="x_day">Day</string>
+    <string name="x_compose_escalate">still unresolved, time to escalate</string>
+    <string name="x_tags_label">Officials tagged in this post</string>
+    <string name="x_role_institution">Responsible office</string>
+    <string name="x_role_district">District administration</string>
+    <string name="x_role_mla">MLA</string>
+    <string name="x_role_chief_minister">Chief Minister</string>
+    <string name="x_role_custom">Added by you</string>
+    <string name="x_verified_source">Where this account is verified</string>
+    <string name="x_report_wrong">Report a wrong account:</string>
+    <string name="x_remove_tag_prefix">Remove from this post:</string>
+    <string name="x_add_handle">Add an official’s X handle</string>
+    <string name="x_add">Add</string>
+    <string name="x_is">Is</string>
+    <string name="x_an_officials_account">an official’s account?</string>
+    <string name="x_tell_us_whose">Tell us whose, so we can tag it for everyone</string>
+    <string name="x_missing_intro">No verified X account on record yet for:</string>
+    <string name="x_suggest_their_handle">Suggest their handle</string>
+    <string name="x_suggest_title">Suggest an official’s X handle</string>
+    <string name="x_whose_account">Whose account is it?</string>
+    <string name="x_someone_else">Someone else</string>
+    <string name="x_office_or_official">Office or official</string>
+    <string name="x_office_placeholder">e.g. Zone 6 Assistant Engineer, GCC</string>
+    <string name="x_correct_handle">Correct handle (if you know it)</string>
+    <string name="x_handle">X handle</string>
+    <string name="x_source_link">Where did you see it? (optional link)</string>
+    <string name="x_note_optional">Note (optional)</string>
+    <string name="x_send_to_nammatn">Send to NammaTN</string>
+    <string name="x_suggest_fine">Our team checks every suggestion against official sources before anyone is tagged automatically.</string>
+    <string name="x_post_text">Post text</string>
+    <string name="x_image_alt">NammaTN image for this post</string>
+    <string name="x_image_caption">This image is attached when you share to the X app.</string>
+    <string name="x_post_with_image">Post on X with image</string>
+    <string name="x_text_only">Text only</string>
+    <string name="x_post_on_x">Post on X</string>
+    <string name="x_copied">Copied</string>
+    <string name="x_copy_text">Copy text</string>
+    <string name="x_fine_print">You post from your own account and are responsible for what you say. Keep it factual and leave out personal details. A post on X is not an official complaint or receipt.</string>
+    <string name="x_link_after_open">Posted? Paste the link to your post so it is tracked here</string>
+    <string name="x_link_before_open">Already posted? Paste the link to your post</string>
+    <string name="x_save_link">Save link</string>
+    <string name="x_sign_in">Sign in</string>
+    <string name="x_sign_in_suffix">to link your post so it is tracked on this page.</string>
+    <string name="x_on_x">On X</string>
+    <string name="x_posts">posts</string>
+    <string name="x_official_responses">official responses</string>
+    <string name="x_reporter">Reporter</string>
+    <string name="x_view_on_x">View on X</string>
+    <string name="x_remove_link">Remove link</string>
+    <string name="x_response_label">Did an official reply on X? Paste the link to their reply</string>
+    <string name="x_record_reply">Record reply</string>
+    <string name="x_ok_linked">Your post is linked. Thank you for keeping this visible.</string>
+    <string name="x_ok_response">Official reply recorded.</string>
+    <string name="x_ok_removed">Link removed.</string>
+    <string name="x_ok_suggestion">Thank you. Our team will check it against official sources.</string>
+    <string name="x_err_generic">That did not work. Check the link and try again.</string>
+    <string name="x_err_post_not_found">This X post is not public or does not exist.</string>
+    <string name="x_err_bad_link">Paste the link of a single post on x.com (x.com/handle/status/…).</string>
+    <string name="x_err_unavailable">X could not confirm this post right now. Try again shortly.</string>
+    <string name="x_err_duplicate">This X post is already linked to a report.</string>
+    <string name="x_err_ineligible">Only public, non-confidential reports without open flags or disputes can be shared on X.</string>
+    <string name="x_err_forbidden">Only the person who added this, or an administrator, can remove it.</string>
+    <string name="x_err_unrelated">This post does not link to this report. Post it with the report link so people can follow it.</string>
+    <string name="x_err_not_official">Only replies from a known official X account can be recorded as a response.</string>
+    <string name="x_err_no_thread">Post this report on X first; official responses attach to its posts.</string>
+    <string name="x_err_wrong_author">The link’s account does not match the post’s author.</string>
+    <string name="x_err_stage_unavailable">That step is not open for this report yet.</string>
+    <string name="x_err_bad_handle">An X handle has 1–15 letters, numbers or underscores.</string>
+    <string name="x_err_bad_suggestion">Choose whose account this is.</string>
+    <string name="x_err_unknown_tag">That account is not one of the tags suggested for this report.</string>
+    <string name="x_err_duplicate_report">You have already sent this suggestion.</string>
+    <string name="x_err_too_many_reports">You have sent many suggestions today. Please try again tomorrow.</string>
+    <string name="x_card_headline_initial">Reported · responsible officials tagged</string>
+    <string name="x_card_still_unresolved">Still unresolved</string>
+    <string name="x_card_escalated_minister">Escalated to the Minister</string>
+    <string name="x_card_escalated_cm">Escalated to the CM\'s Office</string>
+    <string name="x_card_public_record">PUBLIC ISSUE RECORD</string>
+    <string name="x_card_citizen_report">CITIZEN REPORT · COMMUNITY TRACKED</string>
+    <string name="x_card_civic_issue">Civic issue</string>
+    <string name="x_card_accountability">PUBLIC ACCOUNTABILITY ON X</string>
+    <string name="x_card_tagged_on_x">Tagged on X</string>
+    <string name="x_card_posted_by_citizen">POSTED BY A CITIZEN ON X</string>
+    <string name="x_card_disclosure">Officials are tagged publicly by a citizen. A post on X is not an official complaint; the community verifies progress on NammaTN.</string>
+    <string name="x_card_open_to_verify">Open to verify or follow</string>
+    <string name="x_card_community_tracked">COMMUNITY TRACKED</string>
+    <string name="x_invite_title">Make the officials see it</string>
+    <string name="x_invite_body">Post it on X from your own account with the responsible officials tagged. NammaTN tracks the thread and reminds you to escalate if it stays unresolved.</string>
+    <string name="x_invite_action">Share on X to tag the officials</string>
+    <!-- Verified X handles on the classification card (web PR #173). -->
+    <string name="detail_district_administration">District administration</string>
+    <string name="detail_x_minister">Minister</string>
+    <string name="detail_x_on_x">on X</string>
+    <string name="detail_x_verified_note">X accounts shown are verified from official sources.</string>
+    <string name="detail_x_tag_them">Tag them on X</string>
+</resources>

@@ -1,0 +1,247 @@
+{
+ "results": [
+  {
+   "step": "welcome: one h1, SEO title/description/canonical/hreflang",
+   "ok": true,
+   "h1": 1,
+   "title": "Report civic issues · Track your government · NammaTN",
+   "can": "https://nammatn.in/welcome",
+   "alts": [
+    "en=https://nammatn.in/welcome",
+    "ta=https://nammatn.in/welcome?lang=ta",
+    "x-default=https://nammatn.in/welcome"
+   ]
+  },
+  {
+   "step": "welcome: intent chips → /report?category=…",
+   "ok": true,
+   "a": [
+    "/report?category=roads-potholes",
+    "/report?category=water-supply",
+    "/report?category=electricity",
+    "/report?category=garbage-sanitation",
+    "/report?category=women-safety",
+    "/report?category=corruption-bribery",
+    "/report"
+   ],
+   "allHelm": true
+  },
+  {
+   "step": "welcome: click \"Water\" chip navigates",
+   "ok": true,
+   "u": "/report?category=water-supply",
+   "backTo": "/welcome"
+  },
+  {
+   "step": "welcome: hero CTAs",
+   "ok": true,
+   "a": [
+    "/report",
+    "/issues"
+   ],
+   "u": "/issues"
+  },
+  {
+   "step": "welcome: nav + sign-in/join links",
+   "ok": true,
+   "n": [
+    "/report",
+    "/issues",
+    "/government",
+    "/tamil-nadu"
+   ],
+   "c": [
+    "/login",
+    "/login?returnUrl=%2Fwelcome"
+   ]
+  },
+  {
+   "step": "welcome: ribbon + module grid + gov card + see all",
+   "ok": true,
+   "r": [
+    "/government",
+    "/tamil-nadu",
+    "/tamil-nadu",
+    "/hospitals",
+    "/announcements?type=scheme",
+    "/heritage"
+   ],
+   "m": [
+    "/budget",
+    "/hospitals",
+    "/police/stations",
+    "/announcements",
+    "/water-resources",
+    "/roads",
+    "/makkal-arangam",
+    "/heritage"
+   ]
+  },
+  {
+   "step": "welcome: click module \"Roads & highways\"",
+   "ok": true,
+   "u": "/roads"
+  },
+  {
+   "step": "welcome: funnel = 4 ui-stat-tiles with live counts",
+   "ok": true,
+   "nums": [
+    "112",
+    "18",
+    "3",
+    "1"
+   ],
+   "hints": [
+    "100% of reported",
+    "16% of reported",
+    "3% of reported",
+    "1% of reported"
+   ]
+  },
+  {
+   "step": "welcome: top categories → /issues?category=",
+   "ok": true,
+   "a": [
+    "/issues?category=roads-potholes",
+    "/issues?category=garbage-sanitation",
+    "/issues?category=electricity",
+    "/issues?category=drainage-sewage",
+    "/issues?category=public-health"
+   ],
+   "bars": 5
+  },
+  {
+   "step": "welcome: map layer toggle (segment) → heritage + legend",
+   "ok": true,
+   "before": "true",
+   "legend": true,
+   "sites": 93
+  },
+  {
+   "step": "welcome: map bubble click opens constituency issues",
+   "ok": true,
+   "u": "/issues?acId=2",
+   "sized": true,
+   "bubbles": 35
+  },
+  {
+   "step": "welcome: language toggle → Tamil and back",
+   "ok": true,
+   "ta": "ஒரு குடிமைப் பிரச்சனையை புகாரளியுங்கள்.தீர்வு வரை கண்காணியுங்கள்.",
+   "lang": "ta"
+  },
+  {
+   "step": "welcome: theme toggle flips data-theme",
+   "ok": true,
+   "t0": "light",
+   "t1": "dark"
+  },
+  {
+   "step": "welcome ?lang=ta: Tamil + SEO",
+   "ok": true,
+   "h1": "ஒரு குடிமைப் பிரச்சனையை புகாரளியுங்கள்.தீர்வு வரை கண்காணியுங்கள்.",
+   "can": "https://nammatn.in/welcome?lang=ta",
+   "title": "குடிமைப் பிரச்சினைகளைப் புகாரளியுங்கள் · உங்கள் அரசைக் கண்காணியுங்கள் · NammaTN"
+  },
+  {
+   "step": "welcome 390 ta: no horizontal overflow",
+   "ok": true,
+   "sw": 390,
+   "join": 380.40625
+  },
+  {
+   "step": "home(new): one h1 greeting; onboarding + set-area CTA",
+   "ok": true,
+   "h": [
+    "வணக்கம், Harness"
+   ],
+   "cards": [
+    "/profile",
+    "/report"
+   ],
+   "sa": "/profile"
+  },
+  {
+   "step": "home(new): Set area CTA navigates",
+   "ok": true,
+   "u": "/profile"
+  },
+  {
+   "step": "home(new): feed + TN band links, no bare \"points\" card",
+   "ok": true,
+   "feed": 5,
+   "tn": [
+    "/issues",
+    "/issues?status=verified",
+    "/issues?status=resolved",
+    "/issues?status=fix_pending",
+    "/explore",
+    "/issues?category=corruption-bribery"
+   ]
+  },
+  {
+   "step": "home(rich): snapshot tiles link to filtered /issues",
+   "ok": true,
+   "a": [
+    "/issues?mine=true",
+    "/issues?mine=true&status=verified",
+    "/issues?mine=true&status=resolved",
+    "/issues/135"
+   ]
+  },
+  {
+   "step": "home(rich): staff notice → portal; place chip → profile",
+   "ok": true,
+   "p": "/department-portal",
+   "chip": "/profile",
+   "u": "/department-portal/home"
+  },
+  {
+   "step": "home(rich): Needs you today = 3 cards → issue pages",
+   "ok": true,
+   "a": [
+    "/issues/135",
+    "/issues/134",
+    "/issues/131"
+   ],
+   "b": [
+    "brand",
+    "critical",
+    "pending",
+    "verified"
+   ]
+  },
+  {
+   "step": "home(rich): rail links (reps, verify, hospital, police, district)",
+   "ok": true,
+   "reps": [
+    "/districts/coimbatore",
+    "/districts/coimbatore"
+   ],
+   "v": "/issues?districtId=4&status=unverified",
+   "s": [
+    "/hospitals/207",
+    "/police/stations?districtId=4"
+   ],
+   "d": "/issues?districtId=4"
+  },
+  {
+   "step": "home(rich): my reports / near you / impact progress",
+   "ok": true,
+   "mine": 5,
+   "all": "/issues?mine=true",
+   "near": "/issues?districtId=4",
+   "now": "60"
+  },
+  {
+   "step": "home(rich): click \"Reported by you\" tile",
+   "ok": true,
+   "u": "/issues?mine=true"
+  }
+ ],
+ "errors": [
+  "TypeError: Cannot read properties of undefined (reading 'length')\n    at pt (http://localhost:47302/chunk-DRdJRzHc.js:1:14321)\n    at Uh (http://localhost:47302/chunk-tTSQ-VM2.js:5:20572)\n    at YD (http://localhost:47302/chunk-tTSQ-VM2.js:5:26637)\n    at xc (http://localhost:47302/chunk-tTSQ-VM2.js",
+  "TypeError: Cannot read properties of undefined (reading 'length')\n    at pt (http://localhost:47302/chunk-DRdJRzHc.js:1:14321)\n    at Uh (http://localhost:47302/chunk-tTSQ-VM2.js:5:20572)\n    at YD (http://localhost:47302/chunk-tTSQ-VM2.js:5:26637)\n    at xc (http://localhost:47302/chunk-tTSQ-VM2.js",
+  "TypeError: Cannot read properties of undefined (reading 'length')\n    at pt (http://localhost:47302/chunk-DRdJRzHc.js:1:14321)\n    at Uh (http://localhost:47302/chunk-tTSQ-VM2.js:5:20572)\n    at YD (http://localhost:47302/chunk-tTSQ-VM2.js:5:26637)\n    at xc (http://localhost:47302/chunk-tTSQ-VM2.js"
+ ]
+}

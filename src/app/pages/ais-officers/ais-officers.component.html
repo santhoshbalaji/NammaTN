@@ -1,0 +1,211 @@
+<!-- The directory pattern (ui-directory-page) inside the Government hub:
+     level-2 header · source notice · KPI strip · service chips · search ·
+     count · person grid · pager. -->
+<ui-directory-page inHub>
+  <ui-page-header class="dp-head" [level]="2" [bordered]="false" [title]="i18n.t('IAS · IPS · IFS officers')"
+    [description]="i18n.t('Coverage is incomplete. Counts represent listed records, not the statewide cadre.')">
+    @if (canManage()) {
+      <button actions hlmBtn type="button" (click)="openCreate()">
+        <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>
+        <span>{{ i18n.t('Add Officer') }}</span>
+      </button>
+    }
+  </ui-page-header>
+
+  <ui-notice class="dp-notice" tone="muted" [icon]="'file-search'">
+    {{ i18n.t('Source review: 13 October 2026. Secretariat, collector, police and forest sources were checked. Dated confirmations and undated directory entries are distinguished below. January civil lists establish service and batch, not current postings. Some transfers still await official confirmation.') }}
+    <a href="/open-data#reference-sources">{{ i18n.t('Source dates and coverage') }}</a>
+  </ui-notice>
+
+  <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Listed officers')">
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="total()" [label]="i18n.t('Listed officers')" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="iasCount()" label="IAS" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="ipsCount()" label="IPS" />
+    <ui-stat-tile role="listitem" [loading]="loading()" [value]="ifsCount()" label="IFS" />
+  </div>
+
+  <ui-filter-chips class="dp-chips" controlled [options]="serviceOptions()" [value]="list.get('service') || 'All'"
+    (picked)="selectService($event)" [ariaLabel]="i18n.t('Service')" />
+
+  @if (list.get('q') || list.get('service')) {
+    <div class="dp-applied">
+      @if (list.get('q'); as q) { <ui-filter-tag (remove)="list.setFilters({ q: '' })">"{{ q }}"</ui-filter-tag> }
+      @if (list.get('service'); as sv) { <ui-filter-tag (remove)="selectService('All')">{{ sv }}</ui-filter-tag> }
+      <button hlmBtn variant="link" size="xs" type="button" (click)="list.clear()">{{ i18n.t('Clear all') }}</button>
+    </div>
+  }
+
+  <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="list.setFilters({ q: $event }, { replace: true })"
+    [placeholder]="i18n.t('Search name, designation, posting or batch…')" [searchLabel]="i18n.t('Search officers')" />
+
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="4"
+    [emptyText]="total() === 0 ? i18n.t('Add the first AIS officer to build the master roster.') : i18n.t('Try adjusting your search or service filter.')"
+    [errorText]="error()" (retry)="reload()">
+    @if (total() === 0 && canManage()) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="openCreate()">
+        <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg><span>{{ i18n.t('Add Officer') }}</span>
+      </button>
+    } @else if (list.get('q') || list.get('service')) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="list.clear()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <ui-result-count id="officers-list-head" class="dp-count" [start]="view().start" [end]="view().end" [total]="view().total" [noun]="i18n.t('officers')" />
+    <ul class="dp-grid" data-grid="people">
+      @for (o of view().items; track o.id) {
+        <li>
+          <ui-list-card [title]="o.name | displayCase" [description]="o.designation | displayCase" [level]="3"
+            [photo]="o.photoUrl" [photoAlt]="o.name | displayCase" [initials]="initials(o.name)" [asideCompact]="!canManage()">
+            <ng-container badges>
+              <span hlmBadge [variant]="o.service === 'IAS' ? 'brand' : 'outline'">{{ o.service }}</span>
+              @if (o.batchYear) { <span hlmBadge variant="secondary">{{ i18n.t('Batch') }} {{ o.batchYear }}</span> }
+              <span hlmBadge [variant]="statusVariant(o.postingReviewStatus === 'superseded' ? '' : o.status)">
+                {{ i18n.t(o.postingReviewStatus === 'superseded' ? 'Status not verified' : o.status) }}
+              </span>
+              @if (o.level && o.postingReviewStatus !== 'superseded') { <span hlmBadge variant="outline">{{ o.level }}</span> }
+            </ng-container>
+            <ng-container meta>
+              @if (o.currentPosting) { <span><svg lucideBuilding aria-hidden="true"></svg>{{ o.currentPosting | displayCase }}</span> }
+              <span><svg lucideMapPin aria-hidden="true"></svg>{{ o.cadre }} {{ i18n.t('cadre') }}</span>
+              @if (o.nameLocal) { <span lang="ta">{{ o.nameLocal }}</span> }
+            </ng-container>
+            <p class="evidence">
+              @if (o.postingSourceUrl) {
+                <a [href]="o.postingSourceUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t(o.postingReviewStatus === 'superseded' ? 'Previous posting superseded' : o.postingReviewStatus === 'dated-primary-source' ? 'Dated official evidence' : 'Official directory (undated)') }}</a>
+                · {{ i18n.t('Checked') }} {{ o.postingCheckedOn }}@if (o.postingAsOf) { · {{ i18n.t('Evidence date') }} {{ o.postingAsOf }} }
+                @if (o.postingNote) { <span class="evidence-note">{{ i18n.t(o.postingNote) }}</span> }
+              } @else {
+                {{ i18n.t('Posting review pending; this entry may be outdated.') }}
+              }
+            </p>
+            @if (canManage() || o.email || o.phone) {
+              <div aside class="card-actions">
+                @if (o.email) {
+                  <a hlmBtn variant="ghost" size="icon-sm" [href]="'mailto:' + o.email" [attr.aria-label]="i18n.t('Email') + ' ' + o.name" [attr.title]="i18n.t('Email') + ' ' + o.name"><svg lucideMail class="h-4 w-4" aria-hidden="true"></svg></a>
+                }
+                @if (o.phone) {
+                  <a hlmBtn variant="ghost" size="icon-sm" [href]="'tel:' + o.phone" [attr.aria-label]="i18n.t('Call') + ' ' + o.name" [attr.title]="i18n.t('Call') + ' ' + o.name"><svg lucidePhone class="h-4 w-4" aria-hidden="true"></svg></a>
+                }
+                @if (canManage()) {
+                  <button hlmBtn variant="ghost" size="icon-sm" type="button" [attr.aria-label]="i18n.t('Edit') + ' ' + o.name" [attr.title]="i18n.t('Edit') + ' ' + o.name" (click)="openEdit(o)">
+                    <svg lucidePencil class="h-4 w-4" aria-hidden="true"></svg>
+                  </button>
+                  <button hlmBtn variant="ghost" size="icon-sm" type="button" class="danger" [attr.aria-label]="i18n.t('Delete') + ' ' + o.name" [attr.title]="i18n.t('Delete') + ' ' + o.name" (click)="confirmDelete(o)">
+                    <svg lucideTrash2 class="h-4 w-4" aria-hidden="true"></svg>
+                  </button>
+                }
+              </div>
+            }
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+
+    @if (view().total > list.pageSizes[0]) {
+      <ui-pager class="dp-pager" [page]="view().page" [lastPage]="view().pageCount" [hasMore]="view().page < view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="list.pageSizes" [sizeLabel]="i18n.t('Officers per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+</ui-directory-page>
+
+<!-- ===== Add / Edit dialog (admin / HR-management officials only) ===== -->
+<ui-dialog [open]="showForm()" (openChange)="$event ? null : closeForm()" size="lg"
+  [title]="editingId() == null ? i18n.t('Add AIS Officer') : i18n.t('Edit Officer')" [closeLabel]="i18n.t('Close')">
+  <form id="ais-officer-form" class="form" (ngSubmit)="save()">
+    @if (formError()) {
+      <ui-notice tone="critical" live>{{ formError() }}</ui-notice>
+    }
+
+    <div class="form-grid">
+      <label class="field field--span2">
+        <span class="field-label">{{ i18n.t('Name') }} <em>*</em></span>
+        <input hlmInput uiDialogAutofocus type="text" name="name" [(ngModel)]="draft.name" placeholder="e.g. N. Muruganandam" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Service') }} <em>*</em></span>
+        <select hlmSelect name="service" [(ngModel)]="draft.service">
+          @for (svc of services; track svc) {
+            <option [value]="svc">{{ svc }} — {{ i18n.t(serviceNames[svc]) }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Batch year') }}</span>
+        <input hlmInput type="number" name="batchYear" [(ngModel)]="draft.batchYear" placeholder="e.g. 1995" min="1900" max="2100" />
+      </label>
+
+      <label class="field field--span2">
+        <span class="field-label">{{ i18n.t('Name (Tamil)') }}</span>
+        <input hlmInput type="text" name="nameLocal" [(ngModel)]="draft.nameLocal" placeholder="பெயர் (optional)" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Designation') }}</span>
+        <input hlmInput type="text" name="designation" [(ngModel)]="draft.designation" placeholder="e.g. Principal Secretary" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Pay level') }}</span>
+        <select hlmSelect name="level" [(ngModel)]="draft.level">
+          <option value="">—</option>
+          @for (lvl of levels; track lvl) {
+            <option [value]="lvl">{{ lvl }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field field--span2">
+        <span class="field-label">{{ i18n.t('Current posting') }}</span>
+        <input hlmInput type="text" name="currentPosting" [(ngModel)]="draft.currentPosting" placeholder="e.g. Health & Family Welfare Department" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Status') }}</span>
+        <select hlmSelect name="status" [(ngModel)]="draft.status">
+          @for (st of statuses; track st) {
+            <option [value]="st">{{ i18n.t(st) }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Cadre') }}</span>
+        <input hlmInput type="text" name="cadre" [(ngModel)]="draft.cadre" placeholder="Tamil Nadu" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Home state') }}</span>
+        <input hlmInput type="text" name="homeState" [(ngModel)]="draft.homeState" [placeholder]="i18n.t('optional')" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Display order') }}</span>
+        <input hlmInput type="number" name="sortOrder" [(ngModel)]="draft.sortOrder" placeholder="0" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Phone') }}</span>
+        <input hlmInput type="text" name="phone" [(ngModel)]="draft.phone" [placeholder]="i18n.t('optional')" />
+      </label>
+
+      <label class="field">
+        <span class="field-label">{{ i18n.t('Email') }}</span>
+        <input hlmInput type="email" name="email" [(ngModel)]="draft.email" [placeholder]="i18n.t('optional')" />
+      </label>
+
+      <label class="field field--span2">
+        <span class="field-label">{{ i18n.t('Photo URL') }}</span>
+        <input hlmInput type="text" name="photoUrl" [(ngModel)]="draft.photoUrl" placeholder="https://… (optional)" />
+      </label>
+    </div>
+  </form>
+  <div uiDialogFooter class="form-foot">
+    <button hlmBtn variant="outline" type="button" (click)="closeForm()" [disabled]="saving()">{{ i18n.t('Cancel') }}</button>
+    <button hlmBtn type="submit" form="ais-officer-form" [disabled]="saving()">
+      @if (saving()) { <hlm-spinner class="h-4 w-4" /> } @else { <svg lucideCheck class="h-4 w-4" aria-hidden="true"></svg> }
+      <span>{{ saving() ? i18n.t('Saving…') : (editingId() == null ? i18n.t('Add Officer') : i18n.t('Save Changes')) }}</span>
+    </button>
+  </div>
+</ui-dialog>

@@ -1,0 +1,194 @@
+# Production overlay — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-build
+#
+# Required .env on the VPS:
+#   CORS_ORIGINS=https://yourdomain.com
+#   JWT_SECRET=<openssl rand -base64 48>
+#   ADMIN_EMAIL=<bootstrap administrator email>
+#   ADMIN_PASSWORD=<strong bootstrap password, used only if that account is missing>
+#   POSTGRES_PASSWORD=<strong password>
+#   CF_TUNNEL_TOKEN=<from: cloudflared tunnel token --name prod>
+#   MINIO_ROOT_USER=<strong username>
+#   MINIO_ROOT_PASSWORD=<strong password, >= 12 chars>
+#   MINIO_BUCKET=nammatn-uploads
+#   MINIO_CORS_ORIGIN=https://nammatn.in,https://*.nammatn.in  ← CORS for browser PUT uploads.
+#       Must include *.nammatn.in so per-constituency portals (perambur.nammatn.in)
+#       can upload issue photos via presigned PUT to the media host. MinIO accepts a
+#       comma-separated list; a single '*' also works for a public media bucket.
+#   STORAGE_EXTERNAL_ENDPOINT=https://media.yourdomain.com
+#   STORAGE_PUBLIC_BASE=https://media.yourdomain.com/nammatn-uploads
+#   GOOGLE_CLIENT_ID=<web OAuth client ID>            ← web app Google Sign In
+#   GOOGLE_IOS_CLIENT_ID=<iOS OAuth client ID>        ← native iOS app Google Sign In
+#   CARTO_BASEMAP_API_KEY=<browser basemap key>        ← web map tiles
+#
+# Ports: NO inbound ports are opened on the VPS firewall.
+#   - cloudflared dials OUT to Cloudflare (handles public HTTPS traffic)
+#   - The VPN handles SSH, DB, and admin access
+#   - DB + backend + MinIO are only reachable inside the Docker network or via the VPN
+#
+# Cloudflare Tunnel routing (configure in Cloudflare dashboard):
+#   yourdomain.com       → http://frontend:80
+#   *.yourdomain.com     → http://frontend:80   ← per-constituency portals
+#       (perambur.nammatn.in, …). Add a wildcard public-hostname ingress rule +
+#       a wildcard DNS record (*.nammatn.in). Cloudflare Universal SSL covers a
+#       single wildcard level. The SPA reads the host and resolves the slug to a
+#       constituency via GET /api/v1/constituency-portal/{slug} (nginx is
+#       host-agnostic and serves the same app for every subdomain).
+#   media.yourdomain.com → http://minio:9000   ← public file serving + presigned PUT uploads
+
+# Resource limits: every long-running service has a memory and CPU cap so NammaTN
+# can never starve whatever else shares the host. Defaults suit the current data
+# size; override per host in the VPS .env (e.g. NAMMATN_DB_MEM_LIMIT=1g,
+# NAMMATN_BACKEND_CPUS=0.5) without touching this file. memswap_limit equals
+# mem_limit, so a service cannot spill into host swap either. The deploy
+# script's backup-restore verification runs inside the db container: the db
+# cgroup peaked at ~577 MiB during one (186 MB database), hence the 1g default.
+# Re-measure memory.peak before lowering it.
+
+services:
+  db:
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_DB_MEM_LIMIT:-1g}
+    memswap_limit: ${NAMMATN_DB_MEM_LIMIT:-1g}
+    cpus: ${NAMMATN_DB_CPUS:-1.0}
+
+  minio:
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_MINIO_MEM_LIMIT:-384m}
+    memswap_limit: ${NAMMATN_MINIO_MEM_LIMIT:-384m}
+    cpus: ${NAMMATN_MINIO_CPUS:-0.5}
+    # MinIO console (port 9001) is NOT exposed publicly — access via the VPN only.
+    # Public file access and presigned PUT uploads go through cloudflared → minio:9000.
+    environment:
+      MINIO_API_CORS_ALLOW_ORIGIN: ${MINIO_CORS_ORIGIN}
+
+  backend:
+    # Deploy automation supplies an immutable git-SHA tag. `latest` remains the
+    # last verified release and is used only as the rollback/default target.
+    image: ghcr.io/santhoshbalaji/nammatn-backend:${NAMMATN_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_BACKEND_MEM_LIMIT:-384m}
+    memswap_limit: ${NAMMATN_BACKEND_MEM_LIMIT:-384m}
+    cpus: ${NAMMATN_BACKEND_CPUS:-1.0}
+    environment:
+      APP_ENV: production
+      # Storage: backend dials MinIO on the internal Docker network.
+      # Presigned PUT URLs are rewritten to the public tunnel URL so the browser
+      # can upload directly without routing through the backend.
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+      WITHHELD_PHONE_KEY: ${WITHHELD_PHONE_KEY:-}
+      # Session cookies. Compose only injects variables it declares HERE — a value
+      # sitting in the VPS .env that no compose file references never reaches the
+      # container, so these must be listed even though they come from .env.
+      # COOKIE_DOMAIN=.nammatn.in scopes the session to the parent domain, so one
+      # sign-in is valid on the apex AND every <seat>.nammatn.in portal. Leave it
+      # empty for host-only cookies (a session per host).
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      # Lax is correct for subdomain sharing — apex and portals are the same site.
+      COOKIE_SAMESITE: ${COOKIE_SAMESITE:-lax}
+      # Production is HTTPS-only (Cloudflare tunnel), so keep the cookie setting
+      # explicit even though APP_ENV=production also makes Secure the default.
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      STORAGE_PROVISION_BUCKETS: "false"
+      STORAGE_ENDPOINT: http://minio:9000
+      STORAGE_EXTERNAL_ENDPOINT: ${STORAGE_EXTERNAL_ENDPOINT}
+      STORAGE_BUCKET: ${MINIO_BUCKET:-nammatn-uploads}
+      STORAGE_REGION: us-east-1
+      STORAGE_ACCESS_KEY: ${MINIO_ROOT_USER}
+      STORAGE_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      STORAGE_PUBLIC_BASE: ${STORAGE_PUBLIC_BASE}
+      # Sign in with Apple (native iOS): identity-token audience = app bundle id.
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-in.nammatn.ios}
+      # APNs push (token-based .p8). Secret values come from the VPS .env; when any
+      # required field is empty the sender stays an inert no-op. APNS_KEY_P8 may be a
+      # single line with literal "\n" (the backend normalizes it to a real PEM).
+      # APNS_PRODUCTION=false → sandbox host (dev/Xcode builds emit sandbox tokens).
+      APNS_KEY_P8: ${APNS_KEY_P8:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      APNS_TOPIC: ${APNS_TOPIC:-in.nammatn.ios}
+      APNS_PRODUCTION: ${APNS_PRODUCTION:-false}
+      # NammaTN Makkal Arangam community goals, e.g. 25,100,500. Empty = defaults.
+      PETITION_MILESTONES_DISTRICT: ${PETITION_MILESTONES_DISTRICT:-}
+      PETITION_MILESTONES_STATEWIDE: ${PETITION_MILESTONES_STATEWIDE:-}
+      # New-account window and per-account petition quotas. Empty = defaults
+      # (24 h; start 2/day 5/week; sign 10/10 min 40/day, 5/day new; withdraw 30/min).
+      PETITION_NEW_ACCOUNT_HOURS: ${PETITION_NEW_ACCOUNT_HOURS:-}
+      PETITION_CREATE_PER_DAY: ${PETITION_CREATE_PER_DAY:-}
+      PETITION_CREATE_PER_WEEK: ${PETITION_CREATE_PER_WEEK:-}
+      PETITION_SIGN_PER_10_MIN: ${PETITION_SIGN_PER_10_MIN:-}
+      PETITION_SIGN_PER_DAY: ${PETITION_SIGN_PER_DAY:-}
+      PETITION_SIGN_PER_DAY_NEW_ACCOUNT: ${PETITION_SIGN_PER_DAY_NEW_ACCOUNT:-}
+      PETITION_WITHDRAW_PER_MINUTE: ${PETITION_WITHDRAW_PER_MINUTE:-}
+      # The Government's own Makkal Arangam portal, once launched. Empty = no link.
+      OFFICIAL_MAKKAL_ARANGAM_URL: ${OFFICIAL_MAKKAL_ARANGAM_URL:-}
+
+  frontend:
+    image: ghcr.io/santhoshbalaji/nammatn-frontend:${NAMMATN_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_FRONTEND_MEM_LIMIT:-128m}
+    memswap_limit: ${NAMMATN_FRONTEND_MEM_LIMIT:-128m}
+    cpus: ${NAMMATN_FRONTEND_CPUS:-0.5}
+    environment:
+      # Browser-visible by design: Leaflet sends this key directly to CARTO.
+      # Keeping it in the VPS .env avoids committing it and allows rotation.
+      CARTO_BASEMAP_API_KEY: ${CARTO_BASEMAP_API_KEY:?CARTO_BASEMAP_API_KEY is required}
+    # No host ports — cloudflared reaches frontend inside the Docker network
+    depends_on:
+      - backend
+
+  # Nightly database backups → ./backups on the VPS (kept out of git).
+  # Hourly loop, but dumps at most once per UTC day (date-stamped filename),
+  # so it self-heals after restarts without cron. Keeps the newest
+  # ${BACKUP_KEEP:-14} dumps. Citizen reports live in this database — ship the
+  # ./backups directory OFF the VPS too (e.g. rclone to R2/B2 from host cron,
+  # or pull over the VPN): a backup on the same disk does not survive the
+  # disk. Verify restores periodically with scripts/restore-db.sh.
+  db-backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_DB_BACKUP_MEM_LIMIT:-256m}
+    memswap_limit: ${NAMMATN_DB_BACKUP_MEM_LIMIT:-256m}
+    cpus: ${NAMMATN_DB_BACKUP_CPUS:-0.5}
+    depends_on:
+      - db
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-app}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-app}
+      PGDATABASE: ${POSTGRES_DB:-app}
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    volumes:
+      - ./backups:/backups
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        echo "db-backup: daily pg_dump to /backups (keeping newest $${BACKUP_KEEP})"
+        while true; do
+          f="/backups/nammatn-$$(date -u +%F).dump"
+          if [ ! -f "$$f" ]; then
+            tmp="$$f.partial"
+            if pg_dump -Fc -Z 6 -f "$$tmp"; then
+              mv "$$tmp" "$$f"
+              echo "db-backup: wrote $$f ($$(du -h "$$f" | cut -f1))"
+              ls -1t /backups/nammatn-*.dump 2>/dev/null | tail -n +$$((BACKUP_KEEP + 1)) | xargs -r rm -f
+            else
+              rm -f "$$tmp"
+              echo "db-backup: pg_dump FAILED — will retry within the hour" >&2
+            fi
+          fi
+          sleep 3600
+        done
+
+  # Cloudflare Tunnel — dials out to Cloudflare, receives public traffic,
+  # forwards to services inside the Docker network.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    mem_limit: ${NAMMATN_CLOUDFLARED_MEM_LIMIT:-128m}
+    memswap_limit: ${NAMMATN_CLOUDFLARED_MEM_LIMIT:-128m}
+    cpus: ${NAMMATN_CLOUDFLARED_CPUS:-0.5}
+    command: tunnel --no-autoupdate run --token ${CF_TUNNEL_TOKEN}
+    depends_on:
+      - frontend
+      - minio

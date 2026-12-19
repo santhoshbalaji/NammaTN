@@ -1,0 +1,270 @@
+{
+ "results": [
+  {
+   "step": "industries: one h1, 5 helm tabs, overview active",
+   "ok": true,
+   "h1": [
+    "Industries & Investment Observatory"
+   ],
+   "tabs": [
+    "State overview",
+    "MoUs & projects",
+    "Events",
+    "Districts",
+    "GIS & gaps"
+   ]
+  },
+  {
+   "step": "industries: map metric select → heading follows",
+   "ok": true,
+   "h": "Manufacturing GVA"
+  },
+  {
+   "step": "industries: clicking a district on the map updates the inspector",
+   "ok": true,
+   "inspector": "Coimbatore"
+  },
+  {
+   "step": "industries: conversion-rail tile is a link into the MoU register",
+   "ok": true,
+   "href": "/industries?view=agreements",
+   "url": "/industries?view=agreements"
+  },
+  {
+   "step": "industries: stage chip → ?stage=, whole register filtered",
+   "ok": true,
+   "url": "/industries?view=agreements&stage=status_not_published",
+   "count": "2 verified records"
+  },
+  {
+   "step": "industries: sector + district selects (tied labels) → URL",
+   "ok": true,
+   "url": "/industries?view=agreements&stage=status_not_published&sector=Electronics manufacturing&district=568"
+  },
+  {
+   "step": "industries: Clear filters, then Back restores them",
+   "ok": true,
+   "cleared": "/industries?view=agreements",
+   "back": "/industries?view=agreements&stage=status_not_published&sector=Electronics manufacturing&district=568"
+  },
+  {
+   "step": "industries: Districts tab → search + sortable data table",
+   "ok": true,
+   "n0": 38,
+   "n1": 2,
+   "url": "/industries?view=districts&stage=status_not_published&sector=Electronics%20manufacturing&district=568&q=chen"
+  },
+  {
+   "step": "industries: GIS tab → parks paged with ?page=, Back/Forward",
+   "ok": true,
+   "total": "All districts · 62 parks",
+   "label": "Page 2 / 6",
+   "steps": [
+    "/industries?view=gis&stage=status_not_published&sector=Electronics%20manufacturing&district=568&q=chen&page=2",
+    "/industries?view=gis&stage=status_not_published&sector=Electronics%20manufacturing&district=568&q=chen",
+    "/industries?view=gis&stage=status_not_published&sector=Electronics%20manufacturing&district=568&q=chen&page=2"
+   ]
+  },
+  {
+   "step": "industries: Back across tabs restores the active tab",
+   "ok": true,
+   "active": "Districts",
+   "url": "/industries?view=districts&stage=status_not_published&sector=Electronics%20manufacturing&district=568&q=chen"
+  },
+  {
+   "step": "industries: deep link ?view=gis&page=2",
+   "ok": true,
+   "url": "/industries?view=gis&page=2"
+  },
+  {
+   "step": "industries 390: no horizontal page scroll",
+   "ok": true,
+   "sw": 390
+  },
+  {
+   "step": "announcements: one h1, 4 register link tabs, linked view current",
+   "ok": true,
+   "h1": [
+    "Commitments & delivery"
+   ],
+   "tabs": [
+    "Linked view21",
+    "Commitments24",
+    "Budget announcements126",
+    "Schemes35"
+   ]
+  },
+  {
+   "step": "announcements: \"How this view works\" accordion opens",
+   "ok": true,
+   "before": "false",
+   "after": "true"
+  },
+  {
+   "step": "announcements: link pager Next → ?page=2; Back",
+   "ok": true,
+   "a": "/announcements?page=2",
+   "back": "/announcements"
+  },
+  {
+   "step": "announcements: relationship chip → ?link=funding",
+   "ok": true,
+   "url": "/announcements?link=funding",
+   "n": 7
+  },
+  {
+   "step": "announcements: Commitments tab (link) → ?type=commitment, departments listed",
+   "ok": true,
+   "url": "/announcements?type=commitment",
+   "cards": 12
+  },
+  {
+   "step": "announcements: open a department → ?department=, records load",
+   "ok": true,
+   "url": "/announcements?type=commitment&department=agriculture",
+   "title": "Agriculture - Farmers Welfare Department"
+  },
+  {
+   "step": "announcements: Back to all departments",
+   "ok": true,
+   "url": "/announcements?type=commitment"
+  },
+  {
+   "step": "announcements: Budget tab → facet chip, district select, search",
+   "ok": true,
+   "a": "/announcements?type=budget&facet=district",
+   "b": "/announcements?type=budget&facet=district&district=ariyalur",
+   "url": "/announcements?type=budget&facet=district&q=school",
+   "range": "1–2 of 2"
+  },
+  {
+   "step": "announcements: Clear filters, paging + Back/Forward",
+   "ok": true,
+   "steps": [
+    "/announcements?type=budget&page=2",
+    "/announcements?type=budget&page=11",
+    "/announcements?type=budget&page=2",
+    "/announcements?type=budget&page=11"
+   ],
+   "label": "Page 11 / 11"
+  },
+  {
+   "step": "announcements: \"Targets and tracking detail\" collapsible opens",
+   "ok": true,
+   "expanded": "true"
+  },
+  {
+   "step": "announcements: FY select → ?year=2025-26 (reloads), back to 2026-27",
+   "ok": true,
+   "a": "/announcements?type=budget&year=2025-26",
+   "url": "/announcements?type=budget&year=2026-27",
+   "emptyFor2025": true
+  },
+  {
+   "step": "deep link /announcements?type=commitment",
+   "ok": true,
+   "url": "/announcements?type=commitment",
+   "current": "Commitments24",
+   "cards": 12
+  },
+  {
+   "step": "deep link /announcements?type=budget",
+   "ok": true,
+   "url": "/announcements?type=budget",
+   "current": "Budget announcements126",
+   "cards": 12
+  },
+  {
+   "step": "deep link /announcements?type=scheme",
+   "ok": true,
+   "url": "/announcements?type=scheme",
+   "current": "Schemes35",
+   "cards": 12
+  },
+  {
+   "step": "deep link /sectors",
+   "ok": true,
+   "url": "/announcements?type=commitment",
+   "current": "Commitments24",
+   "cards": 12
+  },
+  {
+   "step": "deep link /progress",
+   "ok": true,
+   "url": "/announcements?type=commitment",
+   "current": "Commitments24",
+   "cards": 12
+  },
+  {
+   "step": "deep link /budget/announcements",
+   "ok": true,
+   "url": "/announcements?type=budget",
+   "current": "Budget announcements126",
+   "cards": 12
+  },
+  {
+   "step": "deep link /schemes",
+   "ok": true,
+   "url": "/announcements?type=scheme",
+   "current": "Schemes35",
+   "cards": 12
+  },
+  {
+   "step": "deep link /announcements/school-education",
+   "ok": true,
+   "url": "/announcements?department=school-education",
+   "current": "Linked view21",
+   "cards": 0
+  },
+  {
+   "step": "announcements 390: no horizontal page scroll",
+   "ok": true,
+   "sw": 390
+  },
+  {
+   "step": "map: one h1, breadcrumb, 4 layer toggles",
+   "ok": true,
+   "h1": [
+    "District delivery map"
+   ]
+  },
+  {
+   "step": "map: Choose district select → ledger + ?district=",
+   "ok": true,
+   "url": "/announcements/map?district=madurai",
+   "ledger": "Madurai"
+  },
+  {
+   "step": "map: clicking a district on the map opens its ledger",
+   "ok": true,
+   "ledger": "Coimbatore",
+   "url": "/announcements/map?district=coimbatore"
+  },
+  {
+   "step": "map: layer toggle → ?layer=budget",
+   "ok": true,
+   "url": "/announcements/map?district=coimbatore&layer=budget"
+  },
+  {
+   "step": "map: ranking row selects a district",
+   "ok": true,
+   "name": "Chengalpattu"
+  },
+  {
+   "step": "map: FY select → ?year=2025-26",
+   "ok": true,
+   "url": "/announcements/map?district=chengalpattu&layer=budget&year=2025-26"
+  },
+  {
+   "step": "map: breadcrumb back to the register keeps the year",
+   "ok": true,
+   "url": "/announcements?year=2025-26"
+  },
+  {
+   "step": "map 390: no horizontal page scroll",
+   "ok": true,
+   "sw": 390
+  }
+ ],
+ "errors": []
+}

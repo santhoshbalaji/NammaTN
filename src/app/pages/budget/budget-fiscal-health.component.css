@@ -1,0 +1,77 @@
+/* /budget/fiscal-health — layout only; panels/titles come from budget-common.css.
+   Every colour is a token: indicator fills follow their status badge. */
+
+/* ---- Published indicators ---- */
+.bfh-rules { display: flex; flex-direction: column; gap: var(--ds-space-lg); margin: 0; padding: 0; list-style: none; }
+.bfh-rule { display: flex; flex-direction: column; gap: var(--ds-space-2xs); }
+.bfh-rule__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-xs); }
+.bfh-rule__meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--ds-space-sm); }
+.bfh-rule__value {
+  font-size: var(--ds-text-stat); font-weight: var(--ds-text-stat-weight); line-height: var(--ds-text-stat-leading);
+  color: var(--text-primary);
+}
+.bfh-rule__track { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-2xs) var(--ds-space-sm); }
+.bfh-rule__bar { position: relative; flex: 1 1 12rem; display: flex; }
+.bfh-rule__progress { height: 0.6rem; }
+.bfh-rule__fill { background: var(--status-reported-fg); }
+.bfh-rule__fill[data-status='gap'] { background: var(--status-pending-fg); }
+.bfh-rule__fill[data-status='reference'] { background: var(--status-verified-fg); }
+.bfh-rule__marker {
+  position: absolute; top: -0.2rem; width: 2px; height: 1rem; border-radius: 1px;
+  background: var(--text-secondary); transform: translateX(-50%);
+}
+.bfh-rule__marker-label { font-size: var(--ds-text-micro); color: var(--text-secondary); }
+
+/* ---- Trajectory: per-year row ---- */
+.bfh-years { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); margin: 0; padding: 0; list-style: none; }
+.bfh-years__cell {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 5rem;
+  padding: var(--ds-space-xs) var(--ds-space-sm); border: 1px solid var(--border-soft);
+  border-radius: var(--ds-radius-md); background: var(--surface-muted); text-align: center;
+}
+.bfh-years__fy { font-size: var(--ds-text-micro); color: var(--text-secondary); }
+.bfh-years__pct { font-size: var(--ds-text-section-title); font-weight: 700; color: var(--text-primary); }
+.bfh-years__stage { max-width: 100%; white-space: normal; height: auto; text-align: center; }
+
+/* ---- BE → RE callout: revised (upward) figures read as overspend (status-critical). ---- */
+.bfh-bere {
+  display: flex; flex-direction: column; gap: var(--ds-space-sm); padding: var(--ds-space-md);
+  border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+.bfh-bere__grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--ds-space-xs); }
+.bfh-bere__item {
+  display: flex; flex-direction: column; gap: 0.1rem; padding: var(--ds-space-xs) var(--ds-space-sm);
+  border: 1px solid var(--border-soft); border-radius: var(--ds-radius-md); background: var(--surface-card);
+}
+.bfh-bere__item--revised { border-color: var(--status-critical-border); background: var(--status-critical-bg); }
+.bfh-bere__k { font-size: var(--ds-text-micro); font-weight: 500; line-height: 1.3; color: var(--text-secondary); }
+.bfh-bere__v { font-size: var(--ds-text-section-title); font-weight: 700; color: var(--text-primary); }
+.bfh-bere__pct { font-size: var(--ds-text-micro); color: var(--text-secondary); }
+.bfh-bere__item--revised .bfh-bere__v,
+.bfh-bere__item--revised .bfh-bere__pct { color: var(--status-critical-fg); }
+.bfh-bere__arrow { font-size: var(--ds-text-section-title); font-weight: 700; color: var(--status-critical-fg); text-align: center; }
+@media (max-width: 40rem) {
+  .bfh-bere__grid { grid-template-columns: 1fr; }
+  .bfh-bere__arrow { transform: rotate(90deg); }
+}
+
+/* ---- Debt transparency ---- */
+.bfh-tiers { display: flex; flex-direction: column; gap: var(--ds-space-xs); margin: 0; padding: 0; list-style: none; }
+.bfh-tier {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--ds-space-2xs) var(--ds-space-md);
+  padding: var(--ds-space-sm) var(--ds-space-md); border: 1px solid var(--border-soft);
+  border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+.bfh-tier__text { display: flex; flex-direction: column; gap: 0.15rem; flex: 1 1 14rem; min-width: 0; }
+.bfh-tier__tag { font-size: var(--ds-text-label); font-weight: 700; color: var(--text-primary); }
+.bfh-tier__caption { font-size: var(--ds-text-micro); font-weight: 400; line-height: 1.35; color: var(--text-secondary); }
+.bfh-tier__value { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
+.bfh-tier__amount { font-size: var(--ds-text-section-title); font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+.bfh-tier__gsdp { font-size: var(--ds-text-micro); color: var(--text-secondary); }
+
+.bfh-psu { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.bfh-psu__list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); margin: 0; padding: 0; list-style: none; }
+.bfh-psu__list > li { height: auto; white-space: normal; text-align: start; }
+
+/* ---- Tamil Nadu next to other states (own data; sits below the year-driven panels) ---- */
+.bfh-states { margin-top: var(--ds-space-md); }

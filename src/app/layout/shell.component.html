@@ -1,0 +1,177 @@
+<a class="skip-link" href="#main-content">{{ i18n.t('Skip to main content') }}</a>
+<div class="app-shell">
+  <!-- Mobile backdrop -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.is-open]="sidebarOpen()">
+    <a class="sidebar-brand" routerLink="/" (click)="closeSidebar()">
+      <img class="brand-badge" src="assets/logo/logo-mark.svg?v=cs1" alt="" aria-hidden="true" width="36" height="36" />
+      <span class="brand-text">
+        <span class="brand-title">NammaTN</span>
+        <span class="brand-subtitle brand-subtitle--ta">நம்ம தமிழ்நாடு</span>
+      </span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Primary">
+      @for (section of visibleSections(); track section.title) {
+        <p class="nav-section-label">{{ i18n.t(section.title) }}</p>
+        @for (item of section.items; track item.link) {
+          <a
+            [routerLink]="item.link"
+            [queryParams]="item.queryParams ?? null"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+            (click)="closeSidebar()"
+            class="nav-link"
+            [class.nav-link--compact]="section.compact"
+          >
+            <svg [lucideIcon]="item.icon" class="nav-icon" aria-hidden="true"></svg>
+            <span class="nav-label">
+              <span class="nav-label-title">{{ i18n.t(item.label) }}</span>
+            </span>
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      @if (auth.isAuthenticated()) {
+        <a class="user-card" routerLink="/profile" (click)="closeSidebar()">
+          <span class="user-avatar">{{ initials() }}</span>
+          <span class="user-meta">
+            <span class="user-name">{{ auth.user()?.displayName || i18n.t('Signed in') }}</span>
+            <span class="user-email">{{ auth.user()?.email }}</span>
+          </span>
+        </a>
+        <!-- Single compact action row: icon-only bell, Logout, language (one
+             letter) and theme — keeping the signed-in footer to just two rows. -->
+        <div class="account-actions">
+          <div class="bell-wrap bell-wrap--desktop">
+            <!-- The bell (helm popover) is deferred so its overlay code stays out of
+                 the initial bundle; the placeholder is the same button. -->
+            @defer (on idle; when bellRequested()) {
+              <app-notification-bell align="start" iconClass="h-4 w-4" [startOpen]="bellRequested() === 'sidebar'" />
+            } @placeholder {
+              <button uiBtn variant="outline" size="icon" type="button" class="bell-button" (click)="bellRequested.set('sidebar')" aria-haspopup="dialog" [attr.aria-label]="bellLabel()">
+                <svg [lucideIcon]="icons.bell" class="h-4 w-4" aria-hidden="true"></svg>
+                @if (bellBadge()) { <span class="bell-badge" aria-hidden="true">{{ bellBadge() }}</span> }
+              </button>
+            }
+          </div>
+          <button uiBtn variant="outline" type="button" class="logout-button" (click)="logout()" [title]="i18n.t('Logout')">
+            <svg [lucideIcon]="icons.logOut" class="h-4 w-4" aria-hidden="true"></svg>
+            <span>{{ i18n.t('Logout') }}</span>
+          </button>
+          <button uiBtn variant="outline" size="icon" type="button" class="lang-toggle--compact" (click)="i18n.toggle()" [disabled]="i18n.loading()" [attr.aria-busy]="i18n.loading() || null" [title]="langSwitchLabel()" [attr.aria-label]="langSwitchLabel()">
+            {{ i18n.lang() === 'en' ? 'அ' : 'A' }}
+          </button>
+          <app-theme-toggle [showLabel]="false" />
+        </div>
+      } @else {
+        <a routerLink="/report" (click)="closeSidebar()" class="cta-button">
+          <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>
+          <span>{{ i18n.t('Report an issue') }}</span>
+        </a>
+        <div class="guest-links">
+          <a routerLink="/login" (click)="closeSidebar()">{{ i18n.t('Sign in') }}</a>
+        </div>
+        <div class="prefs-row">
+          <button uiBtn variant="outline" size="sm" type="button" class="lang-toggle" (click)="i18n.toggle()" [disabled]="i18n.loading()" [attr.aria-busy]="i18n.loading() || null" [title]="langSwitchLabel()">
+            <span class="lang-toggle-flag">{{ i18n.lang() === 'en' ? '🇮🇳' : '🔤' }}</span>
+            <span class="lang-toggle-label">{{ i18n.lang() === 'en' ? 'தமிழில் காண்க' : 'View in English' }}</span>
+          </button>
+          <app-theme-toggle [showLabel]="false" />
+        </div>
+      }
+
+      @if (showProductFeedback()) {
+        <div class="feedback-footer-link">
+          <a routerLink="/feedback" [queryParams]="feedbackContext()" (click)="closeSidebar()">{{ i18n.t('Share feedback') }}</a>
+        </div>
+      }
+
+      <!-- Visitor count, Open Data & legal links are landing-page furniture —
+           only shown to anonymous visitors. Signed-in users get a cleaner footer. -->
+      @if (!auth.isAuthenticated()) {
+        @if (visitors.stats() || showOpenData()) {
+          <div class="footer-meta">
+            @if (visitors.stats(); as v) {
+              <span class="visitor-count" [title]="i18n.t('Unique visitors — counted without cookies or any personal data')">
+                <svg [lucideIcon]="icons.eye" class="h-4 w-4" aria-hidden="true"></svg>
+                <span><strong>{{ v.totalVisitors.toLocaleString('en-IN') }}</strong> {{ i18n.t('visitors') }}</span>
+              </span>
+            }
+            @if (visitors.stats() && showOpenData()) {
+              <span class="footer-meta-sep" aria-hidden="true">·</span>
+            }
+            @if (showOpenData()) {
+              <a class="open-data-link" routerLink="/open-data" (click)="closeSidebar()">
+                <svg [lucideIcon]="icons.database" class="h-4 w-4" aria-hidden="true"></svg>
+                <span>{{ i18n.t('Open Data') }}</span>
+              </a>
+            }
+          </div>
+        }
+
+        <div class="legal-links">
+          <a routerLink="/about" (click)="closeSidebar()">{{ i18n.t('About') }}</a>
+          <span>·</span>
+          <a routerLink="/privacy" (click)="closeSidebar()">{{ i18n.t('Privacy') }}</a>
+          <span>·</span>
+          <a routerLink="/terms" (click)="closeSidebar()">{{ i18n.t('Terms') }}</a>
+          <span>·</span>
+          <a routerLink="/disclaimer" (click)="closeSidebar()">{{ i18n.t('Disclaimer') }}</a>
+        </div>
+      }
+    </div>
+  </aside>
+
+  <!-- Main column -->
+  <div class="app-main">
+    <header class="mobile-topbar">
+      <button uiBtn variant="ghost" size="icon" type="button" (click)="toggleSidebar()" [attr.aria-label]="i18n.t('Open navigation')">
+        <svg [lucideIcon]="icons.menu" class="h-5 w-5" aria-hidden="true"></svg>
+      </button>
+      <span class="mobile-brand">
+        <img class="brand-badge brand-badge--sm" src="assets/logo/logo-mark.svg?v=cs1" alt="" aria-hidden="true" width="28" height="28" />
+        NammaTN
+      </span>
+      <div class="mobile-topbar-actions">
+        @if (auth.isAuthenticated()) {
+          <div class="bell-wrap">
+            @defer (on idle; when bellRequested()) {
+              <app-notification-bell align="end" [startOpen]="bellRequested() === 'topbar'" />
+            } @placeholder {
+              <button uiBtn variant="outline" size="icon" type="button" class="bell-button" (click)="bellRequested.set('topbar')" aria-haspopup="dialog" [attr.aria-label]="bellLabel()">
+                <svg [lucideIcon]="icons.bell" class="h-5 w-5" aria-hidden="true"></svg>
+                @if (bellBadge()) { <span class="bell-badge" aria-hidden="true">{{ bellBadge() }}</span> }
+              </button>
+            }
+          </div>
+        }
+        <button uiBtn variant="outline" size="sm" type="button" class="mobile-lang-toggle" (click)="i18n.toggle()" [disabled]="i18n.loading()" [attr.aria-busy]="i18n.loading() || null" [title]="langSwitchLabel()" [attr.aria-label]="langSwitchLabel()">
+          {{ i18n.lang() === 'en' ? 'த' : 'EN' }}
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-content">
+      @if (appConfig.upgradeAvailable()) {
+        <div class="update-banner" role="status">
+          <svg [lucideIcon]="icons.refreshCw" class="h-4 w-4" aria-hidden="true"></svg>
+          <span>{{ i18n.t('A new version of NammaTN is available.') }}</span>
+          <button uiBtn size="sm" type="button" (click)="reloadForUpdate()">{{ i18n.t('Refresh') }}</button>
+          <button uiBtn variant="ghost" size="icon-sm" type="button" (click)="appConfig.dismissUpgradeBanner()" [attr.aria-label]="i18n.t('Dismiss')">
+            <svg [lucideIcon]="icons.x" class="h-4 w-4" aria-hidden="true"></svg>
+          </button>
+        </div>
+      }
+      <div class="content-inner">
+        <router-outlet />
+      </div>
+    </main>
+  </div>
+</div>

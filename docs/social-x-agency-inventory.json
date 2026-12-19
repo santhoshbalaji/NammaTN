@@ -1,0 +1,5281 @@
+{
+  "checkedOn": "2026-09-21",
+  "inventorySource": "https://www.tn.gov.in/department_list.php",
+  "sourceEntryCount": 416,
+  "distinctOrganizationIds": 409,
+  "method": "HOD and undertaking lists on the 42 state department pages were reviewed. Duplicate category entries and known aliases were merged. Individual facilities, contact collections and legacy structures needing further review remain explicitly listed as follow_up. A government directory record establishes an institution, not its current X account or exact service boundary.",
+  "policeSource": "https://www.police.tn.gov.in/digigov/contactUs/getDistrict",
+  "policeDistrictCoverage": [
+    {
+      "district": "Ariyalur",
+      "seedKey": "tn-police-district-ariyalur",
+      "organizationIds": [
+        "70000517"
+      ]
+    },
+    {
+      "district": "Chengalpattu",
+      "seedKey": "tn-police-district-chengalpattu",
+      "organizationIds": [
+        "70000518"
+      ]
+    },
+    {
+      "district": "Chennai",
+      "seedKey": "tn-police-city-chennai",
+      "organizationIds": [
+        "70002111"
+      ]
+    },
+    {
+      "district": "Coimbatore",
+      "seedKey": "tn-police-district-coimbatore",
+      "organizationIds": [
+        "70000519"
+      ]
+    },
+    {
+      "district": "Cuddalore",
+      "seedKey": "tn-police-district-cuddalore",
+      "organizationIds": [
+        "70000520"
+      ]
+    },
+    {
+      "district": "Dharmapuri",
+      "seedKey": "tn-police-district-dharmapuri",
+      "organizationIds": [
+        "70000521"
+      ]
+    },
+    {
+      "district": "Dindigul",
+      "seedKey": "tn-police-district-dindigul",
+      "organizationIds": [
+        "70000522"
+      ]
+    },
+    {
+      "district": "Erode",
+      "seedKey": "tn-police-district-erode",
+      "organizationIds": [
+        "70000523",
+        "70027261"
+      ]
+    },
+    {
+      "district": "Kallakurichi",
+      "seedKey": "tn-police-district-kallakurichi",
+      "organizationIds": [
+        "70000524"
+      ]
+    },
+    {
+      "district": "Kancheepuram",
+      "seedKey": "tn-police-district-kancheepuram",
+      "organizationIds": [
+        "70000525"
+      ]
+    },
+    {
+      "district": "Kanniyakumari",
+      "seedKey": "tn-police-district-kanniyakumari",
+      "organizationIds": [
+        "70000526"
+      ]
+    },
+    {
+      "district": "Karur",
+      "seedKey": "tn-police-district-karur",
+      "organizationIds": [
+        "70000527"
+      ]
+    },
+    {
+      "district": "Krishnagiri",
+      "seedKey": "tn-police-district-krishnagiri",
+      "organizationIds": [
+        "70000528"
+      ]
+    },
+    {
+      "district": "Madurai",
+      "seedKey": "tn-police-district-madurai",
+      "organizationIds": [
+        "70000529"
+      ]
+    },
+    {
+      "district": "Mayiladuthurai",
+      "seedKey": "tn-police-district-mayiladuthurai",
+      "organizationIds": [
+        "70000530"
+      ]
+    },
+    {
+      "district": "Nagapattinam",
+      "seedKey": "tn-police-district-nagapattinam",
+      "organizationIds": [
+        "70000532"
+      ]
+    },
+    {
+      "district": "Namakkal",
+      "seedKey": "tn-police-district-namakkal",
+      "organizationIds": [
+        "70000533"
+      ]
+    },
+    {
+      "district": "Perambalur",
+      "seedKey": "tn-police-district-perambalur",
+      "organizationIds": [
+        "70000535"
+      ]
+    },
+    {
+      "district": "Pudukkottai",
+      "seedKey": "tn-police-district-pudukkottai",
+      "organizationIds": [
+        "70000536"
+      ]
+    },
+    {
+      "district": "Ramanathapuram",
+      "seedKey": "tn-police-district-ramanathapuram",
+      "organizationIds": [
+        "70000537",
+        "70027260"
+      ]
+    },
+    {
+      "district": "Ranipet",
+      "seedKey": "tn-police-district-ranipet",
+      "organizationIds": [
+        "70000538"
+      ]
+    },
+    {
+      "district": "Salem",
+      "seedKey": "tn-police-district-salem",
+      "organizationIds": [
+        "70000539"
+      ]
+    },
+    {
+      "district": "Sivaganga",
+      "seedKey": "tn-police-district-sivaganga",
+      "organizationIds": [
+        "70000540",
+        "70027259"
+      ]
+    },
+    {
+      "district": "Tenkasi",
+      "seedKey": "tn-police-district-tenkasi",
+      "organizationIds": [
+        "70000541"
+      ]
+    },
+    {
+      "district": "Thanjavur",
+      "seedKey": "tn-police-district-thanjavur",
+      "organizationIds": [
+        "70000542"
+      ]
+    },
+    {
+      "district": "The Nilgiris",
+      "seedKey": "tn-police-district-the-nilgiris",
+      "organizationIds": [
+        "70027262",
+        "70000534"
+      ]
+    },
+    {
+      "district": "Theni",
+      "seedKey": "tn-police-district-theni",
+      "organizationIds": [
+        "70027258",
+        "70000543"
+      ]
+    },
+    {
+      "district": "Thoothukudi",
+      "seedKey": "tn-police-district-thoothukudi",
+      "organizationIds": [
+        "70000545"
+      ]
+    },
+    {
+      "district": "Tiruchirappalli",
+      "seedKey": "tn-police-district-tiruchirappalli",
+      "organizationIds": [
+        "70000551"
+      ]
+    },
+    {
+      "district": "Tirunelveli",
+      "seedKey": "tn-police-district-tirunelveli",
+      "organizationIds": [
+        "70000546"
+      ]
+    },
+    {
+      "district": "Tirupathur",
+      "seedKey": "tn-police-district-tirupathur",
+      "organizationIds": [
+        "70000544"
+      ]
+    },
+    {
+      "district": "Tiruppur",
+      "seedKey": "tn-police-district-tiruppur",
+      "organizationIds": [
+        "70000547"
+      ]
+    },
+    {
+      "district": "Tiruvallur",
+      "seedKey": "tn-police-district-tiruvallur",
+      "organizationIds": [
+        "70000548"
+      ]
+    },
+    {
+      "district": "Tiruvannamalai",
+      "seedKey": "tn-police-district-tiruvannamalai",
+      "organizationIds": [
+        "70000549"
+      ]
+    },
+    {
+      "district": "Tiruvarur",
+      "seedKey": "tn-police-district-tiruvarur",
+      "organizationIds": [
+        "70000550"
+      ]
+    },
+    {
+      "district": "Vellore",
+      "seedKey": "tn-police-district-vellore",
+      "organizationIds": [
+        "70000552"
+      ]
+    },
+    {
+      "district": "Viluppuram",
+      "seedKey": "tn-police-district-viluppuram",
+      "organizationIds": [
+        "70000553"
+      ]
+    },
+    {
+      "district": "Virudhunagar",
+      "seedKey": "tn-police-district-virudhunagar",
+      "organizationIds": [
+        "70000554"
+      ]
+    }
+  ],
+  "cityCommissionerates": [
+    {
+      "seedKey": "tn-police-city-chennai",
+      "name": "Greater Chennai",
+      "districtFilter": "Chennai",
+      "organizationIds": [
+        "70002111"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-avadi",
+      "name": "Avadi",
+      "districtFilter": "Tiruvallur",
+      "organizationIds": [
+        "70002112"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-tambaram",
+      "name": "Tambaram",
+      "districtFilter": "Chengalpattu",
+      "organizationIds": [
+        "70002116"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-coimbatore",
+      "name": "Coimbatore",
+      "districtFilter": "Coimbatore",
+      "organizationIds": [
+        "70002113"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-madurai",
+      "name": "Madurai",
+      "districtFilter": "Madurai",
+      "organizationIds": [
+        "70002115"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-salem",
+      "name": "Salem",
+      "districtFilter": "Salem",
+      "organizationIds": [
+        "70002117"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-tiruchirappalli",
+      "name": "Tiruchirappalli",
+      "districtFilter": "Tiruchirappalli",
+      "organizationIds": [
+        "70002120"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-tirunelveli",
+      "name": "Tirunelveli",
+      "districtFilter": "Tirunelveli",
+      "organizationIds": [
+        "70002118"
+      ]
+    },
+    {
+      "seedKey": "tn-police-city-tiruppur",
+      "name": "Tiruppur",
+      "districtFilter": "Tiruppur",
+      "organizationIds": [
+        "70002119"
+      ]
+    }
+  ],
+  "dvacSource": "https://www.dvac.tn.gov.in/org-map.html",
+  "dvacUnitCount": 44,
+  "organizations": [
+    {
+      "organizationId": 854,
+      "sourceEntries": [
+        "4-854"
+      ],
+      "name": "Tribal Welfare Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODU0&category_value=NA==&dep_id=MQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-854"
+    },
+    {
+      "organizationId": 855,
+      "sourceEntries": [
+        "4-855"
+      ],
+      "name": "Social Defence Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODU1&category_value=NA==&dep_id=MzA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-855"
+    },
+    {
+      "organizationId": 863,
+      "sourceEntries": [
+        "5-863"
+      ],
+      "name": "Hajj Committee",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODYz&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-863"
+    },
+    {
+      "organizationId": 867,
+      "sourceEntries": [
+        "4-867"
+      ],
+      "name": "Agricultural Engineering",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODY3&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-867"
+    },
+    {
+      "organizationId": 868,
+      "sourceEntries": [
+        "5-868"
+      ],
+      "name": "Corporation of Chennai",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-local-chennai"
+    },
+    {
+      "organizationId": 874,
+      "sourceEntries": [
+        "5-874"
+      ],
+      "name": "Tamil Nadu Agricultural University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODc0&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-874"
+    },
+    {
+      "organizationId": 877,
+      "sourceEntries": [
+        "5-877"
+      ],
+      "name": "Tamil Nadu Water Supply and Drainage Board (TWAD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODc3&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-877"
+    },
+    {
+      "organizationId": 879,
+      "sourceEntries": [
+        "4-879"
+      ],
+      "name": "Town Panchayats Commissioner (CTP)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODc5&category_value=NA==&dep_id=MjE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-879"
+    },
+    {
+      "organizationId": 888,
+      "sourceEntries": [
+        "5-888"
+      ],
+      "name": "Tamil Nadu Adi Dravidar Housing and Development Corporation Limited(TAHDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODg4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-888"
+    },
+    {
+      "organizationId": 1001,
+      "sourceEntries": [
+        "4-1001"
+      ],
+      "name": "Collegiate education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTAwMQ==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1001"
+    },
+    {
+      "organizationId": 1005,
+      "sourceEntries": [
+        "5-1005"
+      ],
+      "name": "Higher Education Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTAwNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-12"
+    },
+    {
+      "organizationId": 1039,
+      "sourceEntries": [
+        "4-1039"
+      ],
+      "name": "Adi Dravidar and Tribal Welfare",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTAzOQ==&category_value=NA==&dep_id=MQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1039"
+    },
+    {
+      "organizationId": 1598,
+      "sourceEntries": [
+        "5-1598"
+      ],
+      "name": "Electronics Corporation of Tamilnadu Ltd (ELCOT)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTU5OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-elcot"
+    },
+    {
+      "organizationId": 1601,
+      "sourceEntries": [
+        "4-1601"
+      ],
+      "name": "Law Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTYwMQ==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-19"
+    },
+    {
+      "organizationId": 1805,
+      "sourceEntries": [
+        "5-1805"
+      ],
+      "name": "Tamil Nadu Tourism Development Corporation Ltd. (TTDC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgwNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-ttdc"
+    },
+    {
+      "organizationId": 1809,
+      "sourceEntries": [
+        "4-1809"
+      ],
+      "name": "Art and Culture",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgwOQ==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1809"
+    },
+    {
+      "organizationId": 1810,
+      "sourceEntries": [
+        "4-1810"
+      ],
+      "name": "Archaeology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgxMA==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1810"
+    },
+    {
+      "organizationId": 1811,
+      "sourceEntries": [
+        "4-1811"
+      ],
+      "name": "Museum",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgxMQ==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1811"
+    },
+    {
+      "organizationId": 1812,
+      "sourceEntries": [
+        "4-1812"
+      ],
+      "name": "Tourism",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgxMg==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tourism"
+    },
+    {
+      "organizationId": 1814,
+      "sourceEntries": [
+        "5-1814"
+      ],
+      "name": "Institute of Road Transport",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgxNA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1814"
+    },
+    {
+      "organizationId": 1815,
+      "sourceEntries": [
+        "5-1815"
+      ],
+      "name": "Metropolitan Transport Corporation (Chennai Division) Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgxNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-mtc"
+    },
+    {
+      "organizationId": 1817,
+      "sourceEntries": [
+        "5-1817"
+      ],
+      "name": "Tamil Nadu State Express Transport Corporation Ltd. (TNSETC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgxNw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1817"
+    },
+    {
+      "organizationId": 1818,
+      "sourceEntries": [
+        "5-1818"
+      ],
+      "name": "Tamil Nadu Transport Development Finance Corporation Ltd.",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgxOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1818"
+    },
+    {
+      "organizationId": 1821,
+      "sourceEntries": [
+        "4-1821"
+      ],
+      "name": "Information and Public Relations",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgyMQ==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-dipr"
+    },
+    {
+      "organizationId": 1822,
+      "sourceEntries": [
+        "4-1822"
+      ],
+      "name": "Tamil Etymological Dictionary Project",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgyMg==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1822"
+    },
+    {
+      "organizationId": 1831,
+      "sourceEntries": [
+        "5-1831"
+      ],
+      "name": "Small Industries Corporation (TANSI)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgzMQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1831"
+    },
+    {
+      "organizationId": 1832,
+      "sourceEntries": [
+        "5-1832"
+      ],
+      "name": "Small Industries Development Corporation (TANSIDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgzMg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-sidco"
+    },
+    {
+      "organizationId": 1836,
+      "sourceEntries": [
+        "5-1836"
+      ],
+      "name": "Veterinary and Animal Sciences University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTgzNg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1836"
+    },
+    {
+      "organizationId": 1837,
+      "sourceEntries": [
+        "4-1837"
+      ],
+      "name": "Animal Husbandry Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgzNw==&category_value=NA==&dep_id=Mw==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1837"
+    },
+    {
+      "organizationId": 1838,
+      "sourceEntries": [
+        "4-1838"
+      ],
+      "name": "Rural Development and Panchayat Raj",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTgzOA==&category_value=NA==&dep_id=Mjc=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1838"
+    },
+    {
+      "organizationId": 1840,
+      "sourceEntries": [
+        "4-1840",
+        "5-1840"
+      ],
+      "name": "Backward Classes Welfare Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg0MA==&category_value=NA==&dep_id=NA==&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg0MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1840"
+    },
+    {
+      "organizationId": 1842,
+      "sourceEntries": [
+        "5-1842"
+      ],
+      "name": "Backward Classes Economic Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg0Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1842"
+    },
+    {
+      "organizationId": 1843,
+      "sourceEntries": [
+        "5-1843"
+      ],
+      "name": "Minorities Economic Development Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg0Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1843"
+    },
+    {
+      "organizationId": 1853,
+      "sourceEntries": [
+        "4-1853"
+      ],
+      "name": "Municipal Administration",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg1Mw==&category_value=NA==&dep_id=MjE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1853"
+    },
+    {
+      "organizationId": 1857,
+      "sourceEntries": [
+        "4-1857"
+      ],
+      "name": "Institute of Labour Studies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg1Nw==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1857"
+    },
+    {
+      "organizationId": 1859,
+      "sourceEntries": [
+        "5-1859"
+      ],
+      "name": "Labour Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg1OQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1859"
+    },
+    {
+      "organizationId": 1862,
+      "sourceEntries": [
+        "5-1862"
+      ],
+      "name": "Tamil Nadu Industrial Explosives",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg2Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1862"
+    },
+    {
+      "organizationId": 1864,
+      "sourceEntries": [
+        "5-1864"
+      ],
+      "name": "Salt Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg2NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1864"
+    },
+    {
+      "organizationId": 1866,
+      "sourceEntries": [
+        "4-1866"
+      ],
+      "name": "Town and Country Planning",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg2Ng==&category_value=NA==&dep_id=MTU=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1866"
+    },
+    {
+      "organizationId": 1867,
+      "sourceEntries": [
+        "5-1867"
+      ],
+      "name": "Tamil Nadu Housing Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg2Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnhb"
+    },
+    {
+      "organizationId": 1869,
+      "sourceEntries": [
+        "4-1869"
+      ],
+      "name": "Tamil Nadu Prison Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg2OQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1869"
+    },
+    {
+      "organizationId": 1872,
+      "sourceEntries": [
+        "4-1872"
+      ],
+      "name": "Home Guards & Civil Defence",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg3Mg==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1872"
+    },
+    {
+      "organizationId": 1874,
+      "sourceEntries": [
+        "4-1874"
+      ],
+      "name": "Highways Research Station, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg3NA==&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1874"
+    },
+    {
+      "organizationId": 1875,
+      "sourceEntries": [
+        "5-1875"
+      ],
+      "name": "Maritime Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg3NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1875"
+    },
+    {
+      "organizationId": 1876,
+      "sourceEntries": [
+        "5-1876"
+      ],
+      "name": "Poompuhar Shipping",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg3Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1876"
+    },
+    {
+      "organizationId": 1878,
+      "sourceEntries": [
+        "5-1878"
+      ],
+      "name": "University of Madras",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg3OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1878"
+    },
+    {
+      "organizationId": 1879,
+      "sourceEntries": [
+        "5-1879"
+      ],
+      "name": "Thiruvalluar University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg3OQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1879"
+    },
+    {
+      "organizationId": 1880,
+      "sourceEntries": [
+        "5-1880"
+      ],
+      "name": "Periyar University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg4MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1880"
+    },
+    {
+      "organizationId": 1882,
+      "sourceEntries": [
+        "5-1882"
+      ],
+      "name": "Manonmaniam Sundaranar University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg4Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1882"
+    },
+    {
+      "organizationId": 1883,
+      "sourceEntries": [
+        "5-1883"
+      ],
+      "name": "Madurai Kamaraj University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg4Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1883"
+    },
+    {
+      "organizationId": 1884,
+      "sourceEntries": [
+        "5-1884"
+      ],
+      "name": "Bharathidasan University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg4NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1884"
+    },
+    {
+      "organizationId": 1885,
+      "sourceEntries": [
+        "5-1885"
+      ],
+      "name": "Bharathiar University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg4NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1885"
+    },
+    {
+      "organizationId": 1887,
+      "sourceEntries": [
+        "4-1887"
+      ],
+      "name": "Public Health and Preventive Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg4Nw==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1887"
+    },
+    {
+      "organizationId": 1888,
+      "sourceEntries": [
+        "4-1888"
+      ],
+      "name": "Drug Control Administration",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg4OA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1888"
+    },
+    {
+      "organizationId": 1889,
+      "sourceEntries": [
+        "4-1889"
+      ],
+      "name": "Indian Medicine and Homoeopathy",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg4OQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1889"
+    },
+    {
+      "organizationId": 1890,
+      "sourceEntries": [
+        "4-1890"
+      ],
+      "name": "Medical Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg5MA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1890"
+    },
+    {
+      "organizationId": 1894,
+      "sourceEntries": [
+        "4-1894"
+      ],
+      "name": "Dairy Development",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg5NA==&category_value=NA==&dep_id=Mw==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1894"
+    },
+    {
+      "organizationId": 1895,
+      "sourceEntries": [
+        "5-1895"
+      ],
+      "name": "Fisheries Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg5NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1895"
+    },
+    {
+      "organizationId": 1896,
+      "sourceEntries": [
+        "4-1896"
+      ],
+      "name": "Transport",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg5Ng==&category_value=NA==&dep_id=MzM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1896"
+    },
+    {
+      "organizationId": 1898,
+      "sourceEntries": [
+        "5-1898"
+      ],
+      "name": "State Health Society",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTg5OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1898"
+    },
+    {
+      "organizationId": 1899,
+      "sourceEntries": [
+        "4-1899"
+      ],
+      "name": "Cooperative Audit",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg5OQ==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-1899"
+    },
+    {
+      "organizationId": 2066,
+      "sourceEntries": [
+        "4-2066"
+      ],
+      "name": "Land Reforms",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA2Ng==&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2066"
+    },
+    {
+      "organizationId": 2075,
+      "sourceEntries": [
+        "4-2075"
+      ],
+      "name": "Survey and Settlement",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA3NQ==&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2075"
+    },
+    {
+      "organizationId": 2080,
+      "sourceEntries": [
+        "4-2080"
+      ],
+      "name": "Land Administration",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA4MA==&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2080"
+    },
+    {
+      "organizationId": 2097,
+      "sourceEntries": [
+        "4-2097"
+      ],
+      "name": "Sericulture",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA5Nw==&category_value=NA==&dep_id=MTA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2097"
+    },
+    {
+      "organizationId": 2099,
+      "sourceEntries": [
+        "4-2099"
+      ],
+      "name": "Treasuries and Accounts",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA5OQ==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2099"
+    },
+    {
+      "organizationId": 2110,
+      "sourceEntries": [
+        "4-2110"
+      ],
+      "name": "Economic Offences Wing",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjExMA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2110"
+    },
+    {
+      "organizationId": 2123,
+      "sourceEntries": [
+        "4-2123"
+      ],
+      "name": "Geology and Mining",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjEyMw==&category_value=NA==&dep_id=MTY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2123"
+    },
+    {
+      "organizationId": 2144,
+      "sourceEntries": [
+        "5-2144"
+      ],
+      "name": "Agricultural Marketing Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjE0NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2144"
+    },
+    {
+      "organizationId": 2180,
+      "sourceEntries": [
+        "4-2180"
+      ],
+      "name": "Prison",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjE4MA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-1869"
+    },
+    {
+      "organizationId": 2215,
+      "sourceEntries": [
+        "5-2215"
+      ],
+      "name": "Aavin (Tamil Nadu Cooperative Milk Producers' Federation)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjIxNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2215"
+    },
+    {
+      "organizationId": 2219,
+      "sourceEntries": [
+        "5-2219"
+      ],
+      "name": "Arasu Rubber Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjIxOQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2219"
+    },
+    {
+      "organizationId": 2226,
+      "sourceEntries": [
+        "5-2226"
+      ],
+      "name": "Chennai Metro Water Supply & Sewerage Board (CMWS&SB)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjIyNg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-cmwssb"
+    },
+    {
+      "organizationId": 2234,
+      "sourceEntries": [
+        "5-2234"
+      ],
+      "name": "Tamil Nadu Generation and Distribution Corporation Limited TANGEDCO (TNEB)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjIzNA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Legacy project or superseded institutional structure in the source directory; current institution and successor responsibility need confirmation."
+    },
+    {
+      "organizationId": 2240,
+      "sourceEntries": [
+        "5-2240"
+      ],
+      "name": "Energy Development Agency (TEDA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI0MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2240"
+    },
+    {
+      "organizationId": 2242,
+      "sourceEntries": [
+        "5-2242"
+      ],
+      "name": "Tamil Nadu Industrial Development Corporation Limited (TIDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI0Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2242"
+    },
+    {
+      "organizationId": 2244,
+      "sourceEntries": [
+        "5-2244"
+      ],
+      "name": "Industrial Investment Corporation (TIIC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI0NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tiic"
+    },
+    {
+      "organizationId": 2256,
+      "sourceEntries": [
+        "5-2256"
+      ],
+      "name": "Overseas Manpower Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI1Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2256"
+    },
+    {
+      "organizationId": 2293,
+      "sourceEntries": [
+        "5-2293"
+      ],
+      "name": "State Industries Promotion Corporation (SIPCOT)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI5Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-sipcot"
+    },
+    {
+      "organizationId": 2296,
+      "sourceEntries": [
+        "5-2296"
+      ],
+      "name": "Tamil Nadu State Marketing Corporation Ltd (TASMAC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjI5Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2296"
+    },
+    {
+      "organizationId": 2308,
+      "sourceEntries": [
+        "5-2308"
+      ],
+      "name": "Tamil Nadu Co-operative Marketing Federation Ltd. (TANFED)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjMwOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2308"
+    },
+    {
+      "organizationId": 2329,
+      "sourceEntries": [
+        "5-2329"
+      ],
+      "name": "Tamil Nadu Pollution Control Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjMyOQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnpcb"
+    },
+    {
+      "organizationId": 2332,
+      "sourceEntries": [
+        "5-2332"
+      ],
+      "name": "Power Finance and Infrastructure Development Corporation Ltd.",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjMzMg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2332"
+    },
+    {
+      "organizationId": 2339,
+      "sourceEntries": [
+        "5-2339"
+      ],
+      "name": "Tamil Nadu Traders Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjMzOQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2339"
+    },
+    {
+      "organizationId": 2357,
+      "sourceEntries": [
+        "5-2357"
+      ],
+      "name": "Tamil Nadu Urban Infrastrcuture Financial Services Ltd. (TNUIFSL)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjM1Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2357"
+    },
+    {
+      "organizationId": 2367,
+      "sourceEntries": [
+        "5-2367"
+      ],
+      "name": "Women Development Corporation Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjM2Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2367"
+    },
+    {
+      "organizationId": 2478,
+      "sourceEntries": [
+        "5-2478"
+      ],
+      "name": "Anna University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjQ3OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2478"
+    },
+    {
+      "organizationId": 2490,
+      "sourceEntries": [
+        "5-2490"
+      ],
+      "name": "Dr. MGR Medical University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjQ5MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2490"
+    },
+    {
+      "organizationId": 2505,
+      "sourceEntries": [
+        "4-2505"
+      ],
+      "name": "Institute of Mathematical Sciences, Chennai",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjUwNQ==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2505"
+    },
+    {
+      "organizationId": 2510,
+      "sourceEntries": [
+        "4-2510"
+      ],
+      "name": "Madras Institute of Development Studies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjUxMA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2510"
+    },
+    {
+      "organizationId": 2519,
+      "sourceEntries": [
+        "5-2519"
+      ],
+      "name": "Mother Teresa Women's University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjUxOQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2519"
+    },
+    {
+      "organizationId": 2540,
+      "sourceEntries": [
+        "5-2540"
+      ],
+      "name": "Tamil Nadu Open University (TNOU)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjU0MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-2540"
+    },
+    {
+      "organizationId": 3698,
+      "sourceEntries": [
+        "4-3698"
+      ],
+      "name": "Labour Commissionerate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzY5OA==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3698"
+    },
+    {
+      "organizationId": 3706,
+      "sourceEntries": [
+        "4-3706"
+      ],
+      "name": "Labour Court",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzcwNg==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3706"
+    },
+    {
+      "organizationId": 3726,
+      "sourceEntries": [
+        "4-3726"
+      ],
+      "name": "Legal Studies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzcyNg==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3726"
+    },
+    {
+      "organizationId": 3736,
+      "sourceEntries": [
+        "4-3736"
+      ],
+      "name": "R S R M Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzczNg==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 3746,
+      "sourceEntries": [
+        "4-3746"
+      ],
+      "name": "Advocate General of Tamil Nadu",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc0Ng==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3746"
+    },
+    {
+      "organizationId": 3755,
+      "sourceEntries": [
+        "4-3755"
+      ],
+      "name": "Archives and Historical Research",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc1NQ==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3755"
+    },
+    {
+      "organizationId": 3758,
+      "sourceEntries": [
+        "4-3758"
+      ],
+      "name": "Madras Medical College and Research Institute",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc1OA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 3759,
+      "sourceEntries": [
+        "4-3759"
+      ],
+      "name": "CID Crime Branch",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc1OQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3759"
+    },
+    {
+      "organizationId": 3769,
+      "sourceEntries": [
+        "4-3769"
+      ],
+      "name": "Medical and Rural Health Services",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc2OQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3769"
+    },
+    {
+      "organizationId": 3772,
+      "sourceEntries": [
+        "4-3772"
+      ],
+      "name": "City Civil Court",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc3Mg==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 3783,
+      "sourceEntries": [
+        "4-3783"
+      ],
+      "name": "Minorities Commission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc4Mw==&category_value=NA==&dep_id=NA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3783"
+    },
+    {
+      "organizationId": 3788,
+      "sourceEntries": [
+        "4-3788"
+      ],
+      "name": "Coastal Security Group",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc4OA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3788"
+    },
+    {
+      "organizationId": 3792,
+      "sourceEntries": [
+        "4-3792"
+      ],
+      "name": "Collectorate of Chennai",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzc5Mg==&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-district-chennai"
+    },
+    {
+      "organizationId": 3802,
+      "sourceEntries": [
+        "4-3802"
+      ],
+      "name": "Most Backward Classes and Denotified Communities Welfare",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzgwMg==&category_value=NA==&dep_id=NA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3802"
+    },
+    {
+      "organizationId": 3805,
+      "sourceEntries": [
+        "4-3805"
+      ],
+      "name": "Sales Tax Appellete Tribunal",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzgwNQ==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3805"
+    },
+    {
+      "organizationId": 3862,
+      "sourceEntries": [
+        "4-3862"
+      ],
+      "name": "National Highways, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg2Mg==&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3862"
+    },
+    {
+      "organizationId": 3864,
+      "sourceEntries": [
+        "4-3864"
+      ],
+      "name": "Non-formal and Adult Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg2NA==&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3864"
+    },
+    {
+      "organizationId": 3866,
+      "sourceEntries": [
+        "4-3866"
+      ],
+      "name": "Science and Technology Centre",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg2Ng==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3866"
+    },
+    {
+      "organizationId": 3878,
+      "sourceEntries": [
+        "4-3878"
+      ],
+      "name": "Seed Certification and organic Certification Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg3OA==&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3878"
+    },
+    {
+      "organizationId": 3896,
+      "sourceEntries": [
+        "4-3896"
+      ],
+      "name": "Pay and Accounts Office(East)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg5Ng==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 3897,
+      "sourceEntries": [
+        "4-3897"
+      ],
+      "name": "Pay and Accounts Office (North)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg5Nw==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 3898,
+      "sourceEntries": [
+        "4-3898"
+      ],
+      "name": "Pay and Accounts Office (Secretariat)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg5OA==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 3899,
+      "sourceEntries": [
+        "4-3899"
+      ],
+      "name": "Pay and Accounts Office (South)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzg5OQ==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 3902,
+      "sourceEntries": [
+        "4-3902"
+      ],
+      "name": "Pension Pay Office",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkwMg==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 3903,
+      "sourceEntries": [
+        "4-3903"
+      ],
+      "name": "Peripheral Hospitals",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkwMw==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 3904,
+      "sourceEntries": [
+        "4-3904"
+      ],
+      "name": "Periyar Science and Technology Centre",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkwNA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3904"
+    },
+    {
+      "organizationId": 3919,
+      "sourceEntries": [
+        "5-3919"
+      ],
+      "name": "State Commission for Differently Abled(SCAD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MzkxOQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3919"
+    },
+    {
+      "organizationId": 3924,
+      "sourceEntries": [
+        "4-3924"
+      ],
+      "name": "State Groundwater and Surfacewater Resources Data Centre",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkyNA==&category_value=NA==&dep_id=MjE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3924"
+    },
+    {
+      "organizationId": 3932,
+      "sourceEntries": [
+        "4-3932"
+      ],
+      "name": "Registration",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkzMg==&category_value=NA==&dep_id=Ng==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3932"
+    },
+    {
+      "organizationId": 3933,
+      "sourceEntries": [
+        "4-3933"
+      ],
+      "name": "M G R Film and Television Institute of Tamil Nadu",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkzMw==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3933"
+    },
+    {
+      "organizationId": 3937,
+      "sourceEntries": [
+        "4-3937"
+      ],
+      "name": "Resident Commissioner At New Delhi",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MzkzNw==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3937"
+    },
+    {
+      "organizationId": 3964,
+      "sourceEntries": [
+        "4-3964"
+      ],
+      "name": "Small Saving Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzk2NA==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3964"
+    },
+    {
+      "organizationId": 3968,
+      "sourceEntries": [
+        "4-3968"
+      ],
+      "name": "Police Telecommunication Wing",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Mzk2OA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3968"
+    },
+    {
+      "organizationId": 3978,
+      "sourceEntries": [
+        "5-3978"
+      ],
+      "name": "State Consumer Disputes Redressal Commission(SCDRC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=Mzk3OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-3978"
+    },
+    {
+      "organizationId": 4069,
+      "sourceEntries": [
+        "4-4069"
+      ],
+      "name": "Police Stations",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDA2OQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 4072,
+      "sourceEntries": [
+        "4-4072"
+      ],
+      "name": "Government Data Centre",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDA3Mg==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4072"
+    },
+    {
+      "organizationId": 4076,
+      "sourceEntries": [
+        "4-4076"
+      ],
+      "name": "Debts Recovery Tribunal",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDA3Ng==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Debt Recovery Tribunal jurisdiction and Union ownership require a separate national inventory; state department placement is insufficient."
+    },
+    {
+      "organizationId": 4125,
+      "sourceEntries": [
+        "4-4125"
+      ],
+      "name": "District Consumer Disputes Redressal Forum",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDEyNQ==&category_value=NA==&dep_id=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 4162,
+      "sourceEntries": [
+        "4-4162"
+      ],
+      "name": "District Primary Education Programme",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDE2Mg==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Legacy project or superseded institutional structure in the source directory; current institution and successor responsibility need confirmation."
+    },
+    {
+      "organizationId": 4176,
+      "sourceEntries": [
+        "4-4176"
+      ],
+      "name": "Directorate of Employment and Training",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDE3Ng==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4176"
+    },
+    {
+      "organizationId": 4195,
+      "sourceEntries": [
+        "4-4195"
+      ],
+      "name": "Economics and Statistics",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDE5NQ==&category_value=NA==&dep_id=MjM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4195"
+    },
+    {
+      "organizationId": 4214,
+      "sourceEntries": [
+        "4-4214"
+      ],
+      "name": "Rajaji Hall and PRO",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDIxNA==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 4222,
+      "sourceEntries": [
+        "5-4222"
+      ],
+      "name": "Tamil Nadu Electricity Regulatory Commission (TERC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDIyMg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4222"
+    },
+    {
+      "organizationId": 4248,
+      "sourceEntries": [
+        "4-4248"
+      ],
+      "name": "Elementary Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDI0OA==&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4248"
+    },
+    {
+      "organizationId": 4253,
+      "sourceEntries": [
+        "4-4253"
+      ],
+      "name": "Court of Small Causes",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDI1Mw==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4291,
+      "sourceEntries": [
+        "4-4291"
+      ],
+      "name": "Office of Government Pleader",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDI5MQ==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4291"
+    },
+    {
+      "organizationId": 4292,
+      "sourceEntries": [
+        "4-4292"
+      ],
+      "name": "Office of Official Assignee",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDI5Mg==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4292"
+    },
+    {
+      "organizationId": 4294,
+      "sourceEntries": [
+        "4-4294"
+      ],
+      "name": "Office of Public Prosecutor",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDI5NA==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4294"
+    },
+    {
+      "organizationId": 4308,
+      "sourceEntries": [
+        "4-4308"
+      ],
+      "name": "State Institute of Commerce Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDMwOA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4312,
+      "sourceEntries": [
+        "4-4312"
+      ],
+      "name": "State Transport Appellate Tribunal",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDMxMg==&category_value=NA==&dep_id=MzM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4312"
+    },
+    {
+      "organizationId": 4326,
+      "sourceEntries": [
+        "4-4326"
+      ],
+      "name": "Environment Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDMyNg==&category_value=NA==&dep_id=OA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4326"
+    },
+    {
+      "organizationId": 4333,
+      "sourceEntries": [
+        "4-4333"
+      ],
+      "name": "Evaluation and Applied Research",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDMzMw==&category_value=NA==&dep_id=MjM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4333"
+    },
+    {
+      "organizationId": 4345,
+      "sourceEntries": [
+        "4-4345"
+      ],
+      "name": "Ex-Servicemen's Welfare",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM0NQ==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4345"
+    },
+    {
+      "organizationId": 4353,
+      "sourceEntries": [
+        "4-4353"
+      ],
+      "name": "Eyal Esai Nataka Mandram",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM1Mw==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4353"
+    },
+    {
+      "organizationId": 4359,
+      "sourceEntries": [
+        "4-4359"
+      ],
+      "name": "Tamil Arasu Publication",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM1OQ==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4359"
+    },
+    {
+      "organizationId": 4362,
+      "sourceEntries": [
+        "4-4362"
+      ],
+      "name": "Professional Employment and Career Guidance Centre",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM2Mg==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 4363,
+      "sourceEntries": [
+        "4-4363"
+      ],
+      "name": "Tamil Development",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM2Mw==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4363"
+    },
+    {
+      "organizationId": 4364,
+      "sourceEntries": [
+        "4-4364"
+      ],
+      "name": "Family Court",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM2NA==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4372,
+      "sourceEntries": [
+        "4-4372"
+      ],
+      "name": "Family Welfare Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM3Mg==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4372"
+    },
+    {
+      "organizationId": 4379,
+      "sourceEntries": [
+        "4-4379"
+      ],
+      "name": "Finger Print Bureau",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM3OQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4379"
+    },
+    {
+      "organizationId": 4381,
+      "sourceEntries": [
+        "4-4381"
+      ],
+      "name": "Prohibition Enforcement Wing",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM4MQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4381"
+    },
+    {
+      "organizationId": 4384,
+      "sourceEntries": [
+        "4-4384"
+      ],
+      "name": "Fire and Rescue Service",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDM4NA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4384"
+    },
+    {
+      "organizationId": 4407,
+      "sourceEntries": [
+        "4-4407"
+      ],
+      "name": "Fisheries Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQwNw==&category_value=NA==&dep_id=Mw==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-fisheries"
+    },
+    {
+      "organizationId": 4411,
+      "sourceEntries": [
+        "4-4411"
+      ],
+      "name": "Prosecution",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQxMQ==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4411"
+    },
+    {
+      "organizationId": 4414,
+      "sourceEntries": [
+        "4-4414"
+      ],
+      "name": "Forensic Science",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQxNA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4414"
+    },
+    {
+      "organizationId": 4422,
+      "sourceEntries": [
+        "4-4422"
+      ],
+      "name": "Government General Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQyMg==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4423,
+      "sourceEntries": [
+        "4-4423"
+      ],
+      "name": "Tamil Nadu State Judicial Academy",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQyMw==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4423"
+    },
+    {
+      "organizationId": 4424,
+      "sourceEntries": [
+        "4-4424"
+      ],
+      "name": "Public Libraries",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQyNA==&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4424"
+    },
+    {
+      "organizationId": 4434,
+      "sourceEntries": [
+        "4-4434"
+      ],
+      "name": "Tamil Nadu Urban Development Project (TNUDP)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQzNA==&category_value=NA==&dep_id=MjE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4434"
+    },
+    {
+      "organizationId": 4437,
+      "sourceEntries": [
+        "4-4437"
+      ],
+      "name": "Government Examinations",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQzNw==&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4437"
+    },
+    {
+      "organizationId": 4447,
+      "sourceEntries": [
+        "4-4447"
+      ],
+      "name": "Government Hospital for Thoracic Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQ0Nw==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4478,
+      "sourceEntries": [
+        "5-4478"
+      ],
+      "name": "Teachers Recruitment Board (TRB)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDQ3OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4478"
+    },
+    {
+      "organizationId": 4485,
+      "sourceEntries": [
+        "4-4485"
+      ],
+      "name": "Technical Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQ4NQ==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4485"
+    },
+    {
+      "organizationId": 4492,
+      "sourceEntries": [
+        "4-4492"
+      ],
+      "name": "Technical Services (Police)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQ5Mg==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4492"
+    },
+    {
+      "organizationId": 4498,
+      "sourceEntries": [
+        "4-4498"
+      ],
+      "name": "Thiruvatteeswarar Hospital of Thoracic Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDQ5OA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4518,
+      "sourceEntries": [
+        "4-4518"
+      ],
+      "name": "Commissionerate of Handlooms",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUxOA==&category_value=NA==&dep_id=MTA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4518"
+    },
+    {
+      "organizationId": 4520,
+      "sourceEntries": [
+        "4-4520"
+      ],
+      "name": "Kalaivanar Arangam I&PRO",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUyMA==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 4529,
+      "sourceEntries": [
+        "4-4529"
+      ],
+      "name": "Kilpauk Medical College and Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUyOQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4532,
+      "sourceEntries": [
+        "4-4532"
+      ],
+      "name": "Industrial Training Institute",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUzMg==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4535,
+      "sourceEntries": [
+        "4-4535"
+      ],
+      "name": "King Institute of Preventive Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUzNQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4536,
+      "sourceEntries": [
+        "4-4536"
+      ],
+      "name": "Industrial Training Institute for Women",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDUzNg==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4543,
+      "sourceEntries": [
+        "4-4543"
+      ],
+      "name": "Industrial Tribunal",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDU0Mw==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4543"
+    },
+    {
+      "organizationId": 4553,
+      "sourceEntries": [
+        "4-4553"
+      ],
+      "name": "Industries and Commerce Commissionerate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDU1Mw==&category_value=NA==&dep_id=MTY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4553"
+    },
+    {
+      "organizationId": 4567,
+      "sourceEntries": [
+        "4-4567"
+      ],
+      "name": "Horticulture & Plantation Crops",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDU2Nw==&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4567"
+    },
+    {
+      "organizationId": 4580,
+      "sourceEntries": [
+        "4-4580"
+      ],
+      "name": "Institute of Chemical Technology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDU4MA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4593,
+      "sourceEntries": [
+        "4-4593"
+      ],
+      "name": "Institute of Child Health and Hospital for Children",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDU5Mw==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4610,
+      "sourceEntries": [
+        "4-4610"
+      ],
+      "name": "Institute of Leather Technology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDYxMA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4619,
+      "sourceEntries": [
+        "4-4619"
+      ],
+      "name": "Institute of Mental Health",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDYxOQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4625,
+      "sourceEntries": [
+        "4-4625"
+      ],
+      "name": "Institute of Obstetrics and Gynaecology and Government Hospital for Women and Children",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDYyNQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4630,
+      "sourceEntries": [
+        "4-4630"
+      ],
+      "name": "Institute of Ophthalmology and Government Ophthalmic Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDYzMA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4642,
+      "sourceEntries": [
+        "4-4642"
+      ],
+      "name": "Institute of Printing Technology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY0Mg==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4655,
+      "sourceEntries": [
+        "4-4655"
+      ],
+      "name": "Institute of Rehabilitation Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY1NQ==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4661,
+      "sourceEntries": [
+        "4-4661"
+      ],
+      "name": "Kasturba Gandhi Hospital for Women and Children",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY2MQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4666,
+      "sourceEntries": [
+        "4-4666"
+      ],
+      "name": "Institute of Textile Technology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY2Ng==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4674,
+      "sourceEntries": [
+        "4-4674"
+      ],
+      "name": "Institute of Thoracic Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY3NA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 4678,
+      "sourceEntries": [
+        "4-4678"
+      ],
+      "name": "Internal Audit and Statutory Boards Audit",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY3OA==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4678"
+    },
+    {
+      "organizationId": 4688,
+      "sourceEntries": [
+        "4-4688"
+      ],
+      "name": "International Institute of Tamil Studies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY4OA==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4688"
+    },
+    {
+      "organizationId": 4696,
+      "sourceEntries": [
+        "4-4696"
+      ],
+      "name": "Integrated Child Development Services Project(ICDS)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDY5Ng==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4696"
+    },
+    {
+      "organizationId": 4720,
+      "sourceEntries": [
+        "5-4720"
+      ],
+      "name": "Leather Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDcyMA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4720"
+    },
+    {
+      "organizationId": 4727,
+      "sourceEntries": [
+        "5-4727"
+      ],
+      "name": "Tamil Nadu Ex-Servicemen's Corporation (TEXCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDcyNw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4727"
+    },
+    {
+      "organizationId": 4771,
+      "sourceEntries": [
+        "5-4771"
+      ],
+      "name": "Madras Institute of Technology, Anna University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDc3MQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 4780,
+      "sourceEntries": [
+        "5-4780"
+      ],
+      "name": "Arasu Cable TV Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDc4MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4780"
+    },
+    {
+      "organizationId": 4793,
+      "sourceEntries": [
+        "5-4793"
+      ],
+      "name": "Medical Services Corporation (TNMSC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDc5Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnmsc"
+    },
+    {
+      "organizationId": 4804,
+      "sourceEntries": [
+        "5-4804"
+      ],
+      "name": "Urban Finance and Infrastructure Development Corporation Ltd (TUFIDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDgwNA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4804"
+    },
+    {
+      "organizationId": 4807,
+      "sourceEntries": [
+        "4-4807",
+        "5-4807"
+      ],
+      "name": "Tamil Nadu Medicinal Plant Farms and Herbal Medicine Corporation Ltd (TAMPCOL)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NDgwNw==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDgwNw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4807"
+    },
+    {
+      "organizationId": 4846,
+      "sourceEntries": [
+        "5-4846"
+      ],
+      "name": "Construction Workers Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg0Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4846"
+    },
+    {
+      "organizationId": 4849,
+      "sourceEntries": [
+        "5-4849"
+      ],
+      "name": "Tamil University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg0OQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4849"
+    },
+    {
+      "organizationId": 4852,
+      "sourceEntries": [
+        "5-4852"
+      ],
+      "name": "New Tirupur Area Development Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg1Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4852"
+    },
+    {
+      "organizationId": 4853,
+      "sourceEntries": [
+        "5-4853"
+      ],
+      "name": "Consumers' Co-operative Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg1Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4853"
+    },
+    {
+      "organizationId": 4857,
+      "sourceEntries": [
+        "5-4857"
+      ],
+      "name": "Co-operative Housing Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg1Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4857"
+    },
+    {
+      "organizationId": 4867,
+      "sourceEntries": [
+        "5-4867"
+      ],
+      "name": "Co-operative Milk Producers' Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg2Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-2215"
+    },
+    {
+      "organizationId": 4895,
+      "sourceEntries": [
+        "5-4895"
+      ],
+      "name": "Tea Plantation Corporation (TANTEA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDg5NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4895"
+    },
+    {
+      "organizationId": 4900,
+      "sourceEntries": [
+        "5-4900"
+      ],
+      "name": "Office of the Aavin, Bulk Milk Vending / Sachet Supply Unit",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkwMA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-2215"
+    },
+    {
+      "organizationId": 4907,
+      "sourceEntries": [
+        "5-4907"
+      ],
+      "name": "Pallavan Transport Consultancy Services Ltd. (PTCS)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkwNw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4907"
+    },
+    {
+      "organizationId": 4910,
+      "sourceEntries": [
+        "5-4910"
+      ],
+      "name": "Tamil Nadu Text Book Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkxMA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4910"
+    },
+    {
+      "organizationId": 4911,
+      "sourceEntries": [
+        "5-4911"
+      ],
+      "name": "Palm Products Development Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkxMQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4911"
+    },
+    {
+      "organizationId": 4930,
+      "sourceEntries": [
+        "5-4930"
+      ],
+      "name": "Co-operative Spinning Mill Federation Ltd (TANSPIN)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkzMA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4930"
+    },
+    {
+      "organizationId": 4935,
+      "sourceEntries": [
+        "5-4935"
+      ],
+      "name": "Co-operative State Agriculture and Rural Development Bank Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDkzNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4935"
+    },
+    {
+      "organizationId": 4952,
+      "sourceEntries": [
+        "5-4952"
+      ],
+      "name": "Tamil Nadu Physical Education and Sports University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDk1Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4952"
+    },
+    {
+      "organizationId": 4960,
+      "sourceEntries": [
+        "5-4960"
+      ],
+      "name": "Co-operative Union",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDk2MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4960"
+    },
+    {
+      "organizationId": 4968,
+      "sourceEntries": [
+        "5-4968"
+      ],
+      "name": "Police Housing Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NDk2OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-4968"
+    },
+    {
+      "organizationId": 5012,
+      "sourceEntries": [
+        "5-5012"
+      ],
+      "name": "Poultry Development Corporation (TAPCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTAxMg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5012"
+    },
+    {
+      "organizationId": 5033,
+      "sourceEntries": [
+        "5-5033"
+      ],
+      "name": "Film Development Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTAzMw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5033"
+    },
+    {
+      "organizationId": 5038,
+      "sourceEntries": [
+        "5-5038"
+      ],
+      "name": "Road Development Company Limited (TNRDC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTAzOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5038"
+    },
+    {
+      "organizationId": 5051,
+      "sourceEntries": [
+        "5-5051"
+      ],
+      "name": "Science City",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA1MQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5051"
+    },
+    {
+      "organizationId": 5052,
+      "sourceEntries": [
+        "5-5052"
+      ],
+      "name": "Graphite Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA1Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5052"
+    },
+    {
+      "organizationId": 5058,
+      "sourceEntries": [
+        "5-5058"
+      ],
+      "name": "Handicrafts Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA1OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5058"
+    },
+    {
+      "organizationId": 5064,
+      "sourceEntries": [
+        "5-5064"
+      ],
+      "name": "Handloom Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA2NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5064"
+    },
+    {
+      "organizationId": 5072,
+      "sourceEntries": [
+        "5-5072"
+      ],
+      "name": "Horticultural Producers Co-operative Enterprises Ltd (TANHOPE)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA3Mg==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5072"
+    },
+    {
+      "organizationId": 5095,
+      "sourceEntries": [
+        "5-5095"
+      ],
+      "name": "Industrial Guidance and Export Promotion Bureau (GUIDANCE)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTA5NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-guidance"
+    },
+    {
+      "organizationId": 5131,
+      "sourceEntries": [
+        "5-5131"
+      ],
+      "name": "Khadi and Village Industries Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTEzMQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5131"
+    },
+    {
+      "organizationId": 5135,
+      "sourceEntries": [
+        "5-5135"
+      ],
+      "name": "State Apex Co-operative Bank",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTEzNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5135"
+    },
+    {
+      "organizationId": 5160,
+      "sourceEntries": [
+        "5-5160"
+      ],
+      "name": "State Apex Fisheries Co-operative Federation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTE2MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5160"
+    },
+    {
+      "organizationId": 5165,
+      "sourceEntries": [
+        "5-5165"
+      ],
+      "name": "State Blindness Control Society",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTE2NQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5165"
+    },
+    {
+      "organizationId": 5170,
+      "sourceEntries": [
+        "5-5170"
+      ],
+      "name": "State Commission for Women(SCW)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTE3MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5170"
+    },
+    {
+      "organizationId": 5174,
+      "sourceEntries": [
+        "5-5174"
+      ],
+      "name": "State Legal Services Authority",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTE3NA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5174"
+    },
+    {
+      "organizationId": 5180,
+      "sourceEntries": [
+        "5-5180"
+      ],
+      "name": "Warehousing Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTE4MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5180"
+    },
+    {
+      "organizationId": 5208,
+      "sourceEntries": [
+        "5-5208"
+      ],
+      "name": "Sugar Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NTIwOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-5208"
+    },
+    {
+      "organizationId": 6765,
+      "sourceEntries": [
+        "4-6765"
+      ],
+      "name": "All Women Police Stations",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njc2NQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 6777,
+      "sourceEntries": [
+        "4-6777"
+      ],
+      "name": "Armed Police",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njc3Nw==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6777"
+    },
+    {
+      "organizationId": 6782,
+      "sourceEntries": [
+        "4-6782"
+      ],
+      "name": "Arignar Anna Government Hospital of Indian Medicine",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njc4Mg==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 6783,
+      "sourceEntries": [
+        "4-6783"
+      ],
+      "name": "Arts and Crafts College",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njc4Mw==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 6874,
+      "sourceEntries": [
+        "4-6874"
+      ],
+      "name": "Valluvarkottam I&PRO",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njg3NA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 6883,
+      "sourceEntries": [
+        "5-6883"
+      ],
+      "name": "Uniformed Services Recruitment Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=Njg4Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6883"
+    },
+    {
+      "organizationId": 6890,
+      "sourceEntries": [
+        "4-6890"
+      ],
+      "name": "Motor Vehicles Maintenance Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njg5MA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6890"
+    },
+    {
+      "organizationId": 6908,
+      "sourceEntries": [
+        "4-6908"
+      ],
+      "name": "Industrial Training Institute (North)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NjkwOA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 6927,
+      "sourceEntries": [
+        "4-6927"
+      ],
+      "name": "Tamil Nadu Films Division",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NjkyNw==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6927"
+    },
+    {
+      "organizationId": 6935,
+      "sourceEntries": [
+        "4-6935"
+      ],
+      "name": "Dental College and Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NjkzNQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 6940,
+      "sourceEntries": [
+        "5-6940"
+      ],
+      "name": "Council for Science and Technology",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=Njk0MA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6940"
+    },
+    {
+      "organizationId": 6946,
+      "sourceEntries": [
+        "4-6946"
+      ],
+      "name": "Director General of Police",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-police"
+    },
+    {
+      "organizationId": 6976,
+      "sourceEntries": [
+        "4-6976"
+      ],
+      "name": "Central Press",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk3Ng==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-6976"
+    },
+    {
+      "organizationId": 6994,
+      "sourceEntries": [
+        "4-6994"
+      ],
+      "name": "Central Prison",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk5NA==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 7011,
+      "sourceEntries": [
+        "4-7011"
+      ],
+      "name": "Music College",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzAxMQ==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 7021,
+      "sourceEntries": [
+        "4-7021"
+      ],
+      "name": "Mahakavi Bharathiar Illam",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzAyMQ==&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 7022,
+      "sourceEntries": [
+        "4-7022"
+      ],
+      "name": "Railway Police",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzAyMg==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7022"
+    },
+    {
+      "organizationId": 7026,
+      "sourceEntries": [
+        "4-7026"
+      ],
+      "name": "Sugar Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzAyNg==&category_value=NA==&dep_id=MTY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7026"
+    },
+    {
+      "organizationId": 7033,
+      "sourceEntries": [
+        "4-7033"
+      ],
+      "name": "General Stamp Office, Treasuries and Accounts",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzAzMw==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7044,
+      "sourceEntries": [
+        "4-7044"
+      ],
+      "name": "Q Branch CID",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzA0NA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7044"
+    },
+    {
+      "organizationId": 7045,
+      "sourceEntries": [
+        "4-7045"
+      ],
+      "name": "Government Branch Press",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzA0NQ==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7058,
+      "sourceEntries": [
+        "4-7058"
+      ],
+      "name": "Regional Institute of Ophthalmology and Government Ophthalmic Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzA1OA==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 7095,
+      "sourceEntries": [
+        "4-7095"
+      ],
+      "name": "Police Training College",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzA5NQ==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7095"
+    },
+    {
+      "organizationId": 7109,
+      "sourceEntries": [
+        "4-7109"
+      ],
+      "name": "Government Stationery Stores",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzEwOQ==&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7112,
+      "sourceEntries": [
+        "4-7112"
+      ],
+      "name": "Chennai, Madras Medical College",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzExMg==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 7115,
+      "sourceEntries": [
+        "4-7115"
+      ],
+      "name": "Chief Metropolitan Magistrates Court",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzExNQ==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 7127,
+      "sourceEntries": [
+        "4-7127"
+      ],
+      "name": "City Government Pleader",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzEyNw==&category_value=NA==&dep_id=MTk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7127"
+    },
+    {
+      "organizationId": 7133,
+      "sourceEntries": [
+        "4-7133"
+      ],
+      "name": "Civil Supplies CID",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzEzMw==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7133"
+    },
+    {
+      "organizationId": 7138,
+      "sourceEntries": [
+        "4-7138"
+      ],
+      "name": "Guest Houses New Delhi",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzEzOA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7153,
+      "sourceEntries": [
+        "4-7153"
+      ],
+      "name": "Prohibition and Excise",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzE1Mw==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7153"
+    },
+    {
+      "organizationId": 7160,
+      "sourceEntries": [
+        "4-7160"
+      ],
+      "name": "Commercial Taxes, Chennai-5",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzE2MA==&category_value=NA==&dep_id=Ng==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7160"
+    },
+    {
+      "organizationId": 7165,
+      "sourceEntries": [
+        "4-7165"
+      ],
+      "name": "Local Fund Audit",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzE2NQ==&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7165"
+    },
+    {
+      "organizationId": 7196,
+      "sourceEntries": [
+        "4-7196"
+      ],
+      "name": "Commissioner of Police, Chennai",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzE5Ng==&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-police-city-chennai"
+    },
+    {
+      "organizationId": 7233,
+      "sourceEntries": [
+        "5-7233"
+      ],
+      "name": "Co-operative Societies (Housing)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzIzMw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7233"
+    },
+    {
+      "organizationId": 7252,
+      "sourceEntries": [
+        "4-7252"
+      ],
+      "name": "District Environmental Engineer's Office, Kanchipuram District at Tambaram",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI1Mg==&category_value=NA==&dep_id=OA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7257,
+      "sourceEntries": [
+        "5-7257"
+      ],
+      "name": "District Environmental Laboratory,Tamil Nadu",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzI1Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Contact collection covering multiple local facilities; individual units and jurisdictions require a separate authoritative inventory."
+    },
+    {
+      "organizationId": 7266,
+      "sourceEntries": [
+        "4-7266"
+      ],
+      "name": "Forests Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==&dep_id=OA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-forest"
+    },
+    {
+      "organizationId": 7293,
+      "sourceEntries": [
+        "5-7293"
+      ],
+      "name": "Tamil Nadu Minerals Ltd (TAMIN)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzI5Mw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7293"
+    },
+    {
+      "organizationId": 7294,
+      "sourceEntries": [
+        "4-7294"
+      ],
+      "name": "Directorate of Industrial Safety and Health",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI5NA==&category_value=NA==&dep_id=MTg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7294"
+    },
+    {
+      "organizationId": 7296,
+      "sourceEntries": [
+        "5-7296"
+      ],
+      "name": "Tamil Nadu Newsprint and Papers Limited (TNPL)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzI5Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7296"
+    },
+    {
+      "organizationId": 7299,
+      "sourceEntries": [
+        "5-7299"
+      ],
+      "name": "Cements Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzI5OQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7299"
+    },
+    {
+      "organizationId": 7304,
+      "sourceEntries": [
+        "4-7304"
+      ],
+      "name": "Civil Supplies and Consumer Protection Commissionerate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzMwNA==&category_value=NA==&dep_id=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7304"
+    },
+    {
+      "organizationId": 7305,
+      "sourceEntries": [
+        "5-7305"
+      ],
+      "name": "Co-operative Sugar Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzMwNQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7305"
+    },
+    {
+      "organizationId": 7308,
+      "sourceEntries": [
+        "5-7308"
+      ],
+      "name": "Ex-Servicemen's Corporation (TEXCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzMwOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-4727"
+    },
+    {
+      "organizationId": 7318,
+      "sourceEntries": [
+        "5-7318"
+      ],
+      "name": "Chennai Metropolitan Development Authority (CMDA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzMxOA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-cmda"
+    },
+    {
+      "organizationId": 7334,
+      "sourceEntries": [
+        "5-7334"
+      ],
+      "name": "Tamil Nadu Urban Habitat Development Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzMzNA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnuhdb"
+    },
+    {
+      "organizationId": 7341,
+      "sourceEntries": [
+        "5-7341"
+      ],
+      "name": "Social Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM0MQ==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7341"
+    },
+    {
+      "organizationId": 7347,
+      "sourceEntries": [
+        "5-7347"
+      ],
+      "name": "Forest Plantation Corporation Ltd (TAFCORN)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM0Nw==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7347"
+    },
+    {
+      "organizationId": 7348,
+      "sourceEntries": [
+        "5-7348"
+      ],
+      "name": "State Council for Higher Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM0OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7348"
+    },
+    {
+      "organizationId": 7356,
+      "sourceEntries": [
+        "5-7356"
+      ],
+      "name": "State Palmgur and Fibre Marketing Co-operative Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM1Ng==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7356"
+    },
+    {
+      "organizationId": 7358,
+      "sourceEntries": [
+        "5-7358"
+      ],
+      "name": "Handloom Weavers' Co-operative Society (Co-optex)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM1OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7358"
+    },
+    {
+      "organizationId": 7374,
+      "sourceEntries": [
+        "4-7374"
+      ],
+      "name": "Guest House(Chepauk-Chennai)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzM3NA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7378,
+      "sourceEntries": [
+        "5-7378"
+      ],
+      "name": "Tamil Nadu Transmission Corporation Ltd (TANTRANSCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=NzM3OA==&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7378"
+    },
+    {
+      "organizationId": 7392,
+      "sourceEntries": [
+        "4-7392"
+      ],
+      "name": "Joint Chief Environmental Engineer's Office",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzM5Mg==&category_value=NA==&dep_id=OA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7406,
+      "sourceEntries": [
+        "4-7406"
+      ],
+      "name": "Guest House(Chintadripet)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzQwNg==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7408,
+      "sourceEntries": [
+        "4-7408"
+      ],
+      "name": "Guest House (Thamizhagam)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzQwOA==&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 7438,
+      "sourceEntries": [
+        "4-7438"
+      ],
+      "name": "Dr Dharmambal Government Polytechnic for Women",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzQzOA==&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual college, court or memorial; facility-level scope requires separate review."
+    },
+    {
+      "organizationId": 7443,
+      "sourceEntries": [
+        "4-7443"
+      ],
+      "name": "Revenue Administration, Disaster Management and Mitigation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzQ0Mw==&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-7443"
+    },
+    {
+      "organizationId": 7461,
+      "sourceEntries": [
+        "4-7461"
+      ],
+      "name": "Royapettah Hospital",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzQ2MQ==&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual hospital or medical institution; facility-level inventory and local jurisdiction review remain separate work."
+    },
+    {
+      "organizationId": 13253,
+      "sourceEntries": [
+        "5-13253"
+      ],
+      "name": "Public Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTMyNTM=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-24"
+    },
+    {
+      "organizationId": 18865,
+      "sourceEntries": [
+        "4-18865"
+      ],
+      "name": "Tamil Nadu Health System Project",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTg4NjU=&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-18865"
+    },
+    {
+      "organizationId": 20059,
+      "sourceEntries": [
+        "5-20059"
+      ],
+      "name": "TN Small Industries Development Corporation (SIDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MjAwNTk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-sidco"
+    },
+    {
+      "organizationId": 20877,
+      "sourceEntries": [
+        "4-20877"
+      ],
+      "name": "Directorate of Minorities Welfare",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MjA4Nzc=&category_value=NA==&dep_id=NA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-20877"
+    },
+    {
+      "organizationId": 38546,
+      "sourceEntries": [
+        "5-38546"
+      ],
+      "name": "Market Management Committee",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=Mzg1NDY=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-38546"
+    },
+    {
+      "organizationId": 81380,
+      "sourceEntries": [
+        "4-81380"
+      ],
+      "name": "Public Works Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODEzODA=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-42"
+    },
+    {
+      "organizationId": 81399,
+      "sourceEntries": [
+        "4-81399"
+      ],
+      "name": "Revenue Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODEzOTk=&category_value=NA==&dep_id=MjY=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-26"
+    },
+    {
+      "organizationId": 81545,
+      "sourceEntries": [
+        "4-81545"
+      ],
+      "name": "School Education Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODE1NDU=&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-81545"
+    },
+    {
+      "organizationId": 82841,
+      "sourceEntries": [
+        "4-82841"
+      ],
+      "name": "Backward Classes Commission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODI4NDE=&category_value=NA==&dep_id=NA==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-82841"
+    },
+    {
+      "organizationId": 82850,
+      "sourceEntries": [
+        "5-82850"
+      ],
+      "name": "Tamil Nadu Civil Supplies Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODI4NTA=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-82850"
+    },
+    {
+      "organizationId": 82862,
+      "sourceEntries": [
+        "4-82862"
+      ],
+      "name": "Directorate of Boilers",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODI4NjI=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-82862"
+    },
+    {
+      "organizationId": 83073,
+      "sourceEntries": [
+        "4-83073"
+      ],
+      "name": "Entrepreneurship Development Institute",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODMwNzM=&category_value=NA==&dep_id=Mjk=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-83073"
+    },
+    {
+      "organizationId": 84212,
+      "sourceEntries": [
+        "4-84212"
+      ],
+      "name": "State Council of Educational Research and Training",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQyMTI=&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84212"
+    },
+    {
+      "organizationId": 84452,
+      "sourceEntries": [
+        "4-84452"
+      ],
+      "name": "state transport authority",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ0NTI=&category_value=NA==&dep_id=MzM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84452"
+    },
+    {
+      "organizationId": 84884,
+      "sourceEntries": [
+        "4-84884"
+      ],
+      "name": "Building Organisation PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ4ODQ=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84884"
+    },
+    {
+      "organizationId": 84947,
+      "sourceEntries": [
+        "4-84947"
+      ],
+      "name": "Design Research and Construction Support PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5NDc=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84947"
+    },
+    {
+      "organizationId": 84950,
+      "sourceEntries": [
+        "4-84950"
+      ],
+      "name": "Directorate of Audit for Milk Cooperatives",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5NTA=&category_value=NA==&dep_id=Mw==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84950"
+    },
+    {
+      "organizationId": 84959,
+      "sourceEntries": [
+        "4-84959"
+      ],
+      "name": "Health Transport Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5NTk=&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-108813"
+    },
+    {
+      "organizationId": 84962,
+      "sourceEntries": [
+        "4-84962",
+        "5-84962"
+      ],
+      "name": "Iamwarm project",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5NjI=&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODQ5NjI=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Legacy project or superseded institutional structure in the source directory; current institution and successor responsibility need confirmation."
+    },
+    {
+      "organizationId": 84964,
+      "sourceEntries": [
+        "4-84964"
+      ],
+      "name": "Institute of Water Studies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5NjQ=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84964"
+    },
+    {
+      "organizationId": 84967,
+      "sourceEntries": [
+        "4-84967"
+      ],
+      "name": "Operation and Maintenance PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODQ5Njc=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-84967"
+    },
+    {
+      "organizationId": 85095,
+      "sourceEntries": [
+        "4-85095",
+        "5-85095"
+      ],
+      "name": "State Election Commission(SEC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODUwOTU=&category_value=NA==&dep_id=Mjc=&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODUwOTU=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-85095"
+    },
+    {
+      "organizationId": 85128,
+      "sourceEntries": [
+        "4-85128"
+      ],
+      "name": "Water Resources Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODUxMjg=&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-44"
+    },
+    {
+      "organizationId": 85136,
+      "sourceEntries": [
+        "4-85136"
+      ],
+      "name": "Director General of Training, Chennai",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODUxMzY=&category_value=NA==&dep_id=MjI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-85136"
+    },
+    {
+      "organizationId": 85144,
+      "sourceEntries": [
+        "5-85144"
+      ],
+      "name": "Aavin Corporate Office",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODUxNDQ=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-2215"
+    },
+    {
+      "organizationId": 85171,
+      "sourceEntries": [
+        "5-85171"
+      ],
+      "name": "Tamil Nadu Urban Finance and Infrastructure Development Corporation(TUFIDCO)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODUxNzE=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-4804"
+    },
+    {
+      "organizationId": 86037,
+      "sourceEntries": [
+        "4-86037"
+      ],
+      "name": "National Cadet Corps",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODYwMzc=&category_value=NA==&dep_id=MzQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86037"
+    },
+    {
+      "organizationId": 86059,
+      "sourceEntries": [
+        "5-86059"
+      ],
+      "name": "Tamil Nadu State Information Commission (TNSIC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODYwNTk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86059"
+    },
+    {
+      "organizationId": 86299,
+      "sourceEntries": [
+        "4-86299",
+        "5-86299"
+      ],
+      "name": "Cooperation Food and Consumer Protection",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODYyOTk=&category_value=NA==&dep_id=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODYyOTk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-5"
+    },
+    {
+      "organizationId": 86405,
+      "sourceEntries": [
+        "4-86405",
+        "5-86405"
+      ],
+      "name": "Agriculture Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODY0MDU=&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0MDU=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-agriculture"
+    },
+    {
+      "organizationId": 86407,
+      "sourceEntries": [
+        "4-86407"
+      ],
+      "name": "Agricultural Marketing and Agri Business Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODY0MDc=&category_value=NA==&dep_id=Mg==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86407"
+    },
+    {
+      "organizationId": 86411,
+      "sourceEntries": [
+        "5-86411"
+      ],
+      "name": "Tamil Nadu Horticulture Development Agency (TANHODA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0MTE=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86411"
+    },
+    {
+      "organizationId": 86441,
+      "sourceEntries": [
+        "5-86441"
+      ],
+      "name": "Live Stock Development Agency",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0NDE=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86441"
+    },
+    {
+      "organizationId": 86455,
+      "sourceEntries": [
+        "5-86455"
+      ],
+      "name": "Alagappa University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0NTU=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86455"
+    },
+    {
+      "organizationId": 86456,
+      "sourceEntries": [
+        "5-86456"
+      ],
+      "name": "Annamalai University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0NTY=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86456"
+    },
+    {
+      "organizationId": 86458,
+      "sourceEntries": [
+        "5-86458"
+      ],
+      "name": "Tamil Nadu Teachers Education University",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0NTg=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86458"
+    },
+    {
+      "organizationId": 86467,
+      "sourceEntries": [
+        "5-86467"
+      ],
+      "name": "Tamil Nadu Magnesite Ltd (TANMAG)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0Njc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86467"
+    },
+    {
+      "organizationId": 86474,
+      "sourceEntries": [
+        "5-86474"
+      ],
+      "name": "SAGOSERVE",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODY0NzQ=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-86474"
+    },
+    {
+      "organizationId": 87267,
+      "sourceEntries": [
+        "5-87267"
+      ],
+      "name": "Sports Development Authority of Tamil Nadu",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODcyNjc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-87267"
+    },
+    {
+      "organizationId": 87280,
+      "sourceEntries": [
+        "5-87280"
+      ],
+      "name": "Tamil Virtual Academy",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODcyODA=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-87280"
+    },
+    {
+      "organizationId": 88704,
+      "sourceEntries": [
+        "5-88704"
+      ],
+      "name": "Tamil Nadu Small Industries Corporation (TANSI)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODg3MDQ=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-1831"
+    },
+    {
+      "organizationId": 89660,
+      "sourceEntries": [
+        "4-89660"
+      ],
+      "name": "Vigilance and Anti-Corruption",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=ODk2NjA=&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-agency-dvac"
+    },
+    {
+      "organizationId": 89677,
+      "sourceEntries": [
+        "5-89677"
+      ],
+      "name": "Tamil Nadu Watershed Development Agency",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=ODk2Nzc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-89677"
+    },
+    {
+      "organizationId": 90861,
+      "sourceEntries": [
+        "5-90861"
+      ],
+      "name": "Advisory Board COFEPOSA",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTA4NjE=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-90861"
+    },
+    {
+      "organizationId": 90862,
+      "sourceEntries": [
+        "5-90862"
+      ],
+      "name": "Advisory Board NSA",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTA4NjI=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-90862"
+    },
+    {
+      "organizationId": 91387,
+      "sourceEntries": [
+        "5-91387"
+      ],
+      "name": "Biodiversity Conservation And Greening Society",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTEzODc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-91387"
+    },
+    {
+      "organizationId": 91472,
+      "sourceEntries": [
+        "4-91472"
+      ],
+      "name": "State Planning Commission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTE0NzI=&category_value=NA==&dep_id=MjM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-91472"
+    },
+    {
+      "organizationId": 91657,
+      "sourceEntries": [
+        "5-91657"
+      ],
+      "name": "Tamilnadu e-Governance Agency (TNeGA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTE2NTc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnega"
+    },
+    {
+      "organizationId": 91745,
+      "sourceEntries": [
+        "4-91745"
+      ],
+      "name": "Police Training Acedamy",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTE3NDU=&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-91745"
+    },
+    {
+      "organizationId": 92054,
+      "sourceEntries": [
+        "4-92054"
+      ],
+      "name": "Commissionerate of Rehabilitation and Welfare of Non Resident Tamils",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTIwNTQ=&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-92054"
+    },
+    {
+      "organizationId": 92737,
+      "sourceEntries": [
+        "5-92737"
+      ],
+      "name": "State Finance Commission (SFC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTI3Mzc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-92737"
+    },
+    {
+      "organizationId": 92739,
+      "sourceEntries": [
+        "5-92739"
+      ],
+      "name": "State Human Rights Commission (SHRC)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTI3Mzk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-92739"
+    },
+    {
+      "organizationId": 92799,
+      "sourceEntries": [
+        "5-92799"
+      ],
+      "name": "Co-operative Marketing Federation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTI3OTk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-2308"
+    },
+    {
+      "organizationId": 92807,
+      "sourceEntries": [
+        "5-92807"
+      ],
+      "name": "AIDS Control Society",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTI4MDc=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-92807"
+    },
+    {
+      "organizationId": 92809,
+      "sourceEntries": [
+        "5-92809"
+      ],
+      "name": "Co-operative Societies",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTI4MDk=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-92809"
+    },
+    {
+      "organizationId": 93219,
+      "sourceEntries": [
+        "4-93219"
+      ],
+      "name": "Sarva Shiksha Abhiyan",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTMyMTk=&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Legacy project or superseded institutional structure in the source directory; current institution and successor responsibility need confirmation."
+    },
+    {
+      "organizationId": 93710,
+      "sourceEntries": [
+        "5-93710"
+      ],
+      "name": "Tamil Nadu State Co-operative Societies Election Commission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTM3MTA=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-93710"
+    },
+    {
+      "organizationId": 94151,
+      "sourceEntries": [
+        "4-94151"
+      ],
+      "name": "Stationery and Printing Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTQxNTE=&category_value=NA==&dep_id=MzE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-94151"
+    },
+    {
+      "organizationId": 94913,
+      "sourceEntries": [
+        "5-94913"
+      ],
+      "name": "Tamil Nadu Waqf Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=OTQ5MTM=&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-94913"
+    },
+    {
+      "organizationId": 95117,
+      "sourceEntries": [
+        "4-95117"
+      ],
+      "name": "METRO Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUxMTc=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95117"
+    },
+    {
+      "organizationId": 95121,
+      "sourceEntries": [
+        "4-95121"
+      ],
+      "name": "NABARD and Rural roads, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUxMjE=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95121"
+    },
+    {
+      "organizationId": 95122,
+      "sourceEntries": [
+        "4-95122"
+      ],
+      "name": "Projects Wing Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUxMjI=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95122"
+    },
+    {
+      "organizationId": 95123,
+      "sourceEntries": [
+        "4-95123"
+      ],
+      "name": "Tamilnadu Road Sector Project, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUxMjM=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95123"
+    },
+    {
+      "organizationId": 95124,
+      "sourceEntries": [
+        "4-95124"
+      ],
+      "name": "Planning Designs and Investigation wing, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUxMjQ=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95124"
+    },
+    {
+      "organizationId": 95214,
+      "sourceEntries": [
+        "4-95214"
+      ],
+      "name": "Construction and Maintenance wing, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTUyMTQ=&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-95214"
+    },
+    {
+      "organizationId": 98743,
+      "sourceEntries": [
+        "4-98743"
+      ],
+      "name": "Directorate of Matriculation Schools",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=OTg3NDM=&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-98743"
+    },
+    {
+      "organizationId": 102474,
+      "sourceEntries": [
+        "4-102474"
+      ],
+      "name": "Directorate of Social Welfare",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTAyNDc0&category_value=NA==&dep_id=MzA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-102474"
+    },
+    {
+      "organizationId": 103302,
+      "sourceEntries": [
+        "5-103302"
+      ],
+      "name": "National Health Mission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTAzMzAy&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-103302"
+    },
+    {
+      "organizationId": 103304,
+      "sourceEntries": [
+        "5-103304"
+      ],
+      "name": "Tamil Nadu Medical Services Recruitment Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTAzMzA0&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-103304"
+    },
+    {
+      "organizationId": 103326,
+      "sourceEntries": [
+        "4-103326"
+      ],
+      "name": "Welfare of Differently Abled",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTAzMzI2&category_value=NA==&dep_id=MzU=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-103326"
+    },
+    {
+      "organizationId": 104378,
+      "sourceEntries": [
+        "5-104378"
+      ],
+      "name": "Tamil Nadu FibreNet Corporation Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA0Mzc4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tanfinet"
+    },
+    {
+      "organizationId": 105990,
+      "sourceEntries": [
+        "5-105990"
+      ],
+      "name": "Chennai Metro Rail Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA1OTkw&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-cmrl"
+    },
+    {
+      "organizationId": 108653,
+      "sourceEntries": [
+        "5-108653"
+      ],
+      "name": "Southern Structurals",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4NjUz&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108653"
+    },
+    {
+      "organizationId": 108657,
+      "sourceEntries": [
+        "5-108657"
+      ],
+      "name": "State Commissioner for Protection of Child Rights SCPCR",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4NjU3&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108657"
+    },
+    {
+      "organizationId": 108658,
+      "sourceEntries": [
+        "5-108658"
+      ],
+      "name": "State Council For Technical Education",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4NjU4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108658"
+    },
+    {
+      "organizationId": 108679,
+      "sourceEntries": [
+        "5-108679"
+      ],
+      "name": "Tamil Nadu Road Infrastructure Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4Njc5&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108679"
+    },
+    {
+      "organizationId": 108680,
+      "sourceEntries": [
+        "5-108680"
+      ],
+      "name": "Tamil Nadu State Wide Area Network TNSWAN",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4Njgw&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108680"
+    },
+    {
+      "organizationId": 108681,
+      "sourceEntries": [
+        "5-108681"
+      ],
+      "name": "Tamil Nadu Textile Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTA4Njgx&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108681"
+    },
+    {
+      "organizationId": 108699,
+      "sourceEntries": [
+        "4-108699"
+      ],
+      "name": "Buildings Maintenance and Construction Circle PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4Njk5&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108699"
+    },
+    {
+      "organizationId": 108701,
+      "sourceEntries": [
+        "4-108701"
+      ],
+      "name": "Cauvery Technical Cell (PWD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzAx&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108701"
+    },
+    {
+      "organizationId": 108709,
+      "sourceEntries": [
+        "4-108709"
+      ],
+      "name": "Dam Safety Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzA5&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108709"
+    },
+    {
+      "organizationId": 108713,
+      "sourceEntries": [
+        "4-108713"
+      ],
+      "name": "Designs Circle PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzEz&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108713"
+    },
+    {
+      "organizationId": 108715,
+      "sourceEntries": [
+        "4-108715"
+      ],
+      "name": "Director General, Highways",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzE1&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108715"
+    },
+    {
+      "organizationId": 108738,
+      "sourceEntries": [
+        "4-108738"
+      ],
+      "name": "Electrical Circle (PWD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzM4&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108738"
+    },
+    {
+      "organizationId": 108748,
+      "sourceEntries": [
+        "4-108748"
+      ],
+      "name": "Groundwater Circle(PWD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzQ4&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108748"
+    },
+    {
+      "organizationId": 108769,
+      "sourceEntries": [
+        "4-108769"
+      ],
+      "name": "IMTI PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4NzY5&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108769"
+    },
+    {
+      "organizationId": 108781,
+      "sourceEntries": [
+        "4-108781"
+      ],
+      "name": "Medical Education Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4Nzgx&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-gov-org-1890"
+    },
+    {
+      "organizationId": 108789,
+      "sourceEntries": [
+        "4-108789"
+      ],
+      "name": "Pension Directorate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4Nzg5&category_value=NA==&dep_id=OQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108789"
+    },
+    {
+      "organizationId": 108790,
+      "sourceEntries": [
+        "4-108790"
+      ],
+      "name": "Plan Formulation (PWD)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4Nzkw&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108790"
+    },
+    {
+      "organizationId": 108795,
+      "sourceEntries": [
+        "4-108795"
+      ],
+      "name": "Planning and Design Circle and TNLA PWD",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4Nzk1&category_value=NA==&dep_id=NDI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108795"
+    },
+    {
+      "organizationId": 108812,
+      "sourceEntries": [
+        "4-108812"
+      ],
+      "name": "Tsunami Project Implementation Unit",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4ODEy&category_value=NA==&dep_id=Mjc=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Legacy project or superseded institutional structure in the source directory; current institution and successor responsibility need confirmation."
+    },
+    {
+      "organizationId": 108813,
+      "sourceEntries": [
+        "4-108813"
+      ],
+      "name": "Tamil Nadu State Health Transport",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTA4ODEz&category_value=NA==&dep_id=MTE=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-108813"
+    },
+    {
+      "organizationId": 112383,
+      "sourceEntries": [
+        "5-112383"
+      ],
+      "name": "Tamil Nadu Transgender Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTEyMzgz&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-112383"
+    },
+    {
+      "organizationId": 112815,
+      "sourceEntries": [
+        "4-112815"
+      ],
+      "name": "Commissionerate of Textiles",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTEyODE1&category_value=NA==&dep_id=MTA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-112815"
+    },
+    {
+      "organizationId": 113038,
+      "sourceEntries": [
+        "5-113038"
+      ],
+      "name": "Tami Nadu Skill Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTEzMDM4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnskill"
+    },
+    {
+      "organizationId": 114290,
+      "sourceEntries": [
+        "5-114290"
+      ],
+      "name": "Vanniyakula Kshatriya Public Charitable Trust and Endowments Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mjkw&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114290"
+    },
+    {
+      "organizationId": 114291,
+      "sourceEntries": [
+        "5-114291"
+      ],
+      "name": "De-Notified Communities Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mjkx&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114291"
+    },
+    {
+      "organizationId": 114292,
+      "sourceEntries": [
+        "5-114292"
+      ],
+      "name": "TN Narikuravar Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mjky&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114292"
+    },
+    {
+      "organizationId": 114293,
+      "sourceEntries": [
+        "5-114293"
+      ],
+      "name": "Ulema and other Employees Welfare Board",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mjkz&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114293"
+    },
+    {
+      "organizationId": 114294,
+      "sourceEntries": [
+        "5-114294"
+      ],
+      "name": "Linguistic Minorities Economic Development Corporation",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mjk0&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114294"
+    },
+    {
+      "organizationId": 114360,
+      "sourceEntries": [
+        "4-114360"
+      ],
+      "name": "Commissionerate of Disciplinary Proceedings",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTE0MzYw&category_value=NA==&dep_id=MjI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114360"
+    },
+    {
+      "organizationId": 114378,
+      "sourceEntries": [
+        "4-114378",
+        "5-114378"
+      ],
+      "name": "Rashtriya Uchchatar Shiksha Abhiyan (RUSA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTE0Mzc4&category_value=NA==&dep_id=MTI=&back_type=ZGVwdF9wcm9mX2JhY2s=",
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0Mzc4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114378"
+    },
+    {
+      "organizationId": 114420,
+      "sourceEntries": [
+        "4-114420"
+      ],
+      "name": "Water Resources Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTE0NDIw&category_value=NA==&dep_id=NDQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-department-44"
+    },
+    {
+      "organizationId": 114480,
+      "sourceEntries": [
+        "5-114480"
+      ],
+      "name": "Tamil Nadu State Seed Development Agency (TANSEDA)",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTE0NDgw&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114480"
+    },
+    {
+      "organizationId": 114728,
+      "sourceEntries": [
+        "4-114728"
+      ],
+      "name": "Chennai Kanyakumari Industrial Corridor Project, Highways Department",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTE0NzI4&category_value=NA==&dep_id=MTM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-114728"
+    },
+    {
+      "organizationId": 116842,
+      "sourceEntries": [
+        "4-116842"
+      ],
+      "name": "State Guest House",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTE2ODQy&category_value=NA==&dep_id=MjQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "follow_up",
+      "reason": "Individual or regional facility; do not assign statewide routing from its headquarters or department listing."
+    },
+    {
+      "organizationId": 120140,
+      "sourceEntries": [
+        "4-120140"
+      ],
+      "name": "Hindu Religious and Charitable Endowments",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIwMTQw&category_value=NA==&dep_id=MzI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-120140"
+    },
+    {
+      "organizationId": 122868,
+      "sourceEntries": [
+        "5-122868"
+      ],
+      "name": "Tamil Nadu Green Energy Corporation Ltd",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODY4&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122868"
+    },
+    {
+      "organizationId": 122870,
+      "sourceEntries": [
+        "4-122870"
+      ],
+      "name": "Tamil Nadu Public Service Commission",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODcw&category_value=NA==&dep_id=MjI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122870"
+    },
+    {
+      "organizationId": 122871,
+      "sourceEntries": [
+        "5-122871"
+      ],
+      "name": "Tamil Nadu Women Employment and Safety Project",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODcx&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122871"
+    },
+    {
+      "organizationId": 122872,
+      "sourceEntries": [
+        "4-122872"
+      ],
+      "name": "Department of Children Welfare and Special Services",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODcy&category_value=NA==&dep_id=MzA=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122872"
+    },
+    {
+      "organizationId": 122874,
+      "sourceEntries": [
+        "5-122874"
+      ],
+      "name": "Chennai Rivers Restoration Trust",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODc0&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122874"
+    },
+    {
+      "organizationId": 122875,
+      "sourceEntries": [
+        "5-122875"
+      ],
+      "name": "Chennai Rivers Transformation Company Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODc1&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122875"
+    },
+    {
+      "organizationId": 122876,
+      "sourceEntries": [
+        "4-122876"
+      ],
+      "name": "Special Area Development Programme",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODc2&category_value=NA==&dep_id=MjM=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122876"
+    },
+    {
+      "organizationId": 122877,
+      "sourceEntries": [
+        "5-122877"
+      ],
+      "name": "Tamil Nadu Disaster Risk Reduction Agency",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODc3&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122877"
+    },
+    {
+      "organizationId": 122878,
+      "sourceEntries": [
+        "4-122878"
+      ],
+      "name": "Directorate of Private Schools",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODc4&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122878"
+    },
+    {
+      "organizationId": 122879,
+      "sourceEntries": [
+        "4-122879"
+      ],
+      "name": "Samagra Shiksha",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODc5&category_value=NA==&dep_id=Mjg=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122879"
+    },
+    {
+      "organizationId": 122880,
+      "sourceEntries": [
+        "4-122880"
+      ],
+      "name": "Anna Administrative Staff College",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODgw&category_value=NA==&dep_id=MjI=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "added",
+      "seedKey": "tn-gov-org-122880"
+    },
+    {
+      "organizationId": 122881,
+      "sourceEntries": [
+        "4-122881"
+      ],
+      "name": "Tambaram Police Commissionerate",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact_hod.php?org_name=MTIyODgx&category_value=NA==&dep_id=MTQ=&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-police-city-tambaram"
+    },
+    {
+      "organizationId": 122883,
+      "sourceEntries": [
+        "5-122883"
+      ],
+      "name": "Tamil Nadu Power Distribution Corporation Limited",
+      "sourceUrls": [
+        "https://www.tn.gov.in/detail_contact.php?org_name=MTIyODgz&category_value=NQ==&back_type=ZGVwdF9wcm9mX2JhY2s="
+      ],
+      "disposition": "merged_alias",
+      "seedKey": "tn-agency-tnpdcl"
+    }
+  ]
+}

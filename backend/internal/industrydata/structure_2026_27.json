@@ -1,0 +1,173 @@
+{
+  "note_year": "2026-27",
+  "retrieved": "2026-11-17",
+  "page_convention": "Page numbers are PDF page numbers. IIP&C note: PDF page = printed page + 2. MSME note: PDF page = printed page + 3.",
+  "departments": [
+    {
+      "slug": "iipc",
+      "name": "Industries, Investment Promotion and Commerce Department",
+      "abbr": "IIP&C",
+      "function": "Investment promotion, large-industry infrastructure and incentives, industrial finance and the State industrial public sector undertakings.",
+      "url": "",
+      "source_title": "Industries, Investment Promotion and Commerce Department — Policy Note 2026-2027",
+      "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ind_e_pn_2026_27.pdf",
+      "source_page": "2",
+      "agencies": [
+        {
+          "slug": "guidance",
+          "name": "Guidance Tamil Nadu",
+          "abbr": "Guidance",
+          "kind": "agency",
+          "function": "The State's investment promotion agency: generates leads, facilitates projects, provides post-investment support, formulates sectoral policies and leads Ease of Doing Business, including the Tamil Nadu Single Window Portal.",
+          "url": "https://investingintamilnadu.com/",
+          "pages": "22-55"
+        },
+        {
+          "slug": "sipcot",
+          "name": "State Industries Promotion Corporation of Tamil Nadu Limited",
+          "abbr": "SIPCOT",
+          "kind": "corporation",
+          "function": "Develops and manages industrial parks (54 parks including 8 SEZs across 27 districts, 50,059.75 acres) and other industrial infrastructure; incorporated in 1971.",
+          "url": "https://sipcot.tn.gov.in/",
+          "pages": "56-98"
+        },
+        {
+          "slug": "tidco",
+          "name": "Tamil Nadu Industrial Development Corporation Limited",
+          "abbr": "TIDCO",
+          "kind": "corporation",
+          "function": "Venture catalyst created in 1965: has promoted 132 joint ventures; nodal agency for oil and gas infrastructure and for the Tamil Nadu Defence Industrial Corridor.",
+          "url": "https://www.tidco.com/",
+          "pages": "99-159"
+        },
+        {
+          "slug": "tiic",
+          "name": "Tamil Nadu Industrial Investment Corporation Limited",
+          "abbr": "TIIC",
+          "kind": "corporation",
+          "function": "State industrial finance institution established in 1949; nearly 90% of its assistance goes to MSMEs for land, buildings, machinery and working capital.",
+          "url": "https://www.tiic.org/",
+          "pages": "160-173"
+        },
+        {
+          "slug": "tnpl",
+          "name": "Tamil Nadu Newsprint and Papers Limited",
+          "abbr": "TNPL",
+          "kind": "undertaking",
+          "function": "Manufactures newsprint and paper using bagasse (sugarcane residue) as the primary raw material.",
+          "url": "https://www.tnpl.com/",
+          "pages": "174-184"
+        },
+        {
+          "slug": "tancem",
+          "name": "Tamil Nadu Cements Corporation Limited",
+          "abbr": "TANCEM",
+          "kind": "undertaking",
+          "function": "Government cement company with two plants in Ariyalur and a grinding unit at Alangulam (Virudhunagar); a primary supplier to government development schemes.",
+          "url": "https://www.tancem.com/",
+          "pages": "185-192"
+        },
+        {
+          "slug": "tn-salt",
+          "name": "Tamil Nadu Salt Corporation Limited",
+          "abbr": "TNSC",
+          "kind": "undertaking",
+          "function": "Produces industrial-grade, iodised and double-fortified salt on 4,486.62 acres of leasehold land at Valinokkam, Ramanathapuram district; established in 1974.",
+          "url": "",
+          "pages": "193-204"
+        }
+      ]
+    },
+    {
+      "slug": "msme",
+      "name": "Micro, Small and Medium Enterprises Department",
+      "abbr": "MSME",
+      "function": "Policy, schemes, credit access and infrastructure for micro, small and medium enterprises, entrepreneurship and startups.",
+      "url": "https://msmeonline.tn.gov.in/",
+      "source_title": "Micro, Small and Medium Enterprises Department — Policy Note 2026-2027",
+      "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/msme_e_pn_2026_27.pdf",
+      "source_page": "10-14",
+      "agencies": [
+        {
+          "slug": "commissionerate-industries-commerce",
+          "name": "Commissionerate of Industries and Commerce",
+          "abbr": "CIC",
+          "kind": "directorate",
+          "function": "Core administration and policy: implements MSME schemes, engages with MSMEs through 38 District Industries Centres, resolves delayed payments (MSEFCs), monitors the Single Window Portal and administers industrial cooperatives.",
+          "url": "https://msmeonline.tn.gov.in/",
+          "pages": "10-11, 15-95",
+          "units": [
+            {
+              "name": "District Industries Centres",
+              "count": 38,
+              "pages": "11"
+            }
+          ]
+        },
+        {
+          "slug": "tansidco",
+          "name": "Tamil Nadu Small Industries Development Corporation Limited",
+          "abbr": "TANSIDCO",
+          "kind": "corporation",
+          "function": "Establishes, maintains and upgrades industrial estates, plug-and-play factories, common facility centres, workers' hostels and mega clusters.",
+          "url": "https://www.tansidco.tn.gov.in/",
+          "pages": "11, 96-123"
+        },
+        {
+          "slug": "tansi",
+          "name": "Tamil Nadu Small Industries Corporation Limited",
+          "abbr": "TANSI",
+          "kind": "corporation",
+          "function": "Manufactures and supplies wooden and steel furniture, learning tool kits and other consumables for government departments and the open market.",
+          "url": "https://www.tansi.tn.gov.in/",
+          "pages": "12, 124-129"
+        },
+        {
+          "slug": "edii-tn",
+          "name": "Entrepreneurship Development and Innovation Institute - Tamil Nadu",
+          "abbr": "EDII-TN",
+          "kind": "institute",
+          "function": "Entrepreneurship education and training; promotes self-employment and fosters innovation among school and college students.",
+          "url": "https://www.editn.in/",
+          "pages": "12, 130-153"
+        },
+        {
+          "slug": "fametn",
+          "name": "Bureau for Facilitating MSMEs of Tamil Nadu",
+          "abbr": "FaMeTN",
+          "kind": "agency",
+          "function": "Helps MSMEs access credit, domestic and international markets, investment, skilling and sustainability initiatives.",
+          "url": "https://www.fametn.com/",
+          "pages": "12, 154-161"
+        },
+        {
+          "slug": "tnapex",
+          "name": "Tamil Nadu Food Processing and Agri Export Promotion Corporation",
+          "abbr": "TNAPEx",
+          "kind": "corporation",
+          "function": "Encourages export of agricultural products and promotes value-added products such as processed foods, beverages and juices.",
+          "url": "https://tnapex.tn.gov.in/",
+          "pages": "14, 162-169"
+        },
+        {
+          "slug": "startuptn",
+          "name": "Tamil Nadu Startup and Innovation Mission (StartupTN)",
+          "abbr": "TANSIM",
+          "kind": "mission",
+          "function": "Provides an enabling environment for startups, facilitates financial support for startups and incubators, and links startups with mentors.",
+          "url": "https://startuptn.in/",
+          "pages": "13, 170-206"
+        },
+        {
+          "slug": "tancoir",
+          "name": "Tamil Nadu Coir Business Development Corporation",
+          "abbr": "TANCOIR",
+          "kind": "corporation",
+          "function": "Promotes the coir sector by developing value-added coir products, expanding markets and facilitating financial support for coir MSMEs.",
+          "url": "https://www.tancoir.com/",
+          "pages": "13"
+        }
+      ]
+    }
+  ]
+}

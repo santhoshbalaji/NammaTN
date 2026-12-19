@@ -1,0 +1,263 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2" [title]="i18n.t('Fiscal trajectory editor')"
+    [description]="i18n.t('Edit the multi-year fiscal trend table (GSDP, debt, deficits) and manage financial years.')" />
+
+  <!-- SECTION A: Trend table -->
+  <ui-panel plain [title]="i18n.t('Multi-year fiscal trajectory')"
+    [description]="i18n.t('All values in ₹ crore. Percentage columns are derived (value ÷ GSDP × 100) and read-only.')">
+    <button actions hlmBtn size="sm" type="button" (click)="openAdd()">{{ i18n.t('+ Add year') }}</button>
+
+    @if (trendError()) {
+      <ui-notice tone="critical" live>{{ trendError() }}</ui-notice>
+    }
+
+    @if (loadingTrend()) {
+      <ui-async state="loading" [skeletonRows]="5" />
+    } @else if (rows().length === 0) {
+      <ui-async state="empty" [emptyText]="i18n.t('No trend data. Use &quot;+ Add year&quot; to begin.')" />
+    } @else {
+      <div hlmTableContainer class="fp-table-wrap">
+        <table hlmTable class="fpt-tbl">
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>{{ i18n.t('Year') }}</th>
+              <th hlmTh>{{ i18n.t('Stage') }}</th>
+              <th hlmTh class="fp-num">{{ i18n.t('GSDP (₹ cr)') }}</th>
+              <th hlmTh class="fp-num">{{ i18n.t('Outstanding debt') }}</th>
+              <th hlmTh class="fp-num fp-derived">{{ i18n.t('Debt %') }}</th>
+              <th hlmTh class="fp-num">{{ i18n.t('Fiscal deficit') }}</th>
+              <th hlmTh class="fp-num fp-derived">{{ i18n.t('FD %') }}</th>
+              <th hlmTh class="fp-num">{{ i18n.t('Revenue deficit') }}</th>
+              <th hlmTh class="fp-num fp-derived">{{ i18n.t('RD %') }}</th>
+              <th hlmTh class="fp-num">{{ i18n.t('Updated by') }}</th>
+              <th hlmTh uiActionsCell>{{ i18n.t('Actions') }}</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (row of rows(); track trackByYear($index, row)) {
+              <tr hlmTr uiEditableRow [editing]="row.editing" [saving]="row.saving" (cancel)="cancelRow(row)">
+                <!-- Year (always read-only — it's the PK) -->
+                <td hlmTd class="fp-strong">{{ row.point.fiscalYear }}</td>
+
+                @if (row.editing) {
+                  <!-- Stage -->
+                  <td hlmTd>
+                    <select hlmSelect class="fpt-stage" [(ngModel)]="row.stage" (ngModelChange)="rows.update(rs=>[...rs])">
+                      <option value="Actuals">{{ i18n.t('Actuals') }}</option>
+                      <option value="Actuals (COVID)">{{ i18n.t('Actuals (COVID)') }}</option>
+                      <option value="Revised">{{ i18n.t('Revised') }}</option>
+                      <option value="Budget">{{ i18n.t('Budget') }}</option>
+                    </select>
+                  </td>
+                  <td hlmTd><input hlmInput type="number" uiCellInput [(ngModel)]="row.gsdp" (ngModelChange)="rows.update(rs=>[...rs])" min="0" step="any" /></td>
+                  <td hlmTd><input hlmInput type="number" uiCellInput [(ngModel)]="row.outstandingDebt" (ngModelChange)="rows.update(rs=>[...rs])" min="0" step="any" /></td>
+                  <td hlmTd class="fp-num fp-derived">—</td>
+                  <td hlmTd><input hlmInput type="number" uiCellInput [(ngModel)]="row.fiscalDeficit" (ngModelChange)="rows.update(rs=>[...rs])" min="0" step="any" /></td>
+                  <td hlmTd class="fp-num fp-derived">—</td>
+                  <td hlmTd><input hlmInput type="number" uiCellInput [(ngModel)]="row.revenueDeficit" (ngModelChange)="rows.update(rs=>[...rs])" min="0" step="any" /></td>
+                  <td hlmTd class="fp-num fp-derived">—</td>
+                  <td hlmTd>—</td>
+                  <td hlmTd uiActionsCell>
+                    <ui-row-edit-actions [editing]="true" [saving]="row.saving" [error]="row.error" [rowLabel]="row.point.fiscalYear"
+                      (save)="saveRow(row)" (cancel)="cancelRow(row)" />
+                  </td>
+                } @else {
+                  <td hlmTd><span hlmBadge variant="outline">{{ row.point.stage }}</span></td>
+                  <td hlmTd class="fp-num">{{ formatCr(row.point.gsdp) }}</td>
+                  <td hlmTd class="fp-num">{{ formatCr(row.point.outstandingDebt) }}</td>
+                  <td hlmTd class="fp-num fp-derived">{{ formatPct(row.point.debtPct) }}</td>
+                  <td hlmTd class="fp-num">{{ formatCr(row.point.fiscalDeficit) }}</td>
+                  <td hlmTd class="fp-num fp-derived">{{ formatPct(row.point.fiscalDeficitPct) }}</td>
+                  <td hlmTd class="fp-num">{{ formatCr(row.point.revenueDeficit) }}</td>
+                  <td hlmTd class="fp-num fp-derived">{{ formatPct(row.point.revenueDeficitPct) }}</td>
+                  <td hlmTd >
+                    @if (row.point.updatedByName) {
+                      <span class="fp-muted">{{ row.point.updatedByName }}</span>
+                    } @else {
+                      <span class="fp-muted">{{ i18n.t('Seeded') }}</span>
+                    }
+                  </td>
+                  <td hlmTd uiActionsCell>
+                    <ui-row-edit-actions [rowLabel]="row.point.fiscalYear" (edit)="editRow(row)">
+                      <button hlmBtn variant="ghost" size="xs" type="button" class="fp-danger" (click)="askDelete(row)">{{ i18n.t('Delete') }}</button>
+                    </ui-row-edit-actions>
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </ui-panel>
+
+  <!-- Add-year dialog -->
+  <ui-dialog [open]="addOpen()" (openChange)="$event ? null : closeAdd()" [title]="i18n.t('Add fiscal year to trend table')"
+    [description]="i18n.t('All amounts in ₹ crore.')" [closeLabel]="i18n.t('Close')">
+    <form id="fpt-add-form" class="fp-form" (submit)="$event.preventDefault(); saveAdd()">
+      <div class="fp-grid">
+        <div class="fp-field">
+          <label hlmLabel for="add-year">{{ i18n.t('Fiscal year') }} <span class="fpt-req" aria-hidden="true">*</span></label>
+          <input hlmInput uiDialogAutofocus id="add-year" name="year" type="text" placeholder="e.g. 2027-28" [ngModel]="addForm().year" (ngModelChange)="updateAdd('year', $event)" />
+        </div>
+        <div class="fp-field">
+          <label hlmLabel for="add-stage">{{ i18n.t('Stage') }} <span class="fpt-req" aria-hidden="true">*</span></label>
+          <select hlmSelect id="add-stage" name="stage" [ngModel]="addForm().stage" (ngModelChange)="updateAdd('stage', $event)">
+            <option value="Actuals">{{ i18n.t('Actuals') }}</option>
+            <option value="Actuals (COVID)">{{ i18n.t('Actuals (COVID)') }}</option>
+            <option value="Revised">{{ i18n.t('Revised') }}</option>
+            <option value="Budget">{{ i18n.t('Budget') }}</option>
+          </select>
+        </div>
+        <div class="fp-field">
+          <label hlmLabel for="add-gsdp">{{ i18n.t('GSDP (₹ cr)') }}</label>
+          <input hlmInput id="add-gsdp" name="gsdp" type="number" min="0" step="any" [ngModel]="addForm().gsdp" (ngModelChange)="updateAdd('gsdp', $event)" />
+        </div>
+        <div class="fp-field">
+          <label hlmLabel for="add-debt">{{ i18n.t('Outstanding debt (₹ cr)') }}</label>
+          <input hlmInput id="add-debt" name="debt" type="number" min="0" step="any" [ngModel]="addForm().outstandingDebt" (ngModelChange)="updateAdd('outstandingDebt', $event)" />
+        </div>
+        <div class="fp-field">
+          <label hlmLabel for="add-fd">{{ i18n.t('Fiscal deficit (₹ cr)') }}</label>
+          <input hlmInput id="add-fd" name="fd" type="number" min="0" step="any" [ngModel]="addForm().fiscalDeficit" (ngModelChange)="updateAdd('fiscalDeficit', $event)" />
+        </div>
+        <div class="fp-field">
+          <label hlmLabel for="add-rd">{{ i18n.t('Revenue deficit (₹ cr)') }}</label>
+          <input hlmInput id="add-rd" name="rd" type="number" min="0" step="any" [ngModel]="addForm().revenueDeficit" (ngModelChange)="updateAdd('revenueDeficit', $event)" />
+        </div>
+      </div>
+      @if (addError()) { <ui-notice tone="critical" live>{{ addError() }}</ui-notice> }
+    </form>
+    <div uiDialogFooter>
+      <button hlmBtn variant="outline" type="button" (click)="closeAdd()">{{ i18n.t('Cancel') }}</button>
+      <button hlmBtn type="submit" form="fpt-add-form" [disabled]="addSaving()">{{ addSaving() ? i18n.t('Saving…') : i18n.t('Save year') }}</button>
+    </div>
+  </ui-dialog>
+
+  <!-- ======================================================== -->
+  <!-- SECTION B: Clone-forward FY                              -->
+  <!-- ======================================================== -->
+  <!-- Financial years: a cloned year stays a draft until published -->
+  <ui-panel [title]="i18n.t('Financial years')" [count]="yearStatuses().length"
+    [description]="i18n.t('A year created here is a draft: only Finance and admin staff see it. Publish it once its figures come from the new budget.')">
+    <ui-async [state]="yearsLoading() ? 'loading' : yearsError() ? 'error' : yearStatuses().length ? 'ready' : 'empty'"
+      [errorText]="yearsError()" [emptyText]="i18n.t('No financial years yet.')" (retry)="loadYearStatuses()">
+      <div hlmTableContainer>
+        <table hlmTable [attr.aria-label]="i18n.t('Financial years')">
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh scope="col">{{ i18n.t('Year') }}</th>
+              <th hlmTh scope="col">{{ i18n.t('Status') }}</th>
+              <th hlmTh scope="col">{{ i18n.t('Source') }}</th>
+              <th hlmTh uiActionsCell scope="col">{{ i18n.t('Action') }}</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (y of yearStatuses(); track y.fiscalYear) {
+              <tr hlmTr>
+                <td hlmTd class="fp-strong">{{ y.fiscalYear }}</td>
+                <td hlmTd>
+                  <span hlmBadge [variant]="y.status === 'draft' ? 'pending' : 'resolved'">{{ y.status === 'draft' ? i18n.t('Draft') : i18n.t('Published') }}</span>
+                  @if (y.publishedByName) { <span class="fp-row-sub">{{ i18n.tf('by {name}', { name: y.publishedByName }) }}</span> }
+                </td>
+                <td hlmTd>
+                  @if (y.sourceUrl) {
+                    <a class="fpt-src" [href]="y.sourceUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('Budget document') }} ↗</a>
+                  } @else {
+                    <span class="fp-row-sub">{{ i18n.t('No source yet') }}</span>
+                  }
+                </td>
+                <td hlmTd uiActionsCell>
+                  @if (y.status === 'draft') {
+                    <button hlmBtn size="sm" type="button" [disabled]="!!publishing()" (click)="publishYear(y)">
+                      {{ publishing() === y.fiscalYear ? i18n.t('Publishing…') : i18n.t('Publish') }}
+                    </button>
+                  } @else {
+                    <span class="fp-row-sub">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </ui-async>
+  </ui-panel>
+
+  <ui-panel [title]="i18n.t('Create next financial year')"
+    [description]="i18n.t('Copies the state position, all department allocations (spent-to-date reset to ₹0) and all schemes into a new year, as a draft with no source. The public does not see it until you publish it above. Quarterly ledger starts empty.')">
+
+    <div class="fpt-clone">
+      <div class="fp-field">
+        <label hlmLabel for="clone-src">{{ i18n.t('Source year') }}</label>
+        @if (years().length) {
+          <select hlmSelect id="clone-src" 
+            [ngModel]="cloneSource()" (ngModelChange)="cloneSource.set($event); cloneResult.set(null)">
+            <option value="">{{ i18n.t('— pick —') }}</option>
+            @for (y of years(); track y) {
+              <option [value]="y">{{ y }}</option>
+            }
+          </select>
+        } @else {
+          <input hlmInput id="clone-src" type="text"  placeholder="e.g. 2026-27"
+            [ngModel]="cloneSource()" (ngModelChange)="cloneSource.set($event); cloneResult.set(null)" />
+        }
+      </div>
+
+      <span class="fpt-arrow" aria-hidden="true">→</span>
+
+      <div class="fp-field">
+        <label hlmLabel for="clone-new">{{ i18n.t('New year label') }}</label>
+        <input hlmInput id="clone-new" type="text"  placeholder="e.g. 2027-28"
+          [ngModel]="cloneNewYear()" (ngModelChange)="cloneNewYear.set($event); cloneResult.set(null)" />
+      </div>
+
+      <button hlmBtn size="sm" type="button"
+        [disabled]="cloning() || !cloneSource() || !cloneNewYear()"
+        (click)="cloneYear()">
+        {{ cloning() ? i18n.t('Creating…') : i18n.t('Create year') }}
+      </button>
+    </div>
+
+    @if (cloneError()) {
+      <ui-notice tone="critical" live>{{ cloneError() }}</ui-notice>
+    }
+
+    @if (cloneResult(); as r) {
+      <ui-notice tone="resolved" live>
+        <p class="fpt-ok-line"><strong>{{ i18n.t('Year') }} {{ r.newYear }} {{ i18n.t('created.') }}</strong></p>
+        <ul class="fpt-ok-list">
+          <li>{{ i18n.t('State position') }} {{ r.stateCreated ? i18n.t('copied') : i18n.t('not found in source — state position is empty') }}</li>
+          <li>{{ r.departmentsCopied }} {{ r.departmentsCopied !== 1 ? i18n.t('department allocations copied (spent reset to ₹0)') : i18n.t('department allocation copied (spent reset to ₹0)') }}</li>
+          <li>{{ r.schemesCopied }} {{ r.schemesCopied !== 1 ? i18n.t('schemes copied') : i18n.t('scheme copied') }}</li>
+          <li>{{ i18n.t('Quarterly ledger: empty (actuals recorded as they occur)') }}</li>
+          <li>{{ i18n.t('Draft: update its figures from the new budget, then publish it under Financial years.') }}</li>
+        </ul>
+      </ui-notice>
+    }
+  </ui-panel>
+
+  <!-- ======================================================== -->
+  <!-- SECTION C: Recent-changes feed (read-only)               -->
+  <!-- ======================================================== -->
+  <!-- SECTION C: Recent-changes feed (read-only) -->
+  <ui-panel [title]="i18n.t('Recent changes')">
+    <button actions hlmBtn variant="outline" size="sm" type="button" (click)="loadActivity()">{{ i18n.t('Refresh') }}</button>
+    <ui-async [state]="activityLoading() ? 'loading' : activityError() ? 'error' : activity().length ? 'ready' : 'empty'"
+      [errorText]="activityError()" [emptyText]="i18n.t('No recent edits.')" (retry)="loadActivity()">
+      <ul class="fpt-feed">
+        @for (e of activity(); track trackByEntry($index, e)) {
+          <li>
+            <span hlmBadge variant="secondary">{{ e.entity }}</span>
+            <span class="fp-strong">{{ e.label }}</span>
+            <span hlmBadge variant="outline">{{ e.fiscalYear }}</span>
+            <span class="fp-muted">
+              @if (e.updatedByName) { {{ i18n.t('by') }} {{ e.updatedByName }} · }
+              <time [attr.datetime]="e.updatedAt">{{ formatDate(e.updatedAt) }}</time>
+            </span>
+          </li>
+        }
+      </ul>
+    </ui-async>
+  </ui-panel>
+</ui-dashboard-page>

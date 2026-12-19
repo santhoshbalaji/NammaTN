@@ -1,0 +1,55 @@
+{
+ "source": "TN Forest Dept — Forest Force Staff Strength (forests.tn.gov.in), as on 06.07.2026",
+ "asOf": "2026-07-06",
+ "rows": [
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "subordinate",
+   "service": "Tamil Nadu Forest Subordinate Service",
+   "sanctioned": 7182,
+   "filled": 6124
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "subordinate",
+   "service": "Tamil Nadu Ministerial Service",
+   "sanctioned": 1245,
+   "filled": 1129
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "subordinate",
+   "service": "Tamil Nadu Basic Service",
+   "sanctioned": 702,
+   "filled": 329
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "state",
+   "service": "Other state service",
+   "sanctioned": 236,
+   "filled": 68
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "state",
+   "service": "Tamil Nadu Forest Service",
+   "sanctioned": 117,
+   "filled": 82
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "state",
+   "service": "Deputation",
+   "sanctioned": 114,
+   "filled": 72
+  },
+  {
+   "departmentSlug": "environment-forests",
+   "cadreType": "ais",
+   "service": "Indian Forest Service",
+   "sanctioned": 95,
+   "filled": 85
+  }
+ ]
+}

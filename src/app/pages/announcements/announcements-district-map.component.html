@@ -1,0 +1,178 @@
+<ui-page width="full" class="dm-page">
+  <nav hlmBreadcrumb [attr.aria-label]="i18n.t('Breadcrumb')">
+    <ol hlmBreadcrumbList>
+      <li hlmBreadcrumbItem><a hlmBreadcrumbLink link="/announcements" [queryParams]="{ year: selectedYear() || null }">{{ i18n.t('Commitments & delivery') }}</a></li>
+      <li hlmBreadcrumbSeparator></li>
+      <li hlmBreadcrumbItem><span hlmBreadcrumbPage>{{ i18n.t('District delivery map') }}</span></li>
+    </ol>
+  </nav>
+
+  <ui-page-header class="dm-head"
+    [eyebrow]="i18n.t('38 districts · source-mapped records')"
+    [title]="i18n.t('District delivery map')"
+    [subtitle]="i18n.lang() === 'ta' ? '' : 'மாவட்ட நிறைவேற்ற வரைபடம்'"
+    [description]="i18n.t('See where a reviewed source assigns a district, explicitly names one, or names a place that has been transparently resolved to a district.')">
+    @if (years().length) {
+      <label actions class="dm-field dm-field--inline">
+        <span>{{ i18n.t('Financial year') }}</span>
+        <select hlmSelect class="dm-select" (change)="onYearChange($any($event.target).value)">
+          @for (year of years(); track year) { <option [value]="year" [selected]="year === selectedYear()">{{ year }}</option> }
+        </select>
+      </label>
+    }
+  </ui-page-header>
+
+  <ui-notice tone="warn" [icon]="icons.info" [title]="i18n.t('This is a geographic reference map, not a district entitlement table.')">
+    {{ i18n.t('Statewide and administratively ambiguous records remain outside it. Place resolutions and route endpoints are labelled; pooled project values are never presented as district allocations.') }}
+  </ui-notice>
+
+  <div class="dm-layers" role="group" [attr.aria-label]="i18n.t('Choose map layer')">
+    <ui-stat-tile selectable controlled wrap [icon]="icons.all" [selected]="layer() === 'all'" (press)="setLayer('all')"
+      [value]="allMappedRecords().length" [label]="i18n.t('All mapped records')" [hint]="i18n.t('unique records')" />
+    <ui-stat-tile selectable controlled wrap tone="brand" [icon]="icons.commitment" [selected]="layer() === 'commitment'" (press)="setLayer('commitment')"
+      [value]="commitmentRecords().length" [label]="i18n.t('Commitments')" [hint]="i18n.t('district-assigned')" />
+    <ui-stat-tile selectable controlled wrap tone="reported" [icon]="icons.budget" [selected]="layer() === 'budget'" (press)="setLayer('budget')"
+      [value]="budgetRecords().length" [label]="i18n.t('Budget announcements')" [hint]="i18n.t('district-named')" />
+    <ui-stat-tile selectable controlled wrap [icon]="icons.scheme" [selected]="layer() === 'scheme'" (press)="setLayer('scheme')"
+      [value]="schemeRecords().length" [label]="i18n.t('Schemes')" [hint]="i18n.t('with published district data')" />
+  </div>
+
+  @if (warnings().length) {
+    <ui-notice tone="warn" [icon]="icons.alert" live>
+      @for (warning of warnings(); track warning) { <span class="dm-line">{{ warning }}</span> }
+    </ui-notice>
+  }
+
+  @if (loading()) {
+    <ui-async state="loading" skeleton="cards" [skeletonRows]="3" />
+  } @else if (loadError()) {
+    <ui-async state="error" [errorText]="loadError()" (retry)="reload()" />
+  } @else {
+    <section hlmCard class="dm-card dm-summary" aria-labelledby="dm-layer-title">
+      <div class="dm-identity">
+        <span class="dm-mark" aria-hidden="true"><svg lucideMap></svg></span>
+        <div>
+          <p class="dm-kicker">{{ i18n.t('Active layer') }}</p>
+          <h2 id="dm-layer-title" class="dm-h">{{ i18n.t(layerTitle()) }}</h2>
+          <p class="dm-muted">{{ i18n.t(layerDescription()) }}</p>
+        </div>
+      </div>
+      <div class="dm-tiles" role="list">
+        <ui-stat-tile role="listitem" wrap [value]="mappedDistrictCount()" [label]="i18n.t('Districts named')"
+          [hint]="i18n.t('at least one reference') + (allDistrictScopeRecordCount() ? ' · ' + i18n.tf(allDistrictScopeRecordCount() === 1 ? 'includes {n} all-district record' : 'includes {n} all-district records', { n: allDistrictScopeRecordCount() }) : '')" />
+        <ui-stat-tile role="listitem" wrap [value]="mappedRecordCount()" [label]="i18n.t('Mapped records')" [hint]="i18n.t('unique source records')" />
+        <ui-stat-tile role="listitem" wrap [value]="notDistrictMappedCount()" [label]="i18n.t('Not district-mapped')" [hint]="notDistrictMappedDetail()" />
+      </div>
+    </section>
+
+    <div class="dm-workbench">
+      <section hlmCard class="dm-card dm-map-card" aria-labelledby="district-map-title">
+        <div class="dm-card-head">
+          <div>
+            <p class="dm-kicker">{{ i18n.t('Interactive geography') }}</p>
+            <h2 id="district-map-title" class="dm-h">{{ i18n.t('Tamil Nadu district coverage') }}</h2>
+          </div>
+          <label class="dm-field dm-field--inline">
+            <span>{{ i18n.t('Choose district') }}</span>
+            <select hlmSelect class="dm-select" (change)="selectDistrict($any($event.target).value)">
+              @if (!selectedDistrictSlug()) { <option value="" selected disabled>—</option> }
+              @for (district of districts(); track district.id) {
+                <option [value]="district.slug" [selected]="district.slug === selectedDistrictSlug()">{{ district.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+        <div class="dm-map-wrap">
+          <app-district-choropleth
+            [metrics]="mapMetrics()"
+            [metricLabel]="i18n.t('Mapped record references')"
+            [ariaLabel]="i18n.tf('{layer} by Tamil Nadu district', { layer: i18n.t(layerTitle()) })"
+            [selectedLgdCode]="selectedLgdCode()"
+            (selectDistrict)="onMapDistrict($event)"
+          />
+        </div>
+        <div class="dm-card-foot">
+          <span><i class="dm-swatch" aria-hidden="true"></i>{{ i18n.t('Darker colour means more mapped record references') }}</span>
+          <span>{{ i18n.t('Click a district to open its source ledger') }}</span>
+        </div>
+      </section>
+
+      <aside hlmCard class="dm-card dm-ledger" aria-live="polite" [attr.aria-label]="i18n.t('District source ledger')">
+        @if (selectedDistrict(); as district) {
+          <div class="dm-card-head">
+            <div>
+              <p class="dm-kicker">{{ i18n.t('District source ledger') }}</p>
+              <h2 class="dm-h">{{ district.name }}</h2>
+              <p class="dm-meta">{{ i18n.tf((selectedDistrictRow()?.total ?? 0) === 1 ? '{n} mapped record in this layer' : '{n} mapped records in this layer', { n: selectedDistrictRow()?.total ?? 0 }) }}</p>
+            </div>
+            <a hlmBtn variant="outline" size="sm" [routerLink]="['/districts', district.slug]">{{ i18n.t('District profile') }} <svg lucideArrowUpRight class="h-3.5 w-3.5" aria-hidden="true"></svg></a>
+          </div>
+
+          <div class="dm-mix" role="list">
+            <ui-stat-tile role="listitem" wrap tone="brand" [value]="selectedDistrictRow()?.commitments ?? 0" [label]="i18n.t('Commitments')" />
+            <ui-stat-tile role="listitem" wrap tone="reported" [value]="selectedDistrictRow()?.budget ?? 0" [label]="i18n.t('Budget')" />
+            <ui-stat-tile role="listitem" wrap [value]="selectedDistrictRow()?.schemes ?? 0" [label]="i18n.t('Schemes')" />
+          </div>
+
+          <ul class="dm-records">
+            @for (record of visibleDistrictRecords(); track record.key) {
+              <li>
+                <ui-list-card dense [level]="3" [title]="record.title" [description]="record.departmentName" [trailing]="record.status">
+                  <ng-container badges><span hlmBadge [variant]="recordBadge(record.type)">{{ i18n.t(recordTypeLabel(record.type)) }}</span></ng-container>
+                  <ng-container meta>
+                    @if (record.amount != null) {
+                      <span class="dm-amount"><strong>{{ formatCr(record.amount) }}</strong>{{ record.amountLabel }}</span>
+                    }
+                    <span>{{ record.mappingBasis }}</span>
+                    @if (record.sourceUrl) {
+                      <a class="dm-ext" [href]="record.sourceUrl" target="_blank" rel="noopener noreferrer" [attr.aria-label]="i18n.t('Open source') + ': ' + record.title">{{ i18n.t('Source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                    }
+                  </ng-container>
+                </ui-list-card>
+              </li>
+            } @empty {
+              <li>
+                <ui-async state="empty" [emptyText]="i18n.t('No record is mapped here in this layer') + '. ' + i18n.t('This does not mean the district receives no benefit. The reviewed source currently provides no district-specific assignment for these records.')" />
+              </li>
+            }
+          </ul>
+          @if (selectedDistrictRecords().length > 8) {
+            <button hlmBtn variant="outline" size="sm" type="button" class="dm-more" (click)="toggleAllDistrictRecords()">
+              {{ showAllDistrictRecords() ? i18n.t('Show fewer records') : i18n.tf('Show {n} more records', { n: hiddenDistrictRecordCount() }) }}
+            </button>
+          }
+        }
+      </aside>
+    </div>
+
+    <section hlmCard class="dm-card" aria-labelledby="district-ranking-title">
+      <div class="dm-card-head">
+        <div>
+          <p class="dm-kicker">{{ i18n.t('Coverage index') }}</p>
+          <h2 id="district-ranking-title" class="dm-h">{{ i18n.t('All 38 districts') }}</h2>
+        </div>
+        <p class="dm-meta">{{ i18n.t('Ranked by mapped record references in the active layer') }}</p>
+      </div>
+      <ol class="dm-rank-grid">
+        @for (row of rankedDistricts(); track row.district.id; let rank = $index) {
+          <li>
+            <button hlmBtn variant="ghost" type="button" class="dm-rank" [class.is-selected]="row.district.slug === selectedDistrictSlug()"
+              [attr.aria-pressed]="row.district.slug === selectedDistrictSlug()" (click)="selectDistrict(row.district.slug)">
+              <span class="dm-rank-n" aria-hidden="true">{{ rank + 1 }}</span>
+              <span class="dm-rank-name">
+                <strong>{{ row.district.name }}</strong>
+                <small>{{ row.total ? i18n.tf(row.total === 1 ? '{n} mapped reference' : '{n} mapped references', { n: row.total }) : i18n.t('No mapped reference') }}</small>
+              </span>
+              <span class="dm-rank-mix" [attr.aria-label]="i18n.t('Record mix')">
+                @if (row.commitments) { <span hlmBadge variant="brand" [title]="i18n.t('Commitments')">C {{ row.commitments }}</span> }
+                @if (row.budget) { <span hlmBadge variant="reported" [title]="i18n.t('Budget')">B {{ row.budget }}</span> }
+                @if (row.schemes) { <span hlmBadge variant="civic" [title]="i18n.t('Schemes')">S {{ row.schemes }}</span> }
+              </span>
+              <strong class="dm-rank-total">{{ row.total }}</strong>
+            </button>
+          </li>
+        }
+      </ol>
+    </section>
+  }
+</ui-page>

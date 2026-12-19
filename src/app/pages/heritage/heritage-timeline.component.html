@@ -1,0 +1,60 @@
+<ui-detail-page>
+  <ui-breadcrumb [items]="[{ label: i18n.t('Heritage'), link: '/heritage' }, { label: i18n.t('Tamil Nadu through time') }]" />
+
+  <div class="dt-content">
+  <ui-page-header class="dt-head"
+    [title]="i18n.t('Tamil Nadu through time')"
+    subtitle="காலப்பயணம்"
+    [description]="i18n.t('Two thousand years in one scroll — each era linked to the monuments it left behind.')">
+    <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/heritage">
+      <svg lucideMap aria-hidden="true"></svg>{{ i18n.t('Heritage map') }}
+    </a>
+  </ui-page-header>
+
+  <!-- ── Era band: one segment per era, each opens that era on the heritage map ── -->
+  <nav class="band" [attr.aria-label]="i18n.t('Eras on the heritage map')">
+    <ol class="band-list">
+      @for (e of eras; track e.id) {
+        <li class="band-item">
+          <a class="band-seg" [style.--era]="e.color" [routerLink]="['/heritage']" [queryParams]="{ era: e.id }"
+            [attr.aria-label]="eraLabel(e) + ' · ' + i18n.t(e.range)">
+            <span class="band-bar" aria-hidden="true"></span>
+            <span class="band-name">{{ eraLabel(e) }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+    <div class="ticks" aria-hidden="true">
+      <span>300 BCE</span><span>600 CE</span><span>850</span><span>1300</span><span>1530</span><span>1800</span><span>{{ i18n.t('today') }}</span>
+    </div>
+  </nav>
+
+  <!-- ── Era chapters ───────────────────────────────────────── -->
+  <ol class="chapters">
+    @for (e of eras; track e.id) {
+      <li class="chapter" [style.--era]="e.color">
+        <div class="rail" aria-hidden="true"><span class="dot"></span></div>
+        <article hlmCard class="card" [attr.aria-labelledby]="'era-' + e.id">
+          <div class="card-head">
+            <h2 class="card-title" [id]="'era-' + e.id">{{ eraLabel(e) }}</h2>
+            <span hlmBadge variant="outline" class="range">{{ i18n.t(e.range) }}</span>
+          </div>
+          @if (storyFor(e.id); as story) {
+            <ul class="events">
+              @for (ev of story.events; track ev.text) {
+                <li>{{ i18n.lang() === 'ta' ? ev.textTa : ev.text }}</li>
+              }
+            </ul>
+          }
+          @if (countByEra().get(e.id); as n) {
+            <a hlmBtn variant="outline" size="sm" class="cta" [routerLink]="['/heritage']" [queryParams]="{ era: e.id }">
+              {{ i18n.t('See the') }} {{ n }} {{ i18n.t('sites this era left behind') }}
+              <svg lucideArrowRight aria-hidden="true"></svg>
+            </a>
+          }
+        </article>
+      </li>
+    }
+  </ol>
+  </div>
+</ui-detail-page>

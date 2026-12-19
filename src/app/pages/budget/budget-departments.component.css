@@ -1,0 +1,17 @@
+/* /budget/departments — layout only; panels, tables and tiles are ui patterns. */
+
+/* Department cell: the name wraps (the helm cell is nowrap). */
+.bdp-dept { display: flex; flex-direction: column; gap: 0.1rem; min-width: 14rem; max-width: 26rem; white-space: normal; }
+.bdp-dept__name { font-weight: 600; color: var(--text-primary); text-decoration: none; }
+.bdp-dept__name:hover { color: var(--text-brand); text-decoration: underline; }
+
+.bdp-insights { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+
+/* Rankings: three panels (.db-grid), each a list of helm progress bars. */
+.bdp-rank { display: flex; flex-direction: column; gap: var(--ds-space-xs); margin: 0; padding: 0; list-style: none; }
+.bdp-rank__row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(3rem, 1fr) auto; align-items: center; gap: var(--ds-space-xs); }
+.bdp-rank__name { font-size: var(--ds-text-meta); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bdp-rank__bar { height: 0.45rem; }
+.bdp-rank__fill[data-tone='good'] { background: var(--status-resolved-fg); }
+.bdp-rank__fill[data-tone='warn'] { background: var(--status-pending-fg); }
+.bdp-rank__val { font-size: var(--ds-text-meta); font-weight: 600; color: var(--text-primary); white-space: nowrap; }

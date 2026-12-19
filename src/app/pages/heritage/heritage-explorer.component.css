@@ -1,0 +1,19 @@
+/* Layout, spacing and the filter bar come from ui-map-page (the /issues board);
+   only heritage-specific badges live here. */
+:host { display: block; }
+
+.list-top { scroll-margin-top: var(--ds-space-lg); }
+.clear-all { height: auto; padding: 0.2rem 0.4rem; font-size: var(--ds-text-meta); font-weight: 700; color: var(--text-brand); }
+.era-range { font-weight: 600; }
+
+/* Era badge: the era's data colour as a hairline + ink (mixed toward the text
+   colour so light hues stay legible on white and on dark cards). */
+.era-badge {
+  border-color: color-mix(in srgb, var(--era) 45%, transparent);
+  color: color-mix(in srgb, var(--era) 72%, var(--text-primary));
+  gap: 0.3rem;
+}
+.era-badge::before {
+  content: ''; width: 0.45rem; height: 0.45rem; border-radius: var(--ds-radius-pill); background: var(--era);
+}
+.unesco-badge { background: var(--heritage-unesco); color: var(--text-inverse); border-color: transparent; letter-spacing: 0.04em; }

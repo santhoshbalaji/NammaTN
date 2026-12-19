@@ -1,0 +1,277 @@
+package handler
+
+// The server-written body of the petition and issue pages: nginx SSI-includes it into the
+// client-render shell's <app-root>, so the text is in the raw HTML for readers
+// and crawlers that run no JavaScript. Angular empties <app-root> when it starts
+// and renders the page itself.
+//
+// Every word of a petition or report is citizen-written: it goes through
+// html/template only. nginx does not parse this fragment for SSI commands.
+
+import (
+	"context"
+	"html/template"
+	"net/http"
+	"net/url"
+	"strconv"
+	"strings"
+	"time"
+
+	"nammatn/backend/internal/store"
+)
+
+// ServeBody serves GET /seo/body?<request-uri>. An empty 204 means "nothing to
+// add", for unknown paths, noindex pages, portal hosts and any failure.
+func (h *SEOHeadHandler) ServeBody(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "no-store")
+	raw := r.URL.RawQuery
+	// Every page asks; only petitions and issues have a body, so nothing else costs a lookup.
+	if r.Header.Get("X-Portal-Host") == "1" || len(raw) > 2048 || !seoHasBody(raw) {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), 1200*time.Millisecond)
+	defer cancel()
+	e, err := h.fragments(ctx, raw)
+	if err != nil || e.body == "" {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = w.Write([]byte(e.body))
+}
+
+func seoHasBody(requestURI string) bool {
+	u, err := url.ParseRequestURI(requestURI)
+	if err != nil {
+		return false
+	}
+	// The issue list is prerendered, so only a single report has a body.
+	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
+		strings.HasPrefix(u.Path, seoIssueHubPath+"/")
+}
+
+// seoBodyTA mirrors the app's Tamil for the body's own strings
+// (translations.ts, else petitions.i18n.ts); seoTA covers the rest.
+var seoBodyTA = map[string]string{
+	"NammaTN is independent of the Government. A petition here is public, but it is not an official complaint, and a reply is not guaranteed.": "நம்ம TN அரசைச் சாராத சுயாதீனத் தளம். இங்குள்ள மனு அனைவரும் பார்க்கக்கூடியது; ஆனால் அது அதிகாரப்பூர்வப் புகார் அல்ல, பதில் கிடைக்கும் என்ற உறுதியும் இல்லை.",
+	"Citizen":                "குடிமக்களில் ஒருவர்",
+	"Statewide":              "மாநிலம் முழுவதும்",
+	"signature":              "கையெழுத்து",
+	"signatures":             "கையெழுத்துகள்",
+	"Petitions":              "மனுக்கள்",
+	"All petitions":          "அனைத்து மனுக்கள்",
+	"Collecting signatures":  "கையெழுத்து திரட்டப்படுகிறது",
+	"Community goal reached": "சமூக இலக்கு எட்டப்பட்டது",
+	"Independent — not the Government’s Makkal Arangam portal.": "சுயாதீனத் தளம் — அரசின் மக்கள் அரங்கம் இணையதளம் அல்ல.",
+	"Reply recorded":        "பதில் பதிவாகியுள்ளது",
+	"Accepted":              "ஏற்கப்பட்டது",
+	"Implemented":           "செயல்படுத்தப்பட்டது",
+	"Declined":              "நிராகரிக்கப்பட்டது",
+	"Reply":                 "பதில்",
+	"Source":                "ஆதாரம்",
+	"Recorded by NammaTN":   "நம்ம TN பதிவு செய்தது",
+	"{department} official": "{department} அலுவலர்",
+	"Department official":   "துறை அலுவலர்",
+
+	// Issue pages.
+	"Citizen issues":              "குடிமக்கள் புகார்கள்",
+	"Status":                      "நிலை",
+	"Unverified":                  "சரிபார்க்கப்படாதது",
+	"Verified":                    "சரிபார்க்கப்பட்டது",
+	"Disputed":                    "மறுக்கப்பட்டது",
+	"Fix reported":                "சரிசெய்ததாக அறிவிப்பு",
+	"Resolved":                    "தீர்க்கப்பட்டது",
+	"Fix disputed":                "சரிசெய்தல் மறுக்கப்பட்டது",
+	"Updates":                     "புதுப்பிப்புகள்",
+	"No updates yet.":             "இன்னும் புதுப்பிப்புகள் இல்லை.",
+	"Photo of the reported issue": "பதிவான புகாரின் புகைப்படம்",
+}
+
+// bt is t for the body's own strings.
+func (l seoI18n) bt(key string) string {
+	if v, ok := seoBodyTA[key]; ok && l.ta {
+		return v
+	}
+	return l.t(key)
+}
+
+// seoStatusLabel mirrors the status pills in petition-view.ts. The wire value
+// response_requested is a NammaTN community goal reached: nothing was requested
+// from the Government.
+var seoStatusLabel = map[string]string{
+	store.PetitionGathering:         "Collecting signatures",
+	store.PetitionResponseRequested: "Community goal reached",
+	store.PetitionReplied:           "Reply recorded",
+	store.PetitionAccepted:          "Accepted",
+	store.PetitionImplemented:       "Implemented",
+	store.PetitionDeclined:          "Declined",
+}
+
+const seoIndependenceNotice = "NammaTN is independent of the Government. A petition here is public, but it is not an official complaint, and a reply is not guaranteed."
+
+// seoIndependenceLabel mirrors INDEPENDENCE_LABEL in petition-view.ts.
+const seoIndependenceLabel = "Independent — not the Government’s Makkal Arangam portal."
+
+type seoPetitionBodyData struct {
+	Title, Byline, Place, Status, Signatures, Label, Notice string
+	Text                                                    []string
+	Reply                                                   *seoReplyData
+	Hub                                                     seoLink
+}
+
+type seoReplyData struct {
+	Heading, Responder, SourceURL, SourceLabel string
+	Text                                       []string
+}
+
+type seoHubBodyData struct {
+	Title, Description, Label, Notice, ListHeading string
+	Items                                          []seoHubItem
+}
+
+type seoHubItem struct {
+	seoLink
+	Signatures string
+}
+
+type seoLink struct{ URL, Label string }
+
+// seoHref is a link that keeps the reader in the language they came in.
+func seoHref(path string, l seoI18n) string {
+	if l.ta {
+		return path + "?lang=ta"
+	}
+	return path
+}
+
+func seoSignatures(n int, l seoI18n) string {
+	word := "signatures"
+	if n == 1 {
+		word = "signature"
+	}
+	return strconv.Itoa(n) + " " + l.bt(word)
+}
+
+func seoParagraphs(s string) []string {
+	var out []string
+	for _, line := range strings.Split(s, "\n") {
+		if line = strings.TrimSpace(line); line != "" {
+			out = append(out, line)
+		}
+	}
+	return out
+}
+
+func seoJoin(sep string, parts ...string) string {
+	var out []string
+	for _, p := range parts {
+		if p != "" {
+			out = append(out, p)
+		}
+	}
+	return strings.Join(out, sep)
+}
+
+func seoPetitionBody(p *store.SEOPetition, l seoI18n) *seoPetitionBodyData {
+	name := p.AuthorFirstName
+	if name == "" || name == "Citizen" {
+		name = l.bt("Citizen")
+	}
+	// As the petition page: its districts by name, else "Statewide", else the
+	// area and district.
+	place := l.bt("Statewide")
+	switch {
+	case len(p.Districts) > 0:
+		names := make([]string, len(p.Districts))
+		for i, d := range p.Districts {
+			names[i] = l.pick(d.Name, d.NameLocal)
+		}
+		place = strings.Join(names, ", ")
+	case !p.Statewide:
+		place = seoJoin(", ", p.Area, l.pick(p.DistrictName, p.DistrictNameLocal))
+	}
+	d := &seoPetitionBodyData{
+		Title:      p.Title,
+		Byline:     seoJoin(" · ", name, l.pick(p.AuthorDistrict, p.AuthorDistrictLocal)),
+		Place:      place,
+		Status:     l.bt(seoStatusLabel[p.DisplayStatus]),
+		Signatures: seoSignatures(p.SignatureCount, l),
+		Label:      l.bt(seoIndependenceLabel),
+		Notice:     l.bt(seoIndependenceNotice),
+		Text:       seoParagraphs(p.Body),
+		Hub:        seoLink{seoHref(seoPetitionHubPath, l), l.bt("All petitions")},
+	}
+	if p.Response != "" {
+		d.Reply = &seoReplyData{Heading: l.bt("Reply"), Responder: seoResponder(p, l), Text: seoParagraphs(p.Response)}
+		if strings.HasPrefix(p.ResponseURL, "https://") {
+			d.Reply.SourceURL, d.Reply.SourceLabel = p.ResponseURL, l.bt("Source")
+		}
+	}
+	return d
+}
+
+// seoResponder mirrors responder() in petition-detail.component.ts.
+func seoResponder(p *store.SEOPetition, l seoI18n) string {
+	switch {
+	case p.ResponseSource == "recorded":
+		return l.bt("Recorded by NammaTN")
+	case p.DepartmentName != "" && p.ResponderName == p.DepartmentName+" official":
+		return strings.Replace(l.bt("{department} official"), "{department}", l.pick(p.DepartmentName, p.DepartmentNameLocal), 1)
+	case p.ResponderName == "" || p.ResponderName == "Department official":
+		return l.bt("Department official")
+	}
+	return p.ResponderName
+}
+
+func seoPetitionHubBody(description string, top []store.SEOPetition, l seoI18n) *seoHubBodyData {
+	d := &seoHubBodyData{
+		Title: l.t("NammaTN Makkal Arangam"), Description: description, Label: l.bt(seoIndependenceLabel),
+		Notice: l.bt(seoIndependenceNotice), ListHeading: l.bt("Petitions"),
+	}
+	for _, p := range top {
+		d.Items = append(d.Items, seoHubItem{seoLink{seoHref(seoPetitionPath(p.ID), l), p.Title}, seoSignatures(p.SignatureCount, l)})
+	}
+	return d
+}
+
+var seoBodyTemplates = template.Must(template.New("body").Parse(`
+{{- define "petition" -}}
+<main class="seo-body"><p><strong>{{.Label}}</strong></p><article><h1>{{.Title}}</h1><p>{{.Byline}}</p>{{with .Place}}<p>{{.}}</p>{{end}}<p>{{.Status}} · {{.Signatures}}</p>
+{{- range .Text}}<p>{{.}}</p>{{end}}
+{{- with .Reply}}<section><h2>{{.Heading}}</h2><p><strong>{{.Responder}}</strong></p>{{range .Text}}<p>{{.}}</p>{{end}}{{if .SourceURL}}<p><a href="{{.SourceURL}}" rel="noopener noreferrer">{{.SourceLabel}}</a></p>{{end}}</section>{{end -}}
+</article><p>{{.Notice}}</p><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
+{{- end -}}
+{{- define "hub" -}}
+<main class="seo-body"><h1>{{.Title}}</h1><p><strong>{{.Label}}</strong></p><p>{{.Description}}</p><p>{{.Notice}}</p>
+{{- if .Items}}<h2>{{.ListHeading}}</h2><ul>{{range .Items}}<li><a href="{{.URL}}">{{.Label}}</a> · {{.Signatures}}</li>{{end}}</ul>{{end -}}
+</main>
+{{- end -}}
+{{- define "issue" -}}
+<main class="seo-body"><article><h1>{{.Title}}</h1>{{with .Place}}<p>{{.}}</p>{{end}}<p>{{.Status}}</p>
+{{- if .PhotoURL}}<img src="{{.PhotoURL}}" alt="{{.PhotoAlt}}" referrerpolicy="no-referrer">{{end}}
+{{- range .Text}}<p>{{.}}</p>{{end -}}
+<p>{{.Updates}}</p></article><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
+{{- end -}}
+`))
+
+// renderSEOBody is the body fragment of a page: "" unless it is indexed and has one.
+func renderSEOBody(p *seoPage) (string, error) {
+	name := ""
+	switch p.Body.(type) {
+	case *seoPetitionBodyData:
+		name = "petition"
+	case *seoHubBodyData:
+		name = "hub"
+	case *seoIssueBodyData:
+		name = "issue"
+	}
+	if name == "" || p.NoIndex {
+		return "", nil
+	}
+	var b strings.Builder
+	if err := seoBodyTemplates.ExecuteTemplate(&b, name, p.Body); err != nil {
+		return "", err
+	}
+	return b.String(), nil
+}

@@ -1,0 +1,140 @@
+/* DO NOT EDIT — generated from design-tokens/tokens.json */
+/* Run: node scripts/design-tokens/generate.mjs */
+
+/* Primitive color ramps — imported by design-tokens.css.
+ * Light values in :root; dark semantic overrides in @media block. */
+
+:root {
+  /* ── 1a. BRAND family — CRIMSON ── */
+  --brand-50:   #FDEEEE;
+  --brand-100:  #FADEDE;
+  --brand-200:  #F3CCCC;
+  --brand-300:  #EEA3A3;
+  --brand-400:  #E57878;
+  --brand-500:  #D63B3B;
+  --brand-600:  #B81C1C;
+  --brand-700:  #A00000;
+  --brand-800:  #7A0000;
+  --brand-900:  #520A0A;
+  --brand-950:  #350808;
+
+  /* ── 1b. CIVIC accent family — SLATE ── */
+  --civic-50:   #F3F6FA;
+  --civic-100:  #E8EDF4;
+  --civic-200:  #DCE3EC;
+  --civic-300:  #CBD5E1;
+  --civic-400:  #BCC8D8;
+  --civic-500:  #A7B5C8;
+  --civic-600:  #8A9AB0;
+  --civic-700:  #64748B;
+  --civic-800:  #475569;
+  --civic-900:  #334155;
+
+  /* ── 1e. Status palette ── */
+  --blue-600:          #3B82F6;
+  --blue-100:          #DBEAFE;
+  --blue-50:           #EFF6FF;
+  --amber-600:         #D97706;
+  --amber-100:         #FEF08A;
+  --amber-50:          #FFFBEB;
+  --red-600:           #DC2626;
+  --red-100:           #FEE2E2;
+  --red-50:            #FEF2F2;
+  --orange-600:        #EA580C;
+  --orange-50:         #FFF7ED;
+  --status-green-700:  #16A34A;
+  --status-green-100:  #DCFCE7;
+  --status-green-50:   #F0FDF4;
+  --teal-700:          #0D9488;
+  --teal-600:          #0F766E;
+  --teal-100:          #CCFBF1;
+  --teal-50:           #F0FDFA;
+}
+
+/* ── Scales — the /issues look (radius · type · shadow · space) ──────── */
+/* Theme-independent. Utilities: rounded-ds-*, text-ds-*, shadow-ds-*,    */
+/* p-ds-* / gap-ds-* (src/styles.css); spartan --radius → --ds-radius-sm.  */
+:root {
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.7rem;
+  --ds-radius-lg: 0.9rem;
+  --ds-radius-pill: 9999px;
+
+  --ds-text-headline: 1.5rem;
+  --ds-text-headline-weight: 700;
+  --ds-text-headline-leading: 1.5;
+  --ds-text-page-title: 1.25rem;
+  --ds-text-page-title-weight: 700;
+  --ds-text-page-title-leading: 1.5;
+  --ds-text-section-title: 1rem;
+  --ds-text-section-title-weight: 700;
+  --ds-text-section-title-leading: 1.3;
+  --ds-text-card-title: 1rem;
+  --ds-text-card-title-weight: 650;
+  --ds-text-card-title-leading: 1.3;
+  --ds-text-stat: 1.3rem;
+  --ds-text-stat-weight: 700;
+  --ds-text-stat-leading: 1.05;
+  --ds-text-body: 0.86rem;
+  --ds-text-body-weight: 400;
+  --ds-text-body-leading: 1.4;
+  --ds-text-label: 0.82rem;
+  --ds-text-label-weight: 600;
+  --ds-text-label-leading: 1.5;
+  --ds-text-meta: 0.78rem;
+  --ds-text-meta-weight: 500;
+  --ds-text-meta-leading: 1.5;
+  --ds-text-tagline: 0.75rem;
+  --ds-text-tagline-weight: 600;
+  --ds-text-tagline-leading: 1.5;
+  --ds-text-micro: 0.72rem;
+  --ds-text-micro-weight: 600;
+  --ds-text-micro-leading: 1.5;
+
+  --ds-shadow-xs: var(--shadow-xs);
+  --ds-shadow-md: var(--shadow-md);
+
+  --ds-space-2xs: 0.25rem;
+  --ds-space-xs: 0.45rem;
+  --ds-space-sm: 0.6rem;
+  --ds-space-md: 0.8rem;
+  --ds-space-lg: 1rem;
+  --ds-space-xl: 1.5rem;
+  --ds-space-2xl: 2rem;
+}
+
+/* ── Heritage data palette — one hue per historical era + UNESCO navy ── */
+/* Map markers, the era band and era accents (pages/heritage).            */
+:root {
+  --heritage-era-sangam:   #0D7C7C;
+  --heritage-era-pallava:  #C07818;
+  --heritage-era-chola:    #9B1C1C;
+  --heritage-era-pandya:   #4A4FA3;
+  --heritage-era-nayak:    #2E7D4F;
+  --heritage-era-colonial: #5B6472;
+  --heritage-era-modern:   #7C3AED;
+  --heritage-era-natural:  #65A30D;
+  --heritage-era-unknown:  #696D75;
+  --heritage-unesco:       #1B3A5C;
+}
+
+/* ── Dark mode semantic overrides ───────────────────────────────────── */
+/* Surface, text, and border tokens flip to dark equivalents drawn from  */
+/* the iOS AppColors dark values (the canonical dark-mode source).        */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page: #0C0C0E;
+    --surface-card: #1B1B1E;
+    --surface-muted: #232327;
+    --surface-sand: #303035;
+    --surface-sidebar: #131316;
+    --text-primary: #F2F2F4;
+    --text-secondary: #A8AAAF;
+    --text-muted: #747579;
+    --border-default: #36363B;
+    --border-soft: #2A2A2E;
+    --brand-soft: #2C1717;
+    --civic-soft: #1A1F27;
+    --civic-tint: #2B3340;
+  }
+}

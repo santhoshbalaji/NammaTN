@@ -1,0 +1,80 @@
+[
+ {
+  "page": 18,
+  "find": "Charged           i ",
+  "replace": "Charged           1 ",
+  "why": "Grant 48 Charged row: image shows Revenue provision italic 1"
+ },
+ {
+  "page": 65,
+  "find": "..                           (1",
+  "replace": "..                           (-)1",
+  "why": "Grant 6 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 75,
+  "find": "..                 (1",
+  "replace": "..                 (-)1",
+  "why": "Grant 7 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 121,
+  "find": "4.76,77,80",
+  "replace": "4,76,77,80",
+  "why": "Grant 19 Revenue Voted surrender: image shows 4,76,77,80"
+ },
+ {
+  "page": 126,
+  "find": "..                 ()2",
+  "replace": "..                 (-)2",
+  "why": "Grant 20 Revenue Charged saving: image shows italic (-)2"
+ },
+ {
+  "page": 158,
+  "find": "4,20,08,8 1",
+  "replace": "4,20,08,81",
+  "why": "Grant 23 Revenue Voted actual: image shows 4,20,08,81 (split by OCR)"
+ },
+ {
+  "page": 179,
+  "find": "35,79, 10",
+  "replace": "5,79,10",
+  "why": "Grant 27 Capital Charged supplementary: image shows 5,79,10 (OCR read the brace as a leading 3)"
+ },
+ {
+  "page": 208,
+  "find": "..                 ()6",
+  "replace": "..                 (-)6",
+  "why": "Grant 32 Revenue Charged saving: image shows italic (-)6"
+ },
+ {
+  "page": 309,
+  "find": "P)",
+  "replace": "5",
+  "why": "Grant 42 Revenue Charged total: image shows italic 5"
+ },
+ {
+  "page": 332,
+  "find": ".-                       (15",
+  "replace": ".-                       (-)15",
+  "why": "Grant 43 Revenue Charged saving: image shows italic (-)15"
+ },
+ {
+  "page": 381,
+  "find": "..                 ()1",
+  "replace": "..                 (-)1",
+  "why": "Grant 48 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 399,
+  "find": "39,5]",
+  "replace": "39,51",
+  "why": "Grant 51 Revenue Charged actual: image shows italic 39,51"
+ },
+ {
+  "page": 414,
+  "find": "Original                                           |   |",
+  "replace": "Original                                           1   |",
+  "why": "Grant 53 Loans Voted: image shows Original 1 (OCR read the 1 as a bar)"
+ }
+]

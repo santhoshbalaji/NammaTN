@@ -1,0 +1,14 @@
+{
+  "name": "nammatn-icon-build",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-source generator for the NammaTN unified app icon across iOS, Android, web and Apple Icon Composer.",
+  "scripts": {
+    "build": "node generate.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0",
+    "svg2vectordrawable": "^2.9.1"
+  }
+}

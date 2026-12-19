@@ -1,0 +1,121 @@
+<ui-async [state]="state()" skeleton="cards" [skeletonRows]="3"
+  [errorText]="store.error() || i18n.t('Could not load the budget dashboard.')"
+  [emptyText]="i18n.t('No budget figures are published for this year yet.')" (retry)="store.load()">
+  @if (store.overview(); as ov) {
+    <div class="db-body">
+
+      <!-- Official demand books (RBE 2026-27) -->
+      <app-budget-demands-table />
+
+      <!-- Department allocations -->
+      <ui-panel [level]="2" [title]="i18n.t('By department')" [count]="ov.departments.length">
+        <div class="db-kpis">
+          <ui-stat-tile wrap [label]="i18n.t('Mapped demand allocations')" [value]="store.formatCr(store.consolidated().allocated)"
+            [hint]="i18n.t('Speech-level coverage; combined parent totals counted once')" />
+          <ui-stat-tile wrap [label]="i18n.t('Department-reported expenditure')" [unavailable]="!store.consolidated().evidenceLinkedDepartments"
+            [value]="store.consolidated().evidenceLinkedDepartments ? store.formatCr(store.consolidated().expenditure) : i18n.t('Not reported')"
+            [hint]="store.consolidated().evidenceLinkedDepartments ? store.pct(store.consolidated().utilisation) + ' ' + i18n.t('of mapped allocations') : i18n.t('No department has published source-linked actuals yet')" />
+          <ui-stat-tile wrap [label]="i18n.t('Department-reported income')" [unavailable]="!store.consolidated().evidenceLinkedDepartments"
+            [value]="store.consolidated().evidenceLinkedDepartments ? store.formatCr(store.consolidated().income) : i18n.t('Not reported')"
+            [hint]="store.consolidated().evidenceMissingDepartments ? store.consolidated().evidenceMissingDepartments + ' ' + i18n.t('ledger entry excluded: source missing') : i18n.t('Department-reported and source-linked')" />
+        </div>
+
+        @if (ov.departments.length === 0) {
+          <ui-notice tone="muted" [icon]="'info'">
+            <strong>{{ i18n.t('No department budgets for') }} {{ ov.fiscalYear }} {{ i18n.t('yet.') }}</strong>
+          </ui-notice>
+        } @else {
+          <ui-data-table [columns]="deptColumns()" [rows]="ov.departments" [rowKey]="deptKey" [paginate]="false"
+            [caption]="i18n.t('Mapped department allocations & source-linked actuals')"
+            [sort]="sort()" (sortChange)="sort.set($event)">
+            <ng-template uiCell="department" let-d>
+              <span class="bdp-dept">
+                <a class="bdp-dept__name" [routerLink]="['/departments', d.departmentSlug, 'dashboard']">{{ d.departmentName }}</a>
+                <a class="bt-link" routerLink="/announcements"
+                  [queryParams]="{ type: 'budget', department: d.departmentSlug, year: store.selectedYear() }">{{ i18n.t('Track budget commitments') }} →</a>
+              </span>
+            </ng-template>
+            <ng-template uiCell="allocated" let-d>
+              <span class="num">{{ d.allocationStatus === 'published' ? store.formatCr(d.allocated) : i18n.t('Not published') }}</span>
+            </ng-template>
+            <ng-template uiCell="income" let-d><span class="num">{{ linked(d) ? store.formatCr(d.sourceLinkedIncome) : '—' }}</span></ng-template>
+            <ng-template uiCell="expenditure" let-d><span class="num">{{ linked(d) ? store.formatCr(d.sourceLinkedSpentToDate) : '—' }}</span></ng-template>
+            <ng-template uiCell="net" let-d><span class="num">{{ linked(d) ? store.formatCr(d.sourceLinkedBorrowed - d.sourceLinkedRepaid) : '—' }}</span></ng-template>
+            <ng-template uiCell="evidence" let-d>
+              <span hlmBadge [variant]="evidenceBadge(d.actualsEvidenceStatus)">{{ i18n.t(evidenceLabel(d.actualsEvidenceStatus)) }}</span>
+            </ng-template>
+          </ui-data-table>
+        }
+
+        <ui-source-note foot compact
+          [coverage]="i18n.t('Allocations are each department\'s demand(s) from the official demand books (net; 2025-26 shows the Revised Estimate). Pension, interest and debt repayment are statewide charges and are not added to any department. Departments without a demand of their own show Not published. Actuals are shown only when a department publishes them with a source.')" />
+      </ui-panel>
+
+      <!-- CAG Appropriation Accounts: audited given vs spent, every grant -->
+      <app-budget-audited [accounts]="audited()" mode="state" />
+
+      <!-- Analysis & insights -->
+      @if (store.analysis(); as an) {
+        <ui-panel [level]="2" [title]="i18n.t('Analysis & insights')">
+
+          @if (an.insights.length) {
+            <div class="bdp-insights">
+              @for (ins of an.insights; track ins.text) {
+                <ui-notice [tone]="insightTone(ins.kind)">{{ ins.text }}</ui-notice>
+              }
+            </div>
+          }
+
+          @if (an.evidenceLinkedDepartmentCount === 0) {
+            <ui-notice tone="muted" [icon]="'info'">
+              <strong>{{ i18n.t('No source-linked quarterly actuals have been published for this year.') }}</strong>
+              {{ i18n.t('Analysis cards and rankings remain hidden until supporting evidence is attached.') }}
+            </ui-notice>
+          } @else {
+            <div class="db-kpis">
+              <ui-stat-tile wrap [label]="i18n.t('Evidence-linked departments')" [value]="an.evidenceLinkedDepartmentCount" />
+              <ui-stat-tile wrap [label]="i18n.t('Income')" [value]="store.formatCr(an.totalIncome)" />
+              <ui-stat-tile wrap [label]="i18n.t('Expenditure')" [value]="store.formatCr(an.totalExpenditure)" />
+              <ui-stat-tile wrap [label]="i18n.t('Borrowed')" [value]="store.formatCr(an.totalBorrowed)" />
+              <ui-stat-tile wrap [label]="i18n.t('Repaid')" [value]="store.formatCr(an.totalRepaid)" />
+            </div>
+
+            <!-- Quarterly trend -->
+            @if (an.quarterly.length) {
+              <h3 class="bt-subtitle">{{ i18n.t('Quarterly trend') }}</h3>
+              <ui-data-table [columns]="quarterColumns()" [rows]="an.quarterly" [paginate]="false"
+                [caption]="i18n.t('Quarterly trend')">
+                <ng-template uiCell="outstanding" let-q><strong class="num">{{ store.formatCr(q.outstandingDebt) }}</strong></ng-template>
+              </ui-data-table>
+            }
+          }
+        </ui-panel>
+
+        @if (an.evidenceLinkedDepartmentCount !== 0) {
+            <!-- Rankings -->
+            <div class="db-grid">
+              @for (r of rankings(an); track r.title) {
+                <ui-panel [level]="2" [title]="i18n.t(r.title)">
+                  @if (r.rows.length) {
+                    <ul class="bdp-rank">
+                      @for (s of r.rows; track s.slug) {
+                        <li class="bdp-rank__row">
+                          <span class="bdp-rank__name" [title]="s.name">{{ s.name }}</span>
+                          <span hlmProgress class="bdp-rank__bar" [value]="rankValue(s.value, r.rows)" [attr.aria-label]="s.name">
+                            <span hlmProgressIndicator class="bdp-rank__fill" [attr.data-tone]="r.tone"></span>
+                          </span>
+                          <span class="bdp-rank__val num">{{ store.formatCr(s.value) }}</span>
+                        </li>
+                      }
+                    </ul>
+                  } @else {
+                    <p class="bt-note bt-note--muted">{{ i18n.t(r.empty) }}</p>
+                  }
+                </ui-panel>
+              }
+            </div>
+        }
+      }
+    </div>
+  }
+</ui-async>

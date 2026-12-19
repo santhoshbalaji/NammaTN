@@ -1,0 +1,32 @@
+# NammaTN
+
+> NammaTN (நம்ம தமிழ்நாடு) is an open civic platform for Tamil Nadu, India. Citizens report and track civic issues (roads, water, power, garbage, corruption) and hold the government accountable, while exploring open government data — departments, officers, budgets, schemes, heritage and public services.
+
+NammaTN is an independent, self-funded, non-commercial project built and maintained solely by Santhosh Balaji S. It is not a government website and is not aligned with any political party. Government data is sourced from official sites (tn.gov.in, ASI, UNESCO, HR&CE); on conflict, the official source is authoritative. The app is a mobile-first web app with native iOS and Android clients.
+
+## Report & track civic issues
+- [Issues board](https://nammatn.in/issues): browse and follow reported civic issues across Tamil Nadu, on a list and a map.
+- [Report an issue](https://nammatn.in/report): file a civic grievance (no account required) and track it to resolution.
+- [NammaTN Makkal Arangam](https://nammatn.in/makkal-arangam): public petitions: start one, sign one, and see replies recorded from departments. Independent: it is not the Government's own Makkal Arangam portal (G.O.(Ms) No.31, 24.11.2026) and not an official complaint channel. Signing here files nothing with the Government and guarantees no reply.
+- [Petitions sitemap](https://nammatn.in/sitemap-petitions.xml): every petition page offered for indexing.
+
+## Know your government & Tamil Nadu
+- [Government](https://nammatn.in/government): the cabinet, departments, and the IAS/IPS/IFS officers who run all 38 districts.
+- [Budget & spending](https://nammatn.in/budget): the live state budget — allocation vs expenditure, fiscal health, debt.
+- [Government schemes](https://nammatn.in/schemes): welfare, infrastructure and development programmes with budget allocations.
+- [Promises & delivery](https://nammatn.in/government/promises): manifesto promises graded on delivery.
+- [Announcements & scorecard](https://nammatn.in/announcements): government progress scorecard and grades.
+- [Explore](https://nammatn.in/explore): a hub linking every part of the platform.
+
+## Tamil Nadu at a glance
+- [Districts](https://nammatn.in/districts): profiles and elected representatives for all 38 districts.
+- [Heritage of Tamil Nadu](https://nammatn.in/heritage): geocoded heritage sites, eras and UNESCO/ASI listings.
+- [Hospitals](https://nammatn.in/hospitals): government hospitals, facilities and staff.
+- [Police stations](https://nammatn.in/police/stations): find your station and its officers.
+- [Water resources](https://nammatn.in/water-resources) and [Roads & highways](https://nammatn.in/roads): public infrastructure.
+
+## About
+- [About NammaTN](https://nammatn.in/about): who builds it, how it is funded, independence and contact.
+- [Privacy policy](https://nammatn.in/privacy)
+- [Terms of use](https://nammatn.in/terms)
+- [Open data](https://nammatn.in/open-data): the platform's public data endpoints.

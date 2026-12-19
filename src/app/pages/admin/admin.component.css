@@ -1,0 +1,130 @@
+/* Admin console — layout only; every widget is a helm / ui primitive.
+   Tokens only (src/styles/rules.md): no hex, no one-off radii/shadows/sizes. */
+.adm-page-head { padding: 0; }
+
+.adm-section { display: flex; flex-direction: column; gap: var(--ds-space-md); min-width: 0; }
+.adm-head {
+  display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  gap: var(--ds-space-sm) var(--ds-space-md);
+}
+.adm-head-text { min-width: 0; flex: 1 1 22rem; }
+.adm-h2 {
+  display: flex; align-items: center; gap: var(--ds-space-xs); flex-wrap: wrap; margin: 0;
+  font-size: var(--ds-text-section-title); font-weight: var(--ds-text-section-title-weight);
+  line-height: var(--ds-text-section-title-leading); color: var(--text-primary);
+}
+.adm-h2-ico { width: 1rem; height: 1rem; flex-shrink: 0; color: var(--text-brand); }
+.adm-h3 {
+  margin: 0; font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight);
+  line-height: var(--ds-text-card-title-leading); color: var(--text-primary);
+}
+.adm-h4 { margin: 0; padding: 0; font-size: var(--ds-text-label); font-weight: 600; color: var(--text-primary); }
+.adm-lead {
+  margin: var(--ds-space-2xs) 0 0; max-width: 72ch; font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body-leading); color: var(--text-secondary);
+}
+.adm-muted { font-size: var(--ds-text-meta); color: var(--text-muted); }
+.adm-tools { display: flex; align-items: center; gap: var(--ds-space-xs); flex: 0 1 auto; min-width: 0; }
+
+/* Search with a leading icon. */
+.adm-search { position: relative; flex: 0 1 16rem; min-width: 9rem; }
+.adm-search-ico {
+  position: absolute; left: var(--ds-space-sm); top: 50%; transform: translateY(-50%);
+  width: 0.875rem; height: 0.875rem; color: var(--text-muted); pointer-events: none;
+}
+.adm-search-input { padding-left: calc(var(--ds-space-sm) * 2 + 0.875rem); }
+
+/* Users table cells. */
+.adm-user { display: flex; align-items: center; gap: var(--ds-space-sm); min-width: 12rem; }
+.adm-avatar { width: 2.25rem; height: 2.25rem; flex-shrink: 0; }
+.adm-avatar-fb { background: var(--brand-soft); color: var(--text-brand); font-size: var(--ds-text-micro); font-weight: 700; }
+.adm-user-text { display: flex; flex-direction: column; min-width: 0; }
+.adm-user-name { font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+.adm-user-email { font-size: var(--ds-text-meta); color: var(--text-secondary); overflow-wrap: anywhere; }
+.adm-provider { gap: var(--ds-space-2xs); }
+.adm-badges { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); }
+.adm-row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--ds-space-xs); }
+.adm-menu { min-width: 15rem; }
+
+/* Lists (flags, assignments, categories). */
+.adm-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.adm-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); margin-top: var(--ds-space-sm); }
+.adm-pager { margin-top: var(--ds-space-xs); }
+
+/* Assignment forms: a wrapping row of labelled fields. Unlayered: beats the helm card recipe. */
+.adm-form {
+  display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: var(--ds-space-sm);
+  padding: var(--ds-space-md); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs);
+}
+.adm-field { display: flex; flex-direction: column; gap: var(--ds-space-2xs); flex: 1 1 10rem; min-width: 0; }
+.adm-field--wide { flex: 2 1 14rem; }
+.adm-form-actions { display: flex; align-items: center; gap: var(--ds-space-xs); }
+.adm-form-note { flex: 1 1 100%; }
+
+/* Category form. */
+.adm-cat-form {
+  gap: var(--ds-space-md); padding: var(--ds-space-lg); border-radius: var(--ds-radius-lg);
+  border-color: var(--border-strong); box-shadow: var(--ds-shadow-xs);
+}
+.adm-cat-form-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-sm); }
+.adm-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-sm); }
+.adm-span { grid-column: 1 / -1; }
+.adm-checks { display: flex; flex-wrap: wrap; gap: var(--ds-space-sm) var(--ds-space-lg); }
+.adm-check {
+  display: inline-flex; align-items: center; gap: var(--ds-space-xs); cursor: pointer;
+  font-size: var(--ds-text-label); color: var(--text-secondary);
+}
+.adm-fields { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.adm-fields-head { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-sm); }
+.adm-subfield {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 10rem) auto; align-items: end;
+  gap: var(--ds-space-xs); padding: var(--ds-space-sm); border: 1px solid var(--border-default);
+  border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+.adm-cat-form-foot {
+  display: flex; flex-wrap: wrap; gap: var(--ds-space-xs);
+  padding-top: var(--ds-space-sm); border-top: 1px solid var(--border-default);
+}
+
+/* Category rows. Unlayered: beats the helm card recipe. */
+.adm-cat { gap: 0; padding: 0; overflow: hidden; border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs); }
+.adm-cat--off .adm-cat-row { opacity: 0.65; }
+.adm-cat-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-sm); padding: var(--ds-space-sm) var(--ds-space-md); }
+.adm-cat-main { flex: 1 1 16rem; min-width: 0; }
+.adm-cat-title { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-xs); }
+.adm-cat-meta { margin: var(--ds-space-2xs) 0 0; font-size: var(--ds-text-meta); color: var(--text-muted); }
+.adm-cat-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); }
+.adm-cat-panel {
+  display: flex; flex-direction: column; gap: var(--ds-space-xs);
+  padding: var(--ds-space-sm) var(--ds-space-md); border-top: 1px solid var(--border-default); background: var(--surface-muted);
+}
+.adm-cat-panel .adm-lead { margin: 0; }
+.adm-sf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-2xs); }
+.adm-sf-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.adm-code {
+  padding: 0.1rem var(--ds-space-2xs); border-radius: var(--ds-radius-sm); background: var(--surface-muted);
+  font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--ds-text-micro); color: var(--text-primary);
+}
+
+/* Data & Sync. */
+.adm-sync-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--ds-space-sm);
+}
+.adm-sync { gap: var(--ds-space-sm); padding: var(--ds-space-md); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs); }
+.adm-sync-top { display: flex; align-items: flex-start; gap: var(--ds-space-sm); }
+.adm-sync-ico {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; flex-shrink: 0;
+  border-radius: var(--ds-radius-md); background: var(--brand-soft); color: var(--text-brand);
+}
+.adm-sync-text { min-width: 0; }
+.adm-sync-desc { margin: var(--ds-space-2xs) 0 0; font-size: var(--ds-text-meta); line-height: 1.45; color: var(--text-secondary); }
+.adm-sync-btn { align-self: flex-start; margin-top: auto; }
+
+@media (max-width: 640px) {
+  .adm-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .adm-subfield { grid-template-columns: minmax(0, 1fr) auto; }
+  .adm-subfield > .adm-field { grid-column: 1 / 2; }
+  .adm-subfield-remove { grid-column: 2; grid-row: 1; }
+  .adm-cat-form { padding: var(--ds-space-md); }
+}

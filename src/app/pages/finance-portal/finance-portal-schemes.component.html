@@ -1,0 +1,119 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Scheme editor —') + ' ' + (store.selectedYear() || '…')"
+    [description]="i18n.t('Create, edit or delete government schemes for the selected financial year. Allocation totals update live. Changes are isolated to the selected year.')">
+    <button actions hlmBtn size="sm" type="button" (click)="openAdd()">{{ i18n.t('+ Add scheme') }}</button>
+  </ui-page-header>
+
+  <div class="fp-toolbar">
+    <label class="fp-search">
+      <span class="sr-only">{{ i18n.t('Filter schemes') }}</span>
+      <svg lucideSearch class="fp-search-icon" aria-hidden="true"></svg>
+      <input hlmInput type="search" [placeholder]="i18n.t('Filter schemes by name, department or sector…')"
+        [ngModel]="filter()" (ngModelChange)="filter.set($event)" />
+    </label>
+    @if (!loadingSchemes() && schemes().length) {
+      <span class="fp-count" role="status">
+        {{ i18n.t('Showing') }} {{ filteredSchemes().length }} {{ i18n.t('of') }} {{ schemes().length }} {{ i18n.t('schemes') }} ·
+        {{ i18n.t('Annual allocation') }} <strong class="fp-strong">{{ formatCr(totalAllocation()) }}</strong>
+      </span>
+    }
+  </div>
+
+  <ui-async [state]="loadingSchemes() ? 'loading' : schemeError() ? 'error' : filteredSchemes().length ? 'ready' : 'empty'"
+    [skeletonRows]="6" [errorText]="schemeError()" (retry)="reload()"
+    [emptyText]="filter() ? i18n.t('No schemes match') + ' “' + filter() + '” ' + i18n.t('for') + ' ' + store.selectedYear() + '.' : i18n.t('No schemes for') + ' ' + store.selectedYear() + '.'">
+    @if (!filter()) {
+      <button emptyActions hlmBtn size="sm" type="button" (click)="openAdd()">{{ i18n.t('Add the first scheme') }}</button>
+    }
+    <ui-data-table [columns]="columns()" [rows]="filteredSchemes()" [rowKey]="schemeKey" [pageSize]="25" [pageSizes]="[25, 50, 100]"
+      [caption]="i18n.t('Scheme list')">
+      <ng-template uiCell="name" let-sc>
+        <span class="fp-row-name">{{ sc.name }}</span>
+        @if (sc.description) { <span class="fp-row-sub fps-desc">{{ sc.description }}</span> }
+      </ng-template>
+      <ng-template uiCell="sector" let-sc>@if (sc.sector) { <span hlmBadge variant="outline">{{ sc.sector }}</span> }</ng-template>
+      <ng-template uiCell="allocation" let-sc>
+        <strong class="fp-strong">{{ formatCr(sc.allocation) }}</strong>
+        @if (sc.amountType && sc.amountType !== 'annual_allocation') { <span class="fp-row-sub">{{ sc.amountNote || sc.amountType }}</span> }
+      </ng-template>
+      <ng-template uiCell="status" let-sc>
+        <span hlmBadge [variant]="sc.status === 'new' ? 'resolved' : 'outline'">{{ sc.status === 'new' ? i18n.t('New') : i18n.t('On-going') }}</span>
+      </ng-template>
+      <ng-template uiCell="actions" let-sc>
+        <span class="fp-acts">
+          <button hlmBtn variant="ghost" size="xs" type="button" (click)="openEdit(sc)">{{ i18n.t('Edit') }}</button>
+          <button hlmBtn variant="ghost" size="xs" type="button" class="fp-danger" (click)="askDelete(sc)">{{ i18n.t('Delete') }}</button>
+        </span>
+      </ng-template>
+    </ui-data-table>
+  </ui-async>
+</ui-dashboard-page>
+
+<!-- ===== Add / Edit dialog ===== -->
+<ui-dialog [open]="formOpen()" (openChange)="$event ? null : closeForm()" size="lg"
+  [title]="editingSlug() ? i18n.t('Edit scheme') : i18n.t('Add scheme')" [description]="store.selectedYear()" [closeLabel]="i18n.t('Close')">
+  <form id="fps-form" class="fp-form" (submit)="$event.preventDefault(); saveForm()">
+    <div class="fp-field">
+      <label hlmLabel for="fps-name">{{ i18n.t('Name') }} <span class="fps-req" aria-hidden="true">*</span></label>
+      <input hlmInput uiDialogAutofocus id="fps-name" name="name" type="text" [placeholder]="i18n.t('e.g. Kalaignar Magalir Urimai Thittam')"
+        [ngModel]="form().name" (ngModelChange)="updateFormField('name', $event)" />
+    </div>
+    <div class="fp-grid">
+      <div class="fp-field">
+        <label hlmLabel for="fps-dept">{{ i18n.t('Department') }} <span class="fps-req" aria-hidden="true">*</span></label>
+        @if (departments().length) {
+          <select hlmSelect id="fps-dept" name="dept" [ngModel]="form().departmentSlug" (ngModelChange)="updateFormField('departmentSlug', $event)">
+            <option value="">{{ i18n.t('— Select a department —') }}</option>
+            @for (d of departments(); track d.departmentSlug) { <option [value]="d.departmentSlug">{{ d.departmentName }}</option> }
+          </select>
+        } @else {
+          <input hlmInput id="fps-dept" name="dept" type="text" [placeholder]="i18n.t('e.g. health')"
+            [ngModel]="form().departmentSlug" (ngModelChange)="updateFormField('departmentSlug', $event)" />
+        }
+      </div>
+      <div class="fp-field">
+        <label hlmLabel for="fps-sector">{{ i18n.t('Sector') }}</label>
+        <select hlmSelect id="fps-sector" name="sector" [ngModel]="form().sector" (ngModelChange)="updateFormField('sector', $event)">
+          <option value="">{{ i18n.t('— Select a sector —') }}</option>
+          @for (s of sectors(); track s) { <option [value]="s">{{ s }}</option> }
+          <option value="__custom__">{{ i18n.t('Other (type below)') }}</option>
+        </select>
+        @if (form().sector === '__custom__') {
+          <input hlmInput name="sectorCustom" type="text" [placeholder]="i18n.t('Type sector name')" [attr.aria-label]="i18n.t('Type sector name')"
+            [ngModel]="form().sectorCustom" (ngModelChange)="updateFormField('sectorCustom', $event)" />
+        }
+      </div>
+      <div class="fp-field">
+        <label hlmLabel for="fps-alloc">{{ i18n.t('Allocation (₹ crore)') }}</label>
+        <input hlmInput id="fps-alloc" name="alloc" type="number" min="0" step="0.01"
+          [ngModel]="form().allocation" (ngModelChange)="updateFormField('allocation', $event)" />
+      </div>
+      <div class="fp-field">
+        <label hlmLabel for="fps-status">{{ i18n.t('Status') }}</label>
+        <select hlmSelect id="fps-status" name="status" [ngModel]="form().status" (ngModelChange)="updateFormField('status', $event)">
+          <option value="on-going">{{ i18n.t('On-going') }}</option>
+          <option value="new">{{ i18n.t('New') }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="fp-field">
+      <label hlmLabel for="fps-category">{{ i18n.t('Category') }}</label>
+      <input hlmInput id="fps-category" name="category" type="text" [placeholder]="i18n.t('e.g. welfare, infrastructure, education')"
+        [ngModel]="form().category" (ngModelChange)="updateFormField('category', $event)" />
+    </div>
+    <div class="fp-field">
+      <label hlmLabel for="fps-desc">{{ i18n.t('Description') }}</label>
+      <textarea hlmInput id="fps-desc" name="desc" rows="3" [placeholder]="descPlaceholder()"
+        [ngModel]="form().description" (ngModelChange)="updateFormField('description', $event)"></textarea>
+    </div>
+    @if (formError()) { <ui-notice tone="critical" live>{{ formError() }}</ui-notice> }
+  </form>
+  <div uiDialogFooter>
+    <button hlmBtn variant="outline" type="button" [disabled]="formSaving()" (click)="closeForm()">{{ i18n.t('Cancel') }}</button>
+    <button hlmBtn type="submit" form="fps-form" [disabled]="formSaving()">
+      @if (formSaving()) { <hlm-spinner class="h-3.5 w-3.5" aria-hidden="true" />{{ i18n.t('Saving…') }} }
+      @else { {{ editingSlug() ? i18n.t('Save changes') : i18n.t('Create scheme') }} }
+    </button>
+  </div>
+</ui-dialog>

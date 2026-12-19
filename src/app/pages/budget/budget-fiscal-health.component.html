@@ -1,0 +1,165 @@
+<ui-async [state]="state()" skeleton="cards" [skeletonRows]="3"
+  [errorText]="store.error() || i18n.t('Could not load the budget dashboard.')"
+  [emptyText]="i18n.t('No budget figures are published for this year yet.')" (retry)="store.load()">
+  @if (store.overview(); as ov) {
+    <div class="db-body">
+
+      <!-- Published fiscal-indicator panel -->
+      @if (frbmRules().length) {
+        <ui-panel [level]="2" [title]="i18n.t('Published fiscal indicators')"
+          [description]="store.estimateStageShort() + ' ' + i18n.t('ratios with source-stage labels') + ' · ' + ov.fiscalYear">
+          <ul class="bfh-rules">
+            @for (rule of frbmRules(); track rule.label) {
+              <li class="bfh-rule">
+                <div class="bfh-rule__top">
+                  <h3 class="bt-subtitle">{{ rule.label }}</h3>
+                  <span hlmBadge [variant]="ruleBadge(rule.status)">
+                    @if (rule.status === 'reference') { {{ i18n.t('At RBE reference') }} }
+                    @else if (rule.status === 'gap') { {{ i18n.t('Published gap') }} }
+                    @else { {{ i18n.t('Reported ratio') }} }
+                  </span>
+                </div>
+                <div class="bfh-rule__meta">
+                  <span class="bfh-rule__value num">{{ rule.actualPct.toFixed(1) }}% {{ i18n.t('of GSDP') }}</span>
+                  <span class="bt-card__meta">{{ rule.ceilingLabel }}</span>
+                </div>
+                <div class="bfh-rule__track">
+                  <span class="bfh-rule__bar">
+                    <span hlmProgress class="bfh-rule__progress" [value]="frbmBarValue(rule.actualPct, rule.ceilingPct)"
+                      [attr.aria-label]="rule.label + ' — ' + rule.actualPct.toFixed(1) + '% ' + i18n.t('of GSDP')">
+                      <span hlmProgressIndicator class="bfh-rule__fill" [attr.data-status]="rule.status"></span>
+                    </span>
+                    @if (rule.ceilingPct > 0) {
+                      <span class="bfh-rule__marker" [style.left]="frbmMarkerPos(rule.ceilingPct)"
+                        [title]="i18n.t('Reference:') + ' ' + rule.ceilingPct + '%'" aria-hidden="true"></span>
+                    }
+                  </span>
+                  @if (rule.ceilingPct > 0) {
+                    <span class="bfh-rule__marker-label">{{ rule.ceilingPct }}% {{ i18n.t('reference') }}</span>
+                  }
+                </div>
+                <p class="bt-note">{{ rule.caption }}</p>
+              </li>
+            }
+          </ul>
+        </ui-panel>
+      }
+
+      <!-- Fiscal trajectory + BE→RE callout -->
+      @if (store.analysis()?.fiscalTrend?.length) {
+        <ui-panel [level]="2" [title]="i18n.t('Fiscal trajectory (2019-20 → 2026-27)')">
+
+          @if (trajectoryOption(); as opt) {
+            <app-echart [option]="opt" height="240px" [ariaLabel]="i18n.t('Fiscal deficit as % of GSDP, 2019-20 to 2026-27')" />
+
+            <p class="bt-note">
+              {{ i18n.t("Tamil Nadu's fiscal deficit spiked during COVID (4.6% in 2020-21) and has since trended back toward the 3% RBE reference. Recent years are revised or budget estimates, not audited actuals.") }}
+            </p>
+
+            <!-- Compact per-year row -->
+            <ul class="bfh-years">
+              @for (pt of trajectoryDots(); track pt.fiscalYear) {
+                <li class="bfh-years__cell">
+                  <span class="bfh-years__fy num">{{ pt.fiscalYear }}</span>
+                  <span class="bfh-years__pct num">{{ pt.pct.toFixed(1) }}%</span>
+                  <span hlmBadge [variant]="pt.isActual ? 'resolved' : 'pending'" class="bfh-years__stage">{{ pt.stage }}</span>
+                </li>
+              }
+            </ul>
+          }
+
+          <!-- BE → RE callout -->
+          @if (ov.fiscalYear === '2026-27') {
+            <div class="bfh-bere">
+              <div class="bt-card__head">
+                <h3 class="bt-subtitle">{{ i18n.t('Estimates vs revised reality — 2025-26') }}</h3>
+                <span class="bt-card__meta">{{ i18n.t('2025-26 Revised Estimate · TN Revised Budget 2026-27') }}</span>
+              </div>
+              <div class="bfh-bere__grid">
+                <div class="bfh-bere__item">
+                  <span class="bfh-bere__k">{{ i18n.t('Fiscal deficit — Budget Estimate') }}</span>
+                  <span class="bfh-bere__v num">₹1,07,035 cr</span>
+                  <span class="bfh-bere__pct num">3.00% {{ i18n.t('of GSDP') }}</span>
+                </div>
+                <span class="bfh-bere__arrow" aria-hidden="true">→</span>
+                <div class="bfh-bere__item bfh-bere__item--revised">
+                  <span class="bfh-bere__k">{{ i18n.t('Fiscal deficit — Revised Estimate') }}</span>
+                  <span class="bfh-bere__v num">₹1,24,007 cr</span>
+                  <span class="bfh-bere__pct num">3.48% {{ i18n.t('of GSDP') }}</span>
+                </div>
+                <div class="bfh-bere__item">
+                  <span class="bfh-bere__k">{{ i18n.t('Revenue deficit — Budget Estimate') }}</span>
+                  <span class="bfh-bere__v num">₹41,635 cr</span>
+                </div>
+                <span class="bfh-bere__arrow" aria-hidden="true">→</span>
+                <div class="bfh-bere__item bfh-bere__item--revised">
+                  <span class="bfh-bere__k">{{ i18n.t('Revenue deficit — Revised Estimate') }}</span>
+                  <span class="bfh-bere__v num">₹69,219 cr</span>
+                </div>
+              </div>
+              <p class="bt-note">{{ i18n.t('During 2025-26 the deficit was revised upward from the budget estimate — a reminder that budgeted figures are projections.') }}</p>
+            </div>
+          }
+          <ui-source-note foot compact [sources]="[{ label: i18n.t('CAG Actuals · TN Revised Budget 2026-27') }]" />
+        </ui-panel>
+      }
+
+      <!-- Dated liability context; periods are intentionally not combined -->
+      @if (debtExposure(); as de) {
+        <ui-panel [level]="2" [title]="i18n.t('Liability measures from different source periods')" [description]="i18n.t('Debt transparency')">
+
+          <ul class="bfh-tiers">
+            <li class="bfh-tier">
+              <span class="bfh-tier__text">
+                <span class="bfh-tier__tag">{{ i18n.t('2026-27 RBE closing liability') }}</span>
+                <span class="bfh-tier__caption">{{ i18n.t('Year-end estimate for the current revised budget') }}</span>
+              </span>
+              <span class="bfh-tier__value">
+                <span class="bfh-tier__amount num">{{ store.formatCr(de.rbeClosingLiability) }}</span>
+                <span class="bfh-tier__gsdp num">{{ de.rbeClosingPct.toFixed(2) }}% {{ i18n.t('of 2026-27 GSDP') }}</span>
+              </span>
+            </li>
+            <li class="bfh-tier">
+              <span class="bfh-tier__text">
+                <span class="bfh-tier__tag">{{ i18n.t('Direct state liability at 31 March 2026') }}</span>
+                <span class="bfh-tier__caption">{{ i18n.t('Approximate White Paper baseline; a different date from the RBE closing estimate') }}</span>
+              </span>
+              <span class="bfh-tier__value">
+                <span class="bfh-tier__amount num">≈ {{ store.formatCr(de.whitePaperDirectLiability) }}</span>
+              </span>
+            </li>
+            <li class="bfh-tier">
+              <span class="bfh-tier__text">
+                <span class="bfh-tier__tag">{{ i18n.t('Major PSU debt at 31 March 2026') }}</span>
+                <span class="bfh-tier__caption">{{ i18n.t('Power, state transport undertakings and TN Civil Supplies Corporation') }}</span>
+              </span>
+              <span class="bfh-tier__value">
+                <span class="bfh-tier__amount num">{{ store.formatCr(de.majorPsuDebt) }}</span>
+              </span>
+            </li>
+          </ul>
+
+          <div class="bfh-psu">
+            <h3 class="bt-subtitle">{{ i18n.t('White Paper PSU breakdown') }}</h3>
+            <ul class="bfh-psu__list">
+              <li hlmBadge variant="outline">{{ i18n.t('Power') }}: {{ store.formatCr(de.powerPsuDebt) }}</li>
+              <li hlmBadge variant="outline">{{ i18n.t('State transport undertakings') }}: {{ store.formatCr(de.transportPsuDebt) }}</li>
+              <li hlmBadge variant="outline">{{ i18n.t('TN Civil Supplies Corporation') }}: {{ store.formatCr(de.civilSuppliesPsuDebt) }}</li>
+            </ul>
+          </div>
+
+          <ui-source-note foot compact [sources]="[{ label: i18n.t('White Paper source'), href: whitePaperUrl }]">
+            <p class="bt-note">
+              {{ i18n.t('The White Paper says aggregate exposure approaches') }} <strong>{{ store.formatCr(de.aggregateExposure) }}</strong> {{ i18n.t('at 31 March 2026. It is shown as historical context only: it must not be subtracted from, added to, or expressed against the later 2026-27 RBE estimate without a same-period reconciliation.') }}
+            </p>
+          </ui-source-note>
+        </ui-panel>
+      }
+    </div>
+  }
+</ui-async>
+
+<!-- RBI cross-state comparison: its own data, independent of the year selector above -->
+<div class="db-body bfh-states">
+  <app-state-comparison [repoLiability]="repoLiability()" />
+</div>

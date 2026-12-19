@@ -1,0 +1,1036 @@
+{
+  "reviewedOn": "2026-10-13",
+  "snapshotVersion": "reference-2026-10-13-v1",
+  "coverage": "partial",
+  "meaningOfDate": "Date the source was retrieved and reviewed, not a claim that every source record is current or that a deployment has applied the snapshot.",
+  "sections": [
+    {
+      "section": "Government / ministers",
+      "status": "refreshed",
+      "records": 35,
+      "note": "Official cabinet titles, ordering and portfolios; Higher Education minister corrected to P. Viswanathan (INC), Melur. Constitutional heads also checked."
+    },
+    {
+      "section": "Assembly / MLAs",
+      "status": "refreshed",
+      "records": 234,
+      "note": "Assembly roster with newer declared ECI by-election results for AC 35 and 101. AC 141 remains vacant. Historical election candidates are retained separately; they never overwrite winners. The legacy Kodumudi compatibility record is excluded from current-seat lists without deleting linked history."
+    },
+    {
+      "section": "Departments / IAS portfolios / workforce",
+      "status": "partial",
+      "records": 40,
+      "note": "40 secretariat entries and 38 collectors reviewed. Additional confirmed postings: three IAS utility executives, one IPS police chief from the official profile updated 12 October, and eight IFS roles named in the 8 October government event release. Corresponding police/forest department head cards linked. January 2026 civil lists verify identity/batch only. 304 IAS directory rows and 46 undated police/forest directory candidates retained in a separate audit, not applied as current postings.",
+      "confirmedAdditionalPostings": 12,
+      "identityReview": {
+        "IASDirectoryRows": 304,
+        "IPSAsOf20260101": 260,
+        "IFSAsOf20260101": 116
+      }
+    },
+    {
+      "section": "District collectors / local area government",
+      "status": "refreshed",
+      "records": 38,
+      "note": "Theni collector corrected to V. Sivakrishnamurthy from the district website."
+    },
+    {
+      "section": "Police directory",
+      "status": "partial",
+      "units": 93,
+      "sourceContactRows": 4230,
+      "note": "93 units queried. Empty responses for five units do not delete existing entries. Duplicate identical posting rows coalesce. Private webmail addresses and placeholder phone numbers are omitted."
+    },
+    {
+      "section": "Police stations",
+      "status": "refreshed_reference_layer",
+      "records": 1315,
+      "note": "Official TNGIS points supplement the earlier OSM snapshot. Unique same-name OSM points within 150 m retain their IDs. Ambiguous cross-source duplicates remain separate; registry totals are not a verified statewide count. Survey date unavailable."
+    },
+    {
+      "section": "Hospitals",
+      "status": "refreshed_reference_layer",
+      "records": 2621,
+      "note": "41 medical-college hospitals, 37 district hospitals, 267 other/sub-district hospitals, 1852 PHCs and 424 CHCs. The 8668 health subcentres in the feed are excluded because this directory does not support that facility type. Existing manager-owned beds, staffing and contacts are preserved. Survey date and current services unverified."
+    },
+    {
+      "section": "Water resources",
+      "status": "partial",
+      "records": 90,
+      "note": "90 reservoir geometries refreshed; tank/river registries and live storage readings were not refreshed. No new storage or water-quality claims."
+    },
+    {
+      "section": "Roads",
+      "status": "partial",
+      "records": 45,
+      "note": "45 highways division boundaries refreshed; their centroids are jurisdiction references, not office addresses. Ports and road-condition reports are unchanged."
+    },
+    {
+      "section": "Energy",
+      "status": "partial",
+      "records": 1872,
+      "note": "1872 official substation reference records refreshed. The layer does not identify the current operator or observation dates; prior operator labels remain unverified. No new live generation, outage, demand or financial-performance claims."
+    },
+    {
+      "section": "TVK commitments / achievements / delivery",
+      "status": "partial",
+      "newSourcedEvents": 5,
+      "note": "Five delivery events from 8–9 October releases added with individual evidence links. Releases through 12 October reviewed. Programme launches and orders do not by themselves change commitment fulfilment or prove outcomes."
+    },
+    {
+      "section": "Budget / schemes / spending",
+      "status": "checked_existing_values",
+      "note": "The official 2026–27 revised Citizen Budget agrees with the existing headline figures. No invented spending actuals, district splits or budget changes were introduced."
+    },
+    {
+      "section": "Natural resources",
+      "status": "not_refreshed",
+      "note": "TNGIS mines and lease layers were discovered, but the sample lease expired in 2023 and the layer does not establish current legal or operating status. Existing dated curated records retained."
+    },
+    {
+      "section": "Parliamentary representatives / MPs",
+      "status": "refreshed",
+      "note": "All 39 Tamil Nadu sitting Lok Sabha MPs matched to the current Digital Sansad member feed. Names, party abbreviations and individual official biography links updated. Namakkal uses the official DMK affiliation. Rajya Sabha is not currently a separate directory in this app.",
+      "records": 39
+    },
+    {
+      "section": "Tamil Nadu geography / demographic profiles",
+      "status": "checked_existing_provenance",
+      "note": "Existing boundary and Census-based profiles retain their original provenance. No new Census results, boundary changes or population estimates established by this review."
+    },
+    {
+      "section": "Heritage",
+      "status": "partial",
+      "note": "44 site-specific official references reviewed. Gingee updated to its 2025 UNESCO inscription; Pamban records the 6 April 2025 inauguration; unsupported Thanjavur engineering claims removed. Keeladi closes Tuesdays, not Fridays. Published schedules retained for Keeladi, Padmanabhapuram, Fort Museum and Vainu Bappu Observatory. Unsupported visit strips for other sites removed; pending review is visible. Historical descriptions remain curated; source retrieval does not confirm every narrative claim or day-of-visit access.",
+      "catalogueRecords": 93,
+      "siteReferencesChecked": 44,
+      "visitingSchedulesConfirmed": 4
+    },
+    {
+      "section": "Citizen reports / Makkal Arangam / public activity",
+      "status": "live_user_content",
+      "note": "These sections derive from user submissions and authorised operational records. Reference-data updates do not create, alter or simulate citizen activity."
+    },
+    {
+      "section": "Open Data",
+      "status": "refreshed",
+      "note": "Publishes this review coverage and the source receipts. Exports continue to read the database records."
+    }
+  ],
+  "unresolved": [
+    {
+      "subject": "IAS master roster",
+      "reason": "Official IAS RR/SCS directories retrieved (304 rows), but they include competing and stale postings. The consolidated currentpostings endpoint remained incomplete and the accessible transfer archive stopped in June. The full current IAS roster is not verified."
+    },
+    {
+      "subject": "October Home / Agriculture / energy / land-administration transfers",
+      "reason": "Recent transfer reports conflict with the central secretary list and stale or blank agency leadership pages. Retained the official directory values with visible qualification; did not promote media reports to verified official appointments.",
+      "reportedSource": "https://www.newindianexpress.com/amp/story/states/tamil-nadu/2026/Oct/09/new-home-secretary-appointed-in-tamil-nadu-senior-ias-officer-lakhoni-back-in-tneb"
+    },
+    {
+      "subject": "Police empty units",
+      "orgIds": [
+        "70027263",
+        "70027143",
+        "70027144",
+        "70027259",
+        "70027262"
+      ]
+    },
+    {
+      "subject": "Operational measures",
+      "reason": "Facility registries do not validate live staffing, beds, storage, mine permits, generation, spending actuals or service outcomes."
+    },
+    {
+      "subject": "Undated police / forest directories",
+      "reason": "46 identity-matched directory candidates retained only in the audit. Conflicts include H. M. Jayaram, G. Karthikeyan and D. Sujatha; undated HOD listings cannot supersede newer evidence. No complete October IPS/IFS posting roster or transfer-order set was found."
+    }
+  ],
+  "deliveryEvents": [
+    {
+      "key": "dipr-2026-816",
+      "departmentSlug": "environment-forests",
+      "title": "Wildlife ambulance launched for Chennai and surrounding areas",
+      "description": "The Forest Minister flagged off a wildlife ambulance at Guindy on 8 October. The release also records publication of a marine-turtle conservation SOP. This records the launch; treatment coverage and outcomes are not established.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf"
+    },
+    {
+      "key": "dipr-2026-819",
+      "departmentSlug": "environment-forests",
+      "title": "TNPCB opens OCMMS application help desk",
+      "description": "TNPCB opened its OCMMS help desk at Guindy on 9 October for consent and authorisation applications. Working-day assistance: 10:00–17:45; 044-43722000; helpdesk@tnpcb.gov.in. In-person assistance is offered on Fridays. The release does not measure approval-time improvements.",
+      "achievedDate": "2026-10-09",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_819.pdf"
+    },
+    {
+      "key": "dipr-2026-808",
+      "departmentSlug": "health",
+      "title": "Tamil Nadu launches the TB-free JOSH volunteer initiative",
+      "description": "The Health Minister launched the state JOSH initiative on 8 October. Cuddalore, Dharmapuri, Tiruchirappalli, Theni and Thoothukudi were selected for the initial phase. This is a programme launch, not evidence that tuberculosis has been eliminated.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_808.pdf"
+    },
+    {
+      "key": "dipr-2026-809",
+      "departmentSlug": "youth-sports",
+      "title": "Dream Olympics scheme launched; athlete incentives distributed",
+      "description": "The Chief Minister launched Dream Olympics on 8 October. The government reported distributing athlete incentives totalling ₹8.57 crore at the event. This amount is the reported incentive distribution, not the scheme’s annual budget or a measured sporting outcome.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_809.pdf"
+    },
+    {
+      "key": "dipr-2026-811",
+      "departmentSlug": "housing-urban",
+      "title": "Building-permit certification and delegation orders issued",
+      "description": "The 8 October release records third-party certification arrangements for eligible industrial buildings and wider building-permit powers for local bodies. This records issue of the orders; it does not establish approvals granted or construction completed.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_811.pdf"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://assembly.tn.gov.in/17thassembly_members.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "cdfc41bdacb6d20036aeb3ea515fbd13a1f2262e993c6a10993b01f8c40f4e29"
+    },
+    {
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S2235.htm",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5f85352495a4131c7bb18894eaa1a00a2226e97eda68d04dd69821eeefcea6e8"
+    },
+    {
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S22101.htm",
+      "retrievedOn": "2026-10-13",
+      "sha256": "85cd49c37ccdabf54eafcc29ecbaf68b627350db297d0b41ebc36a10dc2fc291"
+    },
+    {
+      "url": "https://www.tn.gov.in/secret_to_govt.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fe16bc81f8b9984a3364eaa7a8e67c4411a46009b0724169a79983487e07840b"
+    },
+    {
+      "url": "https://www.tn.gov.in/district_collector.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3c89faedec7b15b82f0f79cf90f2ea8c24d59437ff31f7b52a93422e67fd678e"
+    },
+    {
+      "url": "https://theni.nic.in/whos-who/",
+      "retrievedOn": "2026-10-13",
+      "sha256": "90dd0e589a060766ad08f5b11e052eded9dfa33ed8d00dd82bf5551f34c1ce04"
+    },
+    {
+      "url": "https://www.tn.gov.in/governor.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8456301f71b5f76ad738a814cafbc0e9b2775cc5b233941a751c16ca0f486f6c"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getDistrict",
+      "retrievedOn": "2026-10-13",
+      "sha256": "21058daa593720e5ad3123225313459b9c970a60282350b7c7d947f22dfb6153"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002714",
+      "retrievedOn": "2026-10-13",
+      "sha256": "0617b4ec3f1b2c4e369e1cbe5103d1fd9fd8a59ef1965c8954c9f20afbce964e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70026916",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a121b521a3f372e18e908f878fc23f544f4fe8aa2e26c50b0c4a10408b5debbc"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70026920",
+      "retrievedOn": "2026-10-13",
+      "sha256": "e44b561e06b40540776f670c4541a2633921a190091ff8b667685a0f7b9f0b0d"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000517",
+      "retrievedOn": "2026-10-13",
+      "sha256": "479e3185d355ce9f9a526d65093dbf59c4cc24cd330b16b1d3ae89db01207890"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002112",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3ca1ff026aa436c0a9fae6482807c4f1686e5faa4fcb3dab7ef70d69feea0946"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70026925",
+      "retrievedOn": "2026-10-13",
+      "sha256": "61fdd67dfa8e6f4d974d3b662a99749af57fc7d65601b8b943e19abd8e5400e8"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027195",
+      "retrievedOn": "2026-10-13",
+      "sha256": "503a9df4e535c5c38f65357412c3cea6b31b78304018fbfa02f4455ad8585f3b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027196",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c880dcbdc481647a3c625fc5b1ecb9fd1a0c1b3228fe1162cc697120b13731c3"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027197",
+      "retrievedOn": "2026-10-13",
+      "sha256": "0a31d053af319e433ca44b1c88ef8df9e690c0222294156f18fdd0cb5c35b4bf"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027198",
+      "retrievedOn": "2026-10-13",
+      "sha256": "63cf39f4928dca9c68cae0c4cc75a6427de7b8cb66ecfa54bf3593ddb144b22f"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002737",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1ed44da4eb113f60a5a10d2fa30a899eab792cf7ede884473fd9ca47ad57c056"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002738",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ee839b05bdc59551c0637e6a73c1468ec9a50bbcb641fc075b19cdaaa0437d61"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002808",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4edfe5f3cb9436df872bf507d842caad96c3d04f305b0b448a2a0a0c0a6a7b9a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002809",
+      "retrievedOn": "2026-10-13",
+      "sha256": "72d6dfad413237cc1e404da73edcb569c999dfc944f9cfe2eba78046815bc514"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002810",
+      "retrievedOn": "2026-10-13",
+      "sha256": "30c1206c2aed37b9f1cd0511c18085746c850dda68a102fb53f5dee53fde3e67"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000518",
+      "retrievedOn": "2026-10-13",
+      "sha256": "671b51472733876cfefea997063bb7d53703f065a700a055e183b5b8206e2c27"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003035",
+      "retrievedOn": "2026-10-13",
+      "sha256": "023bad90aa55b72361af53c575a83cd79ee852a57395a6da99061d120409a3e1"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002111",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3941a94b87184995027b995eabdb3270e1156ddd8854c9720693c451c754bd21"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027136",
+      "retrievedOn": "2026-10-13",
+      "sha256": "02b5d2677e41680560a493a4960f3362aaf979b4c94dd169eb7c44711d1acc3f"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027138",
+      "retrievedOn": "2026-10-13",
+      "sha256": "34bf4e37b13daa7a9941ac873320a7fc69ae817e059849a0a4849cccbf863dda"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027139",
+      "retrievedOn": "2026-10-13",
+      "sha256": "01b6699a41bb2865af4a987a82040ebf5922cad03e3ed0e747057a1ac07d4d6b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000519",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ccc1e586ecc2a0f7aad4e97ea3b373754d68b5e76b2e54f22139bf3ea9774c11"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002113",
+      "retrievedOn": "2026-10-13",
+      "sha256": "97b0920f13a16533426c4466439932aa3f944f361a83479dc147a5350bec8689"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027263",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7ba2b6aec1f86368a22cb24a54f7edb54a2dfec1b20f434d45a70b019bda53ed"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003074",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b372a008fee6071393f12f21365d5c3072bcc4111d51ebdc435ab2b33889899a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003075",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b7765a383ff2806b8d301883e1c7211cf3c9bc22714da2dd4fb64659b2159d5a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003077",
+      "retrievedOn": "2026-10-13",
+      "sha256": "cb0b16c152f30de2b0e5a611238c0b58b05bf44fefabf1ba992ccac26979fd30"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003076",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fd3dce3112748c8eeb0f2551c434a4e5f4a02b383d498240cf1921d69152a842"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002920",
+      "retrievedOn": "2026-10-13",
+      "sha256": "821c89f98c5cd240d9a77e6021251db9521ce76051ea0a9234417bb843e7a9ca"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002921",
+      "retrievedOn": "2026-10-13",
+      "sha256": "2e99549ed675cc769ed64ec7e5ed4ea0710d136113bd7fa7537c5fbc6c47699d"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000520",
+      "retrievedOn": "2026-10-13",
+      "sha256": "47a1287da95eb6c52ecf80369d501948e232ce2337fbe813e59a5872ea7931b7"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003135",
+      "retrievedOn": "2026-10-13",
+      "sha256": "de19ed131305cfff9aff3b984e836e994175a60a01ef891a0f4cf49b0244778d"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000521",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4b529cec6ed1c0bab321eb0c7212eb6519d29869908596e4e994b418f7b214de"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000522",
+      "retrievedOn": "2026-10-13",
+      "sha256": "d0c8abcadd1b429a1714ec46ff1c288b3cd2e12d1ca3def3a6b1d7bf3877753c"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027142",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a2b4ff266c55e5ee44baacf92985f23b518f74b470cb1745110b1da50a7ed0f7"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027143",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7ba2b6aec1f86368a22cb24a54f7edb54a2dfec1b20f434d45a70b019bda53ed"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027141",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fe1a67676d8e0fbae450b0f2097819d490d0f51332ac5dc75c79e03cde39ca40"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027144",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7ba2b6aec1f86368a22cb24a54f7edb54a2dfec1b20f434d45a70b019bda53ed"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002972",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fbe86f2947fbf0e96775e39eef6366cc872e14bc9f41ca6b9988fec3e05f56e2"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000523",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7e1566f343c6304e058ffbe73b1f9f7bafff6a3b5b83af8550132bbe9e648e1b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027261",
+      "retrievedOn": "2026-10-13",
+      "sha256": "677ba9ecaeb09e83cce64b91b8244573db455964b38539c20966fd9d3c41481b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002134",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c71ebf889b5b359e4e01e132e8aea80ca8978497d3e491f77926b972a78fb90a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003040",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a5cbeb516caacd3dd6640510c86569f0d2d3d12a26ea6525067a5d27ca183a96"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027191",
+      "retrievedOn": "2026-10-13",
+      "sha256": "852defbc3ce8a8822d1ca8ef9925a1c0c79ff25d57f231191ea864b92d027af1"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70026967",
+      "retrievedOn": "2026-10-13",
+      "sha256": "394b5632e552d0928546fa10b47c1a5e77d810d46ed584c2c88c2439ba25b529"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70026968",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4d1d2d61302a4e27b40ec4763c33a5deaa5b683f76a5588465e39e7b4fe78665"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027190",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b6ece0486258ffe0f382ab03f1382c20408c95c9ffd7c968a7bd428668c1fce2"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000524",
+      "retrievedOn": "2026-10-13",
+      "sha256": "cbb922f3a598de4a100a4b3346f43b34d28c4e5514bf77841c7881e56375f99a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000525",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c4f7428a014596611e14e19ef0bbf0c4c6ea28fed1affc490eb2b35e9ab71f71"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000526",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b2516c2e6fe4b2f851f9bbd978d4c0533125943942c72729b029cdd83ee76a1e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000527",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5585426dac9612b407401d11aea1720de1e6350fb3a13a8e16250f470a60826a"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000528",
+      "retrievedOn": "2026-10-13",
+      "sha256": "d633d299ab38b3143220ce696777ae0848e526e9848c64df10d22bdc1c12e080"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000529",
+      "retrievedOn": "2026-10-13",
+      "sha256": "bd47860c26a746ff1541cc84fb4a377d6a7a19a94a891a2b5069c6b25e4a7c9e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002115",
+      "retrievedOn": "2026-10-13",
+      "sha256": "bcc8ece924c3424768636c9596145cbc7337ade4afaadfda0a1ebaf03f86c28e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000530",
+      "retrievedOn": "2026-10-13",
+      "sha256": "f7fc7ff4c9d6b45f82178704a7549606a5e649dd9ed4b821a523f0f1dc3c1d8d"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000532",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b0a54ecefe5190fea8f1b687527a017ac81be79c12d46d1a29419a778655d954"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000533",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a009899b83dbc33239ccb6e2df5e8c2e192586bd100a5e683455d0c7746a914f"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003055",
+      "retrievedOn": "2026-10-13",
+      "sha256": "565d58f70ecc5b809928f2348ca6095556caf41d121f55d7f5d37dca88105d70"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000535",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ec5c2839d7fd953258d88068da5c50a71fb1b9c38dc530e26c621d67d39df04c"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000536",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4e7961767370ec6d015690dc1de360e0aa7943b0f0692acd1c7f627c31b1c0fa"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70003140",
+      "retrievedOn": "2026-10-13",
+      "sha256": "26ea9617ace44c0c01b073c7796340f39f53d17388d07b89c636ce03509f9905"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000537",
+      "retrievedOn": "2026-10-13",
+      "sha256": "f47e2a0c8ce7b587ae0c1b4484e4d536dfe67b51a901acea48fcbd56984e28a0"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027260",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ba7545c5e069e36fae5d60d4aa819e8e7069a937d308fc8d428d8b72487fa103"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000538",
+      "retrievedOn": "2026-10-13",
+      "sha256": "74726f66f67ece682de243cb77fb7b4c7177a87a08c10d177172144d810763eb"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000539",
+      "retrievedOn": "2026-10-13",
+      "sha256": "08bd53aefd136338acb7c043116c516f7b6cdd74e5a54b171f82361cec17a8f5"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002117",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a6cf7e520f277806bf9e0c56fdfe3a4727bbb9e9c13923905245ded97b0e4b82"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027318",
+      "retrievedOn": "2026-10-13",
+      "sha256": "6233ff61bd2668c7e7c10d8accadf915d7b4635f524d33c1eb897bda083de820"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000540",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ec26b7d03707248a4d71cb31044fcb123665c4e22ee8b11765ec0620f9afe766"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027259",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7ba2b6aec1f86368a22cb24a54f7edb54a2dfec1b20f434d45a70b019bda53ed"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027462",
+      "retrievedOn": "2026-10-13",
+      "sha256": "764a91de93aebfd6fdf5ce9bdbdd896a5ad41f290916042de983e50cf975b6ff"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027401",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c9a18342594279489b8982c1ae879efd889538a978a740ba8703273802d4f2c9"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027461",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c3c435fd9f112f704cc96dac3760d4298b5a9adaa319f15ad1f0443a835be656"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002116",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1a2c2a76d293f0d5b52cb5658f344f3b3d06938aa12bfc0c1793a873370d7c96"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000541",
+      "retrievedOn": "2026-10-13",
+      "sha256": "10e05bf59ce4510b89faf8f2c9802d031d7ddf3bff1d1ee34913c378042e124b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000542",
+      "retrievedOn": "2026-10-13",
+      "sha256": "580c337f97bfc34310b1cb094f3636fdd9ee6e0f1b5a72b544cf8fc57b69006c"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027262",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7ba2b6aec1f86368a22cb24a54f7edb54a2dfec1b20f434d45a70b019bda53ed"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000534",
+      "retrievedOn": "2026-10-13",
+      "sha256": "351805d2f64970cd636bd353c8e45689a273c711949bd5508d7b0ca0ecc8da80"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70027258",
+      "retrievedOn": "2026-10-13",
+      "sha256": "52bb537c1f1d9a60ea3f5bfb5ded40102b62a95ae8d9c646b094a0d2016366b6"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000543",
+      "retrievedOn": "2026-10-13",
+      "sha256": "90792147ba5024ec83f5ccde51c1e713f3d643e76589d0a98b99337aab6900d3"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000545",
+      "retrievedOn": "2026-10-13",
+      "sha256": "30d5aa2db852fd46ac0df13070f1c8bf223430a3004998c6f79daea968d70675"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000546",
+      "retrievedOn": "2026-10-13",
+      "sha256": "588f63962e62d1fab96108fbebacfbbe5e5b9b1da7331bd7ec743bda6912b4fc"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002118",
+      "retrievedOn": "2026-10-13",
+      "sha256": "af0fd797cd9b479d4e7f0109c097430a60e12facf5b8a8ed03a864192da501b3"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000544",
+      "retrievedOn": "2026-10-13",
+      "sha256": "335e72cd787d6d287a4267ee46049106423e83d51fd6ffa27fc6cec3c66920ff"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000547",
+      "retrievedOn": "2026-10-13",
+      "sha256": "64819fb51c28e7352044e39796b2b7b0e584f4f4a1640a324fa475ab5676a6cd"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002119",
+      "retrievedOn": "2026-10-13",
+      "sha256": "f1535dc52fd444a4e3d04ac919b52547947128af2551983211ba68460c8a5f24"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000548",
+      "retrievedOn": "2026-10-13",
+      "sha256": "f54047078b65fce5c179abc9847af915416d84118769e4adb0cf2ee4eefa490e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000549",
+      "retrievedOn": "2026-10-13",
+      "sha256": "189496f8be2a8d666028c7aa16366f1d954d0ece31128cfd0fbfb5d2056b65f2"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000550",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c8b0aac36fababbea9c5bb61bb4aea1ffec43d29e2de907c780678537c8c074e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000551",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1724882f12c19e77194a27e246771eef6d03520029631e3de5cadbf8f190716e"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70002120",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a4ed55422b7ebaf4fecbbf521352c8400a5b66d703b3581272786f42d5e0648b"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000552",
+      "retrievedOn": "2026-10-13",
+      "sha256": "472813a929122f0d643cd0f53ba4042e3d9af8f2b77a818dcc3383674e443e97"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000553",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c5d40b6b9ac211df4bfa9b2d059de7406b6ae4a36f2af69d6ebfa94316ad5d53"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/contactUs/getContactUsGrid?unitId=&dsgnId=&psId=&distId=70000554",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b9410857ccb279fa1edb6db6ecd40b62533450c76abc6280175c41319958261d"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a429e0ee36238a455ceb80744232173cf2a0fa5c564b729e314c53769c817acf"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_819.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c7c264bb039516a712be4de58a9f7b30f0e6006779367dfb151ea36fe756cc07"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_808.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5b87d57a134f0c6cb8e498c931db21c7c4cf4d2f10ffe2ced2ed33c46b0beb32"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_809.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "96518c5f63be6a6084dd0f8011e669b3b01843399cfb09b34f4622dea4497cec"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_811.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c6b1195cc3b57d55e36bd8c055f99eadf6256595d61ce465a3173dd3cbadd48e"
+    },
+    {
+      "url": "https://www.tn.gov.in/minister_list.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1cddd87bd927dab511fe174a0b7de78fe2f65b6a42370f0620c8967491daaac4"
+    },
+    {
+      "url": "https://tngis.tn.gov.in/tngismaps/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=generic_viewer%3Apolice_stations&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=10000",
+      "retrievedOn": "2026-10-13",
+      "sha256": "aad52072832dae1acbc50c18cbe232611d56ae63ec4188634b47ba7e4eff69ba"
+    },
+    {
+      "url": "https://tngis.tn.gov.in/tngismaps/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=generic_viewer%3Atn_substation&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=10000",
+      "retrievedOn": "2026-10-13",
+      "sha256": "7bc057c3a4ab2ff1a62a747068c4cec62cf9cd300fead32721bfd971e6a311aa"
+    },
+    {
+      "url": "https://tngis.tn.gov.in/tngismaps/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=generic_viewer%3Areservoir&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=10000",
+      "retrievedOn": "2026-10-13",
+      "sha256": "50b9320607a342e97c23fcfed1d905d8da01da2c9837a4f2aa1bad3d62fcedb2"
+    },
+    {
+      "url": "https://tngis.tn.gov.in/tngismaps/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=generic_viewer%3Ahighways_division_gis&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=10000",
+      "retrievedOn": "2026-10-13",
+      "sha256": "083c1df50d1f047e755aef5aa7e00fdad9bd284bb55ef57d40590b42da743f87"
+    },
+    {
+      "url": "https://tngis.tn.gov.in/tngismaps/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=generic_viewer%3Aall_health_facilities&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=15000&propertyName=object_id%2Cfacility_name%2Cfacility_type%2Cdistrict_name%2Csub_district_name%2Creference_id%2Cnin_number%2Cthe_geom",
+      "retrievedOn": "2026-10-13",
+      "sha256": "88b87aee9cd58a5ade78491cc1f414cc5a68ce8fd6cf1c2026436b5fca9f74c5"
+    },
+    {
+      "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/CITIZEN-BUDGET-2026-27-ENGLISH.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c38199d23cdbdc6ccd855a99aec96c9a394bf15a811e8ce33b7b04a660ec3b4f"
+    },
+    {
+      "url": "https://sansad.in/api_ls/member?loksabha=18&sitting=1&locale=en&page=1&size=600",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b0bf8766a3fb1017e2959cfcd7b11394e4c7f97b7c6faf4c7847ad7ac1478282"
+    },
+    {
+      "url": "https://ips.gov.in/Empanelment/CivilList2026.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8c4b324210f94c5eb20ff8799e5a1e326bf7c361417bfe31791225790e9e3693"
+    },
+    {
+      "url": "https://moef.gov.in/uploads/pdf-uploads/pdf_69f324f1307ba4.44249630.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "43cbb36792cbb8c21d103592ffae47d007f253b7f4e0c219968e4ee713b2c357"
+    },
+    {
+      "url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+      "retrievedOn": "2026-10-13",
+      "sha256": "56c038ddec2bfcea2a3636930620042daaeb3c3c9a3b5e1910954e6bf1b6e197"
+    },
+    {
+      "url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=NzI2Ng==&category_value=NA==",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4f685303d2db7bd6c7f0aaa3d69fbf4c94f4a84200d385ce2cf4e4504d74ff80"
+    },
+    {
+      "url": "https://www.tnpdcl.org/en/tnpdcl/about-us/board-director/",
+      "retrievedOn": "2026-10-13",
+      "sha256": "46c3875a22afbaa8505b4c35b6dfe956dce1cae23d50b1651b36852fa9179fcd"
+    },
+    {
+      "url": "https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a18e4551445ed00a079ba42983b1f24ea44c3fc1088901a057a219c7d4269332"
+    },
+    {
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c5990c82f981654586bfae0789f19e0b0dc217fab8e55dd048e0cc80ac9cd05b"
+    },
+    {
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "aa7596e654b087a6eeef25112d0e03640d5d2af7b93975e6f99d5b0a3e1c28e8"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/airavatesvara-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a96f82b3b94c87afc129c0bf0fcdd398b8fa71a2600082e551d8f1bc57469258"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/gangaikonda-cholapuram",
+      "retrievedOn": "2026-10-13",
+      "sha256": "98c2bb18b668d5b34273fb54220dc7dcc0622713e4ad05624cc9b561f6e17ce9"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/arjunas-penance",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8ccf4a65d2180b3626ca637f110aade6252fc37d692e80c56824092d0ae154ad"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/mamallapuram-shore-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b3ed4264a4a0d6208cb8b6ac407a5ef7def3b8bd2bdc43f8b861eb2275b0e3a7"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/vellore-fort",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5dda466b785593667562760ad52d3cb3811353a2a76944a949df6e6f1c5eb13a"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/sankagiri-fort",
+      "retrievedOn": "2026-10-13",
+      "sha256": "6247be142658ea8bb3e578f8416b5008a461965e0b155adf1aafb3b316c48422"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/padmanabhapuram-palace",
+      "retrievedOn": "2026-10-13",
+      "sha256": "34cb05d77b1fd64d5285988fe6eff70655d46fbc32a3228e3f8b03f732018e16"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/thirumalai-nayakar-mahal",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b43463675708b6b8182768479cf74351fa41aee62919adc097cf2a636fe099ae"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/fort-st-george",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3e961b336f2932693eb0bb60712b48d97964fff3e4535fe79c6c68ca8d8e5376"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/government-museum-chennai",
+      "retrievedOn": "2026-10-13",
+      "sha256": "35c20e95f282321f0d200bb7aa69d82226209ca89e100e685a99cfe59f71796f"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/gandhi-memorial-museum",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8f456de6294789ec82beb0c2be356da6d36f52ff506af2de939e32b866e1357e"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/vivekananda-rock-memorial",
+      "retrievedOn": "2026-10-13",
+      "sha256": "e73a243442479da890a8df09358e929636541282957aea170f1566846fe6ff1f"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/chitharal-jain-rock-cut-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "0c274c72bb61bf6be476abf62e1d5ba559e5ac445ed5f4ef84ed7f81584ee4da"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/the-nilgiri-mountain-railway",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1b866a4d99a5ba7ffd2e36b9cdfa4cd08c6deed2a154b0549ff1384a30ca19cb"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/tiruchirappalli-rockfort-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "088018632196483aeb27f339e53edb3b26277777473b8cc39bc299939f51a481"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/kalugumalai",
+      "retrievedOn": "2026-10-13",
+      "sha256": "64112102e0e4b966d2090282b5a34a973231729346d05215e5282d5b81c7328a"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/meenakshi-amman-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "811089580c65d1528a6b5389d5d3ab32deb288563337ac58c010fbdbeb631598"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/rameswaram-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a28f5e43717deb21cbde57aa0bf467c5efbb8d983b10669ee41e2c26518adada"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/kailasanathar-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "6fc97cca5d6df21087410cf7e5d2d05766765092eb9746432b5a893463b688b9"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/sri-ekambareswarar-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "e460c68d945dd301a479e46f14d6e88214aa2541e3d06d42e9bd93bddb5e91a9"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/srivilliputhur-andal-temple",
+      "retrievedOn": "2026-10-13",
+      "sha256": "b5416483726b3bfafc74fe60536d5790f5aeffd57c618a2ec927b9479ae82fa8"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/alagar-kovil-madurai",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ebaf84d594f2af9780ab55049f841c5d2888ee6f1563fa87b5d09f8739fdd650"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/arulmigu-dhandayuthapani-swamy-temple-palani",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c90433e7508f25bddecc662d9ceeeab16bd5c96c126e9411e4d05053ac2320d5"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/santhome-cathedral-and-basilica",
+      "retrievedOn": "2026-10-13",
+      "sha256": "117ffcc00d2332d9a1089aefef3f4866a66ce103ffdf37a382eaded95e3fa3d9"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/velankanni",
+      "retrievedOn": "2026-10-13",
+      "sha256": "4728db2826363202895471a70c7c383edcc2aaac6a0596ff598d4096c99d77f0"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/nagore",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3cbe8a97a58b6a43c30bbb040ba5b211c96b3e415a2e381458f22e0f55adbb3b"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/our-lady-of-snows-shrine-basilica",
+      "retrievedOn": "2026-10-13",
+      "sha256": "86fb0fabef3d5c16ed9f5d71fd600cf03da7009fe8ec2651b320cb30f49f177c"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/marina-beach",
+      "retrievedOn": "2026-10-13",
+      "sha256": "2b678fa66d2d602bc32f283f3dd4f62ce7045db578637045b1ea9b9fd1cf8be6"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/vedanthangal-bird-sanctuary",
+      "retrievedOn": "2026-10-13",
+      "sha256": "555bc971eab74fdc64d042f9e5a91c0b9731b927a32750763ddc572179eb0dff"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/anamalai-tiger-reserve",
+      "retrievedOn": "2026-10-13",
+      "sha256": "2359d4eba8f4aa3934cdc1b6538c7914ab18a10fe5b852dc5ed171c737ff083e"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/mukurthi-national-park",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ada368ac325eb6b3beaa5f2b1edee7523d227c2b46a97b933541c4071fa0205d"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/doddabetta-ooty",
+      "retrievedOn": "2026-10-13",
+      "sha256": "d46612ef81f825a9792c9343700bbb7a467355cc6b6595942665febfec7f88d5"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/kalakad-mundanthurai-tiger-reserve",
+      "retrievedOn": "2026-10-13",
+      "sha256": "cedcd8c9119704669ec4d9c9e95949cb0c055df953b48592ddb20302673eeebe"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/point-calimere-sanctuary",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ff02862bfbf483aaebb68d1f160b0ebb99ca532fb19d7fd7fe4d4877c2cb4a63"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/gulf-of-mannar-marine-national-park",
+      "retrievedOn": "2026-10-13",
+      "sha256": "0644123de2a7daab289af7c9f5f616c757cdcfe4e2b30cee8d69a00b2adacafb"
+    },
+    {
+      "url": "https://www.keeladimuseum.tn.gov.in/static/js/main.edb7d69e.js",
+      "retrievedOn": "2026-10-13",
+      "sha256": "2fb54bae4c3e548fe6fed76df42e37cda8b29db15b9c9b7c44ff2469ff49f71a"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/coutrallam-waterfalls",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c6df10811e90fe4b173e7f2cca57c0e8ea25045c7b18735ea9d5e9826363ad5e"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/hogenakkal-waterfalls",
+      "retrievedOn": "2026-10-13",
+      "sha256": "f56fedbb10375572d9804996a5a920eb8c152132504124d30f215c42c157db9d"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/kolli-hills",
+      "retrievedOn": "2026-10-13",
+      "sha256": "9038c5a0247ed9ca9b0c45e77aa7344fcd1dd208bca64070eb264c9ef9749724"
+    },
+    {
+      "url": "https://www.tamilnadutourism.tn.gov.in/destinations/kalvarayan-hills",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a97fd005fcd3511a77d82fd4bfec094986e235c3b51aff4f1e6fb551d2d99a49"
+    },
+    {
+      "url": "https://www.iiap.res.in/outreach/visit-us/visiting-vbo/",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fe63597d80d79d4d1e06337882d3e8ca9f9587bfe145ad8a5936a0d976f9f7a1"
+    },
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2119551&lang=2&reg=48",
+      "retrievedOn": "2026-10-13",
+      "sha256": "ee4b5dfd66cc98de3f05289848be413923678c4fb02b59759b488acbfa6a616b"
+    },
+    {
+      "url": "https://www.keeladimuseum.tn.gov.in/about-us",
+      "retrievedOn": "2026-10-13",
+      "sha256": "13d4bf4385b79bb7ee9ce1818b87e6783187425130e002179b64e844b4b003d5"
+    }
+  ],
+  "snapshotVersions": [
+    "reference-2026-10-13-v1",
+    "remaining-reference-2026-10-13-v1"
+  ],
+  "appointmentPolicy": "Only current official confirmation may update appointments. Undated conflicting directories and news-only transfer reports are review leads, not confirmed postings.",
+  "officerAudit": "/data/officer-source-review-2026-10-13.json",
+  "browserReviewedSources": [
+    {
+      "url": "https://whc.unesco.org/en/list/1739/",
+      "reviewedOn": "2026-10-13",
+      "method": "Official UNESCO page reviewed with web reader; no local response hash recorded."
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/250/",
+      "reviewedOn": "2026-10-13",
+      "method": "Official UNESCO page reviewed with web reader; no local response hash recorded."
+    }
+  ]
+}

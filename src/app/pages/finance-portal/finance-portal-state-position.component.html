@@ -1,0 +1,379 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Fiscal position editor —') + ' ' + (store.selectedYear() || '…')"
+    [description]="i18n.t('Edit the consolidated state budget figures for the selected financial year. Derived values (deficits, totals) update live as you type.')" />
+
+  @if (saveError()) {
+    <ui-notice tone="critical" live>{{ saveError() }}</ui-notice>
+  }
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 1 — Revenue receipts
+       ═══════════════════════════════════════════════════════════ -->
+  <ui-panel id="receipts" class="fpsp-section" [title]="i18n.t('Revenue receipts')" [description]="i18n.t('Own tax, central devolution and grants received by the state.')">
+    <div class="fpsp-card">
+      <!-- Own-tax total + 5-way split -->
+      <div class="fpsp-field-group fpsp-field-group--with-sub">
+        <div class="fpsp-field">
+          <label hlmLabel class="fpsp-label" for="ownTaxRevenue">{{ i18n.t('Own tax revenue') }}</label>
+          <div class="fpsp-input-wrap">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput
+              id="ownTaxRevenue"
+              class="fpsp-input"
+              type="number"
+              min="0"
+              step="0.01"
+              [value]="ownTaxRevenue()"
+              (change)="onFieldChange(ownTaxRevenue, $event)"
+            />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+          <p class="fpsp-field__hint">{{ i18n.t('Commercial taxes + excise + stamps + vehicles + other') }}</p>
+        </div>
+
+        <!-- Own-tax breakdown sub-grid -->
+        <div class="fpsp-sub-grid">
+          <p class="fpsp-sub-grid__label">{{ i18n.t('Tax breakdown (must sum to own tax total)') }}</p>
+
+          <div class="fpsp-sub-row">
+            <label class="fpsp-sub-label" for="taxCommercial">{{ i18n.t('Commercial taxes (TNVAT / GST)') }}</label>
+            <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+              <span class="fpsp-input-prefix">₹</span>
+              <input hlmInput id="taxCommercial" class="fpsp-input" type="number" min="0" step="0.01"
+                [value]="taxCommercial()" (change)="onFieldChange(taxCommercial, $event)" />
+              <span class="fpsp-input-suffix">cr</span>
+            </div>
+          </div>
+
+          <div class="fpsp-sub-row">
+            <label class="fpsp-sub-label" for="taxExcise">{{ i18n.t('State excise') }}</label>
+            <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+              <span class="fpsp-input-prefix">₹</span>
+              <input hlmInput id="taxExcise" class="fpsp-input" type="number" min="0" step="0.01"
+                [value]="taxExcise()" (change)="onFieldChange(taxExcise, $event)" />
+              <span class="fpsp-input-suffix">cr</span>
+            </div>
+          </div>
+
+          <div class="fpsp-sub-row">
+            <label class="fpsp-sub-label" for="taxStamps">{{ i18n.t('Stamps & registration') }}</label>
+            <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+              <span class="fpsp-input-prefix">₹</span>
+              <input hlmInput id="taxStamps" class="fpsp-input" type="number" min="0" step="0.01"
+                [value]="taxStamps()" (change)="onFieldChange(taxStamps, $event)" />
+              <span class="fpsp-input-suffix">cr</span>
+            </div>
+          </div>
+
+          <div class="fpsp-sub-row">
+            <label class="fpsp-sub-label" for="taxVehicles">{{ i18n.t('Vehicles & transport') }}</label>
+            <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+              <span class="fpsp-input-prefix">₹</span>
+              <input hlmInput id="taxVehicles" class="fpsp-input" type="number" min="0" step="0.01"
+                [value]="taxVehicles()" (change)="onFieldChange(taxVehicles, $event)" />
+              <span class="fpsp-input-suffix">cr</span>
+            </div>
+          </div>
+
+          <div class="fpsp-sub-row">
+            <label class="fpsp-sub-label" for="taxOther">{{ i18n.t('Other taxes') }}</label>
+            <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+              <span class="fpsp-input-prefix">₹</span>
+              <input hlmInput id="taxOther" class="fpsp-input" type="number" min="0" step="0.01"
+                [value]="taxOther()" (change)="onFieldChange(taxOther, $event)" />
+              <span class="fpsp-input-suffix">cr</span>
+            </div>
+          </div>
+
+          <!-- Live sum + mismatch warning -->
+          <div class="fpsp-sub-sum" [class.fpsp-sub-sum--warn]="taxMismatch()">
+            <span>{{ i18n.t('Component sum:') }}</span>
+            <strong>{{ formatCr(taxComponentSum()) }}</strong>
+            @if (taxMismatch()) {
+              <span class="fpsp-warn">⚠ {{ i18n.t('differs from own-tax total') }} ({{ formatCr(ownTaxRevenue()) }})</span>
+            } @else {
+              <span class="fpsp-ok">✓ {{ i18n.t('matches') }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="ownNonTaxRevenue">{{ i18n.t('Own non-tax revenue') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="ownNonTaxRevenue" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="ownNonTaxRevenue()" (change)="onFieldChange(ownNonTaxRevenue, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('User charges, dividends, interest receipts, etc.') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="centralTaxShare">{{ i18n.t('Central tax devolution') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="centralTaxShare" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="centralTaxShare()" (change)="onFieldChange(centralTaxShare, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t("TN's share of central taxes (Finance Commission formula)") }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="grantsInAid">{{ i18n.t('Grants in aid') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="grantsInAid" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="grantsInAid()" (change)="onFieldChange(grantsInAid, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Central grants (CSS, FC grants, etc.)') }}</p>
+      </div>
+
+      <!-- Live total -->
+      <div class="fpsp-derived fpsp-derived--receipts">
+        <span class="fpsp-derived__label">{{ i18n.t('Total revenue receipts') }}</span>
+        <span class="fpsp-derived__value">{{ formatCr(totalRevenueReceipts()) }}</span>
+      </div>
+    </div>
+  </ui-panel>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 2 — Expenditure
+       ═══════════════════════════════════════════════════════════ -->
+  <ui-panel id="expenditure" class="fpsp-section" [title]="i18n.t('Expenditure')" [description]="i18n.t('Revenue, capital and loan outflows for the financial year.')">
+    <div class="fpsp-card">
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="revenueExpenditure">{{ i18n.t('Revenue expenditure') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="revenueExpenditure" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="revenueExpenditure()" (change)="onFieldChange(revenueExpenditure, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Salaries, pensions, interest, subsidies, O&M — day-to-day spending') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="capitalExpenditure">{{ i18n.t('Capital expenditure') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="capitalExpenditure" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="capitalExpenditure()" (change)="onFieldChange(capitalExpenditure, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Infrastructure, roads, buildings, equipment') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="loansDisbursed">{{ i18n.t('Loans disbursed') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="loansDisbursed" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="loansDisbursed()" (change)="onFieldChange(loansDisbursed, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Net loans to PSUs and local bodies') }}</p>
+      </div>
+
+      <!-- Committed breakdown sub-grid -->
+      <div class="fpsp-sub-grid fpsp-sub-grid--committed">
+        <p class="fpsp-sub-grid__label">{{ i18n.t('Committed expenditure breakdown (within revenue expenditure)') }}</p>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="salaries">{{ i18n.t('Salaries') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="salaries" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="salaries()" (change)="onFieldChange(salaries, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="pensions">{{ i18n.t('Pensions') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="pensions" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="pensions()" (change)="onFieldChange(pensions, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="interestPayments">{{ i18n.t('Interest payments') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="interestPayments" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="interestPayments()" (change)="onFieldChange(interestPayments, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="subsidies">{{ i18n.t('Subsidies') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="subsidies" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="subsidies()" (change)="onFieldChange(subsidies, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="operationsMaintenance">{{ i18n.t('Operations & maintenance') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="operationsMaintenance" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="operationsMaintenance()" (change)="onFieldChange(operationsMaintenance, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-row">
+          <label class="fpsp-sub-label" for="debtRepayment">{{ i18n.t('Debt repayment (principal)') }}</label>
+          <div class="fpsp-input-wrap fpsp-input-wrap--sm">
+            <span class="fpsp-input-prefix">₹</span>
+            <input hlmInput id="debtRepayment" class="fpsp-input" type="number" min="0" step="0.01"
+              [value]="debtRepayment()" (change)="onFieldChange(debtRepayment, $event)" />
+            <span class="fpsp-input-suffix">cr</span>
+          </div>
+        </div>
+
+        <div class="fpsp-sub-sum">
+          <span>{{ i18n.t('Core committed expenditure:') }}</span>
+          <strong>{{ formatCr(committedSum()) }}</strong>
+          @if (revenueExpenditure() > 0) {
+            <span class="fpsp-hint-inline">{{ i18n.t('vs. revenue expenditure') }} {{ formatCr(revenueExpenditure()) }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </ui-panel>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 3 — Deficits, debt & economy
+       ═══════════════════════════════════════════════════════════ -->
+  <ui-panel id="debt" class="fpsp-section" [title]="i18n.t('Deficits, debt & economy')" [description]="i18n.t('GSDP, borrowings and liability exposure. Deficits recompute live — they are read-only.')">
+    <div class="fpsp-card">
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="gsdp">{{ i18n.t('GSDP (Gross State Domestic Product)') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="gsdp" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="gsdp()" (change)="onFieldChange(gsdp, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Current-year GSDP estimate (used to express deficits as % of GSDP)') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="outstandingDebt">{{ i18n.t('Outstanding debt (year-end)') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="outstandingDebt" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="outstandingDebt()" (change)="onFieldChange(outstandingDebt, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Closing stock of government market borrowings') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="broaderDebtExposure">{{ i18n.t('White Paper aggregate exposure (31 March 2026)') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="broaderDebtExposure" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="broaderDebtExposure()" (change)="onFieldChange(broaderDebtExposure, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('Historical White Paper context. Do not add to or subtract from a later RBE closing-liability estimate without a same-period reconciliation.') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="netBorrowings">{{ i18n.t('Published fiscal deficit (legacy field)') }}</label>
+        <div class="fpsp-input-wrap">
+          <span class="fpsp-input-prefix">₹</span>
+          <input hlmInput id="netBorrowings" class="fpsp-input" type="number" min="0" step="0.01"
+            [value]="netBorrowings()" (change)="onFieldChange(netBorrowings, $event)" />
+          <span class="fpsp-input-suffix">cr</span>
+        </div>
+        <p class="fpsp-field__hint">{{ i18n.t('This existing API field stores the published fiscal-deficit amount; it is not gross borrowings minus principal repayment.') }}</p>
+      </div>
+
+      <!-- Derived deficits — read-only -->
+      <div class="fpsp-derived-group">
+        <div class="fpsp-derived" [class.fpsp-derived--deficit]="isDeficit(revenueDeficit())" [class.fpsp-derived--surplus]="!isDeficit(revenueDeficit())">
+          <div class="fpsp-derived__meta">
+            <span class="fpsp-derived__label">{{ i18n.t('Revenue') }} {{ deficitLabel(revenueDeficit()) }} <em>{{ i18n.t('(derived)') }}</em></span>
+            <span class="fpsp-derived__hint">{{ i18n.t('= Revenue expenditure − Total revenue receipts') }}</span>
+          </div>
+          <div class="fpsp-derived__nums">
+            <span class="fpsp-derived__value">{{ formatCr(revenueDeficit() < 0 ? -revenueDeficit() : revenueDeficit()) }}</span>
+            @if (revenueDeficitPctGsdp(); as pct) {
+              <span class="fpsp-derived__pct">{{ formatPct(pct) }} {{ i18n.t('of GSDP') }}</span>
+            }
+          </div>
+        </div>
+
+        <div class="fpsp-derived" [class.fpsp-derived--deficit]="isDeficit(fiscalDeficit())" [class.fpsp-derived--surplus]="!isDeficit(fiscalDeficit())">
+          <div class="fpsp-derived__meta">
+            <span class="fpsp-derived__label">{{ i18n.t('Fiscal') }} {{ deficitLabel(fiscalDeficit()) }} <em>{{ i18n.t('(derived)') }}</em></span>
+            <span class="fpsp-derived__hint">{{ i18n.t('= Net borrowings (published financing requirement)') }}</span>
+          </div>
+          <div class="fpsp-derived__nums">
+            <span class="fpsp-derived__value">{{ formatCr(fiscalDeficit() < 0 ? -fiscalDeficit() : fiscalDeficit()) }}</span>
+            @if (fiscalDeficitPctGsdp(); as pct) {
+              <span class="fpsp-derived__pct">{{ formatPct(pct) }} {{ i18n.t('of GSDP') }}</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </ui-panel>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SECTION 4 — Provenance
+       ═══════════════════════════════════════════════════════════ -->
+  <ui-panel id="provenance" class="fpsp-section" [title]="i18n.t('Provenance')" [description]="i18n.t('Source document and editorial note shown on the public budget page.')">
+    <div class="fpsp-card">
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="sourceUrl">{{ i18n.t('Source URL') }}</label>
+        <input hlmInput id="sourceUrl" class="fpsp-input fpsp-input--text" type="url"
+          placeholder="https://tnbudget.tn.gov.in/…"
+          [value]="sourceUrl()" (input)="onTextChange(sourceUrl, $event)" />
+        <p class="fpsp-field__hint">{{ i18n.t('Official budget document or press release this data is drawn from') }}</p>
+      </div>
+
+      <div class="fpsp-field">
+        <label hlmLabel class="fpsp-label" for="note">{{ i18n.t('Editorial note') }}</label>
+        <textarea hlmInput id="note" class="fpsp-textarea" rows="3"
+          [placeholder]="i18n.t('e.g. Figures are from the Revised Budget 2026-27 (RBE) issued in August 2026.')"
+          [value]="note()" (input)="onTextChange(note, $event)"></textarea>
+        <p class="fpsp-field__hint">{{ i18n.t('Context shown to citizens on the public transparency page') }}</p>
+      </div>
+    </div>
+  </ui-panel>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       Save bar
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="fpsp-save-bar">
+    <p class="fpsp-save-bar__fy">{{ i18n.t('Saving for:') }} <strong>{{ store.selectedYear() }}</strong></p>
+    <button hlmBtn size="sm"
+      type="button"
+      class="fpsp-save-btn--primary"
+      [disabled]="saving()"
+      (click)="save()"
+    >
+      @if (saving()) {
+        <hlm-spinner class="h-3.5 w-3.5" aria-hidden="true" />
+        {{ i18n.t('Saving…') }}
+      } @else {
+        {{ i18n.t('Save fiscal position') }}
+      }
+    </button>
+  </div>
+
+</ui-dashboard-page>

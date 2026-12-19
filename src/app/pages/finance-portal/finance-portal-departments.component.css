@@ -1,0 +1,3 @@
+.fpd-name { text-align: left; }
+.fpd-val { color: var(--text-secondary); }
+.fp-saved .fp-row-name { color: var(--status-resolved-fg); }

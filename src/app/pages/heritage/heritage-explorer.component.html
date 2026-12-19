@@ -1,0 +1,135 @@
+<ui-map-page [listLabel]="i18n.t('Heritage sites list')" [mapLabel]="i18n.t('Heritage map')">
+  <ui-page-header class="mp-head"
+    [title]="i18n.t('Heritage of Tamil Nadu')"
+    subtitle="நம் மரபு"
+    [description]="i18n.t('Monuments, temples, forts and natural landmarks — from the Sangam age to today.')">
+    <a actions hlmBtn variant="outline" size="sm" routerLink="/heritage/timeline">
+      <svg lucideHistory aria-hidden="true"></svg>{{ i18n.t('Tamil Nadu through time') }} →
+    </a>
+  </ui-page-header>
+
+  <!-- KPI tiles — the protection tiles double as filters (UNESCO / ASI), like
+       the /issues status row. Reserved height while the summary loads (no CLS). -->
+  <div class="mp-kpis" role="group" [attr.aria-label]="i18n.t('Heritage of Tamil Nadu')">
+    @if (summary(); as s) {
+      <ui-stat-tile selectable controlled [selected]="!list.get('protection')" (press)="setProtection('')"
+        [value]="s.total | number" [label]="i18n.t('Sites')" tone="brand" />
+      <ui-stat-tile [value]="s.districts | number" [label]="i18n.t('Districts')" />
+      <ui-stat-tile selectable controlled [selected]="list.get('protection') === 'UNESCO'" (press)="setProtection('UNESCO')"
+        [value]="s.unesco | number" [label]="i18n.t('UNESCO listings')" tone="verified" />
+      <ui-stat-tile selectable controlled [selected]="list.get('protection') === 'ASI'" (press)="setProtection('ASI')"
+        [value]="s.asi | number" [label]="i18n.t('ASI-protected')" tone="reported" />
+    } @else {
+      @for (i of [0, 1, 2, 3]; track i) { <ui-stat-tile loading aria-hidden="true" /> }
+    }
+  </div>
+
+  <!-- Filter chips: era (primary) · type -->
+  <ui-filter-chips class="mp-chips" controlled [options]="eraChips()" [value]="list.get('era') || 'all'"
+    [ariaLabel]="i18n.t('Filter by era')" (picked)="setEra($event)" />
+  <ui-filter-chips class="mp-chips" controlled [options]="categoryChips()" [value]="list.get('category') || 'all'"
+    [ariaLabel]="i18n.t('Filter by type')" (picked)="setCategory($event)" />
+
+  @if (hasFilters()) {
+    <div class="mp-applied">
+      <svg lucideFilter class="mp-applied-ico" aria-hidden="true"></svg>
+      @if (list.get('era'); as e) {
+        <ui-filter-tag (remove)="setEra('all')">{{ eraLabel(e) }}</ui-filter-tag>
+      }
+      @if (list.get('category'); as c) {
+        <ui-filter-tag (remove)="setCategory('all')">{{ categoryLabel(c) }}</ui-filter-tag>
+      }
+      @if (list.get('protection'); as p) {
+        <ui-filter-tag (remove)="setProtection('')">{{ p }}</ui-filter-tag>
+      }
+      @if (districtName(); as dn) {
+        <ui-filter-tag [icon]="'map-pin'" (remove)="list.setFilters({ district: '' })">{{ dn }}</ui-filter-tag>
+      }
+      @if (list.get('q'); as q) {
+        <ui-filter-tag (remove)="list.setFilters({ q: '' })">"{{ q }}"</ui-filter-tag>
+      }
+      <button hlmBtn variant="link" size="xs" type="button" class="clear-all" (click)="clearFilters()">{{ i18n.t('Clear all') }}</button>
+    </div>
+  }
+
+  <!-- Search + selects (the /issues sticky filter bar) -->
+  <div class="mp-filters">
+    <div class="mp-search">
+      <svg lucideSearch class="mp-search-ico" aria-hidden="true"></svg>
+      <input hlmInput type="search" [value]="list.get('q')" (input)="onSearch($any($event.target).value)"
+        [placeholder]="i18n.t('Search a site, town or district…')" [attr.aria-label]="i18n.t('Search heritage sites')" />
+    </div>
+    <select hlmSelect [value]="list.get('district')" (change)="list.setFilters({ district: $any($event.target).value })" [attr.aria-label]="i18n.t('Filter by district')">
+      <option value="">{{ i18n.t('All districts') }}</option>
+      @for (d of districtOptions(); track d.id) {
+        <option [value]="d.id" [selected]="d.id === list.get('district')">{{ d.name }}</option>
+      }
+    </select>
+    <select hlmSelect [value]="list.get('protection')" (change)="setProtection($any($event.target).value)" [attr.aria-label]="i18n.t('Protection')">
+      <option value="">{{ i18n.t('Any protection') }}</option>
+      <option value="UNESCO" [selected]="list.get('protection') === 'UNESCO'">UNESCO</option>
+      <option value="ASI" [selected]="list.get('protection') === 'ASI'">ASI</option>
+    </select>
+  </div>
+
+  <div #listTop class="list-top"></div>
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="5"
+    [emptyText]="i18n.t('No sites match these filters.')"
+    [errorText]="i18n.t('Could not load heritage sites. Please try again.')" (retry)="load()">
+    @if (hasFilters()) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="clearFilters()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <p class="mp-count">
+      <span>
+        <strong>{{ view().start | number }}–{{ view().end | number }}</strong> {{ i18n.t('of') }}
+        <strong>{{ view().total | number }}</strong> {{ i18n.t('sites') }}
+      </span>
+      @if (list.get('era'); as e) {
+        <span class="era-range">{{ eraLabel(e) }} · {{ i18n.t(eraMeta(e).range) }}</span>
+      }
+    </p>
+
+    <ul class="mp-cards">
+      @for (s of view().items; track s.id) {
+        <li>
+          <ui-list-card asideCompact [title]="siteName(s)" [link]="['/heritage', s.slug]" [level]="2">
+            <ng-container badges>
+              <span hlmBadge variant="outline" class="era-badge" [style.--era]="eraMeta(s.era).color">{{ eraLabel(s.era) }}</span>
+              @if (s.protection === 'UNESCO') { <span hlmBadge class="unesco-badge">UNESCO</span> }
+              @else if (s.protection === 'ASI') { <span hlmBadge variant="civic">ASI</span> }
+            </ng-container>
+            <ng-container meta>
+              <span><svg [lucideIcon]="categoryIcon(s.category)" aria-hidden="true"></svg>{{ categoryLabel(s.category) }}</span>
+              @if (s.builtLabel) { <span>{{ s.builtLabel }}</span> }
+              @if (s.district) { <span><svg lucideMapPin aria-hidden="true"></svg>{{ s.district }}</span> }
+            </ng-container>
+            <button aside hlmBtn variant="ghost" size="icon-sm" type="button"
+              [attr.aria-label]="i18n.t('Show on map') + ': ' + siteName(s)" [title]="i18n.t('Show on map')"
+              (click)="focusOnMap(s)">
+              <svg lucideMapPin aria-hidden="true"></svg>
+            </button>
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+
+    @if (view().pageCount > 1 || list.pageSize() !== pageSizes[0]) {
+      <ui-pager class="mp-pager" [page]="view().page" [hasMore]="view().page < view().pageCount" [lastPage]="view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="pageSizes" [sizeLabel]="i18n.t('Sites per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+
+  <!-- Rail: the era-coloured state map, then sites by district (Hotspots pattern). -->
+  <ng-container mpMap>
+    @defer (on idle) {
+      <app-heritage-map #hmap flush [points]="filteredPoints()" (siteClick)="openSite($event)" />
+    } @placeholder {
+      <div class="mp-map-defer" aria-hidden="true"></div>
+    }
+  </ng-container>
+  <ui-rank-panel mpRail [title]="i18n.t('Sites by district')" [subtitle]="i18n.t('Districts with the most matching sites')"
+    [icon]="icons.landmark" [rows]="districtRanks()" [selected]="list.get('district') || null" [loading]="loading()"
+    [emptyText]="i18n.t('No sites match these filters.')" (picked)="toggleDistrict($event)" />
+</ui-map-page>

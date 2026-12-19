@@ -1,0 +1,11 @@
+<resources>
+    <color name="brand_primary">#A00000</color>
+    <!-- Splash = the app icon tile colour (brand crimson), so the splash glyph sits on the same crimson as the launcher icon. -->
+    <color name="splash_background">#A00000</color>
+    <color name="brand_primary_dark">#7A0000</color>
+    <color name="accent">#BCC8D8</color>
+    <color name="page">#FCFCFE</color>
+    <color name="ink">#25282D</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

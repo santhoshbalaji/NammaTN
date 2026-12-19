@@ -1,0 +1,404 @@
+[
+  {
+    "flow": "explore",
+    "step": "one h1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "explore",
+    "step": "module tiles rendered",
+    "pass": true,
+    "detail": "15 tiles"
+  },
+  {
+    "flow": "explore",
+    "step": "tile navigates",
+    "pass": true,
+    "detail": "/roads"
+  },
+  {
+    "flow": "explore",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "roads",
+    "step": "class chip → ?class=",
+    "pass": true,
+    "detail": "/roads?class=State%20highway"
+  },
+  {
+    "flow": "roads",
+    "step": "active chip again → All",
+    "pass": true,
+    "detail": "/roads"
+  },
+  {
+    "flow": "roads",
+    "step": "sort by district",
+    "pass": true,
+    "detail": "Madurai → Chennai"
+  },
+  {
+    "flow": "roads",
+    "step": "scorecard paged",
+    "pass": true,
+    "detail": "11 rows on page 1"
+  },
+  {
+    "flow": "roads",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "water",
+    "step": "district → ?district=",
+    "pass": true,
+    "detail": "/water-resources?district=2"
+  },
+  {
+    "flow": "water",
+    "step": "Tanks chip → ?type=tank",
+    "pass": true,
+    "detail": "/water-resources?district=2&type=tank"
+  },
+  {
+    "flow": "water",
+    "step": "tank list shown",
+    "pass": true,
+    "detail": "1–20 of 575 waterbodies"
+  },
+  {
+    "flow": "water",
+    "step": "pager next → ?page=2",
+    "pass": true,
+    "detail": "/water-resources?district=2&type=tank&page=2"
+  },
+  {
+    "flow": "water",
+    "step": "Back → page 1",
+    "pass": true,
+    "detail": "/water-resources?district=2&type=tank"
+  },
+  {
+    "flow": "water",
+    "step": "open-issues toggle → ?open=1",
+    "pass": true,
+    "detail": "/water-resources?district=2&type=tank&open=1"
+  },
+  {
+    "flow": "water",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "workforce",
+    "step": "pick → ?dept=",
+    "pass": true,
+    "detail": "/workforce?dept=revenue-disaster-management"
+  },
+  {
+    "flow": "workforce",
+    "step": "department sections render",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "workforce",
+    "step": "Clear → no dept",
+    "pass": true,
+    "detail": "/workforce"
+  },
+  {
+    "flow": "workforce",
+    "step": "deep link shows department",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "workforce",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "energy",
+    "step": "leadership link fixed",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "energy",
+    "step": "stations table",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "energy",
+    "step": "stations paged",
+    "pass": true,
+    "detail": "6 pager controls"
+  },
+  {
+    "flow": "energy",
+    "step": "sort by capacity",
+    "pass": true,
+    "detail": "20 MW"
+  },
+  {
+    "flow": "energy",
+    "step": "substation capacity in GVA",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "energy",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "legal",
+    "step": "privacy styled (h2 has ds size)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "legal",
+    "step": "tab → /terms",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "legal",
+    "step": "active tab aria-current",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "legal",
+    "step": "callouts are notices",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "legal",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "rating 4 selected",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "category selected",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "validation message (too short)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "POST answered locally, not prod",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "receipt shown",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "history paged (13 → 10 + 3)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "feedback",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "makkal-arangam",
+    "step": "POST answered locally",
+    "pass": true,
+    "detail": "POST /api/v1/proposals → 201 (local)"
+  },
+  {
+    "flow": "makkal-arangam",
+    "step": "new idea on top",
+    "pass": true,
+    "detail": "dept rural-development"
+  },
+  {
+    "flow": "makkal-arangam",
+    "step": "success toast",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "makkal-arangam",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "one h1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "Contributions tab shows tiles",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "still one h1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "opt-in write blocked → error toast",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "back to Profile tab",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "profile",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "notifications",
+    "step": "page 1 = 20 rows",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "notifications",
+    "step": "unread highlighted + New badge",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "notifications",
+    "step": "Next → ?page=2 (7 rows)",
+    "pass": true,
+    "detail": "/notifications?page=2"
+  },
+  {
+    "flow": "notifications",
+    "step": "Back → page 1",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "notifications",
+    "step": "Mark all read clears highlight",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "notifications",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "login",
+    "step": "h1 Sign in",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "login",
+    "step": "staff login link",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "login",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "not-found",
+    "step": "two actions",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "not-found",
+    "step": "noindex",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "not-found",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "open-data",
+    "step": "download links",
+    "pass": true,
+    "detail": "9"
+  },
+  {
+    "flow": "open-data",
+    "step": "canonical",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "open-data",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "about-ta",
+    "step": "name kept in Tamil",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "about-ta",
+    "step": "no company affiliation",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "flow": "about-ta",
+    "step": "no console errors",
+    "pass": true,
+    "detail": ""
+  }
+]

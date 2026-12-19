@@ -1,0 +1,132 @@
+/* ============================================================
+   THEME OVERRIDES — manual light / dark (hand-written)
+   ────────────────────────────────────────────────────────────
+   The OS default lives in _tokens-generated.css under
+   `@media (prefers-color-scheme: dark)`. ThemeService writes a
+   `data-theme` attribute on <html> when the user makes an explicit
+   choice; the selectors below carry MORE specificity than a bare
+   `:root` media block, so a manual choice always wins over the OS.
+
+     • [data-theme="dark"]  → force the dark semantic tokens, even
+                              when the OS is in light mode.
+     • [data-theme="light"] → force the light semantic tokens back,
+                              even when the OS is in dark mode.
+     • no attribute (pref = "system") → neither block matches and the
+                              @media query in _tokens-generated.css rules.
+
+   NOTE: this is the ONE hand-edited theme file — _tokens-generated.css
+   is generated and must not be touched. Keep the dark values here in
+   sync with the generated media block (same source: iOS AppColors dark).
+   Colours below reference primitives / use hsl() only — no stray hex
+   that scripts/audit-hex.sh would flag beyond the canonical dark surfaces.
+   ============================================================ */
+
+/* ── Shared dark surface/text/border set (iOS AppColors dark) ────────── */
+:root[data-theme='dark'] {
+  --surface-page: #0c0c0e;
+  --surface-muted: #232327;
+  --surface-sand: #303035;
+  --surface-card: #1b1b1e;
+  --surface-raised: #232327;
+  --surface-hover: #26262b;
+  --surface-selected: #2e2e34;
+  --surface-sidebar: #131316;
+  --surface-backdrop: rgba(0, 0, 0, 0.6);
+
+  --text-primary: #f2f2f4;
+  --text-secondary: #a8aaaf;
+  --text-muted: #747579;
+  --text-muted-warm: #8a8b90;
+
+  --border-default: #36363b;
+  --border-soft: #2a2a2e;
+  --border-strong: #4a4a50;
+
+  --brand-soft: #2c1717;
+  /* Slate civic washes: the light values are near-white and blind on dark —
+     drop them to a deep slate wash + muted border so slate text
+     (--text-civic) stays legible (e.g. the portal scope chips). */
+  --civic-soft: #1a1f27;
+  --civic-tint: #2b3340;
+  --brand-soft-hover: #3A1C1C;
+  --control-selected: #3A1C1C;
+
+  /* Sidebar chrome follows the dark surfaces. */
+  --sb-bg: var(--surface-sidebar);
+  --sb-bg-hover: #1f1f23;
+  --sb-text: #a8aaaf;
+  --sb-text-hover: #d4d5d9;
+  --sb-text-strong: #f2f2f4;
+  --sb-border: #2a2a2e;
+  --sb-active-bg: #1f1f23;
+  --sb-muted: #8a8b90;
+
+  /* Brand crimson is dark and low-contrast as a link on a dark page — lift it
+     to a brighter red that clears AA on both the page (5.7:1 on #0C0C0E) and
+     cards (5.0:1 on #1B1B1E). The old --brand-500 (#D63B3B) was only 4.2:1. */
+  --brand: #eb5a5a;
+  --brand-hover: var(--brand-400);
+  --text-brand: var(--brand-400);
+  --sb-active-fg: var(--brand-400);
+  --sb-indicator: #eb5a5a;
+  --border-brand: #5a2020;
+
+  /* Status tints: the light *-bg washes are near-white and blind on dark, so
+     drop them to deep translucent fills and lift the foreground to the bright
+     ramp step for legibility. Borders track the same hue, muted. */
+  --status-reported-fg: #7fb0ff;
+  --status-reported-bg: rgba(59, 130, 246, 0.16);
+  --status-reported-border: rgba(59, 130, 246, 0.32);
+
+  --status-verified-fg: #5ec9bd;
+  --status-verified-bg: rgba(13, 148, 136, 0.20);
+  --status-verified-border: rgba(13, 148, 136, 0.40);
+
+  --status-pending-fg: #f0b54c;
+  --status-pending-bg: rgba(217, 119, 6, 0.16);
+  --status-pending-border: rgba(217, 119, 6, 0.34);
+
+  --status-resolved-fg: #58c878;
+  --status-resolved-bg: rgba(22, 163, 74, 0.16);
+  --status-resolved-border: rgba(22, 163, 74, 0.34);
+
+  --status-disputed-fg: #f59055;
+  --status-disputed-bg: rgba(234, 88, 12, 0.16);
+  --status-disputed-border: rgba(234, 88, 12, 0.32);
+
+  --status-critical-fg: #f4756e;
+  --status-critical-bg: rgba(220, 38, 38, 0.16);
+  --status-critical-border: rgba(220, 38, 38, 0.34);
+
+  /* Slate accent text needs to brighten on dark too. */
+  --text-civic: var(--civic-300);
+
+  /* Map choropleth on the Dark Matter basemap: the sequential scale runs
+     dark → bright crimson (low → high), so "more" still reads as "more" and
+     pale fills don't glow against the dark tiles. */
+  --map-fill-empty: #26262b;
+  --map-fill-1: #3a1c1c;
+  --map-fill-2: #5a2020;
+  --map-fill-3: #8c2a2a;
+  --map-fill-4: #c43c3c;
+  --map-fill-5: #eb5a5a;
+  --map-fill-selected: #6e2626;
+  --map-cat-dim: #2e2e34;
+}
+
+/* ── Force light tokens back when the user explicitly picks light ──────
+   Only the tokens the OS media block flips need restating here; everything
+   else already holds its light value in design-tokens.css. ── */
+:root[data-theme='light'] {
+  --surface-page: hsl(222 24% 99%);
+  --surface-card: hsl(0 0% 100%);
+  --surface-muted: hsl(216 24% 98%);
+  --surface-sand: hsl(220 12% 92%);
+  --surface-sidebar: hsl(222 22% 98%);
+  --text-primary: var(--stone-900);
+  --text-secondary: var(--stone-600);
+  --text-muted: hsl(220 5% 46%);  /* AA-compliant muted (was stone-400 #a9acb2, 2.3:1) */
+  --border-default: hsl(220 13% 91%);
+  --border-soft: hsl(214 16% 95%);
+  --brand-soft: var(--brand-50);
+}

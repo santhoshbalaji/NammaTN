@@ -1,0 +1,73 @@
+/* ============================================================
+   SPARTAN/UI THEME — spartan's semantic variables → OUR tokens
+   ────────────────────────────────────────────────────────────
+   spartan/ui helm components (src/app/ui/helm/**) are styled with
+   shadcn-style semantic utilities (bg-primary, border-input,
+   ring-ring, text-muted-foreground …) that read the variables
+   below. Every one of them is a var() alias of a design token from
+   design-tokens/tokens.json (→ _tokens-generated.css +
+   theme-overrides.css), so:
+
+     • tokens.json stays the single source of truth — never put a
+       colour literal here; add/adjust a token instead;
+     • dark mode is free: the tokens themselves switch (OS media
+       query or the [data-theme] attribute ThemeService writes), so
+       there is no `.dark { … }` copy of this block.
+
+   Mapping follows src/styles/rules.md: crimson is punctuation
+   (primary fill, focus), hover/accent is NEUTRAL (--surface-hover),
+   destructive is the status-critical family, never the brand.
+   ============================================================ */
+
+:root {
+  /* Base radius = the /issues control radius (scale "sm", 8px — same value
+     --radius-md always resolved to, so nothing moved). The helm recipes use
+     the named scale utilities directly (rounded-ds-sm|md|lg|pill). */
+  --radius: var(--ds-radius-sm);
+
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --card: var(--surface-card);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-card);
+  --popover-foreground: var(--text-primary);
+
+  --primary: var(--brand-fill);
+  --primary-foreground: var(--brand-fg);
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-muted);
+  /* rules.md §2 — hover is neutral, never a crimson wash. */
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--status-critical-fg);
+  --destructive-foreground: var(--text-inverse);
+
+  --border: var(--border-default);
+  --input: var(--border-strong);
+  --ring: var(--border-focus);
+
+  /* Chart series: brand first, then slate civic, then the status hues. */
+  --chart-1: var(--brand);
+  --chart-2: var(--civic-mid);
+  --chart-3: var(--status-reported-fg);
+  --chart-4: var(--status-verified-fg);
+  --chart-5: var(--status-pending-fg);
+
+  --sidebar: var(--sb-bg);
+  --sidebar-foreground: var(--sb-text);
+  --sidebar-primary: var(--sb-active-fg);
+  --sidebar-primary-foreground: var(--brand-fg);
+  --sidebar-accent: var(--sb-bg-hover);
+  --sidebar-accent-foreground: var(--sb-text-hover);
+  --sidebar-border: var(--sb-border);
+  --sidebar-ring: var(--border-focus);
+}
+
+/* Dark mode lifts --status-critical-fg to a light red (#F26464): white text
+   on it is only ~2.9:1, so the destructive label switches to dark ink
+   (~6.6:1). [data-theme] is always written by ThemeService. */
+:root[data-theme='dark'] {
+  --destructive-foreground: var(--stone-950);
+}

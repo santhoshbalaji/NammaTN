@@ -1,0 +1,445 @@
+{
+ "source": "https://www.police.tn.gov.in/citizenportal/contact-us",
+ "sections": [
+  {
+   "name": "Police Headquarters",
+   "code": "PH-1772792267939-533102",
+   "page": "hq"
+  },
+  {
+   "name": "Kancheepuram",
+   "code": "KPM-1772453242334-533102",
+   "page": "dist"
+  },
+  {
+   "name": "ARIYALUR",
+   "code": "ARI-1772791899878-533102",
+   "page": "dist"
+  },
+  {
+   "name": "AVADI CITY",
+   "code": "AVA-C-1772792079146-533102",
+   "page": "dist"
+  },
+  {
+   "name": "CHENGALPATTU",
+   "code": "CGP-1772791676304-533102",
+   "page": "dist"
+  },
+  {
+   "name": "CHENNAI CITY",
+   "code": "CNI-C-1772791838734-533102",
+   "page": "dist"
+  },
+  {
+   "name": "COIMBATORE",
+   "code": "CBE-D-1772791943070-533102",
+   "page": "dist"
+  },
+  {
+   "name": "COIMBATORE CITY",
+   "code": "CBE-C-1772790857392-533102",
+   "page": "dist"
+  },
+  {
+   "name": "CUDDALORE",
+   "code": "CUD-1772791990219-533102",
+   "page": "dist"
+  },
+  {
+   "name": "DHARMAPURI",
+   "code": "DPI-1772790918208-533102",
+   "page": "dist"
+  },
+  {
+   "name": "DINDIGUL",
+   "code": "DGL-1772790939552-533102",
+   "page": "dist"
+  },
+  {
+   "name": "ERODE",
+   "code": "ERO-1772791270301-533102",
+   "page": "dist"
+  },
+  {
+   "name": "GRP CHENNAI",
+   "code": "3000002028",
+   "page": "dist"
+  },
+  {
+   "name": "GRP TRICHY",
+   "code": "3000002029",
+   "page": "dist"
+  },
+  {
+   "name": "KALLAKURICHI",
+   "code": "KAL-1772792059821-533102",
+   "page": "dist"
+  },
+  {
+   "name": "KANYAKUMARI",
+   "code": "KKI-1772453745678-533102",
+   "page": "dist"
+  },
+  {
+   "name": "KARUR",
+   "code": "KRR-1772790780915-533102",
+   "page": "dist"
+  },
+  {
+   "name": "KRISHNAGIRI",
+   "code": "KGI-1772791291959-533102",
+   "page": "dist"
+  },
+  {
+   "name": "MADURAI",
+   "code": "MDU-D-1772453899941-533102",
+   "page": "dist"
+  },
+  {
+   "name": "MADURAI CITY",
+   "code": "MDU-C-1772791311406-533102",
+   "page": "dist"
+  },
+  {
+   "name": "MAYILADUTHURAI",
+   "code": "MAY-1772792007508-533102",
+   "page": "dist"
+  },
+  {
+   "name": "NAGAPATTINAM",
+   "code": "NGT-1772791329519-533102",
+   "page": "dist"
+  },
+  {
+   "name": "NAMAKKAL",
+   "code": "NKL-1772791347663-533102",
+   "page": "dist"
+  },
+  {
+   "name": "NILGIRIS",
+   "code": "NIL-1772790809759-533102",
+   "page": "dist"
+  },
+  {
+   "name": "PERAMBALUR",
+   "code": "PBLR-1772453847552-533102",
+   "page": "dist"
+  },
+  {
+   "name": "PUDUKKOTTAI",
+   "code": "PDK-1772460024854-533102",
+   "page": "dist"
+  },
+  {
+   "name": "Ramanathapuram",
+   "code": "RMD-1772453725566-533102",
+   "page": "dist"
+  },
+  {
+   "name": "RANIPET",
+   "code": "RANI-1772870069862-533102",
+   "page": "dist"
+  },
+  {
+   "name": "SALEM",
+   "code": "SLM-1772791363806-533102",
+   "page": "dist"
+  },
+  {
+   "name": "SALEM CITY",
+   "code": "SLM-C-1772791381970-533102",
+   "page": "dist"
+  },
+  {
+   "name": "SIVAGANGAI",
+   "code": "SVG-1772790763568-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TAMBARAM CITY",
+   "code": "TAM-C-1772792102211-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TENKASI",
+   "code": "TENK-1772870406281-533102",
+   "page": "dist"
+  },
+  {
+   "name": "THANJAVUR",
+   "code": "TNJ-1772791698145-533102",
+   "page": "dist"
+  },
+  {
+   "name": "THENI",
+   "code": "THENI-1772453794748-533102",
+   "page": "dist"
+  },
+  {
+   "name": "THIRUPATHUR",
+   "code": "THI-1772792034816-533102",
+   "page": "dist"
+  },
+  {
+   "name": "THOOTHUKUDI",
+   "code": "TUT-1772790672773-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUNELVELI",
+   "code": "TIN-D-1772460007382-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUNELVELI CITY",
+   "code": "TIN-C-1772791747842-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUPPUR",
+   "code": "TPR-1772791772377-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUPPUR CITY",
+   "code": "TPR-C-1772791789272-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUVALLUR",
+   "code": "TVLR-1772790702651-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUVANNAMALAI",
+   "code": "TVM-1772514303626-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TIRUVARUR",
+   "code": "TVR-1772453827303-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TRICHY",
+   "code": "TRI-D-1772790621990-533102",
+   "page": "dist"
+  },
+  {
+   "name": "TRICHY CITY",
+   "code": "TRI-C-1772791815418-533102",
+   "page": "dist"
+  },
+  {
+   "name": "VELLORE",
+   "code": "VLR-1772790721418-533102",
+   "page": "dist"
+  },
+  {
+   "name": "VILLUPURAM",
+   "code": "VPM-1772791860571-533102",
+   "page": "dist"
+  },
+  {
+   "name": "VIRUDHUNAGAR",
+   "code": "VNR-1772790741818-533102",
+   "page": "dist"
+  },
+  {
+   "name": "Trichy Railways",
+   "code": "TRI-R-1772790644723-533102",
+   "page": "dist"
+  },
+  {
+   "name": "Chennai Railways",
+   "code": "CNI-R-1772790833295-533102",
+   "page": "dist"
+  },
+  {
+   "name": "Armed Police",
+   "code": "AR-PO-1773231992236-533102",
+   "page": "su"
+  },
+  {
+   "name": "CB CID",
+   "code": "CB-CI-1773231698780-533102",
+   "page": "su"
+  },
+  {
+   "name": "Civil Defence Training / Home Guards",
+   "code": "CDT-H-1773231321006-533102",
+   "page": "su"
+  },
+  {
+   "name": "Civil Supplies CID",
+   "code": "CS-CI-1773231677265-533102",
+   "page": "su"
+  },
+  {
+   "name": "Coastal Security Group",
+   "code": "CSG-1773231724885-533102",
+   "page": "su"
+  },
+  {
+   "name": "Crime",
+   "code": "CRIME-1773231862683-533102",
+   "page": "su"
+  },
+  {
+   "name": "Crime against Women and Children",
+   "code": "CAW-C-1773231354843-533102",
+   "page": "su"
+  },
+  {
+   "name": "Cyber Crime Wing",
+   "code": "CCW-1773231474189-533102",
+   "page": "su"
+  },
+  {
+   "name": "DCRB",
+   "code": "DCRB-1773231742130-533102",
+   "page": "su"
+  },
+  {
+   "name": "Department of Prisons and Correctional Services",
+   "code": "DOP-C-1773231527406-533102",
+   "page": "su"
+  },
+  {
+   "name": "EB Vigilance",
+   "code": "EB-VI-1773231924387-533102",
+   "page": "su"
+  },
+  {
+   "name": "Economic Offences Wing",
+   "code": "EOW-1773231381097-533102",
+   "page": "su"
+  },
+  {
+   "name": "Fire and Rescue Services",
+   "code": "F-RS-1773232066064-533102",
+   "page": "su"
+  },
+  {
+   "name": "Forensic Laboratory",
+   "code": "FL-1773231762160-533102",
+   "page": "su"
+  },
+  {
+   "name": "IDOL WING CID",
+   "code": "IW-CI-1773232015586-533102",
+   "page": "su"
+  },
+  {
+   "name": "Modernization",
+   "code": "MODER-1773232347629-533102",
+   "page": "su"
+  },
+  {
+   "name": "Non Resident Indians Cell",
+   "code": "NRI-C-1773232293908-533102",
+   "page": "su"
+  },
+  {
+   "name": "Officers Mess",
+   "code": "OFF-M-1773232269066-533102",
+   "page": "su"
+  },
+  {
+   "name": "Operations",
+   "code": "OPE-1773231501821-533102",
+   "page": "su"
+  },
+  {
+   "name": "Police Hospital",
+   "code": "POL-H-1773232379064-533102",
+   "page": "su"
+  },
+  {
+   "name": "Police Housing Corporation",
+   "code": "PHC-1773231801526-533102",
+   "page": "su"
+  },
+  {
+   "name": "Police Training College",
+   "code": "PTC-1773231946971-533102",
+   "page": "su"
+  },
+  {
+   "name": "Prohibition Enforcement",
+   "code": "PE-1773231404112-533102",
+   "page": "su"
+  },
+  {
+   "name": "Railways",
+   "code": "RAIL-1773231822859-533102",
+   "page": "su"
+  },
+  {
+   "name": "Security Branch CID",
+   "code": "SB-CI-1773231651975-533102",
+   "page": "su"
+  },
+  {
+   "name": "Social Justice and Human Rights",
+   "code": "SJ-HR-1773231551041-533102",
+   "page": "su"
+  },
+  {
+   "name": "Special Division",
+   "code": "SP-DI-1773232042168-533102",
+   "page": "su"
+  },
+  {
+   "name": "Srilankan Refugee Special Camp",
+   "code": "SRI-R-1773232413809-533102",
+   "page": "su"
+  },
+  {
+   "name": "State Crime Records Bureau",
+   "code": "SCRB-1773231782050-533102",
+   "page": "su"
+  },
+  {
+   "name": "State Human Rights Commission",
+   "code": "SHRC-1773231970984-533102",
+   "page": "su"
+  },
+  {
+   "name": "State Transport Corporation",
+   "code": "ST-CO-1773232324028-533102",
+   "page": "su"
+  },
+  {
+   "name": "STF Camp",
+   "code": "STF-C-1773231842132-533102",
+   "page": "su"
+  },
+  {
+   "name": "Tamil Nadu Police Academy",
+   "code": "TNPA-1773231605304-533102",
+   "page": "su"
+  },
+  {
+   "name": "Tamil Nadu Uniformed Service Recruitment",
+   "code": "TNUSR-1773231447361-533102",
+   "page": "su"
+  },
+  {
+   "name": "Technical Services",
+   "code": "TE-SE-1773232105194-533102",
+   "page": "su"
+  },
+  {
+   "name": "Traffic and Road Safety Cell",
+   "code": "T_RSC-1773232247119-533102",
+   "page": "su"
+  },
+  {
+   "name": "Vigilance and Anti-Corruption",
+   "code": "V-AC-1773231628375-533102",
+   "page": "su"
+  }
+ ]
+}

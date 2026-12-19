@@ -1,0 +1,25 @@
+/* /budget/overview — layout only; panels, tiles and legends are ui patterns. */
+
+/* Each donut on a muted inset (one column on phones via .db-grid). */
+.bov-donut {
+  display: flex; flex-direction: column; gap: var(--ds-space-sm); min-width: 0;
+  padding: var(--ds-space-md); border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+
+/* Glossary: a helm accordion on a panel. */
+.bov-glossary__titles { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem var(--ds-space-sm); }
+.bov-glossary__title {
+  font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight); line-height: var(--ds-text-card-title-leading);
+  color: var(--text-primary);
+}
+.bov-glossary__sub { font-size: var(--ds-text-meta); color: var(--text-secondary); font-weight: 400; }
+.bov-glossary__grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--ds-space-xs);
+  margin: 0; padding-bottom: var(--ds-space-md);
+}
+.bov-glossary__item {
+  display: flex; flex-direction: column; gap: 0.2rem; padding: var(--ds-space-xs) var(--ds-space-sm);
+  border: 1px solid var(--border-soft); border-radius: var(--ds-radius-md); background: var(--surface-muted);
+}
+.bov-glossary__term { font-size: var(--ds-text-label); font-weight: 700; line-height: 1.25; color: var(--text-primary); }
+.bov-glossary__def { margin: 0; font-size: var(--ds-text-meta); line-height: 1.45; color: var(--text-secondary); }

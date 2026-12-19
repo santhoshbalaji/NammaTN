@@ -1,0 +1,94 @@
+<div class="db-body">
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="3"
+    [errorText]="store.error() || i18n.t('Could not load the budget dashboard.')"
+    [emptyText]="i18n.t('No budget figures are published for this year yet.')" (retry)="store.load()">
+    @if (store.overview(); as ov) {
+      <div class="db-body">
+
+        <!-- Headline: the year's plan, then what CAG's monthly accounts show so far -->
+        <section class="db-kpis" [attr.aria-label]="i18n.t('Headline figures')">
+          <ui-stat-tile wrap [label]="i18n.t('Budget for the year')" [value]="store.formatCr(ov.totalOutlay)"
+            [hint]="i18n.tf('{stage} total outlay, {year}', { stage: store.estimateStageShort(), year: ov.fiscalYear })" />
+          @for (k of actualTiles(); track k.key) {
+            <ui-stat-tile wrap [label]="k.label" [value]="k.value" [hint]="k.hint" [unavailable]="k.unavailable" [loading]="k.loading" />
+          }
+        </section>
+
+        <!-- Received and spent through the year (CAG Monthly Key Indicators) -->
+        <app-budget-in-year />
+
+        <!-- Official state fiscal position -->
+        @if (ov.state && ov.state.outstandingDebt > 0) {
+          <ui-panel [level]="2" [title]="i18n.t('Official state fiscal position')">
+            <div class="db-kpis">
+              <ui-stat-tile wrap [label]="i18n.t('Outstanding debt')" [value]="store.formatCr(ov.state.outstandingDebt)"
+                [hint]="gsdpShare(ov.state.outstandingDebt, ov.state.gsdp)" />
+              <ui-stat-tile wrap [label]="i18n.t('Revenue deficit')" [value]="store.formatCr(ov.revenueDeficit)"
+                [hint]="gsdpShare(ov.revenueDeficit, ov.state.gsdp)" />
+              <ui-stat-tile wrap [label]="i18n.t('Fiscal deficit')" [value]="store.formatCr(ov.fiscalDeficit)"
+                [hint]="gsdpShare(ov.fiscalDeficit, ov.state.gsdp)" />
+              <ui-stat-tile wrap [label]="i18n.t('Revenue receipts')" [value]="store.formatCr(ov.revenueReceipts)" />
+              <ui-stat-tile wrap [label]="i18n.t('GSDP')" [value]="store.formatCr(ov.state.gsdp)" />
+              <ui-stat-tile wrap [label]="i18n.t('Gross borrowings planned')" [unavailable]="!ov.state.grossBorrowingsAvailable"
+                [value]="ov.state.grossBorrowingsAvailable ? store.formatCr(ov.state.grossBorrowings) : i18n.t('Not reported')"
+                [hint]="ov.state.grossBorrowingsAvailable ? '' : i18n.t('Unavailable in the selected source')" />
+              <ui-stat-tile wrap [label]="i18n.t('Net public-debt increase')" [unavailable]="!ov.state.netPublicDebtIncreaseAvailable"
+                [value]="ov.state.netPublicDebtIncreaseAvailable ? store.formatCr(ov.state.netPublicDebtIncrease) : i18n.t('Not reported')"
+                [hint]="ov.state.netPublicDebtIncreaseAvailable ? '' : i18n.t('Unavailable in the selected source')" />
+            </div>
+            @if (ov.state.note) { <ui-source-note foot compact [coverage]="ov.state.note" /> }
+          </ui-panel>
+        }
+
+        <!-- How ₹1 is mobilised / spent — two donuts -->
+        @if (ov.state && ov.state.salaries > 0) {
+          <ui-panel [level]="2" [title]="i18n.t('Where the money comes from & goes')" [description]="ov.fiscalYear + ' · ₹ ' + i18n.t('crore')">
+            <div class="db-grid">
+              <div class="bov-donut">
+                <h3 class="bt-subtitle">{{ mobilisedTitle() }}</h3>
+                <app-svg-donut [segments]="mobilisedSlices()" [format]="fmtCr" />
+                @if (!ov.state.grossBorrowingsAvailable) {
+                  <p class="bt-note bt-note--muted">{{ i18n.t('Gross borrowing is not included because the selected source does not report it.') }}</p>
+                }
+              </div>
+              <div class="bov-donut">
+                <h3 class="bt-subtitle">{{ i18n.t('How planned outlay is used') }}</h3>
+                <app-svg-donut [segments]="spentSlices()" [format]="fmtCr" />
+              </div>
+            </div>
+          </ui-panel>
+        }
+      </div>
+    }
+  </ui-async>
+
+  <!-- CAG Finance Accounts: what the Union gave the State, audited -->
+  <app-central-funds mode="state" [state]="centralFunds()" [departmentNames]="departmentNames()" />
+
+  <!-- Pub 60: what the budget expects from the Union; CAG Appendix VI: Union money outside the State budget -->
+  <app-central-transfers [funds]="centralFunds()" />
+
+  <!-- Glossary — a collapsed reference at the bottom of Overview -->
+  <ui-panel class="bov-glossary">
+    <hlm-accordion>
+      <hlm-accordion-item>
+        <hlm-accordion-trigger class="bov-glossary__trigger">
+          <span class="bov-glossary__titles">
+            <span class="bov-glossary__title">{{ i18n.t('Budget terms, explained') }}</span>
+            <span class="bov-glossary__sub">{{ i18n.t('Plain-language definitions for citizens') }}</span>
+          </span>
+        </hlm-accordion-trigger>
+        <hlm-accordion-content>
+          <dl class="bov-glossary__grid">
+            @for (item of glossaryTerms; track item.term) {
+              <div class="bov-glossary__item">
+                <dt class="bov-glossary__term">{{ i18n.t(item.term) }}</dt>
+                <dd class="bov-glossary__def">{{ i18n.t(item.def) }}</dd>
+              </div>
+            }
+          </dl>
+        </hlm-accordion-content>
+      </hlm-accordion-item>
+    </hlm-accordion>
+  </ui-panel>
+</div>

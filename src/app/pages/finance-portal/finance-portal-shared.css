@@ -1,0 +1,37 @@
+/*
+ * Finance Portal — shared layout for the editor pages (departments, quarterly,
+ * schemes, state position, trends). Everything is on the design tokens and the
+ * helm primitives carry the widget look (hlmTable, hlmInput, hlmSelect, hlmBtn);
+ * this file only lays them out. Loaded first in each page's styleUrls.
+ */
+.page-head { padding: 0 0 var(--ds-space-md); }
+.fp-muted { margin: 0; color: var(--text-secondary); font-size: var(--ds-text-meta); }
+.fp-strong { color: var(--text-primary); font-weight: 600; }
+
+/* Toolbar: search + count + actions on one wrapping row. */
+.fp-toolbar { display: flex; align-items: center; gap: var(--ds-space-xs); flex-wrap: wrap; }
+.fp-search { position: relative; flex: 1 1 16rem; min-width: 0; max-width: 26rem; }
+.fp-search input { padding-left: 2rem; }
+.fp-search-icon { position: absolute; left: 0.65rem; top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; color: var(--text-muted); pointer-events: none; }
+.fp-count { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+
+/* Editable grids on helm table — row state, cell inputs and row actions come
+   from src/app/ui/editable-table.ts (uiEditableRow / uiCellInput / ui-row-edit-actions). */
+.fp-table-wrap { border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg); background: var(--surface-card); box-shadow: var(--ds-shadow-xs); }
+.fp-num { text-align: right; font-variant-numeric: tabular-nums; }
+.fp-unit { display: block; font-weight: 400; font-size: var(--ds-text-micro); color: var(--text-muted); }
+.fp-derived { background: var(--surface-muted); }
+/* uiEditableRow tints the editing row via a utility; this unlayered rule would win, so restate it. */
+tr[data-editing] > .fp-derived { background: var(--brand-soft); }
+tr.fp-totals > * { font-weight: 800; color: var(--text-primary); background: var(--surface-muted); }
+.fp-row-name { display: block; color: var(--text-primary); font-weight: 600; white-space: normal; min-width: 12rem; }
+.fp-row-sub { display: block; font-size: var(--ds-text-meta); color: var(--text-muted); white-space: normal; }
+.fp-row-error { display: block; margin-top: var(--ds-space-2xs); font-size: var(--ds-text-meta); color: var(--status-critical-fg); white-space: normal; }
+.fp-acts { display: inline-flex; gap: var(--ds-space-2xs); justify-content: flex-end; }
+.fp-danger { color: var(--status-critical-fg); }
+
+/* Forms. */
+.fp-form { display: flex; flex-direction: column; gap: var(--ds-space-sm); }
+.fp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--ds-space-sm); }
+.fp-field { display: flex; flex-direction: column; gap: var(--ds-space-2xs); min-width: 0; }
+ui-pager { margin-top: var(--ds-space-sm); }

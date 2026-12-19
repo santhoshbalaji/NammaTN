@@ -1,0 +1,3612 @@
+[
+ {
+  "osmType": "way",
+  "osmId": 241007895,
+  "lat": 13.033256,
+  "lon": 80.255967,
+  "name": "Abhiramapuram",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446999050,
+  "lat": 12.403834,
+  "lon": 79.817431,
+  "name": "Acirapakkam Police Station",
+  "nameTa": "",
+  "address": "acirapakkam, kanchipuram, 603301",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1988390146,
+  "lat": 10.34041,
+  "lon": 79.385532,
+  "name": "Adirampattinam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 312025133,
+  "lat": 12.997814,
+  "lon": 80.255718,
+  "name": "Adyar J2",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4436123523,
+  "lat": 10.758803,
+  "lon": 78.707742,
+  "name": "Airport Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6859575314,
+  "lat": 10.080723,
+  "lon": 78.793617,
+  "name": "Alagappapuram Police Station",
+  "nameTa": "அழகப்பாபுரம் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4305413795,
+  "lat": 11.676995,
+  "lon": 78.142262,
+  "name": "Alagapuram Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2152043251,
+  "lat": 8.082443,
+  "lon": 77.54952,
+  "name": "All Women Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5970940185,
+  "lat": 11.082175,
+  "lon": 76.94119,
+  "name": "All women police station",
+  "nameTa": "",
+  "address": "Mettupalayam-Coimbatore Road, 641034",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13851193949,
+  "lat": 10.940635,
+  "lon": 78.420054,
+  "name": "All Women Police Station, Kulithalai",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12650886972,
+  "lat": 10.377126,
+  "lon": 79.85158,
+  "name": "All Women Police Station, Vedaranyam",
+  "nameTa": "",
+  "address": "Nagapattinam",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1184563415,
+  "lat": 12.674184,
+  "lon": 79.978428,
+  "name": "All Women's Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 835251736,
+  "lat": 13.107314,
+  "lon": 80.152557,
+  "name": "Ambattur T1 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446290798,
+  "lat": 11.65303,
+  "lon": 78.161785,
+  "name": "Ammapet B 6  Police Station",
+  "nameTa": "",
+  "address": "Ammapettai Bazaar, salem, 636003",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446318185,
+  "lat": 11.659002,
+  "lon": 78.18161,
+  "name": "Ammapet B 6  Police Station",
+  "nameTa": "",
+  "address": "Ammapettai Bazaar, salem, 636003",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13938799960,
+  "lat": 11.335945,
+  "lon": 79.377044,
+  "name": "Andimadam Police Station",
+  "nameTa": "ஆண்டிமடம் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7476292498,
+  "lat": 8.148773,
+  "lon": 77.570497,
+  "name": "Anjugramam Police Station",
+  "nameTa": "",
+  "address": "National Highway 7",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4449972552,
+  "lat": 9.935441,
+  "lon": 78.144284,
+  "name": "Anna Nagar Police Station",
+  "nameTa": "அண்ணா நகர் போலீஸ் ஸ்டேஷன்",
+  "address": "Anna Salai, Mellur, Vinayaga Nagar, Madurai, Tamil Nadu 625002, Tallakulam, Madurai, 625002",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445321697,
+  "lat": 12.823777,
+  "lon": 79.697428,
+  "name": "anna nagar police superitendent station",
+  "nameTa": "",
+  "address": "7/16b, Vedachalam Nagar, Anna Street, Kanchipuram, 631502",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446321544,
+  "lat": 11.642403,
+  "lon": 78.140478,
+  "name": "Annadanapatti B 4 Police Station",
+  "nameTa": "",
+  "address": "Annadanapatti, salem, 636002",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4517325389,
+  "lat": 11.642212,
+  "lon": 78.145413,
+  "name": "Annadhanapatti Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12122699748,
+  "lat": 11.231549,
+  "lon": 77.101432,
+  "name": "Annur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7881407653,
+  "lat": 11.974109,
+  "lon": 79.225546,
+  "name": "Arakandanallur Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4748988045,
+  "lat": 13.083861,
+  "lon": 79.669965,
+  "name": "Arakkonam Town Police Station",
+  "nameTa": "",
+  "address": "Arakkonam",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1120328241,
+  "lat": 11.667886,
+  "lon": 78.160701,
+  "name": "Armed Reserve Police",
+  "nameTa": "",
+  "address": "Hasthampatty - Cherry Road, Salem, 636007",
+  "operator": "Police Dept."
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446325349,
+  "lat": 11.531353,
+  "lon": 78.050867,
+  "name": "Attayampati C 1 Police Station",
+  "nameTa": "",
+  "address": "Attayampatti, salem, 637501",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5235144279,
+  "lat": 10.890505,
+  "lon": 79.189006,
+  "name": "Ayyampettai Police Station",
+  "nameTa": "",
+  "address": "Ayyampettai to Soolamangalam Road, Ayyampet",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13001849060,
+  "lat": 11.005326,
+  "lon": 76.950031,
+  "name": "B-2 R.S.Puram police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1076586613,
+  "lat": 13.089922,
+  "lon": 80.290458,
+  "name": "B1 North Beach Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1116154383,
+  "lat": 13.096622,
+  "lon": 80.291512,
+  "name": "B1 North Beach Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1474803271,
+  "lat": 10.992485,
+  "lon": 76.959131,
+  "name": "B1 POLICE STATION",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 339282419,
+  "lat": 12.999121,
+  "lon": 80.200262,
+  "name": "B1 Saint Thomas Mount PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2296700944,
+  "lat": 10.82282,
+  "lon": 78.682729,
+  "name": "B2 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13910328978,
+  "lat": 8.800502,
+  "lon": 78.136842,
+  "name": "B3 South Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1029921184,
+  "lat": 11.93668,
+  "lon": 79.506641,
+  "name": "B4 Taluk Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5692259731,
+  "lat": 11.918972,
+  "lon": 79.678575,
+  "name": "B6 Kandamangalam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 133739505,
+  "lat": 11.074717,
+  "lon": 77.00271,
+  "name": "B9 Saravanampatty Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1754861237,
+  "lat": 12.875751,
+  "lon": 79.133696,
+  "name": "Bagayam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445386757,
+  "lat": 12.876807,
+  "lon": 79.616011,
+  "name": "Baluchetty Chatram Police station",
+  "nameTa": "",
+  "address": "Guduvancherry, Kancheepuram, kancheepuram, 603202",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3686857438,
+  "lat": 10.771008,
+  "lon": 78.795665,
+  "name": "Boiler Plant Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1337331154,
+  "lat": 12.916405,
+  "lon": 79.132812,
+  "name": "BS-1 Vellore South Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamil Nadu Police"
+ },
+ {
+  "osmType": "node",
+  "osmId": 12564674797,
+  "lat": 12.543297,
+  "lon": 78.354871,
+  "name": "C-1 Bargur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1471854713,
+  "lat": 11.026635,
+  "lon": 76.951597,
+  "name": "C-3 Saibaba Colony Police Station",
+  "nameTa": "C-3 சாய்பாபா காலனி காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1090653956,
+  "lat": 13.088372,
+  "lon": 80.282394,
+  "name": "C1 Flower Bazaar Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1090653955,
+  "lat": 13.088408,
+  "lon": 80.281703,
+  "name": "C1 Flower Bazaar Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473901192,
+  "lat": 11.014592,
+  "lon": 76.968262,
+  "name": "C1 Katoor Police Station",
+  "nameTa": "",
+  "address": "2X89+279, Sathy Rd, ATT Colony, Gopalapuram, Gandhipuram, Coimbatore, 641044",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1105971900,
+  "lat": 13.092631,
+  "lon": 80.275012,
+  "name": "C2 Elephant Gate Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1470432055,
+  "lat": 11.001692,
+  "lon": 76.971318,
+  "name": "C2- Race Course Police Station, Coimbatore",
+  "nameTa": "",
+  "address": "C2, Government Arts College Road, Gopalapuram, COIMBATORE, 641018",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1299705525,
+  "lat": 10.014387,
+  "lon": 78.190654,
+  "name": "C3 Appan Thiruppathi Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445204054,
+  "lat": 12.916386,
+  "lon": 80.039842,
+  "name": "c3 police station Manimangalam",
+  "nameTa": "",
+  "address": "Manimangalam, Mudichur Road Kanchipuram HO, kanchipuram, 631501",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1089835073,
+  "lat": 13.098888,
+  "lon": 80.281695,
+  "name": "C3 Seven Wells Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1089863482,
+  "lat": 13.094035,
+  "lon": 80.28546,
+  "name": "C5 Kothavalchavadi Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1176848837,
+  "lat": 13.095344,
+  "lon": 80.280724,
+  "name": "C5 Kothavalchavadi Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 320968223,
+  "lat": 13.081828,
+  "lon": 80.275507,
+  "name": "Central Station PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445352945,
+  "lat": 12.69714,
+  "lon": 79.977163,
+  "name": "Chengalpatu AwPolice Station",
+  "nameTa": "",
+  "address": "Chengalpatu, Chengalpatu,Kancheepuram, kancheepuram, 60300",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 320968578,
+  "lat": 13.083061,
+  "lon": 80.2733,
+  "name": "Chennai Central RPF",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3195423909,
+  "lat": 13.070691,
+  "lon": 80.242119,
+  "name": "Chetpet",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1348530473,
+  "lat": 10.917471,
+  "lon": 77.03774,
+  "name": "Chettipalayam Police Station",
+  "nameTa": "",
+  "address": "W29Q+232, Podanur Main Road, , opposite SBI bank, Chettipalayam, Coimbatore, 641201",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445288963,
+  "lat": 12.351715,
+  "lon": 79.997508,
+  "name": "Cheyur Police station",
+  "nameTa": "",
+  "address": "Police Station Street, Cheyur, Kanchipuram, 603302",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4449926670,
+  "lat": 12.666742,
+  "lon": 79.540611,
+  "name": "Cheyyar Police Station",
+  "nameTa": "",
+  "address": "Arcot Rd, Cheyyar,, cheyyar,tamilnadu, 604407",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7251517085,
+  "lat": 11.635668,
+  "lon": 78.877471,
+  "name": "Chinnasalem Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 966556101,
+  "lat": 13.074909,
+  "lon": 80.272504,
+  "name": "Chintadripet",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4857137121,
+  "lat": 12.490435,
+  "lon": 80.158571,
+  "name": "CISF barracks",
+  "nameTa": "",
+  "address": "MAPP Main Road",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2445795300,
+  "lat": 9.556549,
+  "lon": 77.94531,
+  "name": "City Police HQ",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7060019586,
+  "lat": 13.118823,
+  "lon": 80.297462,
+  "name": "Coast Guard Store Depot",
+  "nameTa": "",
+  "address": "OM Pettai Rd, 600013",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1065857124,
+  "lat": 13.420161,
+  "lon": 80.317592,
+  "name": "Coastal Police Station Pazhaverkadu",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 133585587,
+  "lat": 11.000747,
+  "lon": 76.968164,
+  "name": "Commisioner Office",
+  "nameTa": "",
+  "address": "62, Old Post Office Rd, Near Railway Station, Opp. Collector Office, Gopalapuram, Coimbatore, 641018",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1998095213,
+  "lat": 11.755369,
+  "lon": 79.768858,
+  "name": "Commissioner's office",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12169790434,
+  "lat": 13.084869,
+  "lon": 80.218247,
+  "name": "Control Room",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5225891829,
+  "lat": 11.751301,
+  "lon": 79.761018,
+  "name": "Cuddalore New Town Police Station",
+  "nameTa": "",
+  "address": "NH 45A, Cuddalore, 607001",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4707055100,
+  "lat": 11.718949,
+  "lon": 79.769645,
+  "name": "Cuddalore old town station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1182101834,
+  "lat": 12.69655,
+  "lon": 79.977339,
+  "name": "D1 Chengalpattu Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 217960575,
+  "lat": 13.067255,
+  "lon": 80.273649,
+  "name": "D1 Triplicane Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1123051523,
+  "lat": 13.061062,
+  "lon": 80.262232,
+  "name": "D2 Anna Salai (Mount Road) Poice Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 355104205,
+  "lat": 12.844,
+  "lon": 80.060355,
+  "name": "D3 Guduvancheri Police Station",
+  "nameTa": "",
+  "address": "NH Service Road, Guduvanchery,, chennai, 603202",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1112851437,
+  "lat": 13.039151,
+  "lon": 80.279321,
+  "name": "D5 Marina Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4449998376,
+  "lat": 12.789065,
+  "lon": 80.030987,
+  "name": "D6 Police Station",
+  "nameTa": "",
+  "address": "#1, Sidco Industrial, Periyar Salai Maraimalai Nagar, Chennai -603209, Maraimalai Nagar,, Tamil Nadu, 603209",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4322649892,
+  "lat": 12.520897,
+  "lon": 77.790337,
+  "name": "Denkanikottai Police Station",
+  "nameTa": "",
+  "address": "GHS SCHOOL ROAD",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 354836500,
+  "lat": 10.731227,
+  "lon": 77.524015,
+  "name": "Dharapuram Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7169322645,
+  "lat": 11.703,
+  "lon": 78.943088,
+  "name": "Diatrict Police Station, Kallakurichi",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5079396769,
+  "lat": 10.780682,
+  "lon": 78.70155,
+  "name": "District Commissioner Office",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 803272013,
+  "lat": 10.999002,
+  "lon": 76.967781,
+  "name": "District Police Office",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 844760299,
+  "lat": 12.271718,
+  "lon": 79.074927,
+  "name": "District Police Office",
+  "nameTa": "",
+  "address": "vengikkal, Tiruvannamalai, 606604",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5079397456,
+  "lat": 10.784943,
+  "lon": 78.699011,
+  "name": "District Police Office",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1349540967,
+  "lat": 12.946862,
+  "lon": 79.318238,
+  "name": "District Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8770991976,
+  "lat": 11.343066,
+  "lon": 76.790845,
+  "name": "DSP office",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12909709888,
+  "lat": 10.238877,
+  "lon": 77.494767,
+  "name": "DSP Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11816672814,
+  "lat": 10.23689,
+  "lon": 77.494347,
+  "name": "DYSP Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 369183249,
+  "lat": 11.412076,
+  "lon": 76.688478,
+  "name": "E1 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1149353353,
+  "lat": 11.0004,
+  "lon": 77.029689,
+  "name": "E1 Singanallur Police Station",
+  "nameTa": "",
+  "address": "222H+6V7, Agraharam,, Singanallur, Coimbatore, 641005",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1095915240,
+  "lat": 13.031311,
+  "lon": 80.239832,
+  "name": "E3 Teynampet Police Assistance Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12287751638,
+  "lat": 11.144872,
+  "lon": 78.593571,
+  "name": "E4 Police Station, Thuraiyur",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 354469200,
+  "lat": 13.024555,
+  "lon": 80.274816,
+  "name": "E5 Foreshore Estate Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9569071027,
+  "lat": 9.943596,
+  "lon": 78.155173,
+  "name": "E5 Mattuthavani Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 951833229,
+  "lat": 13.271806,
+  "lon": 80.262509,
+  "name": "E6",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1132145713,
+  "lat": 13.000714,
+  "lon": 80.27122,
+  "name": "Elliots Beach Police Outpost",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4584953596,
+  "lat": 11.052831,
+  "lon": 77.922189,
+  "name": "Erode district check post",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 217637688,
+  "lat": 13.086472,
+  "lon": 80.28537,
+  "name": "Esplanade PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10949254831,
+  "lat": 11.991031,
+  "lon": 79.784012,
+  "name": "F2 Auroville Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 241027985,
+  "lat": 13.075072,
+  "lon": 80.257014,
+  "name": "F2 Egmore Police Station",
+  "nameTa": "",
+  "address": "Egmore High Road, Chennai, 600008",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 217767201,
+  "lat": 13.059839,
+  "lon": 80.254797,
+  "name": "F4 Greams Road PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 24385984,
+  "lat": 11.411725,
+  "lon": 76.703156,
+  "name": "G1",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5893838815,
+  "lat": 10.34062,
+  "lon": 79.385481,
+  "name": "G3",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4444954749,
+  "lat": 12.506871,
+  "lon": 79.604537,
+  "name": "G4 Vandavasi north police station",
+  "nameTa": "",
+  "address": "Vandavasi Road, Uttiramerur, kanchipuram, 603406",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1122926992,
+  "lat": 13.072535,
+  "lon": 80.252068,
+  "name": "G7 Chetpet Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4701650874,
+  "lat": 10.81618,
+  "lon": 78.694401,
+  "name": "Gandhi Market Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1237329086,
+  "lat": 11.041279,
+  "lon": 77.006204,
+  "name": "Gandhimanagar Police Station",
+  "nameTa": "",
+  "address": "34-35, Gandhima Nagar Road,Gauthama Puri Nagar, Peelamedu, Coimbatore, 641004",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10968036587,
+  "lat": 11.67122,
+  "lon": 78.113029,
+  "name": "Government Railway Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445363957,
+  "lat": 12.843923,
+  "lon": 80.061586,
+  "name": "Guduvancherry Police Station",
+  "nameTa": "",
+  "address": "Guduvancherry, Kancheepuram, kancheepuram, 603202",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1038741390,
+  "lat": 13.009353,
+  "lon": 80.210692,
+  "name": "Guindy J3 Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4951080243,
+  "lat": 10.940776,
+  "lon": 78.419817,
+  "name": "H1 - Kulithalai Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1090950056,
+  "lat": 13.108661,
+  "lon": 80.28092,
+  "name": "H1 Washermanpet Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446333993,
+  "lat": 11.677809,
+  "lon": 78.16458,
+  "name": "Hastampatti B 7 Police Station",
+  "nameTa": "",
+  "address": "Hastampatti, Salem, 636007",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4517325189,
+  "lat": 11.618796,
+  "lon": 78.144628,
+  "name": "Help Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2344410073,
+  "lat": 12.726755,
+  "lon": 77.827283,
+  "name": "Hosur Town Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10688149980,
+  "lat": 12.725805,
+  "lon": 77.857972,
+  "name": "HUDCO Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1896342668,
+  "lat": 13.129146,
+  "lon": 80.107379,
+  "name": "HVF",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1337331156,
+  "lat": 12.923314,
+  "lon": 79.131528,
+  "name": "Ideal North Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7060026186,
+  "lat": 13.075738,
+  "lon": 80.277593,
+  "name": "Indian Army DB AREA",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5226262920,
+  "lat": 12.900856,
+  "lon": 80.228016,
+  "name": "J-10 Semmenchery Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4449967759,
+  "lat": 13.087695,
+  "lon": 80.187889,
+  "name": "J.J Nagar Police Booth (V3)",
+  "nameTa": "",
+  "address": "ambattur Industrial Estate Road, Anna Nagar, J J Nagar, Mogappair East,, Chennai, Tamil Nadu, 600040",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11174459038,
+  "lat": 11.452628,
+  "lon": 79.546251,
+  "name": "J1 Sethiathoppu Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2039963456,
+  "lat": 12.009122,
+  "lon": 79.402968,
+  "name": "J2 Police Station Kedar Jurisdiction",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2587520257,
+  "lat": 12.98746,
+  "lon": 80.255932,
+  "name": "J6 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2061123092,
+  "lat": 12.947613,
+  "lon": 80.241625,
+  "name": "J9 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2442814216,
+  "lat": 9.906609,
+  "lon": 78.111904,
+  "name": "Jaihindpuram Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6176739305,
+  "lat": 11.149689,
+  "lon": 77.892141,
+  "name": "Jedarpalayam Police station",
+  "nameTa": "",
+  "address": "Jedarpalayam",
+  "operator": "Tamilnadu Government"
+ },
+ {
+  "osmType": "way",
+  "osmId": 580408779,
+  "lat": 10.875524,
+  "lon": 76.895057,
+  "name": "K G Chavadi Police",
+  "nameTa": "கந்தேகவுண்டன்சாவடி காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1948632616,
+  "lat": 13.068701,
+  "lon": 80.204667,
+  "name": "K11 CMBT Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 231052535,
+  "lat": 13.092545,
+  "lon": 80.21797,
+  "name": "K4 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4881957124,
+  "lat": 11.702588,
+  "lon": 79.550908,
+  "name": "Kadampuliyur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 353073504,
+  "lat": 12.503769,
+  "lon": 80.15337,
+  "name": "Kalpakkam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6209719671,
+  "lat": 11.001141,
+  "lon": 77.562688,
+  "name": "Kangeyam Police Station",
+  "nameTa": "காங்கேயம் காவல் நிலையம்",
+  "address": "Near Roundabout Signal, Kalimedu, Kangeyam, 638701",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12077887621,
+  "lat": 12.06616,
+  "lon": 79.465176,
+  "name": "kanjanur police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446337753,
+  "lat": 11.696746,
+  "lon": 78.176976,
+  "name": "Kannankurichi B 8 Police Station",
+  "nameTa": "",
+  "address": "Kannankurichi, Salem, 636008",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1423854834,
+  "lat": 11.239522,
+  "lon": 76.95959,
+  "name": "Karamadai Police Station",
+  "nameTa": "காரமடை காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446339678,
+  "lat": 9.677116,
+  "lon": 78.103429,
+  "name": "Karipatti Police Station",
+  "nameTa": "",
+  "address": "Karipatti, salem, 636106",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1302295330,
+  "lat": 11.109346,
+  "lon": 77.18021,
+  "name": "Karumathampatti Police Station",
+  "nameTa": "கருமத்தம்பட்டி காவல் நிலையம்",
+  "address": "Coimbatore, 641659",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5338402894,
+  "lat": 10.941951,
+  "lon": 76.753685,
+  "name": "Karunya nagar police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1051328360,
+  "lat": 11.015303,
+  "lon": 76.968307,
+  "name": "Kattor Police Station",
+  "nameTa": "காட்டூர் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7067369294,
+  "lat": 11.381683,
+  "lon": 76.735848,
+  "name": "Ketti Village Police Station",
+  "nameTa": "",
+  "address": "ketti village,ketti valey Rd, Ketti Valley Road, coimbatore, 643215",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446341974,
+  "lat": 11.647253,
+  "lon": 78.170258,
+  "name": "Kitchipalayam B 5 Police Station",
+  "nameTa": "",
+  "address": "Kitchipalayam, Kurumenkadu, salem, 636015",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 389948945,
+  "lat": 13.041511,
+  "lon": 80.205442,
+  "name": "KK Nagar PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1623278302,
+  "lat": 8.293763,
+  "lon": 77.114347,
+  "name": "Kollencode Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1974104672,
+  "lat": 11.441314,
+  "lon": 77.693112,
+  "name": "Komarapalayam Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2535205986,
+  "lat": 10.716188,
+  "lon": 79.517231,
+  "name": "Koothanallur Police Station",
+  "nameTa": "",
+  "address": "Kamarajar Colony Street, Lakshmangudi, Koothanallur, 614102",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 366075241,
+  "lat": 13.069641,
+  "lon": 80.200459,
+  "name": "Koyambedu Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1911051522,
+  "lat": 12.525454,
+  "lon": 78.217182,
+  "name": "Krishnagiri Taluk office, fire station, Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8151962606,
+  "lat": 11.273083,
+  "lon": 77.411181,
+  "name": "Kunnathur Police Station",
+  "nameTa": "",
+  "address": "Kunnathur",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11799299456,
+  "lat": 11.628054,
+  "lon": 79.669051,
+  "name": "L3 Kullanchavadi Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12459049285,
+  "lat": 13.186418,
+  "lon": 80.307606,
+  "name": "M5 Ennore Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11282919361,
+  "lat": 11.081183,
+  "lon": 77.34093,
+  "name": "Maavatta Kaaval Aluvalagam - Tiruppur",
+  "nameTa": "மாவட்ட காவல் அலுவலகம் - திருப்பூர்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2086712180,
+  "lat": 12.955986,
+  "lon": 80.185307,
+  "name": "Madipalkam police stations",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1051328368,
+  "lat": 10.911453,
+  "lon": 76.94904,
+  "name": "Madukkarai Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13609197706,
+  "lat": 9.924599,
+  "lon": 78.148858,
+  "name": "Madurai Traffic Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2678764369,
+  "lat": 12.128186,
+  "lon": 79.619576,
+  "name": "Mailam Police Station",
+  "nameTa": "",
+  "address": "Pondicherry - Tindivanam Road, Mailam",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12347266609,
+  "lat": 11.499843,
+  "lon": 78.030303,
+  "name": "Mallasamudram Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12044030499,
+  "lat": 9.494492,
+  "lon": 77.693785,
+  "name": "Malli Police Station",
+  "nameTa": "மல்லி காவல் நிலையம்",
+  "address": "Srivilliputhur - Sivakasi - Virudhunagar - Aruppukottai - Narikudi - Parthibanur Road, virudhunagar, 626141",
+  "operator": "Tamilnadu Police"
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446350980,
+  "lat": 11.545299,
+  "lon": 78.142883,
+  "name": "Mallur Police Station",
+  "nameTa": "",
+  "address": "Mallur, salem, 636001",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 250363729,
+  "lat": 13.034957,
+  "lon": 80.22946,
+  "name": "Mambalam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1486069895,
+  "lat": 13.08393,
+  "lon": 79.899111,
+  "name": "Manavala Nagar Police Station",
+  "nameTa": "",
+  "address": "Melnallathur, Tiruvallur, 602002",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5079397452,
+  "lat": 10.659679,
+  "lon": 78.74089,
+  "name": "Mandiyur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10741550765,
+  "lat": 13.035288,
+  "lon": 80.114521,
+  "name": "mangadu police station",
+  "nameTa": "",
+  "address": "mangadu, Chennai, chennai, 600122",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4578007190,
+  "lat": 8.081021,
+  "lon": 77.533706,
+  "name": "Marine Police Station, Kanyakumari",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445425089,
+  "lat": 12.382841,
+  "lon": 78.412551,
+  "name": "Mathur Police Station",
+  "nameTa": "",
+  "address": "Alathur, Kancheepuram, kancheepuram, 603110",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445409369,
+  "lat": 12.431692,
+  "lon": 79.831919,
+  "name": "Melmaruvathur Police Station",
+  "nameTa": "",
+  "address": "Melmaruvathur, Kancheepuram, kancheepuram, 603319",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 342464013,
+  "lat": 11.06154,
+  "lon": 78.138849,
+  "name": "Mohanur Police Station",
+  "nameTa": "மோகனூர் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11868319265,
+  "lat": 8.681831,
+  "lon": 77.698663,
+  "name": "Munneerpallam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12705216101,
+  "lat": 10.399596,
+  "lon": 79.496982,
+  "name": "Muthupet Police Station",
+  "nameTa": "",
+  "address": "Tiruvarur - Mannargudi - Muthupet Road",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 208569725,
+  "lat": 13.035987,
+  "lon": 80.270142,
+  "name": "Mylapore E1 PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1110191293,
+  "lat": 13.099838,
+  "lon": 80.287025,
+  "name": "N3 Muthialpet Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 390852677,
+  "lat": 13.134541,
+  "lon": 80.29746,
+  "name": "N4 PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8541101418,
+  "lat": 9.589038,
+  "lon": 78.316207,
+  "name": "Narikudi, Virudhunagar",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 151586128,
+  "lat": 11.423941,
+  "lon": 76.70929,
+  "name": "Nilgiri armed reserve",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6859609827,
+  "lat": 10.075483,
+  "lon": 78.779177,
+  "name": "North Police Station",
+  "nameTa": "வடக்கு காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 264481213,
+  "lat": 13.059617,
+  "lon": 80.242768,
+  "name": "Nungambakkam F3 police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5029745421,
+  "lat": 10.487462,
+  "lon": 77.75124,
+  "name": "Odanchatram",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1184563416,
+  "lat": 12.674332,
+  "lon": 79.978295,
+  "name": "Office Of Assistant Superintendent Of Police",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1281445046,
+  "lat": 10.775372,
+  "lon": 79.615179,
+  "name": "Office of Deputy Superintendent of Police, Thiruvarur",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1107911282,
+  "lat": 13.068639,
+  "lon": 80.262058,
+  "name": "Office of the Deputy Commissioner of Police, Pudupet",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1095915254,
+  "lat": 13.030052,
+  "lon": 80.243235,
+  "name": "Office of the Director General of Police Civil Supplies CID Chennai",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 370481197,
+  "lat": 13.010086,
+  "lon": 80.199093,
+  "name": "Office, Police Commissioner",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4450005607,
+  "lat": 12.380675,
+  "lon": 79.692834,
+  "name": "Orathi Police Station",
+  "nameTa": "",
+  "address": "trindivanam Orathi Road, Orathi,, kanchipuram,TN, 603307",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445488162,
+  "lat": 13.087452,
+  "lon": 80.245879,
+  "name": "Otteri Police Station",
+  "nameTa": "",
+  "address": "Otteri, Kancheepuram, kancheepuram, 600048",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473949936,
+  "lat": 11.002596,
+  "lon": 77.028842,
+  "name": "Out Post Police Station - Singanallur",
+  "nameTa": "",
+  "address": "Bus Stand, Singanallur, Coimbatore, 641005",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1091003580,
+  "lat": 13.100333,
+  "lon": 80.251563,
+  "name": "P2 Otteri Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7880331736,
+  "lat": 12.270105,
+  "lon": 78.941679,
+  "name": "pachal police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1771171090,
+  "lat": 10.452874,
+  "lon": 77.51557,
+  "name": "Palani Town Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446359348,
+  "lat": 11.669956,
+  "lon": 78.139485,
+  "name": "Palapatti B 10 Police Station",
+  "nameTa": "",
+  "address": "Palapatti, salem, 636009",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1227711041,
+  "lat": 11.669908,
+  "lon": 78.139521,
+  "name": "Palapatti Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1302295328,
+  "lat": 10.996697,
+  "lon": 77.279193,
+  "name": "Palladam Police Station",
+  "nameTa": "பல்லடம் காவல் நிலையம்",
+  "address": "Coimbatore - Tiruchirapalli Nedunchalai, Palladam, Tiruppur, 641664",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445825097,
+  "lat": 12.767664,
+  "lon": 79.903491,
+  "name": "Palur Police station",
+  "nameTa": "",
+  "address": "Chengalpattu Rd,palur, kancheepuram, 603101",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446368920,
+  "lat": 11.561495,
+  "lon": 78.163966,
+  "name": "Panamarathupatti Police Station",
+  "nameTa": "",
+  "address": "Panamarathupatti, salem, 636204",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6169678221,
+  "lat": 11.109895,
+  "lon": 78.009606,
+  "name": "Paramathi velur police station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamilnadu Government"
+ },
+ {
+  "osmType": "node",
+  "osmId": 6765543397,
+  "lat": 8.667191,
+  "lon": 77.584097,
+  "name": "Pattamadai Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 178616405,
+  "lat": 8.915341,
+  "lon": 77.384199,
+  "name": "Pavoorchatram Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473835683,
+  "lat": 11.025364,
+  "lon": 77.010163,
+  "name": "Peelamedu E2 Police Station",
+  "nameTa": "",
+  "address": "274, Avinashi Road, Coimbatore, Coimbatore, 641004",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 217920494,
+  "lat": 13.111398,
+  "lon": 80.226378,
+  "name": "Peravallur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 211435479,
+  "lat": 13.083112,
+  "lon": 80.270914,
+  "name": "Periamet PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3154720635,
+  "lat": 8.704094,
+  "lon": 77.73199,
+  "name": "Perumalpuram C3 Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1105182350,
+  "lat": 9.829415,
+  "lon": 78.100909,
+  "name": "Perungudi Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9194950899,
+  "lat": 8.723389,
+  "lon": 77.663401,
+  "name": "Pettai Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1460005482,
+  "lat": 10.965879,
+  "lon": 76.985466,
+  "name": "Podanur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473896167,
+  "lat": 10.967757,
+  "lon": 76.978101,
+  "name": "Podanur Police Station",
+  "nameTa": "",
+  "address": "XX8P+85M, Podanur Main Rd, Kadaiveethi, Amman Nagar, Podanur, Coimbatore, 641023",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2375997491,
+  "lat": 12.621489,
+  "lon": 80.194274,
+  "name": "Police",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5079397364,
+  "lat": 13.069926,
+  "lon": 80.271418,
+  "name": "Police Assistance Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2221603034,
+  "lat": 13.020716,
+  "lon": 80.166324,
+  "name": "Police Assistance Booth Mugalivakam",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 687175330,
+  "lat": 13.073748,
+  "lon": 80.192342,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 687177364,
+  "lat": 13.065691,
+  "lon": 80.193571,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 934859086,
+  "lat": 13.044732,
+  "lon": 80.186216,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1315141190,
+  "lat": 12.965163,
+  "lon": 80.206035,
+  "name": "Police booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2210021510,
+  "lat": 12.897566,
+  "lon": 80.182321,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5226071789,
+  "lat": 13.103772,
+  "lon": 80.058543,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5367536437,
+  "lat": 13.014976,
+  "lon": 80.181643,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": "Chennai Police"
+ },
+ {
+  "osmType": "node",
+  "osmId": 6854765885,
+  "lat": 12.993186,
+  "lon": 80.267493,
+  "name": "Police Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7279582468,
+  "lat": 10.264866,
+  "lon": 77.539468,
+  "name": "Police Checkpost",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446378287,
+  "lat": 11.64257,
+  "lon": 78.145951,
+  "name": "Police Control Room Police Station",
+  "nameTa": "",
+  "address": "7 & 8, Police Inspector Quarters, Linemedu, salem, 636006",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4517325190,
+  "lat": 11.633694,
+  "lon": 78.149501,
+  "name": "Police Help Booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8477523432,
+  "lat": 10.07329,
+  "lon": 78.781396,
+  "name": "Police Help Line",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1865961947,
+  "lat": 13.215617,
+  "lon": 80.169439,
+  "name": "Police Outpost",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 32747326,
+  "lat": 11.411991,
+  "lon": 76.688892,
+  "name": "Police Quarters",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 306980743,
+  "lat": 11.474124,
+  "lon": 77.86735,
+  "name": "Police Quarters",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5225890331,
+  "lat": 11.751607,
+  "lon": 79.760243,
+  "name": "Police Quarters",
+  "nameTa": "",
+  "address": "3, Bharathi Rd, Cuddalore, 607001",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1231867886,
+  "lat": 13.146887,
+  "lon": 79.838758,
+  "name": "Police Recruit School Thiruvallur",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2152463911,
+  "lat": 10.857176,
+  "lon": 78.689643,
+  "name": "Police Srirangam",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 308446629,
+  "lat": 10.657116,
+  "lon": 77.008351,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 345483870,
+  "lat": 11.218535,
+  "lon": 78.169535,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 396363992,
+  "lat": 11.746409,
+  "lon": 79.74544,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "Sankara Naidu Street, Thiruppapuliyur, 607002",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 725513774,
+  "lat": 11.277733,
+  "lon": 77.586581,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1668204092,
+  "lat": 11.363018,
+  "lon": 77.747651,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2152043264,
+  "lat": 8.082173,
+  "lon": 77.549541,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2214183884,
+  "lat": 10.703507,
+  "lon": 78.550401,
+  "name": "police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2578986788,
+  "lat": 12.251784,
+  "lon": 79.418129,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "Tindivanam Road, gingee, 604202",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3983676959,
+  "lat": 11.940195,
+  "lon": 79.486505,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3983763747,
+  "lat": 11.944095,
+  "lon": 79.495803,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4603492001,
+  "lat": 9.910564,
+  "lon": 78.149597,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "Teppakulam, 625009",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5232302356,
+  "lat": 10.774367,
+  "lon": 79.132875,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "Thanjavur",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6367890840,
+  "lat": 12.306512,
+  "lon": 78.073656,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6403262985,
+  "lat": 10.556287,
+  "lon": 77.364906,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7266279885,
+  "lat": 12.820464,
+  "lon": 79.718117,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7880514352,
+  "lat": 8.938751,
+  "lon": 77.449152,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "main road",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7973358298,
+  "lat": 10.752608,
+  "lon": 78.822881,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10199917192,
+  "lat": 11.384488,
+  "lon": 78.162288,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11105068155,
+  "lat": 11.441762,
+  "lon": 76.951508,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11816646131,
+  "lat": 10.146015,
+  "lon": 77.641992,
+  "name": "Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11816661282,
+  "lat": 10.310788,
+  "lon": 77.643062,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11816672233,
+  "lat": 10.122447,
+  "lon": 77.545984,
+  "name": "Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6029686231,
+  "lat": 11.38697,
+  "lon": 79.711153,
+  "name": "Police Station - Annamalai Nagar",
+  "nameTa": "",
+  "address": "Manroad, Annamalai Nagar, 608002",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 343141650,
+  "lat": 13.022408,
+  "lon": 80.226078,
+  "name": "Police Station - J1 - Saidapet",
+  "nameTa": "",
+  "address": "Anna Salai (Mount Road), Saidapet, 600015",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7161554515,
+  "lat": 11.461782,
+  "lon": 78.184741,
+  "name": "Police Station Rasipuram",
+  "nameTa": "",
+  "address": "Salem Main Road, Rasipuram, Namakkal, 637408",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446984572,
+  "lat": 12.925417,
+  "lon": 80.112898,
+  "name": "police station s11",
+  "nameTa": "",
+  "address": "Muthulinga Street, New Market, Tambaram West,5, kanchipuram, 600045",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9135062024,
+  "lat": 11.274887,
+  "lon": 79.546723,
+  "name": "Police Station, Kattumannarkoil",
+  "nameTa": "",
+  "address": "Kutchery Street, Kattumannarkoil, 608301",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11411647470,
+  "lat": 10.540172,
+  "lon": 76.983101,
+  "name": "Police Station, Kottur",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2156885345,
+  "lat": 12.109881,
+  "lon": 79.244725,
+  "name": "Police Station, Vettavalam",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1918541999,
+  "lat": 8.97242,
+  "lon": 77.419293,
+  "name": "Police Stations",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 130035512,
+  "lat": 10.941258,
+  "lon": 76.939639,
+  "name": "Police training camp 4th battalion in coimbatore",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8541104017,
+  "lat": 10.27645,
+  "lon": 78.538854,
+  "name": "Ponnamaravathy",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1451946829,
+  "lat": 13.034307,
+  "lon": 80.160129,
+  "name": "Porur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5601012628,
+  "lat": 11.98271,
+  "lon": 79.845087,
+  "name": "Prohibition Check Post",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10200933102,
+  "lat": 11.384509,
+  "lon": 78.162426,
+  "name": "Puduchathiram Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1425843725,
+  "lat": 11.431153,
+  "lon": 76.702764,
+  "name": "Pudumund Police Station",
+  "nameTa": "",
+  "address": "Marlimund Road, Ootacamund, Nilgiris",
+  "operator": "Tamil Nadu Police"
+ },
+ {
+  "osmType": "way",
+  "osmId": 214356712,
+  "lat": 13.034764,
+  "lon": 80.22949,
+  "name": "R1 Police Station",
+  "nameTa": "",
+  "address": "1, Madley Road, Chennai, 600017",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8096280337,
+  "lat": 13.031089,
+  "lon": 80.201703,
+  "name": "R10 MGR Nagar Police Station",
+  "nameTa": "",
+  "address": "Guru Siva St, Sapthagiri Colony, West Jafferkhanpet, Chennai, Tamil Nadu 600083",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 240511203,
+  "lat": 13.044081,
+  "lon": 80.217304,
+  "name": "R3 Ashok Nagar Police Station",
+  "nameTa": "",
+  "address": "2nd Avenue, Ashok Nagar, Raghavan Colony, Kodambakkam, Chennai, Tamil Nadu 600024",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4308319495,
+  "lat": 13.028368,
+  "lon": 80.216311,
+  "name": "R6 KUMARAN NAGAR POLICE STATION",
+  "nameTa": "",
+  "address": "3rd St, Ragavan Colony, Mettuppalayam, Ashok Nagar, Chennai, Tamil Nadu 600083",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8108600154,
+  "lat": 13.026501,
+  "lon": 80.211624,
+  "name": "R6 Police Booth",
+  "nameTa": "",
+  "address": "14A, Gangai Amman Koil St, VSM Garden, West Jafferkhanpet, Chennai, Tamil Nadu 600083",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6780251054,
+  "lat": 13.034137,
+  "lon": 80.266441,
+  "name": "Railway Police",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1381963782,
+  "lat": 11.40454,
+  "lon": 76.696088,
+  "name": "Railway Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Railway Police Force, Tamil Nadu Police"
+ },
+ {
+  "osmType": "node",
+  "osmId": 1909667210,
+  "lat": 8.964551,
+  "lon": 77.306303,
+  "name": "Railway police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8616517717,
+  "lat": 10.068032,
+  "lon": 78.791884,
+  "name": "Railway Protection Force",
+  "nameTa": "இரயில்வே காவல் நிலையம்",
+  "address": "",
+  "operator": "Indian Railways"
+ },
+ {
+  "osmType": "way",
+  "osmId": 914095633,
+  "lat": 9.458909,
+  "lon": 77.555629,
+  "name": "Rajapalayam North Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamil Nadu Police Department"
+ },
+ {
+  "osmType": "way",
+  "osmId": 914095632,
+  "lat": 9.449989,
+  "lon": 77.554669,
+  "name": "Rajapalayam South Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamil Nadu Police Department"
+ },
+ {
+  "osmType": "node",
+  "osmId": 1474518443,
+  "lat": 10.997583,
+  "lon": 76.997871,
+  "name": "Ramanathapuram police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473897891,
+  "lat": 11.002826,
+  "lon": 76.991672,
+  "name": "Ramanathapuram Police Station",
+  "nameTa": "",
+  "address": "245, Puliakulam Rd, Ramasamy Nagar,, Puliakulam, Coimbatore, 641045",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1015569835,
+  "lat": 13.031774,
+  "lon": 80.179007,
+  "name": "Ramapuram Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 10926155837,
+  "lat": 12.927539,
+  "lon": 79.330457,
+  "name": "Ranipet Police Station",
+  "nameTa": "",
+  "address": "Ranipet District",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473970775,
+  "lat": 11.025297,
+  "lon": 76.968936,
+  "name": "Rathinapuri B-15 Police Station",
+  "nameTa": "",
+  "address": "2XG9+3JX, P.M.Swamy Colony, Tatabad, PM Samy Colony, Rathinapuri, Ganapathy, Coimbatore, 641006",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3571694093,
+  "lat": 11.025034,
+  "lon": 76.971575,
+  "name": "Rathinapuri Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 259773441,
+  "lat": 13.052011,
+  "lon": 80.263735,
+  "name": "Royapettah PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3097014588,
+  "lat": 12.917383,
+  "lon": 80.195081,
+  "name": "S-10 Police Station (Pallikaranai)",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 300468066,
+  "lat": 12.989396,
+  "lon": 80.201968,
+  "name": "S-8 Adambakkam Police Station",
+  "nameTa": "",
+  "address": "600088",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9104697729,
+  "lat": 10.360997,
+  "lon": 77.986485,
+  "name": "S.P. Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 983961147,
+  "lat": 12.96928,
+  "lon": 80.125796,
+  "name": "S6 Shankar Nagar Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 354890203,
+  "lat": 12.525165,
+  "lon": 80.162667,
+  "name": "Sadras Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4299434191,
+  "lat": 11.65394,
+  "lon": 78.160485,
+  "name": "Salem Town Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1474350853,
+  "lat": 11.07473,
+  "lon": 77.002712,
+  "name": "Saravanampatti Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 297495780,
+  "lat": 12.922946,
+  "lon": 80.135236,
+  "name": "Selaiyur Police Station",
+  "nameTa": "",
+  "address": "Velachery - Tambaram Main Road",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1711627907,
+  "lat": 13.000612,
+  "lon": 80.265931,
+  "name": "Shastri Nagar Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446388122,
+  "lat": 11.651475,
+  "lon": 78.152261,
+  "name": "Shevapet B 2 Police Station",
+  "nameTa": "",
+  "address": "Shevapet, salem, 636002",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 683879393,
+  "lat": 12.956211,
+  "lon": 79.304405,
+  "name": "Sipcot Police Station",
+  "nameTa": "",
+  "address": "NH 4, MBT Road, Ranipet, 632403",
+  "operator": "Government of India"
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446987278,
+  "lat": 12.945931,
+  "lon": 80.035564,
+  "name": "Somangalam police station",
+  "nameTa": "",
+  "address": "somangalam ,kanchipuram, kanchipuram, 602109",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12289141065,
+  "lat": 9.910744,
+  "lon": 78.119724,
+  "name": "Southgate Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9104697728,
+  "lat": 10.360902,
+  "lon": 77.986846,
+  "name": "SP Bungalow",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13127975757,
+  "lat": 13.012506,
+  "lon": 80.227246,
+  "name": "Srinagar colony police booth",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446999051,
+  "lat": 12.963799,
+  "lon": 79.949174,
+  "name": "Sriperumbudur Police Station",
+  "nameTa": "",
+  "address": "kanchipuram, 602105",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 295103984,
+  "lat": 11.024861,
+  "lon": 77.120484,
+  "name": "Sulur Police Station",
+  "nameTa": "சூலூர் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445321696,
+  "lat": 12.822712,
+  "lon": 79.69497,
+  "name": "sup",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445174109,
+  "lat": 12.822483,
+  "lon": 79.697313,
+  "name": "superitendent of police",
+  "nameTa": "",
+  "address": "Vandavasi road, Uttiramerur, Kanchipuram, 603406",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446385831,
+  "lat": 11.670801,
+  "lon": 78.116886,
+  "name": "Suramangalam Police Station",
+  "nameTa": "",
+  "address": "Suramangalam, salem, 636005",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1330398918,
+  "lat": 13.130662,
+  "lon": 80.158703,
+  "name": "T-1 Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 6354550885,
+  "lat": 13.125114,
+  "lon": 80.028604,
+  "name": "T-11 Tiruninravur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1531132888,
+  "lat": 12.93954,
+  "lon": 80.138001,
+  "name": "T-13 Chitlapakkam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11799300848,
+  "lat": 11.83646,
+  "lon": 79.785852,
+  "name": "T-2 Reddichavady Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1120601888,
+  "lat": 10.464288,
+  "lon": 77.517534,
+  "name": "T.S.P. Camp",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamil Nadu Police"
+ },
+ {
+  "osmType": "way",
+  "osmId": 1236765220,
+  "lat": 12.997405,
+  "lon": 80.091852,
+  "name": "T13 Kundrathur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 370969674,
+  "lat": 13.034199,
+  "lon": 80.160249,
+  "name": "T15 SRMC PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5226197960,
+  "lat": 13.122251,
+  "lon": 80.062416,
+  "name": "T9 Police Station Pattabiram",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2153276888,
+  "lat": 10.955503,
+  "lon": 79.365503,
+  "name": "Taluk Police Station Kumbakonam",
+  "nameTa": "தாலுக்கா காவல் நிலையம் கும்பகோணம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1131693908,
+  "lat": 13.022507,
+  "lon": 80.271388,
+  "name": "Tamil Nadu Police Computer Communication Centre",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 5234779869,
+  "lat": 10.790125,
+  "lon": 78.68258,
+  "name": "Tamil nadu special police battalion",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1131693910,
+  "lat": 13.022806,
+  "lon": 80.271634,
+  "name": "Tamil Nadu State Crime Records Bureau",
+  "nameTa": "மாநில குற்ற ஆவணக் காப்பகம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4471710291,
+  "lat": 9.289324,
+  "lon": 79.318526,
+  "name": "Temple police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7199661754,
+  "lat": 9.287095,
+  "lon": 79.309877,
+  "name": "Temple Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 301949978,
+  "lat": 13.048651,
+  "lon": 80.249488,
+  "name": "Teynampet E3 PS",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4450010503,
+  "lat": 12.846901,
+  "lon": 80.227177,
+  "name": "Thalambur Police Station",
+  "nameTa": "",
+  "address": "Navallur,, kanchipuram,TN, 600130",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 43316417,
+  "lat": 10.780147,
+  "lon": 79.133584,
+  "name": "Thanjavur District Police HQ",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446991785,
+  "lat": 12.72368,
+  "lon": 80.188729,
+  "name": "thiroporur police station",
+  "nameTa": "",
+  "address": "thiruporur,kanchipuram, kanchipuram, 603110",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 3591907532,
+  "lat": 11.966414,
+  "lon": 79.2021,
+  "name": "Thirukovilur Police Station",
+  "nameTa": "",
+  "address": "Bazzar Street, Thirukovilur",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12006228469,
+  "lat": 10.769522,
+  "lon": 79.605454,
+  "name": "Thiruvarur Armed Reserve",
+  "nameTa": "",
+  "address": "",
+  "operator": "TN Goverment"
+ },
+ {
+  "osmType": "node",
+  "osmId": 11810827238,
+  "lat": 10.780778,
+  "lon": 79.607607,
+  "name": "Thiruvarur Taluk Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "TamilNadu Government"
+ },
+ {
+  "osmType": "way",
+  "osmId": 1305366954,
+  "lat": 10.774575,
+  "lon": 79.632249,
+  "name": "Thiruvarur Town Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": "Tamil Nadu Government"
+ },
+ {
+  "osmType": "node",
+  "osmId": 13673527215,
+  "lat": 10.9913,
+  "lon": 76.84246,
+  "name": "Thondamuthur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13910328979,
+  "lat": 8.80064,
+  "lon": 78.136922,
+  "name": "Thoothukudi All Women Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 11905568731,
+  "lat": 10.987441,
+  "lon": 78.3363,
+  "name": "Thottiyam Police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 247177690,
+  "lat": 11.082068,
+  "lon": 76.941241,
+  "name": "Thudiyalur Police Station",
+  "nameTa": "துடியலூர் காவல் நிலையம்",
+  "address": "Mettupalayam-Coimbatore Road, 641034",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12473983454,
+  "lat": 11.081943,
+  "lon": 76.941239,
+  "name": "Thudiyalur Police Station",
+  "nameTa": "",
+  "address": "3WJR+QGX, Nagapattinam , Gundlupet Hwy, TNP Nagar,Kurudampalayam, Thudiyalur, Coimbatore, 641022",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12038551386,
+  "lat": 12.495022,
+  "lon": 78.56748,
+  "name": "Tirupattur Town Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1186119073,
+  "lat": 11.107892,
+  "lon": 77.345051,
+  "name": "TIRUPPUR NORTH",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1813686211,
+  "lat": 11.106625,
+  "lon": 77.342794,
+  "name": "Tiruppur North",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1685476656,
+  "lat": 8.336671,
+  "lon": 77.854162,
+  "name": "Tisaiyanvillai Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1468160426,
+  "lat": 10.941424,
+  "lon": 76.939124,
+  "name": "TN Police Battallion",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2154131305,
+  "lat": 12.621268,
+  "lon": 80.195552,
+  "name": "Traffic Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2344385363,
+  "lat": 12.727932,
+  "lon": 77.827051,
+  "name": "Trafic Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4592158996,
+  "lat": 10.789584,
+  "lon": 78.680331,
+  "name": "TSP Police Camp",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1051328308,
+  "lat": 10.989004,
+  "lon": 76.961534,
+  "name": "Ukkadam Police Station(B2)",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446993625,
+  "lat": 12.616288,
+  "lon": 79.753766,
+  "name": "Uthiranerur police station",
+  "nameTa": "",
+  "address": "uthiraneur, kanchipuram, 603406",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 984217571,
+  "lat": 13.049673,
+  "lon": 80.211731,
+  "name": "Vadapalani Police station",
+  "nameTa": "வடபழனி காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 685342422,
+  "lat": 11.045288,
+  "lon": 76.894905,
+  "name": "vadavalli police station",
+  "nameTa": "வடவள்ளி காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 1130577724,
+  "lat": 11.686222,
+  "lon": 78.212881,
+  "name": "VEERANAM POLICE STATION",
+  "nameTa": "",
+  "address": "Perumapalayam Road, Salem, Salem, 636122",
+  "operator": "Government of Tamil Nadu"
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446398757,
+  "lat": 11.686222,
+  "lon": 78.212865,
+  "name": "Veeranam Police Station",
+  "nameTa": "வீராணம் காவல் நிலையம்",
+  "address": "Veeranam, Salem, Salem, 636122",
+  "operator": "Tamil Nadu Police Department"
+ },
+ {
+  "osmType": "node",
+  "osmId": 747616884,
+  "lat": 12.985013,
+  "lon": 80.220871,
+  "name": "Velachery",
+  "nameTa": "வேளச்சேரி",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8645780209,
+  "lat": 12.980944,
+  "lon": 80.220923,
+  "name": "Velachery Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 411318042,
+  "lat": 13.049112,
+  "lon": 80.199256,
+  "name": "Virugambakkam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4693434975,
+  "lat": 12.953427,
+  "lon": 79.14142,
+  "name": "Viruthampattu police station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12310097751,
+  "lat": 11.538053,
+  "lon": 79.43263,
+  "name": "W.2. Oomangalam Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4445183306,
+  "lat": 12.793747,
+  "lon": 79.816216,
+  "name": "Walajabad police station",
+  "nameTa": "",
+  "address": "SH58, Chavadi Street,walajabad, kanchipuram, 631605",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 8766962805,
+  "lat": 11.354788,
+  "lon": 76.784613,
+  "name": "Wellington Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4546946582,
+  "lat": 9.592453,
+  "lon": 77.953474,
+  "name": "West Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 7216689413,
+  "lat": 10.958471,
+  "lon": 79.374896,
+  "name": "West Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446403140,
+  "lat": 11.659062,
+  "lon": 78.181859,
+  "name": "Women Ammapet W 2 Police Station",
+  "nameTa": "",
+  "address": "Ammapettai Bazaar, salem, 636003",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 345483871,
+  "lat": 11.218313,
+  "lon": 78.169268,
+  "name": "Women Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9776942617,
+  "lat": 10.075493,
+  "lon": 78.779394,
+  "name": "Women Police Station",
+  "nameTa": "அனைத்து மகளிர் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 4446409862,
+  "lat": 11.654013,
+  "lon": 78.160101,
+  "name": "Women Salem Town W 1 Police Station",
+  "nameTa": "",
+  "address": "Salem H O, Salem, 636001",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 43316308,
+  "lat": 10.780963,
+  "lon": 79.133916,
+  "name": "Women's Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 2578986487,
+  "lat": 12.252348,
+  "lon": 79.416322,
+  "name": "Women's Police Station",
+  "nameTa": "",
+  "address": "Thiruvannamalai Road, Gingee, 604202",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 1051328344,
+  "lat": 11.015569,
+  "lon": 76.968346,
+  "name": "Womens Police Station",
+  "nameTa": "மகளிர் காவல் நிலையம்",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 12078439759,
+  "lat": 11.529595,
+  "lon": 79.122387,
+  "name": "X1 Veppur Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 13337897439,
+  "lat": 11.774331,
+  "lon": 78.207721,
+  "name": "Yercaud Police Station",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9022381123,
+  "lat": 11.357586,
+  "lon": 77.892254,
+  "name": "கரட்டுப்பாளையம் காவல் நிலையம்",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "way",
+  "osmId": 815415916,
+  "lat": 10.080004,
+  "lon": 78.672115,
+  "name": "நாச்சியார்புரம் காவல் நிலையம்",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ },
+ {
+  "osmType": "node",
+  "osmId": 9743027919,
+  "lat": 8.736524,
+  "lon": 78.044525,
+  "name": "புதுக்கோட்டை காவல் நிலையம்",
+  "nameTa": "",
+  "address": "",
+  "operator": ""
+ }
+]

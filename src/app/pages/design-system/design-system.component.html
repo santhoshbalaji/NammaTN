@@ -1,0 +1,960 @@
+<ui-page width="full" class="ds">
+  <nav hlmBreadcrumb [attr.aria-label]="i18n.t('Breadcrumb')">
+    <ol hlmBreadcrumbList>
+      <li hlmBreadcrumbItem><a hlmBreadcrumbLink link="/">{{ i18n.t('Home') }}</a></li>
+      <li hlmBreadcrumbSeparator></li>
+      <li hlmBreadcrumbItem><span hlmBreadcrumbPage>{{ i18n.t('Design system') }}</span></li>
+    </ol>
+  </nav>
+
+  <ui-page-header
+    [eyebrow]="i18n.t('Reference')"
+    [title]="i18n.t('NammaTN design system')"
+    subtitle="வடிவமைப்பு அமைப்பு · spartan/ui"
+  >
+    <div actions class="ds-switches">
+      <div hlmToggleGroup type="single" variant="outline" size="sm" [value]="theme.resolved()"
+        (valueChange)="setTheme($event)" [attr.aria-label]="i18n.t('Theme')">
+        <button hlmToggleGroupItem value="light">{{ i18n.t('Light') }}</button>
+        <button hlmToggleGroupItem value="dark">{{ i18n.t('Dark') }}</button>
+      </div>
+      <div hlmToggleGroup type="single" variant="outline" size="sm" [value]="i18n.lang()"
+        (valueChange)="setLang($event)" [attr.aria-label]="i18n.t('Language')">
+        <button hlmToggleGroupItem value="en">EN</button>
+        <button hlmToggleGroupItem value="ta" lang="ta">தமிழ்</button>
+      </div>
+    </div>
+  </ui-page-header>
+
+  <ui-notice [icon]="infoIcon">
+    {{ i18n.t('This page is the living reference for the spartan/ui layer: every helm component, every page pattern in src/app/ui and the token scales. Build pages only from these pieces.') }}
+  </ui-notice>
+
+  <!-- ═══════════════ 1. Foundations ═══════════════ -->
+  <section class="ds-section" aria-labelledby="ds-foundations">
+    <h2 id="ds-foundations" class="ds-h2">{{ i18n.t('Foundations') }}</h2>
+
+    <h3 class="ds-h3">{{ i18n.t('Colour tokens') }}</h3>
+    <div class="ds-swatch-groups">
+      @for (g of colorGroups; track g.title) {
+        <div hlmCard class="ds-card">
+          <p class="ds-card-title">{{ i18n.t(g.title) }}</p>
+          <ul class="ds-swatches">
+            @for (t of g.tokens; track t) {
+              <li class="ds-swatch">
+                <span class="ds-chip" [style.background]="tokenValue(t)" aria-hidden="true"></span>
+                <code>{{ t }}</code>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+
+    <div class="ds-grid-2">
+      <div hlmCard class="ds-card">
+        <p class="ds-card-title">{{ i18n.t('Radius') }}</p>
+        <ul class="ds-scale">
+          @for (r of radii; track r.name) {
+            <li>
+              <span class="ds-radius-box" [class]="'ds-radius-box ' + r.cls" aria-hidden="true"></span>
+              <span><code>rounded-{{ r.name }}</code> · {{ r.value }}<br /><small>{{ i18n.t(r.use) }}</small></span>
+            </li>
+          }
+        </ul>
+      </div>
+      <div hlmCard class="ds-card">
+        <p class="ds-card-title">{{ i18n.t('Shadow & spacing') }}</p>
+        <div class="ds-shadows">
+          @for (s of shadows; track s.name) {
+            <div class="ds-shadow-box" [class]="'ds-shadow-box ' + s.cls"><code>{{ s.cls }}</code></div>
+          }
+        </div>
+        <ul class="ds-spaces">
+          @for (s of spaces; track s.name) {
+            <li>
+              <code>ds-{{ s.name }}</code>
+              <span class="ds-space-bar" [style.width]="s.value" aria-hidden="true"></span>
+              <small>{{ s.value }}</small>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div hlmCard class="ds-card">
+      <p class="ds-card-title">{{ i18n.t('Type scale') }}</p>
+      <ul class="ds-type">
+        @for (t of typeScale; track t.name) {
+          <li>
+            <code>text-ds-{{ t.name }}</code><small>{{ t.spec }}</small>
+            <span [class]="t.cls">{{ i18n.t(t.sample) }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 2. Page patterns ═══════════════ -->
+  <section class="ds-section" aria-labelledby="ds-patterns">
+    <h2 id="ds-patterns" class="ds-h2">{{ i18n.t('Page patterns') }}</h2>
+    <p class="ds-lead">{{ i18n.t('Composed only from helm pieces and tokens. Import them from src/app/ui.') }}</p>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-page</code> · <code>ui-page-header</code></h3>
+      <div class="ds-frame">
+        <ui-page-header [level]="3" [title]="i18n.t('Citizen issues')" subtitle="குரல் கொடுங்கள் · ஊரை மாற்றுங்கள்">
+          <button hlmBtn actions>{{ i18n.t('Report an issue') }}</button>
+        </ui-page-header>
+      </div>
+      <div class="ds-frame ds-mt">
+        <ui-page-header [level]="3" [eyebrow]="i18n.t('Government of Tamil Nadu')" [title]="i18n.t('Hospitals')" subtitle="மருத்துவமனைகள்"
+          [description]="i18n.t('Government hospitals across Tamil Nadu — search by name, filter by type or district.')" />
+      </div>
+      <pre class="ds-code"><code>{{ snippets.page }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-stat-tile</code></h3>
+      <div class="ds-tiles">
+        <!-- Controlled (the /issues row): the host decides; clicking the active filter clears it. -->
+        <ui-stat-tile [value]="112" [label]="i18n.t('Total')" selectable controlled [selected]="statusFilter() === null" (press)="statusFilter.set(null)" />
+        <ui-stat-tile [value]="94" [label]="i18n.t('Unverified')" tone="pending" selectable controlled [selected]="statusFilter() === 'pending'" (press)="toggleStatus('pending')" />
+        <ui-stat-tile [value]="15" [label]="i18n.t('Verified')" tone="reported" selectable controlled [selected]="statusFilter() === 'verified'" (press)="toggleStatus('verified')" />
+        <ui-stat-tile [value]="2" [label]="i18n.t('Fix reported')" tone="fix" selectable controlled [selected]="statusFilter() === 'fix'" (press)="toggleStatus('fix')" />
+        <ui-stat-tile [value]="1" [label]="i18n.t('Resolved')" tone="resolved" selectable controlled [selected]="statusFilter() === 'resolved'" (press)="toggleStatus('resolved')" />
+        <ui-stat-tile value="1%" [label]="i18n.t('Resolved rate')" tone="brand" [icon]="trendIcon" [trend]="{ direction: 'up', text: i18n.t('+1 this week') }" />
+        <ui-stat-tile [loading]="true" [label]="i18n.t('Loading')" />
+      </div>
+      <div class="ds-tiles ds-tiles--grid ds-mt">
+        <!-- hint: a caption under the label (public records); wrap: labels wrap in a fixed grid. -->
+        <ui-stat-tile [value]="128" [label]="i18n.t('Public reports')" [hint]="i18n.t('published on NammaTN')" />
+        <ui-stat-tile wrap [value]="'7,54,894'" [label]="i18n.t('Population')" />
+        <!-- wrap: a long text value (the Tamil "Not reported") wraps instead of clipping. -->
+        <ui-stat-tile wrap tone="brand" value="தெரிவிக்கப்படவில்லை" [label]="i18n.t('Evidence-linked expenditure')" />
+        <ui-stat-tile value="100" [label]="i18n.t('Police')" href="tel:100" [ariaLabel]="i18n.t('Call') + ' 100'" />
+        <!-- link: an in-app router link (signed-in home snapshot); [value] slot: custom number markup. -->
+        <ui-stat-tile [value]="3" [label]="i18n.t('Reported by you')" [link]="['/issues']" [queryParams]="{ mine: true }" />
+        <ui-stat-tile [label]="i18n.t('Resolved')" tone="resolved"><b value>1,204</b></ui-stat-tile>
+      </div>
+      <pre class="ds-code"><code>{{ snippets.statTile }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-filter-chips</code></h3>
+      <!-- Controlled (the /issues rail): clicking the active chip falls back to "All". -->
+      <ui-filter-chips controlled [options]="categoryOptions()" [value]="category()" (picked)="pickCategory($event)" [ariaLabel]="i18n.t('Category')" />
+      <ui-filter-chips multiple wrap [options]="facilityOptions()" [value]="facilityTypes()" (valueChange)="facilityTypes.set($event)" [ariaLabel]="i18n.t('Facility type')" class="ds-mt" />
+      <!-- swatch: a colour dot per option (data-colour classes — the /heritage era row). -->
+      <ui-filter-chips [options]="eraOptions()" [value]="era()" (valueChange)="era.set($event)" [ariaLabel]="i18n.t('Filter by era')" class="ds-mt" />
+      <pre class="ds-code"><code>{{ snippets.filterChips }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-notice</code></h3>
+      <div class="ds-stack">
+        <ui-notice>{{ i18n.t('NammaTN is an independent civic platform, not a government grievance portal.') }}</ui-notice>
+        <ui-notice tone="muted">{{ i18n.t('No account needed — you can report anonymously.') }}</ui-notice>
+        <ui-notice tone="warn" [title]="i18n.t('Provisional data')">{{ i18n.t('Figures are from the latest official release and may change.') }}</ui-notice>
+        <ui-notice tone="critical" [icon]="infoIcon">{{ i18n.t('This record was withdrawn by the department.') }}</ui-notice>
+        <!-- boxed: the /report banners (tones warn · brand · resolved · muted · critical). -->
+        <ui-notice tone="warn" boxed [icon]="userIcon">{{ i18n.t("You're not signed in — your report will be anonymous.") }}</ui-notice>
+        <ui-notice tone="brand" boxed [icon]="infoIcon">{{ i18n.t('Reporting about this hospital') }}</ui-notice>
+        <!-- [actions]: a call to action beside the copy (wraps under it when narrow). -->
+        <ui-notice tone="brand" [icon]="infoIcon" [title]="i18n.t('Set your area to personalise this page')">
+          {{ i18n.t('See the issues, representatives and hospitals near you.') }}
+          <a actions hlmBtn variant="outline" size="sm" routerLink="/profile">{{ i18n.t('Set area') }}</a>
+        </ui-notice>
+      </div>
+      <pre class="ds-code"><code>{{ snippets.notice }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-list-card</code></h3>
+      <div class="ds-stack">
+        <ui-list-card [title]="i18n.t('Garbage dumped in front of house')"
+          [description]="i18n.t('People keep dumping garbage in front of our house and it has not been cleared for two weeks.')"
+          [link]="['/design-system']" [trailing]="i18n.t('9h ago')" asideWide>
+          <ng-container badges>
+            <span hlmBadge variant="pending">{{ i18n.t('Unverified') }}</span>
+            <span hlmBadge variant="outline">{{ i18n.t('High') }}</span>
+          </ng-container>
+          <ng-container meta>
+            <span><svg lucideBuilding2 aria-hidden="true"></svg>{{ i18n.t('Rural Development and Panchayat Raj') }}</span>
+            <span><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('Coimbatore') }}</span>
+          </ng-container>
+          <div aside class="ds-aside">
+            <span class="ds-aside-label">{{ i18n.t('Needs verification') }}</span>
+            <hlm-progress [value]="33" class="w-24" [attr.aria-label]="i18n.t('Confirmations')"><hlm-progress-indicator /></hlm-progress>
+            <small>{{ i18n.t('1/3 confirmations') }}</small>
+          </div>
+        </ui-list-card>
+        <ui-list-card [title]="i18n.t('Streetlight not working on Main Road')" [trailing]="i18n.t('2d ago')">
+          <ng-container badges><span hlmBadge variant="resolved">{{ i18n.t('Resolved') }}</span></ng-container>
+          <ng-container meta><span><svg lucideCalendarClock aria-hidden="true"></svg>{{ i18n.t('Fixed in 3 days') }}</span></ng-container>
+        </ui-list-card>
+      </div>
+      <p class="ds-note ds-mt">{{ i18n.t('asideCompact — a small inline action (icon button) stays at the right edge at every width.') }}</p>
+      <ui-list-card dense asideCompact [title]="i18n.t('Brihadisvara Temple')" [link]="['/heritage', 'brihadisvara-temple-thanjavur']" [level]="4">
+        <ng-container badges><span hlmBadge variant="outline">{{ i18n.t('Chola') }}</span></ng-container>
+        <ng-container meta><span><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('Thanjavur') }}</span></ng-container>
+        <button aside hlmBtn variant="ghost" size="icon-sm" type="button" [attr.aria-label]="i18n.t('Show on map')" [title]="i18n.t('Show on map')">
+          <svg lucideMapPin aria-hidden="true"></svg>
+        </button>
+      </ui-list-card>
+      <p class="ds-note ds-mt">{{ i18n.t('highlight — an item that needs attention (an unread notification); pair it with a badge so the state is not colour alone.') }}</p>
+      <ui-list-card dense highlight [title]="i18n.t('Your report was verified by 3 neighbours')" [trailing]="i18n.t('2d ago')" [level]="4">
+        <ng-container badges><span hlmBadge variant="brand">{{ i18n.t('New') }}</span></ng-container>
+      </ui-list-card>
+      <p class="ds-note ds-mt">{{ i18n.t('dense — compact cards in a grid; cards fill their grid row.') }}</p>
+      <div class="ds-dense-grid">
+        <ui-list-card dense [title]="'Chennai City'" [link]="['/police/offices', 1]" [level]="4">
+          <ng-container meta><span>488 {{ i18n.t('officers') }}</span></ng-container>
+        </ui-list-card>
+        <ui-list-card dense [title]="'Coimbatore City'" [link]="['/police/offices', 2]" [level]="4">
+          <ng-container meta><span>80 {{ i18n.t('officers') }}</span><span>75 {{ i18n.t('stations') }}</span></ng-container>
+        </ui-list-card>
+      </div>
+      <pre class="ds-code"><code>{{ snippets.listCard }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-filter-tag</code> · <code>segment</code> toggle</h3>
+      <div class="ds-row">
+        <ui-filter-tag [icon]="pinIcon" (remove)="tagRemoved.set(tagRemoved() + 1)">{{ i18n.t('Coimbatore') }}</ui-filter-tag>
+        <ui-filter-tag accent="var(--status-pending-fg)" (remove)="tagRemoved.set(tagRemoved() + 1)">{{ i18n.t('Unverified') }}</ui-filter-tag>
+        <ui-filter-tag tone="locked" [icon]="pinIcon"><strong>{{ i18n.t('Perambur') }}</strong></ui-filter-tag>
+        <ui-filter-tag tone="link" [link]="['/design-system']">{{ i18n.t('Open report') }} #42 →</ui-filter-tag>
+        <small class="ds-muted">{{ tagRemoved() }}</small>
+      </div>
+      <div hlmToggleGroup variant="segment" [spacing]="0" type="single" [nullable]="false" class="ds-mt ds-segment"
+        [value]="segment()" (valueChange)="segment.set($any($event))" [attr.aria-label]="i18n.t('Board view')">
+        <button hlmToggleGroupItem type="button" value="list">{{ i18n.t('List') }}</button>
+        <button hlmToggleGroupItem type="button" value="map">{{ i18n.t('Map') }}</button>
+      </div>
+      <pre class="ds-code"><code>{{ snippets.filterTag }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-pager</code></h3>
+      <ui-pager [page]="pagerPage()" [hasMore]="pagerPage() < 5" [lastPage]="5" [pageSize]="pagerSize()"
+        [sizeLabel]="i18n.t('Issues per page')"
+        (first)="pagerPage.set(1)" (prev)="pagerPage.set(pagerPage() - 1)" (next)="pagerPage.set(pagerPage() + 1)"
+        (last)="pagerPage.set(5)" (pageSizeChange)="pagerSize.set($event); pagerPage.set(1)" />
+      <pre class="ds-code"><code>{{ snippets.pager }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>urlListState</code> · <code>pageSlice</code></h3>
+      <p class="ds-note">{{ i18n.t('Long client-side lists: search and filters run over the whole dataset, only the slice is paged; page, size and filters live in the URL.') }}</p>
+      <input hlmInput type="search" class="ds-paged-search" [placeholder]="i18n.t('Search districts…')"
+        [attr.aria-label]="i18n.t('Search districts…')" [ngModel]="pagedQ()" (ngModelChange)="pagedQ.set($event); pagedPage.set(1)" />
+      <p class="ds-paged-head"><strong>{{ paged().start }}–{{ paged().end }}</strong> {{ i18n.t('of') }} <strong>{{ paged().total }}</strong></p>
+      <ul class="ds-paged-list">
+        @for (d of paged().items; track d) { <li>{{ d }}</li> }
+      </ul>
+      <ui-pager [page]="paged().page" [hasMore]="paged().page < paged().pageCount" [lastPage]="paged().pageCount"
+        [pageSize]="6" [pageSizes]="[]"
+        (first)="pagedPage.set(1)" (prev)="pagedPage.set(paged().page - 1)" (next)="pagedPage.set(paged().page + 1)"
+        (last)="pagedPage.set(paged().pageCount)" />
+      <pre class="ds-code"><code>{{ snippets.listQuery }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-data-table</code></h3>
+      <ui-data-table [columns]="tableColumns()" [rows]="tableRows" [rowKey]="rowKey"
+        [caption]="i18n.t('Open issues by district')"
+        [sort]="tableSort()" (sortChange)="tableSort.set($event)"
+        [page]="tablePage()" (pageChange)="tablePage.set($event)"
+        [pageSize]="tablePageSize()" (pageSizeChange)="tablePageSize.set($event)" [pageSizes]="[5, 10, 25]">
+        <ng-template uiCell="district" let-row>
+          <span class="ds-strong">{{ i18n.t(row.district) }}</span>
+        </ng-template>
+        <ng-template uiCell="rate" let-row>{{ row.rate }}%</ng-template>
+      </ui-data-table>
+      <pre class="ds-code"><code>{{ snippets.dataTable }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>uiEditableRow</code> · <code>uiCellInput</code> · <code>ui-row-edit-actions</code></h3>
+      <p class="ds-muted">{{ i18n.t('Inline row editing on a helm table (the Finance Portal editors). Escape cancels the row.') }}</p>
+      <div hlmTableContainer class="ds-edit-wrap">
+        <table hlmTable>
+          <thead hlmTHead>
+            <tr hlmTr>
+              <th hlmTh>{{ i18n.t('District') }}</th>
+              <th hlmTh class="ds-num">{{ i18n.t('Open') }}</th>
+              <th hlmTh uiActionsCell>{{ i18n.t('Actions') }}</th>
+            </tr>
+          </thead>
+          <tbody hlmTBody>
+            @for (r of editRows(); track r.id) {
+              <tr hlmTr uiEditableRow [editing]="r.editing" [saving]="r.saving" (cancel)="cancelEdit(r.id)">
+                <td hlmTd class="ds-strong">{{ i18n.t(r.district) }}</td>
+                <td hlmTd class="ds-num">
+                  @if (r.editing) {
+                    <input hlmInput uiCellInput type="number" min="0" [value]="r.draft"
+                      (input)="setDraft(r.id, $any($event.target).value)" [attr.aria-label]="i18n.t('Open') + ' — ' + i18n.t(r.district)" />
+                  } @else { {{ r.open }} }
+                </td>
+                <td hlmTd uiActionsCell>
+                  <ui-row-edit-actions [editing]="r.editing" [saving]="r.saving" [error]="r.error" [rowLabel]="i18n.t(r.district)"
+                    (edit)="startEdit(r.id)" (save)="saveEdit(r.id)" (cancel)="cancelEdit(r.id)" />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <pre class="ds-code"><code>{{ snippets.editableTable }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-async</code></h3>
+      <div hlmToggleGroup type="single" variant="outline" size="sm" [value]="asyncState()" (valueChange)="setAsyncState($event)"
+        [attr.aria-label]="i18n.t('State')" class="ds-mb">
+        @for (s of asyncStates; track s) { <button hlmToggleGroupItem [value]="s">{{ asyncLabel(s) }}</button> }
+      </div>
+      <ui-async [state]="asyncState()" [errorText]="i18n.t('Could not load hospitals.')" (retry)="asyncState.set('loading')">
+        <ui-notice tone="muted">{{ i18n.t('Loaded content renders here.') }}</ui-notice>
+      </ui-async>
+      <pre class="ds-code"><code>{{ snippets.async }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-panel</code></h3>
+      <ui-panel [title]="i18n.t('By category')" [count]="3" [description]="i18n.t('Open issues per category in your scope.')">
+        <button actions hlmBtn variant="outline" size="sm">{{ i18n.t('View all') }}</button>
+        <ul class="ds-panel-list">
+          <li>{{ i18n.t('Roads') }} · 42</li>
+          <li>{{ i18n.t('Water supply') }} · 31</li>
+          <li>{{ i18n.t('Streetlights') }} · 17</li>
+        </ul>
+      </ui-panel>
+      <pre class="ds-code"><code>{{ snippets.panel }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-map-frame</code> · <code>app-tn-point-map</code></h3>
+      <p class="ds-lead">{{ i18n.t('Every public map shares this frame: the bare Tamil Nadu outline (no neighbouring states), count pill top-left, Layers top-right (streets are an opt-in basemap), Legend chip bottom-left, home and zoom bottom-right. Token colours in light and dark.') }}</p>
+      <div class="ds-map-demo">
+        @defer (on viewport) {
+          <app-tn-point-map size="fill" [points]="mapDemoPoints" [legend]="mapDemoLegend()" [countLabel]="i18n.t('sites on the map')"
+            [ariaLabel]="i18n.t('Map of Tamil Nadu')" />
+        } @placeholder {
+          <div class="ds-map-ph" aria-hidden="true"></div>
+        }
+      </div>
+      <pre class="ds-code"><code>{{ snippets.mapFrame }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-map-page</code> · <code>ui-rank-panel</code></h3>
+      <p class="ds-lead">{{ i18n.t('The /issues board layout for map pages: list column (header, KPI tiles, chips, sticky search bar, count, cards, pager) beside a full-height map rail with a ranked companion panel. Below 1024px a List | Map toggle shows one at a time.') }}</p>
+      <div class="ds-rank-demo">
+        <ui-rank-panel [title]="i18n.t('Hotspots')" [subtitle]="i18n.t('Districts with the most open issues')"
+          [rows]="rankDemoRows" [selected]="rankDemoSelected()" (picked)="rankDemoSelected.set(rankDemoSelected() === $event ? null : $event)" />
+      </div>
+      <pre class="ds-code"><code>{{ snippets.mapPage }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-directory-page</code> · <code>ui-directory-toolbar</code> · <code>ui-result-count</code></h3>
+      <p class="ds-lead">{{ i18n.t('The /issues list column for directory pages: header, notice, KPI strip (no icons; colour only for a status), chips, toolbar (search left, selects right, Near me or sort last), count, card grid, pager. Inside a hub the header is level 2 with no eyebrow. Places use the 3-column grid, people and records the 2-column grid.') }}</p>
+      <ui-directory-page class="ds-dir-demo">
+        <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Example')">
+          <ui-stat-tile role="listitem" [value]="1602" [label]="i18n.t('Stations')" />
+          <ui-stat-tile role="listitem" [value]="38" [label]="i18n.t('Districts')" />
+          <ui-stat-tile role="listitem" [value]="2" tone="pending" [label]="i18n.t('With open issues')" />
+        </div>
+        <ui-filter-chips class="dp-chips" controlled [options]="dirDemoChips()" value="all" [ariaLabel]="i18n.t('Example')" />
+        <ui-directory-toolbar class="dp-toolbar" [placeholder]="i18n.t('Search by station or area…')">
+          <select hlmSelect [attr.aria-label]="i18n.t('Filter by district')"><option>{{ i18n.t('All districts') }}</option></select>
+          <button hlmBtn variant="outline" type="button"><svg lucideMapPin class="h-4 w-4" aria-hidden="true"></svg> {{ i18n.t('Near me') }}</button>
+        </ui-directory-toolbar>
+        <ui-result-count class="dp-count" [start]="1" [end]="3" [total]="1602" [noun]="i18n.t('stations')" />
+        <ul class="dp-grid" data-grid="places">
+          @for (p of dirDemoPlaces; track p.name) {
+            <li>
+              <ui-list-card [title]="p.name" link="/design-system" [level]="4" chevron>
+                <ng-container badges><span hlmBadge variant="secondary">{{ i18n.t('Law & Order') }}</span></ng-container>
+                <ng-container meta><span><svg lucideMapPin aria-hidden="true"></svg>{{ p.place | displayCase }}</span></ng-container>
+                <ng-container stats><span><strong>{{ p.officers }}</strong> {{ i18n.t('officers') }}</span></ng-container>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        <ul class="dp-grid ds-dir-people" data-grid="people">
+          @for (p of dirDemoPeople; track p.name) {
+            <li>
+              <ui-list-card [title]="p.name | displayCase" [subtitle]="p.role | displayCase" link="/design-system" [level]="4" chevron portrait statsGrid [initials]="p.initials">
+                <ng-container badges><span hlmBadge variant="outline">AC {{ p.ac }}</span></ng-container>
+                <ng-container meta><span><svg lucideMapPin aria-hidden="true"></svg>{{ p.place }}</span></ng-container>
+                <ng-container stats>
+                  <span><strong>{{ p.reports }}</strong> {{ i18n.t('Reports') }}</span>
+                  <span><strong>{{ p.open }}</strong> {{ i18n.t('Open') }}</span>
+                </ng-container>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        <ui-pager class="dp-pager" [page]="1" [hasMore]="true" [lastPage]="67" [pageSize]="24" [pageSizes]="[24, 48, 96]" />
+      </ui-directory-page>
+      <pre class="ds-code"><code>{{ snippets.directoryPage }}</code></pre>
+      <pre class="ds-code"><code>{{ snippets.directoryCard }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-dashboard-page</code> · <code>ui-source-note</code> · <code>ui-tab-nav</code> · <code>ui-chart-legend</code></h3>
+      <p class="ds-lead">{{ i18n.t('The /issues header and spacing for dashboard pages: header (no eyebrow; actions in order: context selects, secondary links, one primary Report button), one source note (as-of · sources · coverage), link tabs (no icons; counts only when tabs split one register), KPI strip (no icons; colour only for a status; muted “unavailable” values), then panels (level-2 headings, actions on the right, source note at the foot, tables inside panels) and one chart legend style.') }}</p>
+      <ui-dashboard-page class="ds-dash-demo">
+        <ui-page-header class="db-head" [level]="3" [title]="i18n.t('Dashboard page')" [description]="i18n.t('the Tamil Nadu grid at a glance')">
+          <ui-source-note meta asOf="2026-11-12" [sources]="[{ label: i18n.t('Sample source'), href: 'https://www.tn.gov.in/' }]"
+            [coverage]="i18n.t('Coverage: 32 of 38 districts report this figure.')" />
+          <a actions hlmBtn size="sm" class="db-primary" routerLink="/design-system">{{ i18n.t('Report an issue') }}</a>
+          <label actions class="db-context"><span>{{ i18n.t('Financial year') }}</span>
+            <select hlmSelect><option>2026-27</option><option>2025-26</option></select></label>
+          <a actions hlmBtn variant="outline" size="sm" class="db-link" routerLink="/design-system">{{ i18n.t('District map') }}</a>
+        </ui-page-header>
+        <ui-tab-nav class="db-tabs" [tabs]="dashDemoTabs()" [active]="dashDemoTab()" queryParamsHandling="merge" [ariaLabel]="i18n.t('Example')" />
+        <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('Example')">
+          <ui-stat-tile role="listitem" wrap [value]="'₹3.87 L cr'" [label]="i18n.t('Official total outlay')" [hint]="i18n.t('Sample register')" />
+          <ui-stat-tile role="listitem" wrap [value]="1602" [label]="i18n.t('Substations')" />
+          <ui-stat-tile role="listitem" wrap [value]="14" tone="pending" [label]="i18n.t('Open')" />
+          <ui-stat-tile role="listitem" wrap unavailable [value]="i18n.t('Not reported')" [label]="i18n.t('Unavailable value')" [hint]="i18n.t('Unavailable in the selected source')" />
+          <ui-stat-tile role="listitem" wrap value="—" [label]="i18n.t('Energy shortfall')" />
+        </div>
+        <div class="db-grid">
+          <ui-panel [level]="4" [title]="i18n.t('Sample panel')" [description]="i18n.t('Sample register')">
+            <span actions hlmBadge variant="secondary">2026-27</span>
+            <!-- Deferred: the donut brings ECharts; keep it out of this page's first load. -->
+            <div class="ds-dash-donut">
+              @defer (on viewport) { <app-svg-donut [segments]="dashDemoDonut()" /> } @placeholder { <div class="ds-dash-donut-ph"></div> }
+            </div>
+            <ui-source-note foot compact [sources]="[{ label: i18n.t('Sample source'), href: 'https://www.tn.gov.in/' }]"
+              [coverage]="i18n.t('Coverage: 32 of 38 districts report this figure.')" />
+          </ui-panel>
+          <ui-panel [level]="4" [title]="i18n.t('Sample register')" [count]="dashDemoRows.length">
+            <ui-data-table [columns]="tableColumns()" [rows]="dashDemoRows" [rowKey]="rowKey" [paginate]="false" [caption]="i18n.t('Sample register')" />
+            <ui-chart-legend layout="inline" [items]="dashDemoKey()" />
+          </ui-panel>
+        </div>
+      </ui-dashboard-page>
+      <pre class="ds-code"><code>{{ snippets.dashboardPage }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-detail-page</code> · <code>ui-breadcrumb</code> · <code>ui-detail-map</code></h3>
+      <p class="ds-lead">{{ i18n.t('The single-record page (the issue detail is the reference): a breadcrumb, always; a header with the record name (display-cased), Tamil name, a meta line with icons, a badge row and actions in order — secondary links, then one red “Report an issue here” that pre-fills the report; an optional notice or source note; a KPI strip; main-column panels; and a right rail for location (mini map), responsible authority, contact and representatives, which drops below the main column under 1024px.') }}</p>
+      <ui-detail-page class="ds-dash-demo">
+        <ui-breadcrumb [items]="[{ label: i18n.t('Hospitals'), link: '/design-system' }, { label: 'GOVERNMENT GENERAL HOSPITAL' }]" />
+        <div class="dt-content">
+          <ui-page-header class="dt-head" [level]="3" [title]="'GOVERNMENT GENERAL HOSPITAL' | displayCase" subtitle="அரசு பொது மருத்துவமனை">
+            <p meta class="dt-meta">
+              <span><svg lucideMapPin aria-hidden="true"></svg>Chennai · Egmore</span>
+            </p>
+            <div meta class="dt-badges">
+              <span hlmBadge variant="brand">{{ i18n.t('Medical College') }}</span>
+              <span hlmBadge variant="outline">{{ i18n.t('24 Hours') }}</span>
+            </div>
+            <ui-source-note meta asOf="2026-11-12" [sources]="[{ label: i18n.t('Sample source'), href: 'https://www.tn.gov.in/' }]" />
+            <a actions hlmBtn size="sm" class="dt-primary" routerLink="/design-system">{{ i18n.t('Report an issue here') }}</a>
+            <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/design-system">{{ i18n.t('Manage this hospital') }}</a>
+          </ui-page-header>
+          <div class="dt-kpis" role="group" [attr.aria-label]="i18n.t('Example')">
+            <ui-stat-tile wrap [value]="2722" [label]="i18n.t('Total Beds')" />
+            <ui-stat-tile wrap value="—" [label]="i18n.t('Beds Available')" />
+            <ui-stat-tile wrap [value]="3" tone="pending" [label]="i18n.t('Open issues')" />
+            <ui-stat-tile wrap unavailable [value]="i18n.t('No')" [label]="i18n.t('Emergency')" />
+          </div>
+          <div class="dt-body">
+            <div class="dt-main">
+              <ui-panel [level]="4" [title]="i18n.t('Reported issues')" [count]="2">
+                <ul class="dt-list">
+                  <li><ui-list-card dense chevron [title]="i18n.t('Sample register')" link="/design-system" [level]="4" trailing="2d">
+                    <ng-container badges><span hlmBadge variant="pending">{{ i18n.t('Unverified') }}</span></ng-container>
+                  </ui-list-card></li>
+                  <li><ui-list-card dense chevron [title]="i18n.t('Sample panel')" link="/design-system" [level]="4" trailing="5d">
+                    <ng-container badges><span hlmBadge variant="resolved">{{ i18n.t('Resolved') }}</span></ng-container>
+                  </ui-list-card></li>
+                </ul>
+              </ui-panel>
+            </div>
+            <aside class="dt-rail" [attr.aria-label]="i18n.t('Location and contact')">
+              <ui-panel [level]="4" [title]="i18n.t('Location')">
+                <ui-detail-map [lat]="13.0806" [lng]="80.2752" title="Government General Hospital" district="Chennai" address="Park Town, Chennai 600003" />
+              </ui-panel>
+              <ui-panel [level]="4" [title]="i18n.t('Responsible authority')">
+                <dl class="dt-facts"><div><dt>{{ i18n.t('Maintained by') }}</dt><dd>{{ i18n.t('Health Dept') }}</dd></div></dl>
+              </ui-panel>
+            </aside>
+          </div>
+        </div>
+      </ui-detail-page>
+      <pre class="ds-code"><code>{{ snippets.detailPage }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-form-page</code></h3>
+      <p class="ds-lead">{{ i18n.t('A full-width form page (/report, /feedback): the header, the form in the main column with fields at a comfortable width, and a right rail of context panels that drops below the form under 1024px.') }}</p>
+      <ui-form-page class="ds-dash-demo">
+        <ui-page-header class="fp-head" [level]="3" [title]="i18n.t('Form page')" [description]="i18n.t('Choose what is wrong, add a photo and publish it for community verification.')" />
+        <div class="fp-body">
+          <div class="fp-main">
+            <form hlmCard class="fp-card" (submit)="$event.preventDefault()">
+              <div class="fp-field ds-stack">
+                <label hlmLabel for="ds-fp-title">{{ i18n.t('Title') }}</label>
+                <input hlmInput id="ds-fp-title" [placeholder]="i18n.t('e.g. Large pothole on Anna Salai near bus stop')" />
+              </div>
+              <div class="ds-row"><button hlmBtn type="submit" class="fp-submit">{{ i18n.t('Submit report') }}</button></div>
+            </form>
+          </div>
+          <aside class="fp-rail">
+            <ui-panel [level]="4" [title]="i18n.t('Where your report goes')">
+              <p class="ds-muted">{{ i18n.t('Pick a category to see how this report will be classified.') }}</p>
+            </ui-panel>
+            <ui-panel [level]="4" [title]="i18n.t('How community verification works')">
+              <p class="ds-muted">{{ i18n.t('Neighbours who see the same problem confirm it. Once it is fixed, you mark it fixed and neighbours confirm the fix.') }}</p>
+            </ui-panel>
+          </aside>
+        </div>
+      </ui-form-page>
+      <pre class="ds-code"><code>{{ snippets.formPage }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-prose-page</code> · <code>ui-toc</code></h3>
+      <p class="ds-lead">{{ i18n.t('A long-read page (/about, the legal pages): the header aligned left, a readable prose column of about 72 characters aligned left, and a right rail with a sticky “On this page” list; on phones the list becomes a collapsible block at the top.') }}</p>
+      <ui-prose-page class="ds-dash-demo">
+        <ui-page-header class="pp-head" [level]="3" [title]="i18n.t('Prose page')" [description]="i18n.t('An independent civic platform for Tamil Nadu')" />
+        <div class="pp-body">
+          <div class="pp-main">
+            <ui-toc class="pp-toc-narrow" collapsible [items]="proseDemoToc()" />
+            <section id="ds-pp-one" class="ds-stack">
+              <h4 class="ds-card-title">{{ i18n.t('Section one') }}</h4>
+              <p class="ds-muted">{{ i18n.t('NammaTN (“Our Tamil Nadu”) helps people report everyday civic problems, see whether they get fixed, and understand how their government works.') }}</p>
+            </section>
+            <section id="ds-pp-two" class="ds-stack">
+              <h4 class="ds-card-title">{{ i18n.t('Section two') }}</h4>
+              <p class="ds-muted">{{ i18n.t('NammaTN is self-funded by its developer. It receives no money from the government, any political party or advertisers, shows no ads, and does not sell data.') }}</p>
+            </section>
+          </div>
+          <aside class="pp-rail">
+            <ui-panel [level]="4" [title]="i18n.t('Context panel')">
+              <p class="ds-muted">{{ i18n.t('Not a government website. Not aligned with any political party.') }}</p>
+            </ui-panel>
+            <ui-toc class="pp-toc" [items]="proseDemoToc()" />
+          </aside>
+        </div>
+      </ui-prose-page>
+      <pre class="ds-code"><code>{{ snippets.prosePage }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
+      <h3 class="ds-h3"><code>app-portal-shell</code> · <code>ui-map-page contained</code> · {{ i18n.t('staff work queue') }}</h3>
+      <p class="ds-lead">{{ i18n.t('Staff portals and the admin console use the same patterns as the public pages. The portal shell keeps its role and scope chips and owns the one h1; its header actions are always context control, language, theme, notifications, Citizen view, then the account. Section navigation is link tabs without icons. A view has a level-2 header; dashboards use the dashboard page, lists the directory page, records the detail page, and work queues and maps the /issues board contained in the portal column (map rail on the right, a ranked panel under it).') }}</p>
+      <ui-map-page contained class="ds-staff-demo" [listLabel]="i18n.t('Issues')" [mapLabel]="i18n.t('Map')">
+        <ui-page-header class="mp-head" [level]="3" [title]="i18n.t('Issue queue')" [description]="i18n.t('Issues routed to your department and area.')">
+          <button actions hlmBtn variant="outline" size="sm" type="button">{{ i18n.t('Export CSV') }}</button>
+        </ui-page-header>
+        <ui-filter-chips class="mp-chips" [options]="staffViews" value="all" controlled [ariaLabel]="i18n.t('Saved views')" />
+        <div class="mp-filters">
+          <select hlmSelect [attr.aria-label]="i18n.t('Status')"><option>{{ i18n.t('All statuses') }}</option></select>
+          <select hlmSelect [attr.aria-label]="i18n.t('Deadline')"><option>{{ i18n.t('All deadlines') }}</option></select>
+          <select hlmSelect [attr.aria-label]="i18n.t('Sort')"><option>{{ i18n.t('Most recent') }}</option></select>
+        </div>
+        <div class="mp-count"><span><strong>1–2</strong> {{ i18n.t('issues') }}</span></div>
+        <ul class="mp-cards">
+          <li><ui-list-card [title]="i18n.t('Sample register')" link="/design-system" [level]="4" trailing="2d">
+            <ng-container badges><span hlmBadge variant="pending">{{ i18n.t('Unverified') }}</span><span hlmBadge variant="critical">{{ i18n.t('Breached') }}</span></ng-container>
+          </ui-list-card></li>
+          <li><ui-list-card [title]="i18n.t('Sample panel')" link="/design-system" [level]="4" trailing="5d">
+            <ng-container badges><span hlmBadge variant="resolved">{{ i18n.t('Resolved') }}</span></ng-container>
+          </ui-list-card></li>
+        </ul>
+        <ui-pager class="mp-pager" [page]="1" [hasMore]="false" />
+        <div mpMap class="ds-staff-map" aria-hidden="true"></div>
+        <ui-rank-panel mpRail [title]="i18n.t('Districts by open issues')" [rows]="staffRank" />
+      </ui-map-page>
+      <pre class="ds-code"><code>{{ snippets.staffPage }}</code></pre>
+    </article>
+  </section>
+
+  <!-- ═══════════════ 3. Feedback ═══════════════ -->
+  <section class="ds-section" aria-labelledby="ds-feedback">
+    <h2 id="ds-feedback" class="ds-h2">{{ i18n.t('Feedback') }}</h2>
+    <p class="ds-lead">{{ i18n.t('Use ToastService, ConfirmService and PromptService instead of the native browser alert, confirm and prompt dialogs.') }}</p>
+    <div class="ds-grid-2">
+      <article class="ds-demo">
+        <h3 class="ds-h3"><code>ToastService</code> · sonner</h3>
+        <div class="ds-row">
+          <button hlmBtn variant="outline" (click)="showToast('success')">{{ i18n.t('Success toast') }}</button>
+          <button hlmBtn variant="outline" (click)="showToast('error')">{{ i18n.t('Error toast') }}</button>
+          <button hlmBtn variant="outline" (click)="showToast('info')">{{ i18n.t('Info toast') }}</button>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.toast }}</code></pre>
+      </article>
+      <article class="ds-demo">
+        <h3 class="ds-h3"><code>ConfirmService</code> · alert-dialog</h3>
+        <div class="ds-row">
+          <button hlmBtn variant="outline" (click)="askConfirm(false)">{{ i18n.t('Ask to confirm') }}</button>
+          <button hlmBtn variant="destructive" (click)="askConfirm(true)">{{ i18n.t('Destructive confirm') }}</button>
+          @if (confirmResult()) { <span hlmBadge variant="secondary" role="status">{{ confirmResult() }}</span> }
+        </div>
+        <pre class="ds-code"><code>{{ snippets.confirm }}</code></pre>
+      </article>
+      <article class="ds-demo">
+        <h3 class="ds-h3"><code>PromptService</code> · dialog + input</h3>
+        <div class="ds-row">
+          <button hlmBtn variant="outline" (click)="askPrompt()">{{ i18n.t('Save current view') }}</button>
+          @if (promptResult()) { <span hlmBadge variant="secondary" role="status">{{ promptResult() }}</span> }
+        </div>
+        <pre class="ds-code"><code>{{ snippets.prompt }}</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════════ 4. Components (helm) ═══════════════ -->
+  <section class="ds-section" aria-labelledby="ds-components">
+    <h2 id="ds-components" class="ds-h2">{{ i18n.t('Components') }}</h2>
+    <p class="ds-lead">{{ i18n.t('spartan/ui helm components, generated into src/app/ui/helm and re-skinned to the tokens.') }}</p>
+
+    <div class="ds-grid-2">
+      <!-- Button -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Button') }}</h3>
+        <div class="ds-row">
+          <button hlmBtn>{{ i18n.t('Primary') }}</button>
+          <button hlmBtn variant="secondary">{{ i18n.t('Secondary') }}</button>
+          <button hlmBtn variant="outline">{{ i18n.t('Outline') }}</button>
+          <button hlmBtn variant="ghost">{{ i18n.t('Ghost') }}</button>
+          <button hlmBtn variant="destructive">{{ i18n.t('Delete') }}</button>
+          <button hlmBtn variant="link">{{ i18n.t('Link') }}</button>
+        </div>
+        <p class="ds-muted">{{ i18n.t('In the always-loaded shell, use uiBtn: the same look without tailwind-merge in the initial bundle.') }}</p>
+        <div class="ds-row">
+          <button uiBtn variant="outline" size="sm">{{ i18n.t('Outline') }}</button>
+          <button uiBtn variant="ghost" size="icon" [attr.aria-label]="i18n.t('Search')"><svg lucideSearch class="h-4 w-4" aria-hidden="true"></svg></button>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.button }}</code></pre>
+      </article>
+
+      <!-- Breadcrumb -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Breadcrumb') }}</h3>
+        <nav hlmBreadcrumb [attr.aria-label]="i18n.t('Selection path')">
+          <ol hlmBreadcrumbList>
+            <!-- hlmBreadcrumbButton: a step that resets in-page drill state (the /tamil-nadu/map path). -->
+            <li hlmBreadcrumbItem>
+              @if (crumbDistrict()) {
+                <button hlmBreadcrumbButton (click)="crumbDistrict.set(false)">{{ i18n.t('Tamil Nadu') }}</button>
+              } @else {
+                <span hlmBreadcrumbPage>{{ i18n.t('Tamil Nadu') }}</span>
+              }
+            </li>
+            @if (crumbDistrict()) {
+              <li hlmBreadcrumbSeparator></li>
+              <li hlmBreadcrumbItem><span hlmBreadcrumbPage>{{ i18n.t('Madurai') }}</span></li>
+            }
+          </ol>
+        </nav>
+        @if (!crumbDistrict()) {
+          <button hlmBtn variant="outline" size="sm" type="button" class="ds-mt" (click)="crumbDistrict.set(true)">{{ i18n.t('Madurai') }}</button>
+        }
+        <pre class="ds-code"><code>{{ snippets.breadcrumb }}</code></pre>
+      </article>
+
+      <!-- Badge -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Badge') }}</h3>
+        <div class="ds-row">
+          <span hlmBadge>{{ i18n.t('Default') }}</span>
+          <span hlmBadge variant="secondary">{{ i18n.t('Secondary') }}</span>
+          <span hlmBadge variant="outline">{{ i18n.t('Outline') }}</span>
+          <span hlmBadge variant="brand">{{ i18n.t('Brand') }}</span>
+          <span hlmBadge variant="civic">{{ i18n.t('Civic') }}</span>
+          <span hlmBadge variant="reported">{{ i18n.t('Reported') }}</span>
+          <span hlmBadge variant="verified">{{ i18n.t('Verified') }}</span>
+          <span hlmBadge variant="pending">{{ i18n.t('Pending') }}</span>
+          <span hlmBadge variant="resolved">{{ i18n.t('Resolved') }}</span>
+          <span hlmBadge variant="disputed">{{ i18n.t('Disputed') }}</span>
+          <span hlmBadge variant="critical">{{ i18n.t('Critical') }}</span>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.badge }}</code></pre>
+      </article>
+
+      <!-- Card -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Card') }}</h3>
+        <div hlmCard size="sm">
+          <div hlmCardHeader>
+            <h4 hlmCardTitle>{{ i18n.t('Hotspots') }}</h4>
+            <p hlmCardDescription>{{ i18n.t('Districts with the most open issues') }}</p>
+          </div>
+          <div hlmCardContent><p class="ds-muted">{{ i18n.t('Chennai leads with 19 open issues.') }}</p></div>
+        </div>
+      </article>
+
+      <!-- Alert -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Alert') }}</h3>
+        <div class="ds-stack">
+          <ui-alert severity="success" [text]="i18n.t('Your report was submitted.')" />
+          <ui-alert severity="error" [text]="i18n.t('Could not load hospitals.')" />
+        </div>
+      </article>
+
+      <!-- Input / Textarea / Label / Field -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Input, textarea, label & field') }}</h3>
+        <hlm-field>
+          <label hlmFieldLabel for="ds-title">{{ i18n.t('Title') }}</label>
+          <input hlmInput id="ds-title" [placeholder]="i18n.t('Short summary of the problem')" />
+          <hlm-field-description>{{ i18n.t('Keep it under 80 characters.') }}</hlm-field-description>
+        </hlm-field>
+        <hlm-field class="ds-mt">
+          <label hlmLabel for="ds-desc">{{ i18n.t('Description') }}</label>
+          <textarea hlmTextarea id="ds-desc" rows="2" [placeholder]="i18n.t('What happened, and where?')"></textarea>
+        </hlm-field>
+        <pre class="ds-code"><code>{{ snippets.input }}</code></pre>
+      </article>
+
+      <!-- Input group -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Input group') }}</h3>
+        <hlm-input-group>
+          <input hlmInputGroupInput [placeholder]="i18n.t('Search issues…')" [attr.aria-label]="i18n.t('Search issues…')" />
+          <hlm-input-group-addon><svg lucideSearch class="h-4 w-4" aria-hidden="true"></svg></hlm-input-group-addon>
+        </hlm-input-group>
+      </article>
+
+      <!-- Select (native + helm) -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Select') }}</h3>
+        <div class="ds-row">
+          <select hlmSelect class="w-auto" [attr.aria-label]="i18n.t('Per page')" (change)="nativeSelect.set($any($event.target).value)">
+            @for (n of ['10', '25', '50']; track n) { <option [value]="n" [selected]="n === nativeSelect()">{{ n }}</option> }
+          </select>
+          <hlm-select [value]="selectValue()" (valueChange)="selectValue.set($any($event))" [itemToString]="districtLabel">
+            <hlm-select-trigger class="w-44" [attr.aria-label]="i18n.t('District')"><hlm-select-value /></hlm-select-trigger>
+            <hlm-select-content *hlmSelectPortal>
+              <hlm-select-group>
+                <hlm-select-item value="chennai">{{ i18n.t('Chennai') }}</hlm-select-item>
+                <hlm-select-item value="coimbatore">{{ i18n.t('Coimbatore') }}</hlm-select-item>
+                <hlm-select-item value="madurai">{{ i18n.t('Madurai') }}</hlm-select-item>
+              </hlm-select-group>
+            </hlm-select-content>
+          </hlm-select>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.select }}</code></pre>
+      </article>
+
+      <!-- Combobox / autocomplete -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Combobox / autocomplete') }}</h3>
+        <ui-combobox inputId="ds-combo" [options]="comboOptions" [value]="comboValue()" (valueChange)="comboValue.set($event)"
+          [placeholder]="i18n.t('Type a department…')" />
+      </article>
+
+      <!-- Checkbox / radio / switch -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Checkbox, radio group & switch') }}</h3>
+        <div class="ds-stack">
+          <label class="ds-check" hlmLabel>
+            <hlm-checkbox [checked]="checked()" (checkedChange)="checked.set($event)" />
+            {{ i18n.t('Only my reports') }}
+          </label>
+          <hlm-radio-group [value]="radio()" (valueChange)="radio.set($any($event))" class="ds-radios" [attr.aria-label]="i18n.t('Digest frequency')">
+            <label class="ds-check" hlmLabel><hlm-radio value="daily"><hlm-radio-indicator indicator /></hlm-radio>{{ i18n.t('Daily') }}</label>
+            <label class="ds-check" hlmLabel><hlm-radio value="weekly"><hlm-radio-indicator indicator /></hlm-radio>{{ i18n.t('Weekly') }}</label>
+          </hlm-radio-group>
+          <label class="ds-check" hlmLabel>
+            <hlm-switch [checked]="switchOn()" (checkedChange)="switchOn.set($event)" />
+            {{ i18n.t('Email notifications') }}
+          </label>
+        </div>
+      </article>
+
+      <!-- Toggle / toggle group -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Toggle & toggle group') }}</h3>
+        <div class="ds-row">
+          <button hlmToggle variant="outline" [state]="toggleBold() ? 'on' : 'off'" (stateChange)="toggleBold.set($event === 'on')">{{ i18n.t('Only open') }}</button>
+          <div hlmToggleGroup type="single" variant="outline" [value]="view()" (valueChange)="view.set($event ?? null)" [attr.aria-label]="i18n.t('View')">
+            <button hlmToggleGroupItem value="list">{{ i18n.t('List') }}</button>
+            <button hlmToggleGroupItem value="map">{{ i18n.t('Map') }}</button>
+          </div>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.toggle }}</code></pre>
+      </article>
+
+      <!-- Tabs -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Tabs') }}</h3>
+        <hlm-tabs tab="overview">
+          <hlm-tabs-list [attr.aria-label]="i18n.t('Sections')">
+            <button hlmTabsTrigger="overview">{{ i18n.t('Overview') }}</button>
+            <button hlmTabsTrigger="inbox">{{ i18n.t('Inbox') }}</button>
+            <button hlmTabsTrigger="map">{{ i18n.t('Map') }}</button>
+          </hlm-tabs-list>
+          <div hlmTabsContent="overview" class="ds-tab">{{ i18n.t('Overview of the constituency.') }}</div>
+          <div hlmTabsContent="inbox" class="ds-tab">{{ i18n.t('New reports waiting for review.') }}</div>
+          <div hlmTabsContent="map" class="ds-tab">{{ i18n.t('Ward map.') }}</div>
+        </hlm-tabs>
+        <hlm-tabs tab="a" class="ds-mt">
+          <hlm-tabs-list variant="line" [attr.aria-label]="i18n.t('Sections')">
+            <button hlmTabsTrigger="a">{{ i18n.t('Departments') }}</button>
+            <button hlmTabsTrigger="b">{{ i18n.t('Ministers') }}</button>
+          </hlm-tabs-list>
+        </hlm-tabs>
+        <p class="ds-note ds-mt">{{ i18n.t('Route tabs (the Government and Tamil Nadu hubs): real links with aria-current.') }}</p>
+        <nav hlmTabsNav variant="line" class="ds-tabnav" [attr.aria-label]="i18n.t('Sections')">
+          <a hlmTabsLink routerLink="/government/departments" [active]="true" aria-current="page">{{ i18n.t('Departments') }}</a>
+          <a hlmTabsLink routerLink="/government/ministers">{{ i18n.t('Ministers') }}</a>
+          <a hlmTabsLink routerLink="/government/police">{{ i18n.t('Police') }}</a>
+        </nav>
+        <pre class="ds-code"><code>{{ snippets.tabs }}</code></pre>
+        <pre class="ds-code"><code>{{ snippets.tabNav }}</code></pre>
+      </article>
+
+      <!-- Accordion / collapsible -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Accordion & collapsible') }}</h3>
+        <hlm-accordion>
+          <hlm-accordion-item>
+            <hlm-accordion-trigger>{{ i18n.t('How is the resolved rate counted?') }}</hlm-accordion-trigger>
+            <hlm-accordion-content>{{ i18n.t('Resolved reports divided by all reports in the selected period.') }}</hlm-accordion-content>
+          </hlm-accordion-item>
+          <hlm-accordion-item>
+            <hlm-accordion-trigger>{{ i18n.t('Where does the data come from?') }}</hlm-accordion-trigger>
+            <hlm-accordion-content>{{ i18n.t('Official government sources; on conflict, the government site wins.') }}</hlm-accordion-content>
+          </hlm-accordion-item>
+        </hlm-accordion>
+        <hlm-collapsible [expanded]="collapsibleOpen()" (expandedChange)="collapsibleOpen.set($event)" class="ds-mt">
+          <button hlmCollapsibleTrigger hlmBtn variant="ghost" size="sm">{{ collapsibleOpen() ? i18n.t('Hide details') : i18n.t('Show details') }}</button>
+          <hlm-collapsible-content><p class="ds-muted">{{ i18n.t('Collapsible content stays in the DOM order for screen readers.') }}</p></hlm-collapsible-content>
+        </hlm-collapsible>
+        <pre class="ds-code"><code>{{ snippets.disclosure }}</code></pre>
+      </article>
+
+      <!-- Avatar / progress / skeleton / spinner / separator -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Avatar, progress, skeleton, spinner & separator') }}</h3>
+        <div class="ds-row">
+          <hlm-avatar><span hlmAvatarFallback>SB</span></hlm-avatar>
+          <hlm-avatar size="lg"><span hlmAvatarFallback>TN</span></hlm-avatar>
+          <hlm-spinner [attr.aria-label]="i18n.t('Loading')" />
+        </div>
+        <div class="ds-mt"><hlm-progress [value]="progress" [attr.aria-label]="i18n.t('Progress')"><hlm-progress-indicator /></hlm-progress></div>
+        <hlm-separator class="ds-sep" />
+        <div class="ds-stack">
+          <div hlmSkeleton class="h-4 w-3/4"></div>
+          <div hlmSkeleton class="h-4 w-1/2"></div>
+        </div>
+      </article>
+
+      <!-- Scroll area -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Scroll area') }}</h3>
+        <ng-scrollbar hlm class="ds-scroll" [attr.aria-label]="i18n.t('Wards')">
+          <ul class="ds-scroll-list">
+            @for (n of scrollItems; track n) { <li>{{ i18n.t('Ward') }} {{ n }}</li> }
+          </ul>
+        </ng-scrollbar>
+      </article>
+
+      <!-- Overlays: tooltip / hover card / popover / dropdown / dialog / sheet -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Overlays') }}</h3>
+        <div class="ds-row">
+          <button hlmBtn variant="outline" [hlmTooltip]="i18n.t('Opens the report form')">{{ i18n.t('Tooltip') }}</button>
+
+          <hlm-hover-card>
+            <button hlmBtn variant="outline" hlmHoverCardTrigger>{{ i18n.t('Hover card') }}</button>
+            <hlm-hover-card-content *hlmHoverCardPortal>
+              <p class="ds-strong">{{ i18n.t('Chennai') }}</p>
+              <p class="ds-muted">{{ i18n.t('19 open issues · 4 resolved') }}</p>
+            </hlm-hover-card-content>
+          </hlm-hover-card>
+
+          <hlm-popover>
+            <button hlmBtn variant="outline" hlmPopoverTrigger>{{ i18n.t('Popover') }}</button>
+            <hlm-popover-content *hlmPopoverPortal="let ctx">
+              <p class="ds-strong">{{ i18n.t('Layers') }}</p>
+              <p class="ds-muted">{{ i18n.t('Choose what the map shows.') }}</p>
+            </hlm-popover-content>
+          </hlm-popover>
+
+          <button hlmBtn variant="outline" [hlmDropdownMenuTrigger]="menu">{{ i18n.t('Menu') }}</button>
+          <ng-template #menu>
+            <hlm-dropdown-menu>
+              <hlm-dropdown-menu-label>{{ i18n.t('Actions') }}</hlm-dropdown-menu-label>
+              <button hlmDropdownMenuItem>{{ i18n.t('Share') }}</button>
+              <button hlmDropdownMenuItem>{{ i18n.t('Follow') }}</button>
+              <hlm-dropdown-menu-separator />
+              <button hlmDropdownMenuItem>{{ i18n.t('Report content') }}</button>
+            </hlm-dropdown-menu>
+          </ng-template>
+
+          <hlm-dialog>
+            <button hlmBtn variant="outline" hlmDialogTrigger>{{ i18n.t('Dialog') }}</button>
+            <hlm-dialog-content *hlmDialogPortal="let ctx">
+              <hlm-dialog-header>
+                <h3 hlmDialogTitle>{{ i18n.t('Hold officials accountable on X') }}</h3>
+                <p hlmDialogDescription>{{ i18n.t('Post from your own account with the verified official handles.') }}</p>
+              </hlm-dialog-header>
+            </hlm-dialog-content>
+          </hlm-dialog>
+
+          <hlm-sheet side="right">
+            <button hlmBtn variant="outline" hlmSheetTrigger>{{ i18n.t('Sheet') }}</button>
+            <hlm-sheet-content *hlmSheetPortal="let ctx">
+              <hlm-sheet-header>
+                <h3 hlmSheetTitle>{{ i18n.t('Filters') }}</h3>
+                <p hlmSheetDescription>{{ i18n.t('Narrow the list by district and severity.') }}</p>
+              </hlm-sheet-header>
+            </hlm-sheet-content>
+          </hlm-sheet>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.overlay }}</code></pre>
+        <pre class="ds-code"><code>{{ snippets.menu }}</code></pre>
+      </article>
+
+      <!-- Command -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Command') }}</h3>
+        <hlm-command class="ds-command">
+          <hlm-command-input [placeholder]="i18n.t('Search pages…')" />
+          <hlm-command-list>
+            <div hlmCommandGroup>
+              <span hlmCommandGroupLabel>{{ i18n.t('Pages') }}</span>
+              <button hlmCommandItem value="issues" (selected)="lastCommand.set(i18n.t('Issues board & map'))">{{ i18n.t('Issues board & map') }}</button>
+              <button hlmCommandItem value="hospitals" (selected)="lastCommand.set(i18n.t('Hospitals'))">{{ i18n.t('Hospitals') }}</button>
+              <button hlmCommandItem value="districts" (selected)="lastCommand.set(i18n.t('Districts & map'))">{{ i18n.t('Districts & map') }}</button>
+            </div>
+          </hlm-command-list>
+          <div *hlmCommandEmptyState hlmCommandEmpty>{{ i18n.t('No results.') }}</div>
+        </hlm-command>
+        @if (lastCommand()) { <p class="ds-muted ds-mt" role="status">{{ lastCommand() }}</p> }
+        <pre class="ds-code"><code>{{ snippets.command }}</code></pre>
+      </article>
+
+      <!-- Calendar / date picker -->
+      <article class="ds-demo">
+        <h3 class="ds-h3">{{ i18n.t('Calendar & date picker') }}</h3>
+        <div class="ds-row ds-row--top">
+          <hlm-calendar [date]="calendarDate()" (dateChange)="calendarDate.set($any($event))" />
+          <hlm-date-picker [date]="pickerDate()" (dateChange)="pickerDate.set($any($event))">
+            <hlm-date-picker-trigger>{{ pickerDate() ? (pickerDate() | date: 'mediumDate') : i18n.t('Pick a date') }}</hlm-date-picker-trigger>
+          </hlm-date-picker>
+        </div>
+        <pre class="ds-code"><code>{{ snippets.date }}</code></pre>
+      </article>
+    </div>
+  </section>
+
+  <p class="ds-foot">
+    {{ i18n.t('Rules: src/styles/rules.md · Tokens: design-tokens/tokens.json · Audits: docs/design-system/audit/') }}
+    <a routerLink="/">{{ i18n.t('Back to NammaTN') }}</a>
+  </p>
+</ui-page>

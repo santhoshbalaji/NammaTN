@@ -1,0 +1,40 @@
+# A release builder can compile Angular separately and replace the `web-dist` stage below
+# via `--build-context web-dist=<dist dir>`, so this node stage is skipped. A
+# plain `docker build` (local use, or a host build) still compiles here. The
+# build stage runs on the BUILD platform: its output is platform-independent
+# static files, so cross-building linux/amd64 on an ARM Mac needs no emulation.
+FROM --platform=$BUILDPLATFORM node:22-alpine AS build
+WORKDIR /app
+# Keep Angular/esbuild within predictable CI memory even on shared runners.
+ENV NG_BUILD_MAX_WORKERS=1
+COPY package*.json ./
+# BuildKit cache mounts persist npm's download cache and Angular's incremental
+# build cache on the build host between deploys (.angular/ is dockerignored, so
+# COPY never clobbers it). Neither ends up in the image — same output, faster.
+RUN --mount=type=cache,target=/root/.npm \
+    npm install -g npm@11.6.2 && npm ci --no-audit
+COPY . .
+RUN --mount=type=cache,target=/app/.angular/cache \
+    npm run build -- --configuration production
+
+# The built site as its own stage, so a prebuilt dist can replace it.
+FROM scratch AS web-dist
+COPY --from=build /app/dist/front-end/browser /
+
+FROM nginx:1.30-alpine
+COPY --from=web-dist / /usr/share/nginx/html
+# Per-URL <head> for client-rendered pages: add the SSI include to the app
+# shell only (prerendered pages are untouched). Runs here, not in the node
+# stage, so it also applies when packaging a prebuilt dist.
+COPY nginx/ssi-shell.sh /tmp/ssi-shell.sh
+RUN sh /tmp/ssi-shell.sh /usr/share/nginx/html/index.csr.html && rm /tmp/ssi-shell.sh
+COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf
+# .inc so nginx's conf.d/*.conf auto-include never loads it standalone.
+COPY nginx/security-headers.inc /etc/nginx/conf.d/security-headers.inc
+# The official nginx entrypoint substitutes the container environment into this
+# browser-visible config on every start. The key is intentionally not baked into
+# the image or committed to Git, and can be rotated with a container restart.
+COPY --chmod=755 nginx/validate-runtime-config.sh /docker-entrypoint.d/15-validate-nammatn-runtime-config.sh
+COPY nginx/templates/runtime-config.js.template /etc/nginx/templates/runtime-config.js.template
+ENV NGINX_ENVSUBST_OUTPUT_DIR=/usr/share/nginx/html
+EXPOSE 80

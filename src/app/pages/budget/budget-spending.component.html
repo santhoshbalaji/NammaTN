@@ -1,0 +1,77 @@
+<ui-async [state]="state()" skeleton="cards" [skeletonRows]="3"
+  [errorText]="store.error() || i18n.t('Could not load the budget dashboard.')"
+  [emptyText]="i18n.t('No budget figures are published for this year yet.')" (retry)="store.load()">
+  @if (store.overview(); as ov) {
+    <div class="db-body">
+    <!-- Official in-year actuals (CAG monthly accounts): independent of the
+         annual budget composition below, so shown whenever CAG has published. -->
+    <app-budget-monthly-actuals />
+    @if (ov.state && ov.state.salaries > 0) {
+      <div class="db-body">
+
+        <!-- Own-tax breakdown + committed expenditure -->
+        <div class="db-grid">
+          <ui-panel [level]="2" [title]="i18n.t(copy.ownTaxTitle)">
+            <app-bar-list [rows]="ownTaxBars()" colorVar="--brand" />
+            <ui-source-note foot compact [coverage]="i18n.t(copy.ownTaxNote)" />
+          </ui-panel>
+
+          @if (committedCallout(); as cc) {
+            <ui-panel [level]="2" [title]="i18n.t('Core committed expenditure')">
+              <ui-stat-tile wrap class="bsp-committed__tile" [value]="store.formatCr(cc.committed)"
+                [label]="cc.pctOfReceipts.toFixed(0) + '% ' + i18n.t('of revenue receipts')" />
+              <p class="bt-note">
+                {{ i18n.t('This core measure includes salaries, pensions and interest. Subsidies and transfers are shown separately because they are policy commitments, not part of the narrow committed-expenditure definition used here.') }}
+                {{ i18n.t('Budgeted subsidies and transfers:') }} <strong class="bsp-strong">{{ store.formatCr(cc.subsidies) }}</strong>.
+              </p>
+              <div class="bsp-meter">
+                <span hlmProgress class="bsp-meter__bar" [value]="Math.min(cc.pctOfReceipts, 100)"
+                  [attr.aria-label]="i18n.t('Core committed expenditure') + ' — ' + cc.pctOfReceipts.toFixed(0) + '% ' + i18n.t('of revenue receipts')">
+                  <span hlmProgressIndicator class="bsp-meter__fill"></span>
+                </span>
+                <span class="bsp-meter__label">{{ i18n.t('vs') }} {{ store.formatCr(cc.receipts) }} {{ i18n.t('receipts') }}</span>
+              </div>
+            </ui-panel>
+          }
+        </div>
+
+        <!-- Capital vs revenue budget -->
+        @if (capitalVsRevenue(); as cv) {
+          <ui-panel [level]="2" class="bsp-caprev" [title]="i18n.t('Capital vs revenue budget')"
+            [description]="i18n.t('Planned outlay mix') + ' · ' + ov.fiscalYear + ' · ₹ ' + i18n.t('crore')">
+
+            <!-- Split bar (data-driven widths) -->
+            <div class="bsp-split" role="img"
+              [attr.aria-label]="i18n.t('Revenue expenditure') + ' ' + cv.revPct.toFixed(1) + '%, ' + i18n.t('Capital expenditure') + ' ' + cv.capPct.toFixed(1) + '%, ' + i18n.t('Net loans disbursed') + ' ' + cv.loansPct.toFixed(1) + '%'">
+              <span class="bsp-split__seg bsp-split__seg--rev" [style.width.%]="cv.revPct" [title]="i18n.t('Revenue expenditure:') + ' ' + store.formatCr(cv.rev)"></span>
+              <span class="bsp-split__seg bsp-split__seg--cap" [style.width.%]="cv.capPct" [title]="i18n.t('Capital expenditure:') + ' ' + store.formatCr(cv.cap)"></span>
+              <span class="bsp-split__seg bsp-split__seg--loans" [style.width.%]="cv.loansPct" [title]="i18n.t('Net loans disbursed:') + ' ' + store.formatCr(cv.loans)"></span>
+            </div>
+
+            <ui-chart-legend class="bsp-mix" [items]="mixLegend(cv)" />
+
+            <ui-notice tone="resolved">
+              <strong>{{ cv.capPct.toFixed(0) }}%</strong> — {{ i18n.tf('about {cap} of the {total} RBE outlay is budgeted as capital expenditure. This is a planned classification, not proof that the amount has already been spent or that every project asset is complete.', { cap: store.formatCr(cv.cap), total: store.formatCr(cv.total) }) }}
+            </ui-notice>
+
+            @if (cv.topCapex.length) {
+              <h3 class="bt-subtitle">{{ i18n.t('Top capital-spending departments') }}</h3>
+              <app-bar-list [rows]="topCapexBars()" colorVar="--status-resolved-fg" />
+            }
+          </ui-panel>
+        }
+
+        <!-- Spending by sector -->
+        @if (sectorRollup().length) {
+          <ui-panel [level]="2" [title]="i18n.t('Budget allocations by major sector')"
+            [description]="ov.sectorAllocations.length ? i18n.t('Official major-sector allocations') + ' · ' + ov.fiscalYear : sectorRollup().length + ' ' + i18n.t('sectors')">
+            <app-bar-list [rows]="sectorBars()" colorVar="--brand" />
+          </ui-panel>
+        }
+      </div>
+    } @else {
+      <ui-notice tone="muted">{{ i18n.t('Receipts and spending details are not published for this year yet.') }}</ui-notice>
+    }
+    </div>
+  }
+</ui-async>

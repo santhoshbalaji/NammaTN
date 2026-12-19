@@ -1,0 +1,1572 @@
+[
+  {
+    "district": "Ariyalur",
+    "division": "Ariyalur",
+    "taluk": "Ariyalur"
+  },
+  {
+    "district": "Ariyalur",
+    "division": "Udayarpalayam",
+    "taluk": "Udayarpalayam"
+  },
+  {
+    "district": "Ariyalur",
+    "division": "Udayarpalayam",
+    "taluk": "Andimadam"
+  },
+  {
+    "district": "Ariyalur",
+    "division": "Udayarpalayam",
+    "taluk": "Sendurai"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Tambaram",
+    "taluk": "Pallavaram"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Tambaram",
+    "taluk": "Tambaram"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Tambaram",
+    "taluk": "Vandalur"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Chengalpattu",
+    "taluk": "Chengalpattu"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Chengalpattu",
+    "taluk": "Thiruporur"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Chengalpattu",
+    "taluk": "Tirukalukundram"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Madurantakam",
+    "taluk": "Madurantakam"
+  },
+  {
+    "district": "Chengalpattu",
+    "division": "Madurantakam",
+    "taluk": "Cheyyur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai North",
+    "taluk": "Tondiarpet"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai North",
+    "taluk": "Tiruvottiyur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai North",
+    "taluk": "Perambur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai North",
+    "taluk": "Madhavaram"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai North",
+    "taluk": "Purasawalkam"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Ambattur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Ayanavaram"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Egmore"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Aminjikarai"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Mambalam"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai Central",
+    "taluk": "Maduravoyal"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai South",
+    "taluk": "Guindy"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai South",
+    "taluk": "Alandur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai South",
+    "taluk": "Sholinganallur"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai South",
+    "taluk": "Mylapore"
+  },
+  {
+    "district": "Chennai",
+    "division": "Chennai South",
+    "taluk": "Velachery"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore North",
+    "taluk": "Mettupalayam"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore North",
+    "taluk": "Coimbatore North"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore North",
+    "taluk": "Annur"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore South",
+    "taluk": "Coimbatore South"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore South",
+    "taluk": "Perur"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore South",
+    "taluk": "Madukkarai"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Coimbatore South",
+    "taluk": "Sulur"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Pollachi",
+    "taluk": "Pollachi"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Pollachi",
+    "taluk": "Kinathukadavu"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Pollachi",
+    "taluk": "Valparai"
+  },
+  {
+    "district": "Coimbatore",
+    "division": "Pollachi",
+    "taluk": "Anaimalai"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Cuddalore",
+    "taluk": "Panruti"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Cuddalore",
+    "taluk": "Cuddalore"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Cuddalore",
+    "taluk": "Kurinjipadi"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Chidambaram",
+    "taluk": "Chidambaram"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Chidambaram",
+    "taluk": "Kattumannarkoil"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Chidambaram",
+    "taluk": "Bhuvanagiri"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Chidambaram",
+    "taluk": "Srimushnam"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Vridhachalam",
+    "taluk": "Vriddachalam"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Vridhachalam",
+    "taluk": "Tittakudi"
+  },
+  {
+    "district": "Cuddalore",
+    "division": "Vridhachalam",
+    "taluk": "Veppur"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Harur",
+    "taluk": "Harur"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Harur",
+    "taluk": "Pappireddipatti"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Dharmapuri",
+    "taluk": "Dharmapuri"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Dharmapuri",
+    "taluk": "Palacode"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Dharmapuri",
+    "taluk": "Pennagaram"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Dharmapuri",
+    "taluk": "Nallampalli"
+  },
+  {
+    "district": "Dharmapuri",
+    "division": "Dharmapuri",
+    "taluk": "Karimangalam"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Dindigul",
+    "taluk": "Dindigul East"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Dindigul",
+    "taluk": "Dindigul West"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Dindigul",
+    "taluk": "Natham"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Dindigul",
+    "taluk": "Athoor"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Dindigul",
+    "taluk": "Nilakkottai"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Palani",
+    "taluk": "Palani"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Palani",
+    "taluk": "Oddanchatram"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Palani",
+    "taluk": "Vedasandur"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Palani",
+    "taluk": "Gujiliamparai"
+  },
+  {
+    "district": "Dindigul",
+    "division": "Kodaikanal",
+    "taluk": "Kodaikanal"
+  },
+  {
+    "district": "Erode",
+    "division": "Erode",
+    "taluk": "Erode"
+  },
+  {
+    "district": "Erode",
+    "division": "Erode",
+    "taluk": "Perundurai"
+  },
+  {
+    "district": "Erode",
+    "division": "Erode",
+    "taluk": "Modakurichi"
+  },
+  {
+    "district": "Erode",
+    "division": "Erode",
+    "taluk": "Kodumudi"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Gobichettipalayam"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Sathyamangalam"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Bhavani"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Anthiyur"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Thalavadi"
+  },
+  {
+    "district": "Erode",
+    "division": "Gobichettipalayam",
+    "taluk": "Nambiyur"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Tirukkoilur",
+    "taluk": "Tirukkoyilur"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Tirukkoilur",
+    "taluk": "Ulundurpet"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Kallakurichi",
+    "taluk": "Kallakurichi"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Kallakurichi",
+    "taluk": "Sankarapuram"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Kallakurichi",
+    "taluk": "Chinnaselam"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Kallakurichi",
+    "taluk": "Kalvarayan Hills"
+  },
+  {
+    "district": "Kallakurichi",
+    "division": "Kallakurichi",
+    "taluk": "Vanapuram"
+  },
+  {
+    "district": "Kancheepuram",
+    "division": "Kancheepuram",
+    "taluk": "Kancheepuram"
+  },
+  {
+    "district": "Kancheepuram",
+    "division": "Kancheepuram",
+    "taluk": "Walajabad"
+  },
+  {
+    "district": "Kancheepuram",
+    "division": "Kancheepuram",
+    "taluk": "Uthiramerur"
+  },
+  {
+    "district": "Kancheepuram",
+    "division": "Sriperumbudur",
+    "taluk": "Sriperumbudur"
+  },
+  {
+    "district": "Kancheepuram",
+    "division": "Sriperumbudur",
+    "taluk": "Kundrathur"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Nagercoil",
+    "taluk": "Agastheeswaram"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Nagercoil",
+    "taluk": "Thovalai"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Padmanabhapuram",
+    "taluk": "Kalkulam"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Padmanabhapuram",
+    "taluk": "Vilavancode"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Padmanabhapuram",
+    "taluk": "Thiruvattar"
+  },
+  {
+    "district": "Kanniyakumari",
+    "division": "Padmanabhapuram",
+    "taluk": "Killiyoor"
+  },
+  {
+    "district": "Karur",
+    "division": "Karur",
+    "taluk": "Karur"
+  },
+  {
+    "district": "Karur",
+    "division": "Karur",
+    "taluk": "Aravakurichi"
+  },
+  {
+    "district": "Karur",
+    "division": "Karur",
+    "taluk": "Pugalur"
+  },
+  {
+    "district": "Karur",
+    "division": "Karur",
+    "taluk": "Manmangalam"
+  },
+  {
+    "district": "Karur",
+    "division": "Kulithalai",
+    "taluk": "Kulithalai"
+  },
+  {
+    "district": "Karur",
+    "division": "Kulithalai",
+    "taluk": "Krishnarayapuram"
+  },
+  {
+    "district": "Karur",
+    "division": "Kulithalai",
+    "taluk": "Kadavur"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Krishnagiri",
+    "taluk": "Krishnagiri"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Krishnagiri",
+    "taluk": "Pochampalli"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Krishnagiri",
+    "taluk": "Uthangarai"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Krishnagiri",
+    "taluk": "Bargur"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Hosur",
+    "taluk": "Hosur"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Hosur",
+    "taluk": "Denkanikottai"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Hosur",
+    "taluk": "Shoolagiri"
+  },
+  {
+    "district": "Krishnagiri",
+    "division": "Hosur",
+    "taluk": "Anchetty"
+  },
+  {
+    "district": "Madurai",
+    "division": "Madurai",
+    "taluk": "Madurai North"
+  },
+  {
+    "district": "Madurai",
+    "division": "Madurai",
+    "taluk": "Madurai West"
+  },
+  {
+    "district": "Madurai",
+    "division": "Madurai",
+    "taluk": "Vadipatti"
+  },
+  {
+    "district": "Madurai",
+    "division": "Usilampatti",
+    "taluk": "Usilampatti"
+  },
+  {
+    "district": "Madurai",
+    "division": "Usilampatti",
+    "taluk": "Peraiyur"
+  },
+  {
+    "district": "Madurai",
+    "division": "Melur",
+    "taluk": "Melur"
+  },
+  {
+    "district": "Madurai",
+    "division": "Melur",
+    "taluk": "Madurai East"
+  },
+  {
+    "district": "Madurai",
+    "division": "Melur",
+    "taluk": "Madurai South"
+  },
+  {
+    "district": "Madurai",
+    "division": "Thirumangalam",
+    "taluk": "Thirumangalam"
+  },
+  {
+    "district": "Madurai",
+    "division": "Thirumangalam",
+    "taluk": "Thirupparankundram"
+  },
+  {
+    "district": "Madurai",
+    "division": "Thirumangalam",
+    "taluk": "Kalligudi"
+  },
+  {
+    "district": "Mayiladuthurai",
+    "division": "Mayiladuthurai",
+    "taluk": "Mayiladuthurai"
+  },
+  {
+    "district": "Mayiladuthurai",
+    "division": "Mayiladuthurai",
+    "taluk": "Kuthalam"
+  },
+  {
+    "district": "Mayiladuthurai",
+    "division": "Sirkazhi",
+    "taluk": "Sirkazhi"
+  },
+  {
+    "district": "Mayiladuthurai",
+    "division": "Sirkazhi",
+    "taluk": "Tharangambadi"
+  },
+  {
+    "district": "Nagapattinam",
+    "division": "Nagapattinam",
+    "taluk": "Nagapattinam"
+  },
+  {
+    "district": "Nagapattinam",
+    "division": "Nagapattinam",
+    "taluk": "Kilvelur"
+  },
+  {
+    "district": "Nagapattinam",
+    "division": "Vedaranyam",
+    "taluk": "Thirukkuvalai"
+  },
+  {
+    "district": "Nagapattinam",
+    "division": "Vedaranyam",
+    "taluk": "Vedaranyam"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Namakkal",
+    "taluk": "Namakkal"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Namakkal",
+    "taluk": "Rasipuram"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Namakkal",
+    "taluk": "Sendamangalam"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Namakkal",
+    "taluk": "Kolli Hills"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Namakkal",
+    "taluk": "Mohanur"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Tiruchengodu",
+    "taluk": "Paramathi Velur"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Tiruchengodu",
+    "taluk": "Thiruchengodu"
+  },
+  {
+    "district": "Namakkal",
+    "division": "Tiruchengodu",
+    "taluk": "Kumarapalayam"
+  },
+  {
+    "district": "Perambalur",
+    "division": "Perambalur",
+    "taluk": "Perambalur"
+  },
+  {
+    "district": "Perambalur",
+    "division": "Perambalur",
+    "taluk": "Alathur"
+  },
+  {
+    "district": "Perambalur",
+    "division": "Perambalur",
+    "taluk": "Veppanthattai"
+  },
+  {
+    "district": "Perambalur",
+    "division": "Perambalur",
+    "taluk": "Kunnam"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Pudukkottai",
+    "taluk": "Pudukkottai"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Pudukkottai",
+    "taluk": "Alangudi"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Pudukkottai",
+    "taluk": "Gandarvakottai"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Pudukkottai",
+    "taluk": "Tirumayam"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Pudukkottai",
+    "taluk": "Karambakudi"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Illupur",
+    "taluk": "Illuppur"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Illupur",
+    "taluk": "Kulathur"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Illupur",
+    "taluk": "Ponnamaravathi"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Illupur",
+    "taluk": "Viralimalai"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Aranthangi",
+    "taluk": "Aranthangi"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Aranthangi",
+    "taluk": "Avadaiyarkoil"
+  },
+  {
+    "district": "Pudukkottai",
+    "division": "Aranthangi",
+    "taluk": "Manamelkudi"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Ramanathapuram",
+    "taluk": "Ramanathapuram"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Ramanathapuram",
+    "taluk": "Tiruvadanai"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Ramanathapuram",
+    "taluk": "Rameswaram"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Ramanathapuram",
+    "taluk": "Kilakarai"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Ramanathapuram",
+    "taluk": "R. S. Mangalam"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Paramakudi",
+    "taluk": "Paramakudi"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Paramakudi",
+    "taluk": "Kadaladi"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Paramakudi",
+    "taluk": "Mudukulathur"
+  },
+  {
+    "district": "Ramanathapuram",
+    "division": "Paramakudi",
+    "taluk": "Kamuthi"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Ranipet",
+    "taluk": "Walajah"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Ranipet",
+    "taluk": "Arcot"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Ranipet",
+    "taluk": "Kalavai"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Ranipet",
+    "taluk": "Sholingur"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Arakkonam",
+    "taluk": "Arakkonam"
+  },
+  {
+    "district": "Ranipet",
+    "division": "Arakkonam",
+    "taluk": "Nemili"
+  },
+  {
+    "district": "Salem",
+    "division": "Salem",
+    "taluk": "Salem"
+  },
+  {
+    "district": "Salem",
+    "division": "Salem",
+    "taluk": "Salem West"
+  },
+  {
+    "district": "Salem",
+    "division": "Salem",
+    "taluk": "Salem South"
+  },
+  {
+    "district": "Salem",
+    "division": "Salem",
+    "taluk": "Yercaud"
+  },
+  {
+    "district": "Salem",
+    "division": "Salem",
+    "taluk": "Valapady"
+  },
+  {
+    "district": "Salem",
+    "division": "Attur",
+    "taluk": "Attur"
+  },
+  {
+    "district": "Salem",
+    "division": "Attur",
+    "taluk": "Gangavalli"
+  },
+  {
+    "district": "Salem",
+    "division": "Attur",
+    "taluk": "Pethanaickenpalayam"
+  },
+  {
+    "district": "Salem",
+    "division": "Attur",
+    "taluk": "Thalaivasal"
+  },
+  {
+    "district": "Salem",
+    "division": "Mettur",
+    "taluk": "Mettur"
+  },
+  {
+    "district": "Salem",
+    "division": "Mettur",
+    "taluk": "Omalur"
+  },
+  {
+    "district": "Salem",
+    "division": "Mettur",
+    "taluk": "Kadayampatti"
+  },
+  {
+    "district": "Salem",
+    "division": "Sankari",
+    "taluk": "Sankari"
+  },
+  {
+    "district": "Salem",
+    "division": "Sankari",
+    "taluk": "Edappadi"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Sivagangai",
+    "taluk": "Sivagangai"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Sivagangai",
+    "taluk": "Ilayankudi"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Sivagangai",
+    "taluk": "Kalaiyarkovil"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Sivagangai",
+    "taluk": "Manamadurai"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Sivagangai",
+    "taluk": "Tiruppuvanam"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Devakottai",
+    "taluk": "Devakottai"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Devakottai",
+    "taluk": "Thirupattur"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Devakottai",
+    "taluk": "Karaikudi"
+  },
+  {
+    "district": "Sivagangai",
+    "division": "Devakottai",
+    "taluk": "Sigampunari"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Thanjavur",
+    "taluk": "Thanjavur"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Thanjavur",
+    "taluk": "Thiruvaiyaru"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Thanjavur",
+    "taluk": "Budalur"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Thanjavur",
+    "taluk": "Orathanad"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Kumbakonam",
+    "taluk": "Kumbakonam"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Kumbakonam",
+    "taluk": "Papanasam"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Kumbakonam",
+    "taluk": "Thiruvidaimaruthur"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Pattukkottai",
+    "taluk": "Pattukkottai"
+  },
+  {
+    "district": "Thanjavur",
+    "division": "Pattukkottai",
+    "taluk": "Peravurani"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Coonoor",
+    "taluk": "Kotagiri"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Coonoor",
+    "taluk": "Coonoor"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Udhagai",
+    "taluk": "Kundah"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Udhagai",
+    "taluk": "Udhagai"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Gudalur",
+    "taluk": "Gudalur"
+  },
+  {
+    "district": "The Nilgiris",
+    "division": "Gudalur",
+    "taluk": "Pandalur"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Tenkasi",
+    "taluk": "Tenkasi"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Tenkasi",
+    "taluk": "Kadayanallur"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Tenkasi",
+    "taluk": "Shencottai"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Tenkasi",
+    "taluk": "Alangulam"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Tenkasi",
+    "taluk": "V.K.Pudur"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Sankarankovil",
+    "taluk": "Sankarankovil"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Sankarankovil",
+    "taluk": "Thiruvengadam"
+  },
+  {
+    "district": "Tenkasi",
+    "division": "Sankarankovil",
+    "taluk": "Sivagiri"
+  },
+  {
+    "district": "Theni",
+    "division": "Periyakulam",
+    "taluk": "Periyakulam"
+  },
+  {
+    "district": "Theni",
+    "division": "Periyakulam",
+    "taluk": "Theni"
+  },
+  {
+    "district": "Theni",
+    "division": "Periyakulam",
+    "taluk": "Aundipatti"
+  },
+  {
+    "district": "Theni",
+    "division": "Uthamapalayam",
+    "taluk": "Uthamapalayam"
+  },
+  {
+    "district": "Theni",
+    "division": "Uthamapalayam",
+    "taluk": "Bodinayakanur"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Tiruchirappalli",
+    "taluk": "Thiruchirappalli West"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Tiruchirappalli",
+    "taluk": "Thiruchirappalli East"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Tiruchirappalli",
+    "taluk": "Thiruverumbur"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Srirangam",
+    "taluk": "Srirangam"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Srirangam",
+    "taluk": "Manapparai"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Srirangam",
+    "taluk": "Marungapuri"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Musiri",
+    "taluk": "Musiri"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Musiri",
+    "taluk": "Thuraiyur"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Musiri",
+    "taluk": "Thottiam"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Lalgudi",
+    "taluk": "Lalgudi"
+  },
+  {
+    "district": "Thiruchirappalli",
+    "division": "Lalgudi",
+    "taluk": "Mannachanallur"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Tirunelveli",
+    "taluk": "Tirunelveli"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Tirunelveli",
+    "taluk": "Manur"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Tirunelveli",
+    "taluk": "Palayamkottai"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Cheranmahadevi",
+    "taluk": "Cheranmahadevi"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Cheranmahadevi",
+    "taluk": "Ambasamuduram"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Cheranmahadevi",
+    "taluk": "Tisaiyanvilai"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Cheranmahadevi",
+    "taluk": "Nanguneri"
+  },
+  {
+    "district": "Tirunelveli",
+    "division": "Cheranmahadevi",
+    "taluk": "Radhapuram"
+  },
+  {
+    "district": "Thirupathur",
+    "division": "Thirupathur",
+    "taluk": "Natrampalli"
+  },
+  {
+    "district": "Thirupathur",
+    "division": "Thirupathur",
+    "taluk": "Thirupathur"
+  },
+  {
+    "district": "Thirupathur",
+    "division": "Vaniyambadi",
+    "taluk": "Vaniyambadi"
+  },
+  {
+    "district": "Thirupathur",
+    "division": "Vaniyambadi",
+    "taluk": "Ambur"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Tiruppur",
+    "taluk": "Tiruppur North"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Tiruppur",
+    "taluk": "Tiruppur South"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Tiruppur",
+    "taluk": "Avinashi"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Tiruppur",
+    "taluk": "Uthukuli"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Tiruppur",
+    "taluk": "Palladam"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Dharapuram",
+    "taluk": "Dharapuram"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Dharapuram",
+    "taluk": "Kangeyam"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Udumalpet",
+    "taluk": "Udumalpet"
+  },
+  {
+    "district": "Tiruppur",
+    "division": "Udumalpet",
+    "taluk": "Madathukkulam"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruvallur",
+    "taluk": "Avadi"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruvallur",
+    "taluk": "Poonamallee"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruvallur",
+    "taluk": "Tiruvallur"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruvallur",
+    "taluk": "Uthukottai"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Ponneri",
+    "taluk": "Ponneri"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Ponneri",
+    "taluk": "Gummidipoondi"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruttani",
+    "taluk": "Tiruttani"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruttani",
+    "taluk": "Pallipattu"
+  },
+  {
+    "district": "Tiruvallur",
+    "division": "Tiruttani",
+    "taluk": "RK Pet"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Tiruvannamalai",
+    "taluk": "Tiruvannamalai"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Tiruvannamalai",
+    "taluk": "Chengam"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Tiruvannamalai",
+    "taluk": "Thandarampet"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Tiruvannamalai",
+    "taluk": "Kilpennathur"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Arni",
+    "taluk": "Arni"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Arni",
+    "taluk": "Polur"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Arni",
+    "taluk": "Kalasapakkam"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Arni",
+    "taluk": "Jamunamarathoor"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Cheyyar",
+    "taluk": "Cheyyar"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Cheyyar",
+    "taluk": "Vandavasi"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Cheyyar",
+    "taluk": "Chetpet"
+  },
+  {
+    "district": "Tiruvannamalai",
+    "division": "Cheyyar",
+    "taluk": "Vembakkam"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Tiruvarur",
+    "taluk": "Tiruvarur"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Tiruvarur",
+    "taluk": "Kudavasal"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Tiruvarur",
+    "taluk": "Nannilam"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Tiruvarur",
+    "taluk": "Valangaiman"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Mannargudi",
+    "taluk": "Needamangalam"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Mannargudi",
+    "taluk": "Tiruthuraipoondi"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Mannargudi",
+    "taluk": "Mannargudi"
+  },
+  {
+    "district": "Tiruvarur",
+    "division": "Mannargudi",
+    "taluk": "Koothanallur"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Thoothukudi",
+    "taluk": "Thoothukudi"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Thoothukudi",
+    "taluk": "Srivaikundam"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Kovilpatty",
+    "taluk": "Kovilpatty"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Kovilpatty",
+    "taluk": "Ottapidaram"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Kovilpatty",
+    "taluk": "Ettayapuram"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Kovilpatty",
+    "taluk": "Vilathikulam"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Kovilpatty",
+    "taluk": "Kayathar"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Tiruchendur",
+    "taluk": "Tiruchendur"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Tiruchendur",
+    "taluk": "Sathankulam"
+  },
+  {
+    "district": "Thoothukudi",
+    "division": "Tiruchendur",
+    "taluk": "Eral"
+  },
+  {
+    "district": "Vellore",
+    "division": "Vellore",
+    "taluk": "Vellore"
+  },
+  {
+    "district": "Vellore",
+    "division": "Vellore",
+    "taluk": "Anaicut"
+  },
+  {
+    "district": "Vellore",
+    "division": "Vellore",
+    "taluk": "Katpadi"
+  },
+  {
+    "district": "Vellore",
+    "division": "Gudiyatham",
+    "taluk": "Gudiyatham"
+  },
+  {
+    "district": "Vellore",
+    "division": "Gudiyatham",
+    "taluk": "Pernambut"
+  },
+  {
+    "district": "Vellore",
+    "division": "Gudiyatham",
+    "taluk": "K V Kuppam"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Viluppuram",
+    "taluk": "Viluppuram"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Viluppuram",
+    "taluk": "Vanur"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Viluppuram",
+    "taluk": "Vikkiravandi"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Viluppuram",
+    "taluk": "Thiruvennainallur"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Viluppuram",
+    "taluk": "Kandachipuram"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Tindivanam",
+    "taluk": "Tindivanam"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Tindivanam",
+    "taluk": "Gingee"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Tindivanam",
+    "taluk": "Marakkanam"
+  },
+  {
+    "district": "Viluppuram",
+    "division": "Tindivanam",
+    "taluk": "Melmalaiyanur"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Arupukottai",
+    "taluk": "Virudhunagar"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Arupukottai",
+    "taluk": "Aruppukottai"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Arupukottai",
+    "taluk": "Kariyapatti"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Arupukottai",
+    "taluk": "Tiruchuli"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Sivakasi"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Srivilliputhur"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Watrap"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Sattur"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Vembakkottai"
+  },
+  {
+    "district": "Virudhunagar",
+    "division": "Sivakasi",
+    "taluk": "Rajapalayam"
+  }
+]

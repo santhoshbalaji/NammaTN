@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- APNs push + Sign in with Apple, enabled 2026-06-28 with the paid Apple team
+	     account. aps-environment is "development" for dev/Xcode builds (sandbox
+	     APNs); the App Store / TestFlight build flips it to "production". Automatic
+	     signing enables the matching capabilities on App ID in.nammatn.ios. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!-- Universal Links: lets https://nammatn.in/issues/<id> (and /report) open the
+	     app instead of Safari. iOS validates this against the AASA file at
+	     https://nammatn.in/.well-known/apple-app-site-association (appID
+	     <team-id>.in.nammatn.ios) via Apple's CDN — no device toggle needed.
+	     (To test a development build before the CDN has crawled the AASA, you can
+	     temporarily append `?mode=developer` here + enable Settings → Developer →
+	     Associated Domains Development. Don't ship that.) -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:nammatn.in</string>
+	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.in.nammatn.app.shared</string>
+	</array>
+</dict>
+</plist>

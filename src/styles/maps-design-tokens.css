@@ -1,0 +1,140 @@
+/* ============================================================
+   NAMMATN MAP DESIGN TOKENS  v3
+   ────────────────────────────────────────────────────────────
+
+   Semantic tokens for map & geographic visualization. Used
+   exclusively by map components (d3-geo SVG maps, jurisdiction
+   explorer, issue heat maps, office locator).
+
+   ⚠ NO RAW COLOR VALUES LIVE HERE.
+   Every color token is a var() reference to a primitive in
+   design-tokens.css — the SINGLE source of truth. That includes
+   shared UI primitives (--brand-*, --stone-*, status hues) and the
+   map-domain primitives (design-tokens.css §1f: --terrain-*,
+   --water-*, --earth-*, --heat-*, --overlay-*, --mapline-*).
+   To change any map COLOR, edit design-tokens.css — never this file.
+   This file therefore requires design-tokens.css to be loaded first.
+
+   (Step 5 removed the map tokens nothing read: label sizes, motion,
+   heat scale, issue-pin and boundary-width tokens.)
+
+   STRUCTURE
+   ─────────────────────────────────────────────────────────
+   1.  MAP SURFACES      — canvas, land, water
+   2.  BOUNDARIES        — state, district, taluk, village
+   3.  CHOROPLETH        — sequential district data scale (brand crimson)
+   5.  OFFICE MARKERS    — government office pins
+   6.  ISSUE MARKERS     — civic report pins by status
+   6b. DIVISION PALETTE  — categorical qualitative fills (earthy)
+   7.  INTERACTION       — hover, selected, tooltip states
+   8.  MAP TYPOGRAPHY    — label colours
+   ============================================================ */
+
+:root {
+
+  /* ==========================================================
+     1. MAP SURFACES  (warm-neutral terrain; brand pins are the
+        only saturated thing on the map)
+     ========================================================== */
+
+  --map-canvas-bg:    var(--terrain-canvas);
+
+  /* ==========================================================
+     2. BOUNDARIES
+     ========================================================== */
+
+  --map-boundary-district:    var(--mapline);
+  --map-boundary-village:     var(--mapline-faint);
+
+  /* ==========================================================
+     3. CHOROPLETH — brand-crimson sequential district fill scale
+        (near-white → deep crimson; the one place the brand fills an area,
+        because it encodes DATA, not chrome)
+     ========================================================== */
+
+  --map-fill-empty:    var(--stone-100);   /* no data */
+  --map-fill-1:        var(--brand-50);     /* very low */
+  --map-fill-2:        var(--brand-100);    /* low */
+  --map-fill-3:        var(--brand-200);    /* medium */
+  --map-fill-4:        var(--brand-500);    /* high */
+  --map-fill-5:        var(--brand-700);    /* very high */
+  --map-fill-selected: var(--brand-100);
+
+  /* ==========================================================
+     5. OFFICE MARKERS — government office pins
+     ========================================================== */
+
+  --map-marker-collectorate:  var(--brand-700);    /* district authority */
+  --map-marker-taluk-office:  var(--brand-500);    /* sub-district */
+  --map-marker-vao:           var(--mapline-marker);/* village level — warm stone */
+  --map-marker-police:        var(--brand-950);    /* deep crimson */
+  --map-marker-department:    var(--teal-700);     /* specialised depts */
+  --map-marker-hospital:      var(--red-600);      /* health facilities */
+
+  /* ==========================================================
+     6. ISSUE MARKERS — civic report pins by status (functional)
+     ========================================================== */
+
+  --map-pin-stroke:      var(--text-inverse);   /* white stroke always */
+
+  /* ==========================================================
+     6b. DIVISION PALETTE — categorical (qualitative) fills
+         (muted earthy, so up to 8 hues coexist on warm cream)
+     ========================================================== */
+
+  --map-cat-1:  var(--earth-green);
+  --map-cat-2:  var(--earth-teal);
+  --map-cat-3:  var(--earth-clay);
+  --map-cat-4:  var(--earth-ochre);
+  --map-cat-5:  var(--earth-olive);
+  --map-cat-6:  var(--earth-blue);
+  --map-cat-7:  var(--earth-plum);
+  --map-cat-8:  var(--earth-brown);
+
+  --map-cat-dim:             var(--stone-200);    /* inactive / dimmed */
+  --map-cat-stroke:          var(--text-inverse); /* white hairline between fills */
+  --map-cat-selected-stroke: var(--brand-800);    /* selected outline */
+
+  /* Political view (/issues map "Shade: Party") — each party's own public
+     colour. External, theme-independent data (the one sanctioned exception to
+     "no party colours" in rules.md: it encodes data, never chrome). The map
+     resolves these through the token bridge; unknown parties use --map-cat-dim. */
+  --party-dmk:    #e53935;
+  --party-aiadmk: #2e7d32;
+  --party-bjp:    #ff9933;
+  --party-inc:    #1e88e5;
+  --party-tvk:    #fbc02d;
+  --party-pmk:    #f9a825;
+  --party-vck:    #1a237e;
+  --party-ntk:    #fdd835;
+  --party-cpi:    #c62828;
+  --party-cpim:   #b71c1c;
+  --party-mdmk:   #ef6c00;
+  --party-dmdk:   #6a1b9a;
+  --party-ind:    #78909c;
+
+  /* ==========================================================
+     7. INTERACTION — hover, selected, tooltip
+        Hover = neutral warm darken; selected / focus = brand crimson.
+     ========================================================== */
+
+  /* Tooltip card — white floating popover, soft warm shadow */
+  --map-tooltip-bg:       var(--surface-card);
+  --map-tooltip-border:   var(--border-default);
+
+  --map-tooltip-text-primary:   var(--stone-900);
+  --map-tooltip-text-secondary: var(--stone-600);
+
+  /* Zoom controls — white chip, neutral warm hover */
+  --map-control-bg:       var(--surface-card);
+  --map-control-border:   var(--border-default);
+  --map-control-text:     var(--stone-600);
+  --map-control-hover-bg: var(--surface-hover);   /* warm neutral hover (NOT brand) */
+
+  /* ==========================================================
+     8. MAP TYPOGRAPHY  (non-color, map-domain)
+     ========================================================== */
+
+  --map-label-primary:   var(--stone-900);
+  --map-label-secondary: var(--stone-600);
+}

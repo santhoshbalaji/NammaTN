@@ -1,0 +1,126 @@
+<ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Hospital')">
+  <ui-breadcrumb [items]="[{ label: i18n.t('Hospitals'), link: '/hospitals' }, { label: detail()?.name ?? '' }]" />
+
+  <ui-async class="dt-content" [state]="state()" [skeletonRows]="5" [errorText]="i18n.t(error())" (retry)="load()">
+    @if (detail(); as d) {
+      <ui-page-header class="dt-head" [title]="d.name | displayCase" [subtitle]="i18n.lang() === 'ta' ? '' : (d.nameLocal || '')">
+        <p meta class="dt-meta">
+          <span><svg lucideMapPin aria-hidden="true"></svg>{{ placeLine(d.districtName, d.talukName) }}</span>
+          @if (d.updatedByName) {
+            <span><svg lucideClock aria-hidden="true"></svg>{{ i18n.t('Updated') }} {{ d.updatedAt | timeAgo }} {{ i18n.t('by') }} {{ d.updatedByName }}</span>
+          }
+        </p>
+        <div meta class="dt-badges">
+          <span hlmBadge [variant]="typeBadge(d.hospitalType)">{{ i18n.t(d.hospitalType) }}</span>
+          @if (d.is24h) { <span hlmBadge variant="outline">{{ i18n.t('24 Hours') }}</span> }
+          @if (d.isEmergency) { <span hlmBadge variant="outline">{{ i18n.t('Emergency') }}</span> }
+        </div>
+        @if (canManage()) {
+          <a actions hlmBtn variant="outline" size="sm" class="dt-link" [routerLink]="['/hospitals', d.id, 'manage']">
+            <svg lucidePencil class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Manage this hospital') }}
+          </a>
+        }
+        <!-- Carries the hospital so the report is pre-filled with the facility
+             name, its district and map location. -->
+        <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report"
+          [queryParams]="{ category: 'public-health', hospitalId: d.id, facility: d.name, districtId: d.districtId, lat: d.latitude, lng: d.longitude, locationText: d.name }">
+          <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+        </a>
+      </ui-page-header>
+
+      <ui-tab-nav class="dt-tabs" [tabs]="tabItems()" [active]="tab()" [ariaLabel]="i18n.t('Hospital sections')" />
+
+      @if (tab() === 'overview') {
+        <div class="dt-kpis" role="group" [attr.aria-label]="i18n.t('Overview')">
+          <ui-stat-tile wrap [value]="d.bedsTotal > 0 ? d.bedsTotal : '—'" [label]="i18n.t('Total Beds')" />
+          <ui-stat-tile wrap [value]="d.bedsAvailable != null ? d.bedsAvailable : '—'" [label]="i18n.t('Beds Available')" />
+          <ui-stat-tile wrap [value]="d.is24h ? i18n.t('Yes') : i18n.t('No')" [unavailable]="!d.is24h" [label]="i18n.t('24 Hours')" />
+          <ui-stat-tile wrap [value]="d.isEmergency ? i18n.t('Yes') : i18n.t('No')" [unavailable]="!d.isEmergency" [label]="i18n.t('Emergency')" />
+          @if (d.accreditation.length > 0) {
+            <ui-stat-tile wrap [value]="d.accreditation.join(', ')" [label]="i18n.t('Accreditation')" />
+          }
+        </div>
+      }
+
+      <div class="dt-body">
+        <div class="dt-main">
+          @switch (tab()) {
+            @case ('facilities') {
+              @for (group of d.facilities; track group.category) {
+                <ui-panel [title]="group.category" [level]="2">
+                  <div class="chips">
+                    @for (item of group.items; track item) { <span hlmBadge variant="outline">{{ item }}</span> }
+                  </div>
+                </ui-panel>
+              } @empty {
+                <ui-panel [title]="i18n.t('Facilities')" [level]="2">
+                  <ui-async state="empty" [emptyText]="i18n.t('No facility information available.')" />
+                </ui-panel>
+              }
+            }
+            @case ('staff') {
+              <ui-panel [title]="i18n.t('Staff')" [level]="2" [count]="d.staff.length || null">
+                <ui-async [state]="d.staff.length ? 'ready' : 'empty'" [emptyText]="i18n.t('No staff information available.')">
+                  <ul class="staff">
+                    @for (s of d.staff; track s.name) {
+                      <li class="staff-row">
+                        <span class="staff-name">{{ s.name }}</span>
+                        <span class="staff-meta">
+                          <span>{{ s.designation }}</span>
+                          @if (s.department) { <span hlmBadge variant="secondary">{{ s.department }}</span> }
+                        </span>
+                      </li>
+                    }
+                  </ul>
+                </ui-async>
+              </ui-panel>
+            }
+            @default {
+              @if (d.specialties.length > 0) {
+                <ui-panel [title]="i18n.t('Specialties')" [level]="2">
+                  <div class="chips">
+                    @for (spec of d.specialties; track spec) { <span hlmBadge variant="outline">{{ spec }}</span> }
+                  </div>
+                </ui-panel>
+              }
+
+              <ui-panel [title]="i18n.t('Reported issues')" [level]="2" [count]="reportedIssues().length || null">
+                <ui-async [state]="issuesState()" skeleton="cards" [skeletonRows]="2" [emptyText]="i18n.t('No issues reported about this hospital yet.')">
+                  <ul class="dt-list">
+                    @for (issue of reportedIssues(); track issue.id) {
+                      <li>
+                        <ui-list-card dense chevron [title]="issue.title" [link]="['/issues', issue.id]" [trailing]="'' + (issue.createdAt | timeAgo)" [level]="3">
+                          <ng-container badges><app-issue-status-badge [status]="issue.displayStatus" /></ng-container>
+                          <ng-container meta>@if (issue.categoryName) { <span>{{ issue.categoryName }}</span> }</ng-container>
+                        </ui-list-card>
+                      </li>
+                    }
+                  </ul>
+                </ui-async>
+              </ui-panel>
+            }
+          }
+        </div>
+
+        <aside class="dt-rail" [attr.aria-label]="i18n.t('Location and contact')">
+          <ui-panel [title]="i18n.t('Location')" [level]="2">
+            <ui-detail-map [lat]="d.latitude" [lng]="d.longitude" [title]="d.name" [district]="d.districtName" [address]="d.address"
+              [emptyText]="i18n.t('Address not yet on record for this hospital.')" />
+          </ui-panel>
+          @if (d.phone || d.website) {
+            <ui-panel [title]="i18n.t('Contact')" [level]="2">
+              <ul class="contact">
+                @if (d.phone) {
+                  <li><svg lucidePhone aria-hidden="true"></svg><a class="link tel" [href]="'tel:' + d.phone">{{ d.phone }}</a></li>
+                }
+                @if (d.website) {
+                  <li><svg lucideGlobe aria-hidden="true"></svg><a class="link" [href]="d.website" target="_blank" rel="noopener noreferrer">{{ d.website }}</a></li>
+                }
+              </ul>
+            </ui-panel>
+          }
+        </aside>
+      </div>
+    }
+  </ui-async>
+</ui-detail-page>

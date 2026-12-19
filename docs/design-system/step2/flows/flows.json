@@ -1,0 +1,126 @@
+[
+ {
+  "step": "category chip filters the board",
+  "ok": true,
+  "chip": "Roads & Potholes42",
+  "tags": [
+   "Roads & Potholes"
+  ],
+  "range": "1–25 issues shown"
+ },
+ {
+  "step": "clicking the active chip returns to All",
+  "ok": true
+ },
+ {
+  "step": "KPI tile filters by status",
+  "ok": true,
+  "tags": [
+   "Unverified"
+  ]
+ },
+ {
+  "step": "clicking the active tile clears back to Total",
+  "ok": true
+ },
+ {
+  "step": "district select scopes the board",
+  "ok": true,
+  "district": "Chengalpattu",
+  "tags": [
+   "Chengalpattu"
+  ]
+ },
+ {
+  "step": "hotspot row is a pressed toggle",
+  "ok": true
+ },
+ {
+  "step": "search (debounced), Clear all, then remove the search tag",
+  "ok": true,
+  "tags": [
+   "\"garbage\""
+  ],
+  "range": "1–9 issues shown",
+  "afterClearAll": [
+   "\"garbage\""
+  ]
+ },
+ {
+  "step": "pager: next / prev / last",
+  "ok": true,
+  "p1": "Page 1 / 5",
+  "p2": "Page 2 / 5",
+  "p3": "Page 1 / 5",
+  "p4": "Page 5 / 5",
+  "navLabel": "Pagination"
+ },
+ {
+  "step": "per-page select reloads page 1 at 50",
+  "ok": true,
+  "cards": 50
+ },
+ {
+  "step": "map Layers panel + basemap/layer/shade toggles",
+  "ok": true,
+  "groups": [
+   "Boundary layer",
+   "Boundary shading",
+   "Overlays"
+  ]
+ },
+ {
+  "step": "open an issue from its card",
+  "ok": true,
+  "href": "/issues/135",
+  "title": "Garbage dumped in front of House"
+ },
+ {
+  "step": "detail: map + verification + sign-in prompts render",
+  "ok": true,
+  "markers": 1
+ },
+ {
+  "step": "mobile List|Map toggle shows the map",
+  "ok": true,
+  "rail": "block",
+  "list": "none"
+ },
+ {
+  "step": "report: pick a category tile",
+  "ok": true,
+  "hint": "Damaged roads, potholes, broken pavements"
+ },
+ {
+  "step": "report: category attribute fields render",
+  "ok": true,
+  "fields": [
+   "Type of road optional",
+   "Type of damage optional"
+  ]
+ },
+ {
+  "step": "report: title + extra details + district → taluk",
+  "ok": true,
+  "taluks": 17
+ },
+ {
+  "step": "report: map picker opens",
+  "ok": true
+ },
+ {
+  "step": "report: constituency makes submit available (not submitted)",
+  "ok": true,
+  "label": "Submit anonymously",
+  "rep": "This appears on the public record for Chengalpattu — MLA S. THIYAGARAJAN (TVK)."
+ },
+ {
+  "step": "report: photo button + anonymous banner present",
+  "ok": true
+ },
+ {
+  "step": "report: women-safety sensitive mode",
+  "ok": true,
+  "pressed": "true"
+ }
+]

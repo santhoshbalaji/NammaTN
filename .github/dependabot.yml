@@ -1,0 +1,68 @@
+version: 2
+# Dependency update PRs. Every PR push runs CI, so keep
+# the volume low: monthly, and one grouped PR per area for minor/patch updates.
+# Major versions still come as separate PRs, at most 2 open per area.
+# Vulnerabilities are caught separately and sooner: npm audit, govulncheck and
+# OSV-Scanner run on every PR and in the weekly scheduled CI run.
+# GitHub Actions are not tracked: the workflows use only actions/checkout (and
+# docker/setup-buildx-action as a fallback), pinned to a major version.
+updates:
+  # Frontend npm dependencies (package.json at repo root)
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Optional wasm shim pinned to 1.x on purpose (package.json
+      # optionalDependencies); 2.x is pulled transitively where needed.
+      - dependency-name: "@emnapi/wasi-threads"
+        update-types: ["version-update:semver-major"]
+
+  # Backend Go modules
+  - package-ecosystem: gomod
+    directory: "/backend"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      go-minor-patch:
+        update-types: [minor, patch]
+
+  # Dockerfile for the frontend image at repo root (Dockerfile.frontend)
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      # Node 22 LTS (supported to April 2027) matches CI and the release build;
+      # move to the next LTS as a planned upgrade.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      # Stay on nginx stable (even minor versions); odd minors are mainline.
+      - dependency-name: "nginx"
+        versions: ["1.31.x", "1.33.x", "1.35.x"]
+
+  # Dockerfile for the Go backend image
+  - package-ecosystem: docker
+    directory: "/backend"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: "chore(deps)"
+    ignore:
+      # Go is pinned to 1.26.x (go.mod, gate.sh GO_IMAGE, this Dockerfile)
+      # together; a new Go minor is a planned upgrade.
+      - dependency-name: "golang"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

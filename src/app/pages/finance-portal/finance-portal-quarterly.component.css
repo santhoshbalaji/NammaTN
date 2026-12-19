@@ -1,0 +1,10 @@
+.fpq-picker { min-width: min(18rem, 100%); }
+.fpq-skel { display: block; width: 14rem; height: 2.25rem; border-radius: var(--ds-radius-md); background: var(--surface-muted); }
+.fpq-tiles { display: grid; gap: var(--ds-space-xs); grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+@media (max-width: 30rem) { .fpq-tiles { grid-template-columns: 1fr 1fr; } }
+.fpq-q { text-align: left; white-space: nowrap; }
+.fpq-ev { min-width: 10rem; }
+.fpq-ev input + input { margin-top: var(--ds-space-2xs); }
+.fpq-val { color: var(--text-secondary); }
+.fpq-link { color: var(--text-brand); font-weight: 600; text-decoration: none; }
+.fpq-link:hover { text-decoration: underline; }

@@ -1,0 +1,237 @@
+{
+  "version": "reference-2026-11-15-v1",
+  "checkedOn": "2026-11-15",
+  "baseline": [
+    "reference-2026-10-13-v1",
+    "remaining-reference-2026-10-13-v1"
+  ],
+  "sources": [
+    {
+      "key": "ministers",
+      "url": "https://www.tn.gov.in/minister_list.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "067403cb7742824281f0b4c8cfc8614257894997059f36f0d0509fe01b022040",
+      "status": 200
+    },
+    {
+      "key": "mlas",
+      "url": "https://assembly.tn.gov.in/17thassembly_members.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "cdfc41bdacb6d20036aeb3ea515fbd13a1f2262e993c6a10993b01f8c40f4e29",
+      "status": 200
+    },
+    {
+      "key": "eci-35",
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S2235.htm",
+      "retrievedOn": "2026-11-15",
+      "sha256": "5f85352495a4131c7bb18894eaa1a00a2226e97eda68d04dd69821eeefcea6e8",
+      "status": 200
+    },
+    {
+      "key": "eci-101",
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S22101.htm",
+      "retrievedOn": "2026-11-15",
+      "sha256": "85cd49c37ccdabf54eafcc29ecbaf68b627350db297d0b41ebc36a10dc2fc291",
+      "status": 200
+    },
+    {
+      "key": "eci-home",
+      "url": "https://results.eci.gov.in/",
+      "retrievedOn": "2026-11-15",
+      "sha256": "e0ec86727bbe753e2c54cfa6bf656aab3dd8e79c64384fff8c441a2ba3ac6df0",
+      "status": 200
+    },
+    {
+      "key": "sansad-members",
+      "url": "https://sansad.in/api_ls/member?loksabha=18&sitting=1&locale=en&page=1&size=600",
+      "retrievedOn": "2026-11-15",
+      "sha256": "72fd97b5abddcb2fc21ac07965643db4bdfda75f8de23488d3999f6cb8126017",
+      "status": 200
+    },
+    {
+      "key": "heads",
+      "url": "https://www.tn.gov.in/governor.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "74cd0a9d8c00eaba48b96340cf6518263deb6729d0907d656e3b024a776ada3e",
+      "status": 200
+    },
+    {
+      "key": "police-dgp",
+      "url": "https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls",
+      "retrievedOn": "2026-11-15",
+      "sha256": "a18e4551445ed00a079ba42983b1f24ea44c3fc1088901a057a219c7d4269332",
+      "status": 200
+    },
+    {
+      "key": "secretaries",
+      "url": "https://www.tn.gov.in/secret_to_govt.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "c5de3cb916d318f9a5322b92dbf35247f45796150c521ec5c568d22a9475ef50",
+      "status": 200
+    },
+    {
+      "key": "collectors",
+      "url": "https://www.tn.gov.in/district_collector.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "c5ccbc87fa31547cee15c24d1218a4378ed0203a7053c152b5235e1d08fd7db2",
+      "status": 200
+    },
+    {
+      "key": "theni",
+      "url": "https://theni.nic.in/whos-who/",
+      "retrievedOn": "2026-11-15",
+      "sha256": "f735bb070ad14e7087030c035ad9fc95a61c498b62e9e89ddde3944fd1248327",
+      "status": 200
+    },
+    {
+      "key": "ias-home",
+      "url": "https://tnsectdemo.tn.gov.in/ias/",
+      "retrievedOn": "2026-11-15",
+      "sha256": "25594c2f6589187a1441b60dc765764bad600b7e745a82ea8aab6774d1241877",
+      "status": 200
+    },
+    {
+      "key": "ias-scs",
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewisescs.php",
+      "retrievedOn": "2026-11-15",
+      "sha256": "aa7596e654b087a6eeef25112d0e03640d5d2af7b93975e6f99d5b0a3e1c28e8",
+      "status": 200
+    }
+  ],
+  "secretaries": [
+    {
+      "slug": "agriculture",
+      "department": "Agriculture - Farmers Welfare Department",
+      "oldName": "",
+      "name": "Thiru N Venkatesh IAS",
+      "oldDesignation": "Agricultural Production Commissioner and Secretary to Government",
+      "designation": "Agricultural Production Commissioner and Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php",
+      "kind": "incumbent",
+      "iasIdentity": "",
+      "note": "Previously blank in the directory. Two baseline officers share the surname (N. Venkatesh 2009, T.N. Venkatesh 2001); the card name is applied but no IAS record is linked."
+    },
+    {
+      "slug": "home",
+      "department": "Home, Prohibition and Excise Department",
+      "oldName": "Dr K. Manivasan, IAS",
+      "name": "Thiru A Karthik, IAS",
+      "oldDesignation": "Additional Chief Secretary to Government",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php",
+      "kind": "incumbent",
+      "iasIdentity": "A. Karthik",
+      "note": "Directory now lists A. Karthik for Home. Baseline identity A. Karthik (1996 batch, previously TANSIDCO) is the unique official match."
+    },
+    {
+      "slug": "transport",
+      "department": "Transport Department",
+      "oldName": "Thiru Nirmal Raj, IAS.,",
+      "name": "Thiru L Nirmal Raj, IAS.,",
+      "oldDesignation": "Secretary to Government",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php",
+      "kind": "spelling",
+      "iasIdentity": "",
+      "note": "Same incumbent; the directory now shows the initial (L). The existing officer link is kept unchanged."
+    }
+  ],
+  "iasPostings": [
+    {
+      "name": "A. Karthik",
+      "batchYear": 1996,
+      "oldDesignation": "Principal Secretary to Government",
+      "oldPosting": "TANSIDCO Chennai",
+      "designation": "Principal Secretary to Government",
+      "currentPosting": "Home, Prohibition and Excise Department",
+      "departmentSlug": "home",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php",
+      "checkedOn": "2026-11-15",
+      "asOf": "",
+      "reviewStatus": "directory-reported",
+      "note": "Secretariat directory reviewed 15 Nov 2026; appointment date not supplied."
+    }
+  ],
+  "iasSuperseded": [
+    {
+      "name": "K MANIVASAN",
+      "batchYear": 1993,
+      "oldDesignation": "Additional Chief Secretary to Government",
+      "oldPosting": "Home, Prohibition and Excise Department",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php",
+      "checkedOn": "2026-11-15",
+      "reviewStatus": "superseded",
+      "note": "The Secretariat directory now lists Thiru A Karthik, IAS for this department. This officer's current posting remains unverified."
+    }
+  ],
+  "unchanged": {
+    "ministers": 35,
+    "mlas": 234,
+    "mps": 39,
+    "heads": 4,
+    "secretaries": 37,
+    "collectors": 38,
+    "police_heads": 77
+  },
+  "needsReview": [
+    {
+      "dataset": "collectors",
+      "record": "Theni",
+      "detail": "tn.gov.in central list shows \"Dr R. Vaithinathan, I.A.S.,\"; theni.nic.in (district site, newer in October) still names Thiru V. Sivakrishnamurthy as District Collector. Kept the October value; not applied.",
+      "sources": [
+        "https://www.tn.gov.in/district_collector.php",
+        "https://theni.nic.in/whos-who/"
+      ]
+    },
+    {
+      "dataset": "ias",
+      "record": "TN Secretariat IAS current postings",
+      "detail": "The official page truncates every response mid-table (stream reset or \"transfer closed with outstanding read data\", 64–86 KB of ~204 rows, over 10 attempts). An incomplete response cannot replace the 2026-07-07 baseline; no posting was taken from it. The partial rows seen show no joining date after 15 Jun 2026, so the page itself appears not to reflect the October transfers.",
+      "sources": [
+        "https://tnsectdemo.tn.gov.in/ias/currentpostings.php"
+      ]
+    },
+    {
+      "dataset": "ias",
+      "record": "K MANIVASAN",
+      "detail": "News reports (9–10 Oct 2026) say he moved to Commissioner of Land Administration; no official GO or directory entry was found, so the new posting is not applied.",
+      "sources": []
+    },
+    {
+      "dataset": "ias",
+      "record": "N. Venkatesh (Agriculture Secretary)",
+      "detail": "Which baseline officer this is cannot be confirmed from an official source (2009 batch officer was on GoI deputation in July). Card updated; IAS directory link left for review.",
+      "sources": [
+        "https://www.tn.gov.in/secret_to_govt.php"
+      ]
+    },
+    {
+      "dataset": "ias",
+      "record": "L. Nirmal Raj (Transport Secretary)",
+      "detail": "Directory spelling matches baseline \"L. Nirmalraj\" (2010, Industries Commissioner in July) only loosely; not merged with the existing \"Nirmal Raj\" record.",
+      "sources": [
+        "https://www.tn.gov.in/secret_to_govt.php"
+      ]
+    },
+    {
+      "dataset": "ias",
+      "record": "P. Shankar (former Agriculture APC)",
+      "detail": "No longer named for Agriculture; no official source for his current post. Left unchanged.",
+      "sources": [
+        "https://www.tn.gov.in/secret_to_govt.php"
+      ]
+    }
+  ],
+  "failedRetrievals": [
+    {
+      "key": "ias-current",
+      "url": "https://tnsectdemo.tn.gov.in/ias/currentpostings.php",
+      "error": "curl exit 18: curl: (18) transfer closed with outstanding read data remaining"
+    },
+    {
+      "key": "ias-rr",
+      "url": "https://tnsectdemo.tn.gov.in/ias/sourcewiserr.php",
+      "error": "curl exit 18: curl: (18) transfer closed with outstanding read data remaining"
+    }
+  ]
+}

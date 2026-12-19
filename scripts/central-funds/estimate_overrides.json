@@ -1,0 +1,21 @@
+{
+ "_note": "Hand-checked exceptions to the demand-number placement of Publication No. 60. A few scheme-specific grants are coded to Demand 16 (Finance) while another department runs the scheme. Key = grant sub-head code. Value = [first words of the printed head, as a guard; demand number printed (checked); department that runs the scheme; the evidence]. Finance Commission grants stay on Finance.",
+ "1601.06.101.FI": [
+  "New India Literacy Programme",
+  16,
+  "school-education",
+  "Provided for in the Demand 43 (School Education Department) book 2026-27, PDF p. 121; run per its 2026-27 Policy Note (section 8.2, PDF p. 115); CAG Appendix V(A) I(a)-27 places it there too."
+ ],
+ "1601.06.101.FK": [
+  "Project for Computerization of Primary Agricultural",
+  16,
+  "cooperation-food",
+  "Provided for in the Demand 12 (Co-operation, Food and Consumer Protection Department) book 2026-27, PDF p. 39, under the Registrar of Co-operative Societies."
+ ],
+ "1601.06.102.AF": [
+  "Grants for sustainable Urban Infrastructure Development Chennai Storm Water",
+  16,
+  "municipal-admin",
+  "The Kovalam Basin storm water drains are provided for in the Demand 34 (Municipal Administration and Water Supply Department) book 2026-27, PDF p. 83, and run by the Greater Chennai Corporation (department's 2026-27 Policy Note, PDF p. 113)."
+ ]
+}

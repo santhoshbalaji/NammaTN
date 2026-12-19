@@ -1,0 +1,376 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [bordered]="false" [title]="i18n.t('Government X & contact directory')"
+    [description]="i18n.t('Find the responsible institution, its X account and official channels for complaints or enquiries.')">
+    <button actions hlmBtn variant="outline" size="sm" type="button" (click)="exportJSON()" [disabled]="!directory()">
+      <svg lucideDownload class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Export JSON') }}
+    </button>
+    <button actions hlmBtn size="sm" type="button" (click)="add()" [disabled]="saving()">
+      <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Add agency') }}
+    </button>
+  </ui-page-header>
+  <app-admin-nav active="x-directory" />
+
+  @if (directory(); as d) {
+    <section class="sd-tiles" [attr.aria-label]="i18n.t('Directory coverage')">
+      <ui-stat-tile [value]="counts().total" [label]="i18n.t('agencies')" />
+      <ui-stat-tile [value]="counts().verified" [label]="i18n.t('X accounts source verified')" tone="resolved" />
+      <ui-stat-tile [value]="contactCounts().channels" [label]="i18n.t('checked contact channels')"
+        [hint]="contactCounts().agencies + ' ' + i18n.t('agencies')" />
+      <ui-stat-tile [value]="counts().due" [label]="i18n.t('X rechecks due')" tone="pending" />
+    </section>
+    <ui-notice tone="muted">{{ i18n.t('Research snapshot:') }} {{ d.researchDate }}. {{ d.coverage }}</ui-notice>
+  }
+
+  <section class="sd-filters" [attr.aria-label]="i18n.t('Filter government accounts')">
+    <div class="sd-field sd-search">
+      <label hlmLabel for="sd-q">{{ i18n.t('Search agencies, places or handles') }}</label>
+      <input hlmInput id="sd-q" type="search" [placeholder]="i18n.t('For example: Chennai, electricity, TNPCB')" [ngModel]="search()" (ngModelChange)="search.set($event); resetPage()" />
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-kind">{{ i18n.t('Agency type') }}</label>
+      <select hlmSelect id="sd-kind" [ngModel]="kindFilter()" (ngModelChange)="kindFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All types') }}</option>
+        @for (k of kinds; track k[0]) { <option [value]="k[0]">{{ i18n.t(k[1]) }}</option> }
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-status">{{ i18n.t('Verification') }}</label>
+      <select hlmSelect id="sd-status" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All records') }}</option>
+        <option value="verified">{{ i18n.t('Source verified') }}</option>
+        <option value="candidate">{{ i18n.t('Needs verification') }}</option>
+        <option value="unresolved">{{ i18n.t('Handle unresolved') }}</option>
+        <option value="due">{{ i18n.t('Recheck due') }}</option>
+        <option value="unmapped">{{ i18n.t('Mapping incomplete') }}</option>
+        <option value="archived">{{ i18n.t('Archived') }}</option>
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-level">{{ i18n.t('Government level') }}</label>
+      <select hlmSelect id="sd-level" [ngModel]="levelFilter()" (ngModelChange)="levelFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All levels') }}</option>
+        <option value="state">{{ i18n.t('Tamil Nadu') }}</option>
+        <option value="local">{{ i18n.t('Local government') }}</option>
+        <option value="union">{{ i18n.t('Union government') }}</option>
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-dept">{{ i18n.t('Mapped department') }}</label>
+      <select hlmSelect id="sd-dept" [ngModel]="departmentFilter()" (ngModelChange)="departmentFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All departments') }}</option>
+        @for (d of departments(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-district">{{ i18n.t('District') }}</label>
+      <select hlmSelect id="sd-district" [ngModel]="districtFilter()" (ngModelChange)="districtFilter.set($event); resetPage()">
+        <option [ngValue]="0">{{ i18n.t('All districts') }}</option>
+        @for (d of districts(); track d.id) { <option [ngValue]="d.id">{{ d.name }}</option> }
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-channel">{{ i18n.t('Contact channel') }}</label>
+      <select hlmSelect id="sd-channel" [ngModel]="contactFilter()" (ngModelChange)="contactFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All channels') }}</option>
+        @for (k of contactKinds; track k[0]) { <option [value]="k[0]">{{ i18n.t(k[1]) }}</option> }
+      </select>
+    </div>
+    <div class="sd-field">
+      <label hlmLabel for="sd-purpose">{{ i18n.t('Contact purpose') }}</label>
+      <select hlmSelect id="sd-purpose" [ngModel]="purposeFilter()" (ngModelChange)="purposeFilter.set($event); resetPage()">
+        <option value="">{{ i18n.t('All purposes') }}</option>
+        @for (p of contactPurposes; track p[0]) { <option [value]="p[0]">{{ i18n.t(p[1]) }}</option> }
+      </select>
+    </div>
+  </section>
+
+  <div class="sd-layout" [class.sd-layout--editing]="!!form">
+    <section class="sd-list" [attr.aria-label]="i18n.t('Government agencies')">
+      <div class="sd-toolbar">
+        <span>{{ filtered().length }} {{ i18n.t('matching records') }}</span>
+        <button hlmBtn variant="outline" size="sm" type="button" (click)="load()" [disabled]="loading() || saving()">
+          <svg lucideRefreshCw class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Refresh directory') }}
+        </button>
+      </div>
+      <ui-async [state]="state()" [skeletonRows]="6" [errorText]="loadError()" (retry)="load()">
+        <ui-data-table [columns]="columns()" [rows]="filtered()" [rowKey]="byId" [pageSizes]="[25, 50, 100]"
+          [(page)]="page" [loading]="loading()" [caption]="i18n.t('Government agencies')"
+          [emptyText]="i18n.t('No agencies match these filters. Clear a filter or add an agency.')">
+          <ng-template uiCell="name" let-a>
+            <button hlmBtn variant="link" size="xs" type="button" class="sd-name" [attr.aria-pressed]="form?.id === a.id"
+              (click)="edit(a)" [disabled]="saving()">{{ a.name }}</button>
+            @if (a.nameTamil) { <span class="sd-sub" lang="ta">{{ a.nameTamil }}</span> }
+            <span class="sd-sub">{{ i18n.t(kindLabel(a.kind)) }} · {{ scopeLabel(a) }}</span>
+          </ng-template>
+          <ng-template uiCell="handle" let-a>
+            @if (a.handle) { <a class="sd-link" [href]="'https://x.com/' + a.handle" target="_blank" rel="noopener noreferrer">{{ '@' + a.handle }}</a> }
+            <span class="sd-badges">
+              <span hlmBadge [variant]="statusBadge(a)">{{ i18n.t(statusLabel(a)) }}</span>
+              @if (!a.active) { <span hlmBadge variant="outline">{{ i18n.t('Archived') }}</span> }
+            </span>
+            @if (a.verifiedAt) { <span class="sd-sub">{{ a.verifiedAt | date: 'mediumDate' }}</span> }
+          </ng-template>
+          <ng-template uiCell="contacts" let-a>
+            @if (contactSummary(a); as summary) {
+              <span>{{ summary }}</span>
+              <span class="sd-sub">{{ contactVerifiedCount(a) }} {{ i18n.t('source checked · open agency for details') }}</span>
+            } @else { <span class="sd-sub">{{ i18n.t('Not yet established') }}</span> }
+            @if (!a.mappingReady) { <span class="sd-sub">{{ i18n.t('Routing mapping incomplete') }}</span> }
+          </ng-template>
+        </ui-data-table>
+      </ui-async>
+      <p class="sd-help">{{ i18n.t('“Unresolved” means no official account was established by this research. A source check confirms what a website publishes; it does not test phone or email delivery. Contact links open a destination for manual use. No report is sent automatically.') }}</p>
+    </section>
+
+    @if (form; as f) {
+      <form #agencyEditor hlmCard class="sd-editor" (ngSubmit)="save()" [attr.aria-label]="i18n.t('Agency details')">
+        <div class="sd-editor-head">
+          <h2 class="sd-h2">{{ f.id ? i18n.t('Edit agency') : i18n.t('Add agency') }}</h2>
+          <button hlmBtn variant="ghost" size="sm" type="button" (click)="close()" [disabled]="saving()">{{ i18n.t('Close') }}</button>
+        </div>
+        @if (error()) { <ui-notice tone="critical" live>{{ error() }}</ui-notice> }
+        @if (f.contacts?.length) {
+          <details class="contact-preview" open>
+            <summary>{{ i18n.t('Published contact channels') }} ({{ f.contacts?.length }})</summary>
+            <p class="sd-help">{{ i18n.t("Check the channel's purpose before contacting it. Email and WhatsApp links open without report content. Keep any official acknowledgement separately.") }}</p>
+            <app-official-contact-links [contacts]="f.contacts || []" />
+          </details>
+        }
+        <fieldset class="sd-set" [disabled]="saving()">
+          <legend class="sd-legend">{{ i18n.t('Institution') }}</legend>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-name">{{ i18n.t('Agency name') }}</label>
+            <input hlmInput id="sd-f-name" name="name" [(ngModel)]="f.name" maxlength="240" required />
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-ta">{{ i18n.t('Tamil name (optional)') }}</label>
+            <input hlmInput id="sd-f-ta" name="nameTamil" [(ngModel)]="f.nameTamil" maxlength="500" lang="ta" />
+          </div>
+          <div class="sd-pair">
+            <div class="sd-field">
+              <label hlmLabel for="sd-f-kind">{{ i18n.t('Agency type') }}</label>
+              <select hlmSelect id="sd-f-kind" name="kind" [(ngModel)]="f.kind">
+                @for (k of kinds; track k[0]) { <option [value]="k[0]">{{ i18n.t(k[1]) }}</option> }
+              </select>
+            </div>
+            <div class="sd-field">
+              <label hlmLabel for="sd-f-level">{{ i18n.t('Government level') }}</label>
+              <select hlmSelect id="sd-f-level" name="level" [(ngModel)]="f.governmentLevel">
+                <option value="state">{{ i18n.t('Tamil Nadu') }}</option>
+                <option value="local">{{ i18n.t('Local government') }}</option>
+                <option value="union">{{ i18n.t('Union government') }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-parent">{{ i18n.t('Parent institution (optional)') }}</label>
+            <input hlmInput id="sd-f-parent" name="parent" [(ngModel)]="f.parentName" maxlength="240" />
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-web">{{ i18n.t('Official website') }}</label>
+            <input hlmInput id="sd-f-web" type="url" name="website" [(ngModel)]="f.officialWebsite" placeholder="https://…" required />
+          </div>
+          <label class="sd-check">
+            <hlm-checkbox name="active" [(ngModel)]="f.active" />
+            <span>{{ i18n.t('Active record. Uncheck to archive and disable its publishing mappings.') }}</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="sd-set" [disabled]="saving()">
+          <legend class="sd-legend">{{ i18n.t('Department and jurisdiction mapping') }}</legend>
+          <p class="sd-help">{{ i18n.t('Select the services this institution handles. These are routing choices for NammaTN, not claims of official integration.') }}</p>
+          <div class="sd-depts" role="group" [attr.aria-label]="i18n.t('Mapped departments')">
+            @for (d of departments(); track d.id) {
+              <label class="sd-check">
+                <hlm-checkbox [name]="'dept-' + d.id" [ngModel]="f.departmentSlugs.includes(d.id)" (ngModelChange)="toggleDepartment(d.id, $event)" />
+                <span>{{ d.name }}</span>
+              </label>
+            }
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-cats">{{ i18n.t('Only these issue categories') }}</label>
+            <span class="sd-help">{{ i18n.t('Optional, comma-separated slugs, e.g. water-supply, drainage-sewage; leave blank for every category of the selected departments.') }}</span>
+            <input hlmInput id="sd-f-cats" name="categories" [(ngModel)]="categoriesText" placeholder="water-supply, drainage-sewage" />
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-scope">{{ i18n.t('Jurisdiction') }}</label>
+            <select hlmSelect id="sd-f-scope" name="scope" [(ngModel)]="f.scope" (ngModelChange)="scopeChanged()">
+              <option value="state">{{ i18n.t('Tamil Nadu statewide') }}</option>
+              <option value="national">{{ i18n.t('India nationwide') }}</option>
+              <option value="district">{{ i18n.t('One district') }}</option>
+              <option value="local_body">{{ i18n.t('One municipality / corporation / town panchayat') }}</option>
+            </select>
+          </div>
+          @if (f.scope === 'district' || f.scope === 'local_body') {
+            <div class="sd-field">
+              <label hlmLabel for="sd-f-district">{{ i18n.t('District') }}</label>
+              <select hlmSelect id="sd-f-district" name="district" [(ngModel)]="f.districtId" (ngModelChange)="districtChanged()">
+                <option [ngValue]="0">{{ i18n.t('Select district') }}</option>
+                @for (d of districts(); track d.id) { <option [ngValue]="d.id">{{ d.name }}</option> }
+              </select>
+            </div>
+            @if (!f.districtId && f.districtName) { <p class="sd-help">{{ i18n.t('Research place:') }} {{ f.districtName }}. {{ i18n.t('Select its application district to enable routing.') }}</p> }
+          }
+          @if (f.scope === 'local_body') {
+            @if (f.localBodyId) { <p class="sd-help">{{ i18n.t('Mapped local body:') }} {{ f.localBodyName }} (#{{ f.localBodyId }})</p> }
+            @if (!f.localBodyId && f.localBodyName) { <p class="sd-help">{{ i18n.t('Research place:') }} {{ f.localBodyName }}. {{ i18n.t('Find the matching local body below.') }}</p> }
+            <div class="sd-field">
+              <label hlmLabel for="sd-f-body">{{ i18n.t('Find local body') }}</label>
+              <div class="sd-inline">
+                <input hlmInput id="sd-f-body" name="bodySearch" [(ngModel)]="bodySearch" [placeholder]="i18n.t('Municipality or corporation name')" />
+                <button hlmBtn variant="outline" type="button" (click)="searchBodies()" [disabled]="!f.districtId || !bodySearch.trim()">{{ i18n.t('Search local bodies') }}</button>
+              </div>
+            </div>
+            @if (bodies().length) {
+              <div class="sd-field">
+                <label hlmLabel for="sd-f-lb">{{ i18n.t('Local body') }}</label>
+                <select hlmSelect id="sd-f-lb" name="localBody" [(ngModel)]="f.localBodyId">
+                  <option [ngValue]="0">{{ i18n.t('Select local body') }}</option>
+                  @for (b of bodies(); track b.id) { <option [ngValue]="b.id">{{ b.label }}</option> }
+                </select>
+              </div>
+            }
+          }
+        </fieldset>
+
+        <fieldset class="sd-set" [disabled]="saving()">
+          <legend class="sd-legend">{{ i18n.t('X account and evidence') }}</legend>
+          @if (f.sourceReview; as review) {
+            <ui-notice tone="muted" [title]="i18n.t('Latest website audit') + ' · ' + (review.checkedAt | date: 'mediumDate')">{{ review.note }}</ui-notice>
+          }
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-handle">{{ i18n.t('X handle (without @)') }}</label>
+            <input hlmInput id="sd-f-handle" name="handle" [(ngModel)]="f.handle" pattern="[A-Za-z0-9_]{1,15}" maxlength="15" [placeholder]="i18n.t('Leave blank when unknown')" />
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-ver">{{ i18n.t('Verification status') }}</label>
+            <select hlmSelect id="sd-f-ver" name="verification" [(ngModel)]="f.verificationStatus" (ngModelChange)="verificationChanged()">
+              <option value="unresolved">{{ i18n.t('Unresolved — no confirmed handle') }}</option>
+              <option value="candidate">{{ i18n.t('Candidate — needs verification') }}</option>
+              <option value="verified">{{ i18n.t('Verified from an official source') }}</option>
+            </select>
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-src">{{ i18n.t('Evidence links (one HTTPS URL per line)') }}</label>
+            <textarea hlmTextarea id="sd-f-src" name="sources" [(ngModel)]="sourcesText" rows="3" [placeholder]="i18n.t('Official page linking to this X account')"></textarea>
+          </div>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-ev">{{ i18n.t('What the source establishes') }}</label>
+            <textarea hlmTextarea id="sd-f-ev" name="evidence" [(ngModel)]="f.evidenceNote" rows="3" maxlength="2000"
+              [placeholder]="i18n.t('For example: the corporation\'s official homepage links to this account in its footer.')"></textarea>
+          </div>
+          @if (f.verifiedAt) {
+            <p class="sd-help">{{ i18n.t('Last verified') }} {{ f.verifiedAt | date: 'medium' }}. {{ i18n.t('Verified, active records are suggested as tags when citizens post a report on X. Recheck the source periodically.') }}</p>
+          }
+          @if (f.verificationStatus === 'verified') {
+            <label class="sd-check">
+              <hlm-checkbox name="verifyNow" [(ngModel)]="verifyNow" />
+              <span>{{ i18n.t('I checked the primary source today and confirmed this institution owns this exact handle.') }}</span>
+            </label>
+          }
+          <p class="sd-help">{{ i18n.t('Saving a verified account does not create an X post. Changed handles and jurisdictions replace the old publishing mappings; queued posts recheck them before sending.') }}</p>
+          <div class="sd-field">
+            <label hlmLabel for="sd-f-notes">{{ i18n.t('Research / maintenance notes') }}</label>
+            <textarea hlmTextarea id="sd-f-notes" name="notes" [(ngModel)]="f.notes" rows="3" maxlength="3000"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="sd-set" [disabled]="saving()">
+          <legend class="sd-legend">{{ i18n.t('Manage official contact channels') }}</legend>
+          <p class="sd-help">{{ i18n.t('Keep grievance services, general enquiries and emergency lines distinct. Add WhatsApp only when an official source explicitly calls it WhatsApp. Each channel has its own source check, independent of X.') }}</p>
+          @for (c of f.contacts || []; track c.id; let i = $index) {
+            <details class="contact-editor" [open]="expandedContactId === c.id">
+              <summary>{{ i + 1 }}. {{ c.label || i18n.t('New contact channel') }} <span class="sd-sub">{{ c.value }} · {{ i18n.t(c.verificationStatus === 'verified' ? 'Verified' : 'Candidate') }}</span></summary>
+              <div class="sd-contact">
+                <div class="sd-pair">
+                  <div class="sd-field">
+                    <label hlmLabel [for]="'sd-c-kind-' + c.id">{{ i18n.t('Channel type') }}</label>
+                    <select hlmSelect [id]="'sd-c-kind-' + c.id" [name]="'contact-kind-' + c.id" [(ngModel)]="c.kind" (ngModelChange)="contactTypeChanged(c)">
+                      @for (k of contactKinds; track k[0]) { <option [value]="k[0]">{{ i18n.t(k[1]) }}</option> }
+                    </select>
+                  </div>
+                  <div class="sd-field">
+                    <label hlmLabel [for]="'sd-c-purpose-' + c.id">{{ i18n.t('Purpose') }}</label>
+                    <select hlmSelect [id]="'sd-c-purpose-' + c.id" [name]="'contact-purpose-' + c.id" [(ngModel)]="c.purpose" (ngModelChange)="contactChanged(c)">
+                      @for (p of contactPurposes; track p[0]) { <option [value]="p[0]">{{ i18n.t(p[1]) }}</option> }
+                    </select>
+                  </div>
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-label-' + c.id">{{ i18n.t('Channel label') }}</label>
+                  <input hlmInput [id]="'sd-c-label-' + c.id" [name]="'contact-label-' + c.id" [(ngModel)]="c.label" (ngModelChange)="contactChanged(c)" required maxlength="200" [placeholder]="i18n.t('For example: district complaint office')" />
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-value-' + c.id">{{ i18n.t('Number, email, portal URL or postal address') }}</label>
+                  <textarea hlmTextarea rows="2" [id]="'sd-c-value-' + c.id" [name]="'contact-value-' + c.id" [(ngModel)]="c.value" (ngModelChange)="contactChanged(c)" required maxlength="1000" [placeholder]="i18n.t('Use +91 for full Indian phone numbers; keep short helplines such as 1100 unchanged.')"></textarea>
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-inst-' + c.id">{{ i18n.t('When and how to use it') }}</label>
+                  <textarea hlmTextarea rows="2" [id]="'sd-c-inst-' + c.id" [name]="'contact-instructions-' + c.id" [(ngModel)]="c.instructions" (ngModelChange)="contactChanged(c)" maxlength="1500" [placeholder]="i18n.t('Service scope, opening hours, required details or restrictions')"></textarea>
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-src-' + c.id">{{ i18n.t('Official source URL') }}</label>
+                  <input hlmInput type="url" [id]="'sd-c-src-' + c.id" [name]="'contact-source-' + c.id" [(ngModel)]="c.sourceUrl" (ngModelChange)="contactChanged(c)" required placeholder="https://…" />
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-ev-' + c.id">{{ i18n.t('What the source establishes') }}</label>
+                  <textarea hlmTextarea rows="2" [id]="'sd-c-ev-' + c.id" [name]="'contact-evidence-' + c.id" [(ngModel)]="c.evidenceNote" (ngModelChange)="contactChanged(c)" maxlength="1200"></textarea>
+                </div>
+                <div class="sd-field">
+                  <label hlmLabel [for]="'sd-c-status-' + c.id">{{ i18n.t('Contact verification') }}</label>
+                  <select hlmSelect [id]="'sd-c-status-' + c.id" [name]="'contact-status-' + c.id" [(ngModel)]="c.verificationStatus" (ngModelChange)="contactChanged(c)">
+                    <option value="candidate">{{ i18n.t('Needs verification') }}</option>
+                    <option value="verified">{{ i18n.t('Verified from an official source') }}</option>
+                  </select>
+                </div>
+                @if (c.verificationStatus === 'verified') {
+                  <label class="sd-check">
+                    <hlm-checkbox [name]="'contact-check-' + c.id" [(ngModel)]="c.verifyNow" />
+                    <span>{{ i18n.t('I checked the official source today and confirmed this destination and its intended purpose.') }}</span>
+                  </label>
+                }
+                @if (c.verifiedAt) { <p class="sd-help">{{ i18n.t('Last source check:') }} {{ c.verifiedAt | date: 'medium' }}. {{ i18n.t('Recheck within 90 days.') }}</p> }
+                <label class="sd-check">
+                  <hlm-checkbox [name]="'contact-active-' + c.id" [(ngModel)]="c.active" />
+                  <span>{{ i18n.t('Active channel') }}</span>
+                </label>
+                <div>
+                  <button hlmBtn variant="destructive" size="sm" type="button" (click)="removeContact(c.id)">
+                    <svg lucideTrash2 class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Remove this channel') }}
+                  </button>
+                </div>
+              </div>
+            </details>
+          }
+          <div>
+            <button hlmBtn variant="outline" size="sm" type="button" (click)="addContact()" [disabled]="(f.contacts?.length || 0) >= 24">
+              <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Add contact channel') }}
+            </button>
+          </div>
+          <p class="sd-help">{{ i18n.t('Changes, including removals, take effect when you save the agency and remain in its change history.') }}</p>
+        </fieldset>
+
+        <div class="sd-save">
+          <button hlmBtn type="submit" [disabled]="saving()">
+            @if (saving()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }{{ saving() ? i18n.t('Saving…') : i18n.t('Save agency') }}
+          </button>
+          <span class="sd-help">{{ f.id ? i18n.t('Revision') + ' ' + f.revision : i18n.t('New record') }}</span>
+        </div>
+        @if (f.id) {
+          <details class="sd-history">
+            <summary>{{ i18n.t('Change history') }} ({{ history().length }})</summary>
+            <ol class="sd-history-list">
+              @for (h of history(); track h.revision) {
+                <li>
+                  <strong>{{ i18n.t('Revision') }} {{ h.revision }} · {{ h.action }}</strong>
+                  <span>{{ h.changedAt | date: 'medium' }} · {{ h.changedBy ? i18n.t('Administrator') : i18n.t('Research import') }}</span>
+                  <span>{{ h.snapshot.name }} {{ h.snapshot.handle ? ' / @' + h.snapshot.handle : '/ ' + i18n.t('no handle') }} · {{ h.snapshot.verificationStatus }} · {{ h.snapshot.active ? i18n.t('Active') : i18n.t('Archived') }}</span>
+                </li>
+              } @empty { <li>{{ i18n.t('No earlier changes recorded.') }}</li> }
+            </ol>
+          </details>
+        }
+      </form>
+    }
+  </div>
+</ui-dashboard-page>

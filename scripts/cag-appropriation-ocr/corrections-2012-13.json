@@ -1,0 +1,674 @@
+[
+ {
+  "page": 6,
+  "find": "1-State Legislature                 Charged                   65,62                     oe                       oar)                     64,82                     o.                       os",
+  "replace": "1-State Legislature   Charged   65,62   ..   ..   64,82   ..   ..",
+  "why": "Summary row checked against the page image: grant 1 Charged 65,62 .. .. 64,82 .. .."
+ },
+ {
+  "page": 6,
+  "find": "2 -Governor and Council         Charged                8,16,81                      +                       ~.                   7,73,45                     ..                       =.",
+  "replace": "2 -Governor and Council   Charged   8,16,81   ..   ..   7,73,45   ..   ..",
+  "why": "Summary row checked against the page image: grant 2 Charged 8,16,81 .. .. 7,73,45 .. .."
+ },
+ {
+  "page": 6,
+  "find": "Voted              28,48,55                     o.                       os                 26,42,75                     -*                       oan",
+  "replace": "Voted   28,48,55   ..   ..   26,42,75   ..   ..",
+  "why": "Summary row checked against the page image: grant 2 Voted 28,48,55 .. .. 26,42,75 .. .."
+ },
+ {
+  "page": 6,
+  "find": "3-Administration of                 Charged            1,19,18,01                       ae                        -.                 99,49,98                      ~.                        «2",
+  "replace": "3-Administration of   Charged   1,19,18,01   ..   ..   99,49,98   ..   ..",
+  "why": "Summary row checked against the page image: grant 3 Charged 1,19,18,01 .. .. 99,49,98 .. .."
+ },
+ {
+  "page": 6,
+  "find": "5- Agriculture Department      Charged                     7,52                     o8                       =.                       7,49                     =.                       =.",
+  "replace": "5- Agriculture Department   Charged   7,52   ..   ..   7,49   ..   ..",
+  "why": "Summary row checked against the page image: grant 5 Charged 7,52 .. .. 7,49 .. .."
+ },
+ {
+  "page": 6,
+  "find": "7 . Fisheries (Animal                Charged                         va                     +                       oe                       .                        =.                       es",
+  "replace": "7 . Fisheries (Animal   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: grant 7 Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 6,
+  "find": "9 .Backward Classes, Most      Charged                   79,54                     +                       +                     79,49                     .                       -.",
+  "replace": "9 .Backward Classes, Most   Charged   79,54   ..   ..   79,49   ..   ..",
+  "why": "Summary row checked against the page image: grant 9 Charged 79,54 .. .. 79,49 .. .."
+ },
+ {
+  "page": 6,
+  "find": "Minorities Welfare                     Voted             7,18,43,31                 40,57,82                        7,06              6,24,73,63                 22,59,63                         2.",
+  "replace": "Minorities Welfare   Voted   7,18,43,31   40,57,82   7,06   6,24,73,63   22,59,63   ..",
+  "why": "Summary row checked against the page image: grant 9 Voted 7,18,43,31 40,57,82 7,06 6,24,73,63 22,59,63 .."
+ },
+ {
+  "page": 8,
+  "find": "15 . Environment                       Charged                         vA                     +                       =.                       =.                        =.                       =.",
+  "replace": "15 . Environment   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: grant 15 Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 8,
+  "find": "16 - Finance Department            Charged                         5S                     oe                       e.                       ..                        o.                       =.",
+  "replace": "16 - Finance Department   Charged   5   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: grant 16 Charged 5 .. .. .. .. .."
+ },
+ {
+  "page": 8,
+  "find": "17 -Handlooms and Textiles      Charged                         vA                     =:                       =.                       os.                        es.                       =.",
+  "replace": "17 -Handlooms and Textiles   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: grant 17 Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 8,
+  "find": "22 - Police (Home,                      Charged                2,20,09                     - 0                       - 2                   1,79,42                     =. 2                       o.",
+  "replace": "22 - Police (Home,   Charged   2,20,09   ..   ..   1,79,42   ..   ..",
+  "why": "Summary row checked against the page image: grant 22 Charged 2,20,09 .. .. 1,79,42 .. .."
+ },
+ {
+  "page": 10,
+  "find": "23 . Fire and Rescue                   Charged                     4,21                     ~.                       ar)                       2,86                     -.                       e.",
+  "replace": "23 - Fire and Rescue   Charged   4,21   ..   ..   2,86   ..   ..",
+  "why": "Summary row checked against the page image: 23 - Fire and Rescue Charged 4,21 .. .. 2,86 .. .."
+ },
+ {
+  "page": 10,
+  "find": "Prohibition and Excise           Voted           2,03,08,11              14,87,74                    -.              1,56,77,49              14,87,73                    ar",
+  "replace": "Prohibition and Excise   Voted   2,03,08,11   14,87,74   ..   1,56,77,49   14,87,73   ..",
+  "why": "Summary row checked against the page image: Prohibition and Excise Voted 2,03,08,11 14,87,74 .. 1,56,77,49 14,87,73 .."
+ },
+ {
+  "page": 10,
+  "find": "24. Prisons (Home,                    Charged                       5O                     oe                       so                          SO                     ee                       es",
+  "replace": "24 - Prisons (Home,   Charged   50   ..   ..   50   ..   ..",
+  "why": "Summary row checked against the page image: 24 - Prisons (Home, Charged 50 .. .. 50 .. .."
+ },
+ {
+  "page": 10,
+  "find": "Department)                            Voted            1,61,54,63                 1,38,80                     =.              1,57,24,64                1,38,78                     =.",
+  "replace": "Department)   Voted   1,61,54,63   1,38,80   ..   1,57,24,64   1,38,78   ..",
+  "why": "Summary row checked against the page image: Department) Voted 1,61,54,63 1,38,80 .. 1,57,24,64 1,38,78 .."
+ },
+ {
+  "page": 10,
+  "find": "25 -Motor Vehicles Acts -          Charged                    5,87                    -.                      +.                      5,62                    =.                      =.",
+  "replace": "25 - Motor Vehicles Acts -   Charged   5,87   ..   ..   5,62   ..   ..",
+  "why": "Summary row checked against the page image: 25 - Motor Vehicles Acts - Charged 5,87 .. .. 5,62 .. .."
+ },
+ {
+  "page": 10,
+  "find": "Prohibition and Excise             Voted            1,79,83,14               79,77,00                      =.               1,60,00,11                      ..                        =.",
+  "replace": "Prohibition and Excise   Voted   1,79,83,14   79,77,00   ..   1,60,00,11   ..   ..",
+  "why": "Summary row checked against the page image: Prohibition and Excise Voted 1,79,83,14 79,77,00 .. 1,60,00,11 .. .."
+ },
+ {
+  "page": 10,
+  "find": "26 -Housing and Urban             Charged                         2                     oe                       =.                       o.                        ..                       o.",
+  "replace": "26 - Housing and Urban   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 26 - Housing and Urban Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Department                             Voted           6,96,18,02           8,94,68,00            2,07,02,70            6,12,96,35            8,84,08,00            1,94,62,45",
+  "replace": "Department   Voted   6,96,18,02   8,94,68,00   2,07,02,70   6,12,96,35   8,84,08,00   1,94,62,45",
+  "why": "Summary row checked against the page image: Department Voted 6,96,18,02 8,94,68,00 2,07,02,70 6,12,96,35 8,84,08,00 1,94,62,45"
+ },
+ {
+  "page": 10,
+  "find": "27 - Industries Department        Charged                   97,45                     es                       =.                     97,41                     -.                       =.",
+  "replace": "27 - Industries Department   Charged   97,45   ..   ..   97,41   ..   ..",
+  "why": "Summary row checked against the page image: 27 - Industries Department Charged 97,45 .. .. 97,41 .. .."
+ },
+ {
+  "page": 10,
+  "find": "Voted              11,58,84,38                    48,58,88                 8,53,08,08                 8,76,60,08                     18,91,61                 7,66,50,04",
+  "replace": "   Voted   11,58,84,38   48,58,88   8,53,08,08   8,76,60,08   18,91,61   7,66,50,04",
+  "why": "Summary row checked against the page image: (continued) Voted 11,58,84,38 48,58,88 8,53,08,08 8,76,60,08 18,91,61 7,66,50,04"
+ },
+ {
+  "page": 10,
+  "find": "28 - Information and                  Charged                         I                     =.                       es                       ..                        =.                       =.",
+  "replace": "28 - Information and   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 28 - Information and Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Development, Religious           Voted              73,48,69                   90,00                     -.                 71,02,47                     ~.                       ae",
+  "replace": "Development, Religious   Voted   73,48,69   90,00   ..   71,02,47   ..   ..",
+  "why": "Summary row checked against the page image: Development, Religious Voted 73,48,69 90,00 .. 71,02,47 .. .."
+ },
+ {
+  "page": 10,
+  "find": "29.Tourism - Art and               Charged                         7                     ee                       ..                       . 2                        . 2                       e.",
+  "replace": "29 - Tourism - Art and   Charged   7   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 29 - Tourism - Art and Charged 7 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Culture Department)                Voted             1,11,57,82               55,95,92                     15,00             1,00,59,68               45,81,82                      o.",
+  "replace": "Culture Department)   Voted   1,11,57,82   55,95,92   15,00   1,00,59,68   45,81,82   ..",
+  "why": "Summary row checked against the page image: Culture Department) Voted 1,11,57,82 55,95,92 15,00 1,00,59,68 45,81,82 .."
+ },
+ {
+  "page": 10,
+  "find": "30. Stationery and Printing       Charged                    10,46                      ar                        =.                      10,00                      ..                        e.",
+  "replace": "30 - Stationery and Printing   Charged   10,46   ..   ..   10,00   ..   ..",
+  "why": "Summary row checked against the page image: 30 - Stationery and Printing Charged 10,46 .. .. 10,00 .. .."
+ },
+ {
+  "page": 10,
+  "find": "Religious Endowments            Voted              76,76,96                7,84,49                     -.                 74,57,74                6,30,75                     ae",
+  "replace": "Religious Endowments   Voted   76,76,96   7,84,49   ..   74,57,74   6,30,75   ..",
+  "why": "Summary row checked against the page image: Religious Endowments Voted 76,76,96 7,84,49 .. 74,57,74 6,30,75 .."
+ },
+ {
+  "page": 10,
+  "find": "31 - Information Technology      Charged                         tL                     =.                       =.                       8                        -.                       o.",
+  "replace": "31 - Information Technology   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 31 - Information Technology Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Voted          25,18,76                  1              22,19            6,64,26               os                es",
+  "replace": "   Voted   25,18,76   1   22,19   6,64,26   ..   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 25,18,76 1 22,19 6,64,26 .. .."
+ },
+ {
+  "page": 10,
+  "find": "32 -Labour and                         Charged                         8                     a                       -.                       .                        os                       es",
+  "replace": "32 - Labour and   Charged   8   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 32 - Labour and Charged 8 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Department                        Voted         6,21,38,14            21,14,34                93,75          5,27.37,55            16,10,30                 -.",
+  "replace": "Department   Voted   6,21,38,14   21,14,34   93,75   5,27,37,55   16,10,30   ..",
+  "why": "Summary row checked against the page image: Department Voted 6,21,38,14 21,14,34 93,75 5,27,37,55 16,10,30 .."
+ },
+ {
+  "page": 10,
+  "find": "33 -Law Department                 Charged                         2                     o.                       -.                       ar                        es                       on",
+  "replace": "33 - Law Department   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 33 - Law Department Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "Voted                   21,57,15                            e.                           26,99                    18,98,04                            -.                              e.",
+  "replace": "   Voted   21,57,15   ..   26,99   18,98,04   ..   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 21,57,15 .. 26,99 18,98,04 .. .."
+ },
+ {
+  "page": 12,
+  "find": "34 .Municipal                            Charged                         3                     se                       es                       =.                        -.                       -.",
+  "replace": "34 - Municipal   Charged   3   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 34 - Municipal Charged 3 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Water Supply                                      Voted              57,01,06,49              38,89,42,25                 2,09,87,91               50,51,63,78              27,09,44,97                  1,69,63,76",
+  "replace": "Water Supply   Voted   57,01,06,49   38,89,42,25   2,09,87,91   50,51,63,78   27,09,44,97   1,69,63,76",
+  "why": "Summary row checked against the page image: Water Supply Voted 57,01,06,49 38,89,42,25 2,09,87,91 50,51,63,78 27,09,44,97 1,69,63,76"
+ },
+ {
+  "page": 12,
+  "find": "35 - Personnel and                      Charged              58,67,57                     -_.                       -*                 58,37,32                     ~*                       -_.",
+  "replace": "35 - Personnel and   Charged   58,67,57   ..   ..   58,37,32   ..   ..",
+  "why": "Summary row checked against the page image: 35 - Personnel and Charged 58,67,57 .. .. 58,37,32 .. .."
+ },
+ {
+  "page": 12,
+  "find": "Department                                      Voted                   68,96,95                      1,81,00                         70,50                   60,88,65                         89,51                            =.",
+  "replace": "Department   Voted   68,96,95   1,81,00   70,50   60,88,65   89,51   ..",
+  "why": "Summary row checked against the page image: Department Voted 68,96,95 1,81,00 70,50 60,88,65 89,51 .."
+ },
+ {
+  "page": 12,
+  "find": "36 - Planning, Development        Charged                         4                     ~.                       oo                       . 2                        oe                       oo.",
+  "replace": "36 - Planning, Development   Charged   4   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 36 - Planning, Development Charged 4 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Department                                     Voted                  95,77,51                1,05,06,91                         22,40                  60,56,23                  27,67,51                           oe",
+  "replace": "Department   Voted   95,77,51   1,05,06,91   22,40   60,56,23   27,67,51   ..",
+  "why": "Summary row checked against the page image: Department Voted 95,77,51 1,05,06,91 22,40 60,56,23 27,67,51 .."
+ },
+ {
+  "page": 12,
+  "find": "37 - Prohibition and Excise        Charged                         I                     o.                       -.                       =.                        =.                       =.",
+  "replace": "37 - Prohibition and Excise   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 37 - Prohibition and Excise Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Excise Department)                 Voted              84,28,09                     oa                       es                 82,99,63                     -.                       eo.",
+  "replace": "Excise Department)   Voted   84,28,09   ..   ..   82,99,63   ..   ..",
+  "why": "Summary row checked against the page image: Excise Department) Voted 84,28,09 .. .. 82,99,63 .. .."
+ },
+ {
+  "page": 12,
+  "find": "38 - Public Department              Charged                   10,58                     ae                       es                          35                     oo                       os",
+  "replace": "38 - Public Department   Charged   10,58   ..   ..   35   ..   ..",
+  "why": "Summary row checked against the page image: 38 - Public Department Charged 10,58 .. .. 35 .. .."
+ },
+ {
+  "page": 12,
+  "find": "Voted        2,72,68,29          25,00,03          41,75,25        2,29,83,48          15,10,00              oe",
+  "replace": "   Voted   2,72,68,29   25,00,03   41,75,25   2,29,83,48   15,10,00   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 2,72,68,29 25,00,03 41,75,25 2,29,83,48 15,10,00 .."
+ },
+ {
+  "page": 12,
+  "find": "39 - Buildings (Public Works      Charged                         2                     =.                       ..                       oo.                        -.                       o.",
+  "replace": "39 - Buildings (Public Works   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 39 - Buildings (Public Works Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Voted        2,13,83,18        8,14,59,57             42,00        1,89,83,19        5,12,41,52              oe",
+  "replace": "   Voted   2,13,83,18   8,14,59,57   42,00   1,89,83,19   5,12,41,52   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 2,13,83,18 8,14,59,57 42,00 1,89,83,19 5,12,41,52 .."
+ },
+ {
+  "page": 12,
+  "find": "40 - Irrigation (Public                Charged                        4               3,60,11                    .                      -.                  3,60,09                    o.",
+  "replace": "40 - Irrigation (Public   Charged   4   3,60,11   ..   ..   3,60,09   ..",
+  "why": "Summary row checked against the page image: 40 - Irrigation (Public Charged 4 3,60,11 .. .. 3,60,09 .."
+ },
+ {
+  "page": 12,
+  "find": "Voted          15,01,69,46          21,22,04,91                     -.            13,92,75,02          15,78,70,93                     =.",
+  "replace": "   Voted   15,01,69,46   21,22,04,91   ..   13,92,75,02   15,78,70,93   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 15,01,69,46 21,22,04,91 .. 13,92,75,02 15,78,70,93 .."
+ },
+ {
+  "page": 12,
+  "find": "41 -Revenue Department           Charged              12,31,93                     -.                       2.                 12,28,06                     ~.                       a.",
+  "replace": "41 - Revenue Department   Charged   12,31,93   ..   ..   12,28,06   ..   ..",
+  "why": "Summary row checked against the page image: 41 - Revenue Department Charged 12,31,93 .. .. 12,28,06 .. .."
+ },
+ {
+  "page": 12,
+  "find": "Voted              53,22,36,04                 2,01,09,71                            43,71               52,73,32,64                     86,02,47                               os",
+  "replace": "   Voted   53,22,36,04   2,01,09,71   43,71   52,73,32,64   86,02,47   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 53,22,36,04 2,01,09,71 43,71 52,73,32,64 86,02,47 .."
+ },
+ {
+  "page": 12,
+  "find": "42 -Rural Development and       Charged                         5                         i                     ..                       8                        -.                       o.",
+  "replace": "42 - Rural Development and   Charged   5   1   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 42 - Rural Development and Charged 5 1 .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Department                    Voted       82,58,51,63       35,93,17,42             26,34       73,73,35,12       26,13,65,70              =.",
+  "replace": "Department   Voted   82,58,51,63   35,93,17,42   26,34   73,73,35,12   26,13,65,70   ..",
+  "why": "Summary row checked against the page image: Department Voted 82,58,51,63 35,93,17,42 26,34 73,73,35,12 26,13,65,70 .."
+ },
+ {
+  "page": 12,
+  "find": "43 -School Education                 Charged                   25,32                     -.                       -.                       -.                        ~*                       -.",
+  "replace": "43 - School Education   Charged   25,32   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 43 - School Education Charged 25,32 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Voted          1,42,51,04,85               3,01,72,34                            5,40          1,37,34,58,35                1,37,00,03                            =.",
+  "replace": "   Voted   1,42,51,04,85   3,01,72,34   5,40   1,37,34,58,35   1,37,00,03   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 1,42,51,04,85 3,01,72,34 5,40 1,37,34,58,35 1,37,00,03 .."
+ },
+ {
+  "page": 12,
+  "find": "44 . Micro, Small and                 Charged                         I                     2.                       oar                       2                        os.                       ee",
+  "replace": "44 - Micro, Small and   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 44 - Micro, Small and Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Department                    Voted        2,39,42,42           3,27,00              8,01        1,98,12,00           1,04,81               ee",
+  "replace": "Department   Voted   2,39,42,42   3,27,00   8,01   1,98,12,00   1,04,81   ..",
+  "why": "Summary row checked against the page image: Department Voted 2,39,42,42 3,27,00 8,01 1,98,12,00 1,04,81 .."
+ },
+ {
+  "page": 12,
+  "find": "45 . Social Welfare and              Charged                         4                     o.                       es                       =.                        =.                       =.",
+  "replace": "45 - Social Welfare and   Charged   4   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 45 - Social Welfare and Charged 4 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Programme Department         Voted          38,19,72,06                         3                   25,01          32,40,50,92                     =.                       e.",
+  "replace": "Programme Department   Voted   38,19,72,06   3   25,01   32,40,50,92   ..   ..",
+  "why": "Summary row checked against the page image: Programme Department Voted 38,19,72,06 3 25,01 32,40,50,92 .. .."
+ },
+ {
+  "page": 14,
+  "find": "46 . Tamil Development           Charged                     4                  se                   es                   =.                    -.                   -.",
+  "replace": "46 - Tamil Development   Charged   4   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 46 - Tamil Development Charged 4 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Religious Endowments          Voted            35,24,64                  se                 40,00            30,96,75                  ss                   s.",
+  "replace": "Religious Endowments   Voted   35,24,64   ..   40,00   30,96,75   ..   ..",
+  "why": "Summary row checked against the page image: Religious Endowments Voted 35,24,64 .. 40,00 30,96,75 .. .."
+ },
+ {
+  "page": 14,
+  "find": "47 - Hindu Religious and       Charged          1,00,00             oe              so           1,00,00             ee              o.",
+  "replace": "47 - Hindu Religious and   Charged   1,00,00   ..   ..   1,00,00   ..   ..",
+  "why": "Summary row checked against the page image: 47 - Hindu Religious and Charged 1,00,00 .. .. 1,00,00 .. .."
+ },
+ {
+  "page": 14,
+  "find": "(Tamil Development,            Voted            82,34,90                     1                  =.              77,53,85                  =.                   =.",
+  "replace": "(Tamil Development,   Voted   82,34,90   1   ..   77,53,85   ..   ..",
+  "why": "Summary row checked against the page image: (Tamil Development, Voted 82,34,90 1 .. 77,53,85 .. .."
+ },
+ {
+  "page": 14,
+  "find": "48 - Transport Department       Charged                   24                  =.                   =.                   o.                    o.                   .",
+  "replace": "48 - Transport Department   Charged   24   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 48 - Transport Department Charged 24 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Voted        6,13,74,75         1,75,13,25         1,64,06,01         6,08,29,47         1,75,13,65           13,91,00",
+  "replace": "   Voted   6,13,74,75   1,75,13,25   1,64,06,01   6,08,29,47   1,75,13,65   13,91,00",
+  "why": "Summary row checked against the page image: (continued) Voted 6,13,74,75 1,75,13,25 1,64,06,01 6,08,29,47 1,75,13,65 13,91,00"
+ },
+ {
+  "page": 14,
+  "find": "49. Youth Welfare and            Charged                     vA                  =:                   =.                   a.                    es                   es",
+  "replace": "49 - Youth Welfare and   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 49 - Youth Welfare and Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Department                        Voted          1,13,29,17                     1                      1          1,07,02,75                  -.                   -.",
+  "replace": "Department   Voted   1,13,29,17   1   1   1,07,02,75   ..   ..",
+  "why": "Summary row checked against the page image: Department Voted 1,13,29,17 1 1 1,07,02,75 .. .."
+ },
+ {
+  "page": 14,
+  "find": "50 .- Pension and Other         Charged         2,70,98            ~_.             -«            95,79            -«*             es",
+  "replace": "50 - Pension and Other   Charged   2,70,98   ..   ..   95,79   ..   ..",
+  "why": "Summary row checked against the page image: 50 - Pension and Other Charged 2,70,98 .. .. 95,79 .. .."
+ },
+ {
+  "page": 14,
+  "find": "Voted      1,37,55,47,40                  =.                   =.        1,32,47,17,23                  =.                   2.",
+  "replace": "   Voted   1,37,55,47,40   ..   ..   1,32,47,17,23   ..   ..",
+  "why": "Summary row checked against the page image: (continued) Voted 1,37,55,47,40 .. .. 1,32,47,17,23 .. .."
+ },
+ {
+  "page": 14,
+  "find": "51. Relief on account of        Charged               vA             -              ~.              ~.              ~.              ..",
+  "replace": "51 - Relief on account of   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 51 - Relief on account of Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Voted             7,11,98,76                         -.                3,61,54,15              7,45,75,87                         -.                3,60,90,51",
+  "replace": "   Voted   7,11,98,76   ..   3,61,54,15   7,45,75,87   ..   3,60,90,51",
+  "why": "Summary row checked against the page image: (continued) Voted 7,11,98,76 .. 3,61,54,15 7,45,75,87 .. 3,60,90,51"
+ },
+ {
+  "page": 14,
+  "find": "52 -Department for the            Charged                     2                  =.                   e.                   8                    -.                   -.",
+  "replace": "52 - Department for the   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 52 - Department for the Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Abled Persons                Voted       2,52,97,23          4,38,00                1       2,35,17,25          4,38,00             2.",
+  "replace": "Abled Persons   Voted   2,52,97,23   4,38,00   1   2,35,17,25   4,38,00   ..",
+  "why": "Summary row checked against the page image: Abled Persons Voted 2,52,97,23 4,38,00 1 2,35,17,25 4,38,00 .."
+ },
+ {
+  "page": 14,
+  "find": "53 -Department of Special        Charged                     I                  o.                   =.                   -.                    =.                   “.",
+  "replace": "53 - Department of Special   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 53 - Department of Special Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Implementation                           Voted           20,01,77,30            15,00,00,00                       19,30           26,99,64,11                         ~.                           +",
+  "replace": "Implementation   Voted   20,01,77,30   15,00,00,00   19,30   26,99,64,11   ..   ..",
+  "why": "Summary row checked against the page image: Implementation Voted 20,01,77,30 15,00,00,00 19,30 26,99,64,11 .. .."
+ },
+ {
+  "page": 14,
+  "find": "54- Forests (Environment        Charged                     3                  os.                   ss                   es.                    .                   =.",
+  "replace": "54 - Forests (Environment   Charged   3   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 54 - Forests (Environment Charged 3 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Department)                   Voted        3,38,13,14        2,06,68,61               =. 2          2,93,57,10        1,82,61,88              ee",
+  "replace": "Department)   Voted   3,38,13,14   2,06,68,61   ..   2,93,57,10   1,82,61,88   ..",
+  "why": "Summary row checked against the page image: Department) Voted 3,38,13,14 2,06,68,61 .. 2,93,57,10 1,82,61,88 .."
+ },
+ {
+  "page": 14,
+  "find": "56 - Debt Charges              Charged    1,11,82,80,65             =.              2.      1,10,01,56,09             os              a.",
+  "replace": "56 - Debt Charges   Charged   1,11,82,80,65   ..   ..   1,10,01,56,09   ..   ..",
+  "why": "Summary row checked against the page image: 56 - Debt Charges Charged 1,11,82,80,65 .. .. 1,10,01,56,09 .. .."
+ },
+ {
+  "page": 14,
+  "find": "Voted                 ~.                    +                   ss                   oo                    es.                   =.",
+  "replace": "   Voted   ..   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: (continued) Voted .. .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "57 - Public Debt -              Charged            ~.              =:       60,53,06,47            -.              es       50, 14,78,82",
+  "replace": "57 - Public Debt -   Charged   ..   ..   60,53,06,47   ..   ..   50,14,78,82",
+  "why": "Summary row checked against the page image: 57 - Public Debt - Charged .. .. 60,53,06,47 .. .. 50,14,78,82"
+ },
+ {
+  "page": 14,
+  "find": "Voted                 -.                    =.                   ee.                   ee                    =.                   =.",
+  "replace": "   Voted   ..   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: (continued) Voted .. .. .. .. .. .."
+ },
+ {
+  "page": 16,
+  "find": "Total Charged:       1,13,95,46,47                5,62,17         60,53,06,47 1, 11,89,61,42                5,10,94         50,14,78,82           .",
+  "replace": "Total Charged:   1,13,95,46,47   5,62,17   60,53,06,47   1,11,89,61,42   5,10,94   50,14,78,82",
+  "why": "Summary Total Charged row checked against the page image"
+ },
+ {
+  "page": 16,
+  "find": "Grand Total: —_10,67,04,88,63       2,22,30,69,09       1,12,99,85,56       9,89,61,43,87       1,50,10,59,65         97,83,93,38",
+  "replace": "Grand Total:   10,67,04,88,63   2,22,30,69,09   1,12,99,85,56   9,89,61,43,87   1,50,10,59,65   97,83,93,38",
+  "why": "Summary Grand Total checked against the page image (OCR glued a rule mark to the first total)"
+ },
+ {
+  "page": 8,
+  "find": "18 . Khadi, Village                     Charged                         2                     =.                       ..                       8                        -.                       o.",
+  "replace": "18 - Khadi, Village   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 18 - Khadi, Village Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 8,
+  "find": "Department)                                     Voted             42,27,14,31                2,42,00,00                   20,64,52             36,09,57,97               2,16,66,96                            - 2",
+  "replace": "Department)   Voted   42,27,14,31   2,42,00,00   20,64,52   36,09,57,97   2,16,66,96   ..",
+  "why": "Summary row checked against the page image: Department) Voted 42,27,14,31 2,42,00,00 20,64,52 36,09,57,97 2,16,66,96 .."
+ },
+ {
+  "page": 92,
+  "find": "Original                                                          5S",
+  "replace": "Original     5",
+  "why": "Grant 16 Revenue Charged: image shows italic Original 5 (OCR '5S')"
+ },
+ {
+  "page": 65,
+  "find": "Supplementary                                        -                                     1                            -                                1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 7 Revenue Charged: image shows Supplementary .., total 1, actual .., saving -1"
+ },
+ {
+  "page": 65,
+  "find": "Original                                                 cf",
+  "replace": "Original   ..",
+  "why": "Grant 7 Loans Voted: image shows Original .."
+ },
+ {
+  "page": 65,
+  "find": "Supplementary                                           5                                     5                                 RS}                          -",
+  "replace": "Supplementary   5   5   5   ..",
+  "why": "Grant 7 Loans Voted: image shows Supplementary 5, total 5, actual 5, saving .."
+ },
+ {
+  "page": 113,
+  "find": "Original                                                1O",
+  "replace": "Original     10",
+  "why": "Grant 21 Revenue Charged: image shows Original 10 (OCR '1O')"
+ },
+ {
+  "page": 113,
+  "find": "Original                                                 i",
+  "replace": "Original     1",
+  "why": "Grant 21 Capital Charged: image shows Original 1"
+ },
+ {
+  "page": 113,
+  "find": "Supplementary                                    51,19                           51,20                         - oe                        -51,20",
+  "replace": "Supplementary   51,19   51,20   ..   -51,20",
+  "why": "Grant 21 Capital Charged: image shows actual .."
+ },
+ {
+  "page": 113,
+  "find": "Supplementary                                   50,00                             50,01                          oe                        -50,01",
+  "replace": "Supplementary   50,00   50,01   ..   -50,01",
+  "why": "Grant 21 Loans Voted: image shows actual .."
+ },
+ {
+  "page": 133,
+  "find": "Supplementary                                   46                           SO                         SO                     -",
+  "replace": "Supplementary   46   50   50   ..",
+  "why": "Grant 24 Revenue Charged: image shows 46, 50, 50, saving .."
+ },
+ {
+  "page": 166,
+  "find": "Supplementary                                -                              2                      -                         -2",
+  "replace": "Supplementary   ..   2   ..   -2",
+  "why": "Grant 33 Revenue Charged: image shows Supplementary .., total 2, actual .., saving -2"
+ },
+ {
+  "page": 166,
+  "find": "Supplementary                              26,98                         26,99                      .   .                     -26,99",
+  "replace": "Supplementary   26,98   26,99   ..   -26,99",
+  "why": "Grant 33 Loans Voted: image shows actual .."
+ },
+ {
+  "page": 168,
+  "find": "Supplementary                                            -                                        3                              ~ oe                                  -3",
+  "replace": "Supplementary   ..   3   ..   -3",
+  "why": "Grant 34 Revenue Charged: image shows Supplementary .., total 3, actual .., saving -3"
+ },
+ {
+  "page": 239,
+  "find": "Original                                                          5S",
+  "replace": "Original     5",
+  "why": "Grant 42 Revenue Charged: image shows Original 5 (OCR '5S')"
+ },
+ {
+  "page": 239,
+  "find": "Supplementary                                            oe                                        5                              - oe                                  -5",
+  "replace": "Supplementary   ..   5   ..   -5",
+  "why": "Grant 42 Revenue Charged: image shows Supplementary .., total 5, actual .., saving -5"
+ },
+ {
+  "page": 239,
+  "find": "Original                                                          I",
+  "replace": "Original     1",
+  "why": "Grant 42 Capital Charged: image shows Original 1"
+ },
+ {
+  "page": 239,
+  "find": "Supplementary                                            -                                        I                              -                                   -1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 42 Capital Charged: image shows Supplementary .., total 1, actual .., saving -1"
+ },
+ {
+  "page": 239,
+  "find": "Supplementary                                         11,34                                  26,34                              .                             -26,34",
+  "replace": "Supplementary   11,34   26,34   ..   -26,34",
+  "why": "Grant 42 Loans Voted: image shows actual .."
+ },
+ {
+  "page": 103,
+  "find": "Supplementary                                        - oe                                     2                            - oe                                -2",
+  "replace": "Supplementary   ..   2   ..   -2",
+  "why": "Grant 20 Revenue Charged: image shows Supplementary .., total 2, actual .., saving -2"
+ },
+ {
+  "page": 103,
+  "find": "Original                                                 .",
+  "replace": "Original     ..",
+  "why": "Grant 20 Capital Charged: image shows Original .."
+ },
+ {
+  "page": 103,
+  "find": "Supplementary                                     1,50,85                            1,50,85                         1,50,85                          -",
+  "replace": "Supplementary   1,50,85   1,50,85   1,50,85   ..",
+  "why": "Grant 20 Capital Charged: image shows saving .."
+ },
+ {
+  "page": 103,
+  "find": "Supplementary                                        -                                     1                            -                                -1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 20 Loans Voted: image shows Supplementary .., total 1, actual .., saving -1"
+ },
+ {
+  "page": 276,
+  "find": "Supplementary                                -                       1,00,00                    1,00,00                     -",
+  "replace": "Supplementary   ..   1,00,00   1,00,00   ..",
+  "why": "Grant 47 Revenue Charged: image shows Supplementary .., saving .."
+ },
+ {
+  "page": 276,
+  "find": "Supplementary                                oe                              1                      -                          -1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 47 Capital Voted: image shows Supplementary .., total 1, actual .., saving -1"
+ },
+ {
+  "page": 290,
+  "find": "Supplementary                                oe                              2                      -                          -2",
+  "replace": "Supplementary   ..   2   ..   -2",
+  "why": "Grant 52 Revenue Charged: image shows Supplementary .., total 2, actual .., saving -2"
+ },
+ {
+  "page": 290,
+  "find": "Original                                       - oe",
+  "replace": "Original     ..",
+  "why": "Grant 52 Capital Voted: image shows Original .."
+ },
+ {
+  "page": 290,
+  "find": "Supplementary                              4,38,00                      4,38,00                    4,38,00                     -",
+  "replace": "Supplementary   4,38,00   4,38,00   4,38,00   ..",
+  "why": "Grant 52 Capital Voted: image shows saving .."
+ },
+ {
+  "page": 290,
+  "find": "Supplementary                                -                              1                       -                          -1",
+  "replace": "Supplementary   ..   1   ..   -1",
+  "why": "Grant 52 Loans Voted: image shows Supplementary .., total 1, actual .., saving -1"
+ },
+ {
+  "page": 252,
+  "find": "Amount surrendered during the year                                                                                                                           5.40",
+  "replace": "Amount surrendered during the year     5,40",
+  "why": "Grant 43 Loans Voted: image shows surrender 5,40 (OCR '5.40')"
+ }
+]

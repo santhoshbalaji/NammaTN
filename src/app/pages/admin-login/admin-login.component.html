@@ -1,0 +1,56 @@
+<main class="auth-screen">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <img class="auth-brand-badge" src="assets/logo/logo-mark.svg?v=cs1" alt="" aria-hidden="true" width="44" height="44" />
+      <div class="auth-brand-text">
+        <span class="auth-brand-title">NammaTN</span>
+        <span class="auth-brand-sub">{{ i18n.t('Admin access') }}</span>
+      </div>
+    </div>
+
+    <section hlmCard class="auth-card">
+      <ui-page-header class="auth-head" [bordered]="false" [title]="i18n.t('Staff login')"
+        [description]="i18n.t('For department staff and administrators.')" />
+
+      <form class="auth-body" (ngSubmit)="submit()">
+        @if (error()) {
+          <ui-notice tone="critical" boxed live>{{ error() }}</ui-notice>
+        }
+
+        <div class="auth-field">
+          <label hlmLabel for="email">{{ i18n.t('Email') }}</label>
+          <input
+            hlmInput
+            id="email"
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="auth-field">
+          <label hlmLabel for="password">{{ i18n.t('Password') }}</label>
+          <ui-password-input
+            inputId="password"
+            [(ngModel)]="password"
+            name="password"
+            [feedback]="false"
+            [required]="true"
+            autocomplete="current-password"
+          />
+        </div>
+
+        <button hlmBtn type="submit" class="auth-submit" [disabled]="loading()">
+          @if (loading()) { <hlm-spinner class="auth-spinner" aria-hidden="true" /> }
+          {{ loading() ? i18n.t('Signing you in…') : i18n.t('Sign in') }}
+        </button>
+      </form>
+
+      <p class="auth-foot">
+        <a hlmBtn variant="link" size="xs" routerLink="/login">{{ i18n.t('Back to citizen sign-in') }}</a>
+      </p>
+    </section>
+  </div>
+</main>

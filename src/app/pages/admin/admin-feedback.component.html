@@ -1,0 +1,180 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [bordered]="false" [title]="i18n.t('Public feedback')"
+    [description]="i18n.t('Read what people are experiencing, reply with care, and turn recurring signals into product decisions.')">
+    @if (featureEnabled()) {
+      <button actions hlmBtn variant="outline" size="sm" type="button" (click)="refresh()" [disabled]="loading()">
+        <svg [lucideIcon]="icons.refresh" class="h-4 w-4" [class.af-spin]="loading()" aria-hidden="true"></svg>{{ i18n.t('Refresh queue') }}
+      </button>
+    }
+  </ui-page-header>
+  <app-admin-nav active="feedback" />
+
+  @if (!featureEnabled()) {
+    <ui-notice tone="warn" [icon]="icons.lock" [title]="i18n.t('Product feedback is currently off')">
+      {{ i18n.t('The public entry point and API remain unavailable until the productFeedback feature flag is enabled after QA.') }}
+    </ui-notice>
+  } @else {
+    @if (summary() || summaryLoading()) {
+    <section class="af-tiles" [attr.aria-label]="i18n.t('Queue health')">
+      <ui-stat-tile [value]="summary()?.total ?? 0" [label]="i18n.t('all messages')" [loading]="!summary()" />
+      <ui-stat-tile [value]="summary()?.new ?? 0" [label]="i18n.t('new')" tone="reported" [loading]="!summary()" />
+      <ui-stat-tile [value]="summary()?.reviewing ?? 0" [label]="i18n.t('in review')" tone="pending" [loading]="!summary()" />
+      <ui-stat-tile [value]="summary()?.planned ?? 0" [label]="i18n.t('planned')" tone="verified" [loading]="!summary()" />
+      <ui-stat-tile [value]="summary()?.lastSevenDays ?? 0" [label]="i18n.t('last 7 days')" [loading]="!summary()" />
+      <ui-stat-tile [value]="(summary()?.averageRating ?? 0) | number: '1.1-1'" [label]="i18n.t('average rating')" [loading]="!summary()" />
+    </section>
+    }
+
+    <section class="af-filters" aria-labelledby="feedback-filters-title">
+      <h2 id="feedback-filters-title" class="sr-only">{{ i18n.t('Filter feedback') }}</h2>
+      <div class="af-field af-search">
+        <label hlmLabel for="af-q">{{ i18n.t('Search feedback') }}</label>
+        <div class="af-search-box">
+          <svg [lucideIcon]="icons.search" class="af-search-ico" aria-hidden="true"></svg>
+          <input hlmInput id="af-q" type="search" class="af-search-input" [(ngModel)]="query" (keyup.enter)="applyFilters()"
+            [placeholder]="i18n.t('Search reference, message or user…')" />
+        </div>
+      </div>
+      <div class="af-field">
+        <label hlmLabel for="af-status">{{ i18n.t('Status') }}</label>
+        <select hlmSelect id="af-status" [(ngModel)]="statusFilter" (change)="applyFilters()">
+          <option value="">{{ i18n.t('All statuses') }}</option>
+          @for (status of statuses; track status) { <option [value]="status">{{ statusLabel(status) }}</option> }
+        </select>
+      </div>
+      <div class="af-field">
+        <label hlmLabel for="af-category">{{ i18n.t('Category') }}</label>
+        <select hlmSelect id="af-category" [(ngModel)]="categoryFilter" (change)="applyFilters()">
+          <option value="">{{ i18n.t('All categories') }}</option>
+          @for (category of categories; track category) { <option [value]="category">{{ categoryLabel(category) }}</option> }
+        </select>
+      </div>
+      <div class="af-field">
+        <label hlmLabel for="af-rating">{{ i18n.t('Rating') }}</label>
+        <select hlmSelect id="af-rating" [(ngModel)]="ratingFilter" (change)="applyFilters()">
+          <option [ngValue]="null">{{ i18n.t('All ratings') }}</option>
+          @for (rating of [1, 2, 3, 4, 5]; track rating) { <option [ngValue]="rating">{{ rating }}/5</option> }
+        </select>
+      </div>
+      <div class="af-field">
+        <label hlmLabel for="af-identity">{{ i18n.t('Reporter') }}</label>
+        <select hlmSelect id="af-identity" [(ngModel)]="identityFilter" (change)="applyFilters()">
+          <option value="">{{ i18n.t('Everyone') }}</option>
+          <option value="signed_in">{{ i18n.t('Signed-in users') }}</option>
+          <option value="anonymous">{{ i18n.t('Anonymous visitors') }}</option>
+        </select>
+      </div>
+      <button hlmBtn variant="ghost" size="sm" type="button" class="af-clear" (click)="clearFilters()">{{ i18n.t('Clear') }}</button>
+    </section>
+
+    <div class="af-desk">
+      <section class="af-queue" aria-labelledby="message-queue-title">
+        <header class="af-queue-head">
+          <h2 id="message-queue-title" class="af-h2">{{ i18n.t('Inbox') }}</h2>
+          <span hlmBadge variant="brand">{{ total() }}</span>
+        </header>
+        <ui-async [state]="queueState()" [skeletonRows]="6"
+          [emptyText]="i18n.t('No feedback matches these filters') + '. ' + i18n.t('Try clearing one or more filters.')"
+          [errorText]="error()" (retry)="loadList()">
+          <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="clearFilters()">{{ i18n.t('Clear') }}</button>
+          <ol class="af-list">
+            @for (item of items(); track item.id) {
+              <li>
+                <button hlmBtn variant="ghost" type="button" class="af-item" [attr.aria-current]="selectedId() === item.id ? 'true' : null" (click)="select(item)">
+                  <span class="af-item-top"><code class="af-ref">{{ item.referenceCode }}</code><time class="af-meta">{{ item.createdAt | date: 'shortDate' }}</time></span>
+                  <strong class="af-item-title">{{ categoryLabel(item.category) }}</strong>
+                  <span class="af-preview">{{ item.message }}</span>
+                  <span class="af-item-meta">
+                    <span hlmBadge [variant]="statusBadge(item.status)">{{ statusLabel(item.status) }}</span>
+                    <span class="af-meta">{{ item.rating }}/5 · {{ reporterLabel(item) }}</span>
+                  </span>
+                </button>
+              </li>
+            }
+          </ol>
+        </ui-async>
+        @if (total() > limit) {
+          <footer class="af-queue-foot">
+            <span class="af-meta">{{ firstVisible }}–{{ lastVisible }} {{ i18n.t('of') }} {{ total() }}</span>
+            <ui-pager [page]="page" [lastPage]="lastPage" [hasMore]="offset + limit < total()" [pageSizes]="[]" [busy]="loading()"
+              (first)="goPage(1)" (prev)="previousPage()" (next)="nextPage()" (last)="goPage(lastPage)" />
+          </footer>
+        }
+      </section>
+
+      <section class="af-pane" aria-labelledby="reading-pane-title">
+        @if (selected(); as item) {
+          <header class="af-letter-head">
+            <div>
+              <p class="af-eyebrow">{{ categoryLabel(item.category) }}</p>
+              <h2 id="reading-pane-title" class="af-letter-ref">{{ item.referenceCode }}</h2>
+            </div>
+            <span hlmBadge variant="brand" class="af-rating">{{ item.rating }}/5</span>
+          </header>
+
+          <div class="af-sender">
+            <span class="af-avatar"><svg [lucideIcon]="item.userId ? icons.user : icons.lock" aria-hidden="true"></svg></span>
+            <div class="af-sender-text">
+              <strong>{{ reporterLabel(item) }}</strong>
+              <span class="af-meta">{{ item.userId ? i18n.t('Signed-in user') : i18n.t('Anonymous visitor') }} · {{ item.locale === 'ta' ? 'தமிழ்' : 'English' }}</span>
+            </div>
+            <time class="af-meta">{{ item.createdAt | date: 'medium' }}</time>
+          </div>
+
+          <article hlmCard class="af-letter">
+            <p class="af-letter-text">{{ item.message }}</p>
+            <footer class="af-meta">{{ i18n.t('Page context') }} <code>{{ item.pagePath }}</code></footer>
+          </article>
+
+          @if (item.userId) {
+            @if (item.allowContact) {
+              <ui-notice tone="resolved" boxed [icon]="icons.mail">{{ i18n.t('Contact permitted for this feedback') }} · {{ item.userEmail }}</ui-notice>
+            } @else {
+              <ui-notice tone="muted" boxed [icon]="icons.mail">{{ i18n.t('Signed in, but direct contact was not permitted') }}</ui-notice>
+            }
+          }
+
+          <div class="af-triage">
+            <div class="af-field">
+              <label hlmLabel for="af-d-status">{{ i18n.t('Status') }}</label>
+              <select hlmSelect id="af-d-status" [(ngModel)]="draftStatus">
+                @for (status of statuses; track status) { <option [value]="status">{{ statusLabel(status) }}</option> }
+              </select>
+            </div>
+            <div class="af-field">
+              <label hlmLabel for="af-d-priority">{{ i18n.t('Priority') }}</label>
+              <select hlmSelect id="af-d-priority" [(ngModel)]="draftPriority">
+                @for (priority of priorities; track priority) { <option [value]="priority">{{ priorityLabel(priority) }}</option> }
+              </select>
+            </div>
+          </div>
+
+          <div class="af-field">
+            <label hlmLabel for="af-d-response" class="af-label-ico"><svg [lucideIcon]="icons.reply" aria-hidden="true"></svg>{{ i18n.t('Response visible to the signed-in user') }}</label>
+            <textarea hlmTextarea id="af-d-response" rows="5" maxlength="4000" [(ngModel)]="draftResponse" [disabled]="!item.userId"
+              [placeholder]="item.userId ? i18n.t('Write a clear, useful response…') : i18n.t('Anonymous feedback cannot receive a reply in this release.')"></textarea>
+          </div>
+          <div class="af-field">
+            <label hlmLabel for="af-d-note" class="af-label-ico"><svg [lucideIcon]="icons.lock" aria-hidden="true"></svg>{{ i18n.t('Private team note') }}</label>
+            <textarea hlmTextarea id="af-d-note" rows="4" maxlength="8000" [(ngModel)]="draftNote" [placeholder]="i18n.t('Add context, an owner or a follow-up action…')"></textarea>
+          </div>
+
+          <div class="af-save">
+            <button hlmBtn type="button" [disabled]="saving()" (click)="save()">
+              @if (saving()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg [lucideIcon]="icons.send" class="h-4 w-4" aria-hidden="true"></svg> }
+              {{ saving() ? i18n.t('Saving…') : i18n.t('Save update') }}
+            </button>
+            @if (item.reviewedAt) {
+              <small class="af-meta af-reviewed">{{ i18n.t('Last reviewed') }} {{ item.reviewedAt | date: 'medium' }} @if (item.reviewerName) { {{ i18n.t('by') }} {{ item.reviewerName }} }</small>
+            }
+          </div>
+        } @else {
+          <h2 id="reading-pane-title" class="sr-only">{{ i18n.t('Choose a message to read') }}</h2>
+          <ui-empty-state variant="inline" title="Choose a message to read" message="The full feedback and response tools will appear here.">
+            <svg [lucideIcon]="icons.inbox" aria-hidden="true"></svg>
+          </ui-empty-state>
+        }
+      </section>
+    </div>
+  }
+</ui-dashboard-page>

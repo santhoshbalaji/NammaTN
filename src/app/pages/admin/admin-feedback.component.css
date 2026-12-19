@@ -1,0 +1,113 @@
+:host { display: block; }
+.page-head { padding: 0; }
+.af-spin { animation: af-spin 0.8s linear infinite; }
+@keyframes af-spin { to { transform: rotate(360deg); } }
+
+.af-tiles { display: flex; gap: var(--ds-space-xs); flex-wrap: wrap; }
+
+.af-filters {
+  display: grid; grid-template-columns: minmax(14rem, 1.5fr) repeat(4, minmax(8rem, 0.75fr)) auto;
+  gap: var(--ds-space-sm); align-items: end;
+}
+.af-field { display: flex; flex-direction: column; gap: var(--ds-space-2xs); min-width: 0; }
+.af-search-box { position: relative; }
+.af-search-ico {
+  position: absolute; left: var(--ds-space-sm); top: 50%; transform: translateY(-50%);
+  width: 1rem; height: 1rem; color: var(--text-muted); pointer-events: none;
+}
+.af-search-input { padding-left: calc(var(--ds-space-sm) * 2 + 1rem); }
+
+/* Two-pane desk: queue + reading pane in one hairline card. */
+.af-desk {
+  display: grid; grid-template-columns: minmax(20rem, 0.78fr) minmax(0, 1.35fr); min-height: 40rem;
+  border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg);
+  background: var(--surface-card); box-shadow: var(--ds-shadow-xs); overflow: hidden;
+}
+.af-queue { display: flex; min-width: 0; flex-direction: column; border-right: 1px solid var(--border-default); background: var(--surface-muted); }
+.af-queue-head {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-xs);
+  padding: var(--ds-space-sm) var(--ds-space-md); border-bottom: 1px solid var(--border-default);
+}
+.af-h2 {
+  margin: 0; font-size: var(--ds-text-section-title); font-weight: var(--ds-text-section-title-weight);
+  line-height: var(--ds-text-section-title-leading); color: var(--text-primary);
+}
+.af-queue ui-async { flex: 1; padding: 0; }
+.af-queue ui-async[aria-busy] { padding: var(--ds-space-md); }
+.af-list { margin: 0; padding: 0; list-style: none; }
+.af-list li { border-bottom: 1px solid var(--border-default); }
+/* Unlayered: beats the helm ghost-button recipe (a full-width queue row). */
+.af-item {
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--ds-space-2xs);
+  width: 100%; height: auto; padding: var(--ds-space-sm) var(--ds-space-md); border-radius: 0;
+  color: var(--text-secondary); font-weight: 400; text-align: left; white-space: normal;
+}
+.af-item:hover { background: var(--surface-hover); }
+.af-item[aria-current='true'] { background: var(--surface-card); box-shadow: inset 3px 0 0 var(--brand); }
+.af-item-top, .af-item-meta { display: flex; align-items: center; gap: var(--ds-space-xs); min-width: 0; }
+.af-item-top { justify-content: space-between; }
+.af-ref { color: var(--text-brand); font-size: var(--ds-text-micro); font-weight: 700; }
+.af-item-title { color: var(--text-primary); font-size: var(--ds-text-body); }
+.af-preview {
+  display: -webkit-box; overflow: hidden; font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading);
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.af-item-meta .af-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.af-meta { color: var(--text-muted); font-size: var(--ds-text-meta); }
+.af-queue-foot {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-xs);
+  padding: var(--ds-space-sm) var(--ds-space-md); border-top: 1px solid var(--border-default);
+}
+
+.af-pane { display: flex; flex-direction: column; gap: var(--ds-space-md); min-width: 0; padding: var(--ds-space-lg); }
+.af-letter-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: var(--ds-space-sm);
+  padding-bottom: var(--ds-space-md); border-bottom: 1px solid var(--border-default);
+}
+.af-eyebrow {
+  margin: 0 0 var(--ds-space-2xs); font-size: var(--ds-text-label); font-weight: 700; color: var(--text-brand);
+}
+.af-letter-ref {
+  margin: 0; font-family: var(--font-mono); font-size: var(--ds-text-headline);
+  font-weight: var(--ds-text-headline-weight); line-height: var(--ds-text-headline-leading); color: var(--text-primary);
+}
+.af-sender { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--ds-space-sm); }
+.af-avatar {
+  display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--ds-radius-pill);
+  background: var(--brand-soft); color: var(--text-brand);
+}
+.af-avatar svg { width: 1rem; height: 1rem; }
+.af-sender-text { display: flex; flex-direction: column; min-width: 0; }
+.af-sender-text strong { color: var(--text-primary); font-size: var(--ds-text-body); }
+/* Unlayered: beats the helm card recipe. */
+.af-letter {
+  gap: var(--ds-space-md); padding: var(--ds-space-md) var(--ds-space-lg);
+  border-radius: var(--ds-radius-md); box-shadow: none; background: var(--surface-muted);
+}
+.af-letter-text { margin: 0; color: var(--text-primary); font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); white-space: pre-wrap; overflow-wrap: anywhere; }
+.af-letter code { color: var(--text-secondary); overflow-wrap: anywhere; }
+.af-triage { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-sm); }
+.af-label-ico { display: inline-flex; align-items: center; gap: var(--ds-space-2xs); }
+.af-label-ico svg { width: 0.9rem; height: 0.9rem; color: var(--text-brand); }
+.af-save { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ds-space-sm); }
+.af-reviewed { margin-left: auto; }
+
+@media (max-width: 1120px) {
+  .af-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .af-search { grid-column: span 2; }
+}
+@media (max-width: 840px) {
+  .af-desk { grid-template-columns: minmax(0, 1fr); }
+  .af-queue { border-right: 0; border-bottom: 1px solid var(--border-default); }
+  .af-list { max-height: 26rem; overflow-y: auto; }
+}
+@media (max-width: 600px) {
+  .af-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .af-search { grid-column: 1 / -1; }
+  .af-pane { padding: var(--ds-space-md); }
+  .af-triage { grid-template-columns: minmax(0, 1fr); }
+  .af-sender { grid-template-columns: auto minmax(0, 1fr); }
+  .af-sender time { grid-column: 2; }
+  .af-reviewed { width: 100%; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .af-spin { animation: none; } }

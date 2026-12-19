@@ -1,0 +1,144 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    # Multi-arch (amd64 + arm64) build of MinIO RELEASE.2025-10-15T17-29-55Z from
+    # docker/objectstore, pinned by manifest-list digest. Override with NAMMATN_MINIO_IMAGE.
+    image: ${NAMMATN_MINIO_IMAGE:-ghcr.io/santhoshbalaji/nammatn-objectstore:RELEASE.2025-10-15T17-29-55Z@sha256:734e933c5eeb15c3be8c27f13f0eedea153aedcca9435969b1d508525ed74c1e}
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+      # MinIO maps its config keys to env vars (MINIO_<SUBSYSTEM>_<KEY>).
+      # This sets the cors_allow_origin key in the api subsystem at startup —
+      # no mc command or restart needed.
+      MINIO_API_CORS_ALLOW_ORIGIN: ${MINIO_CORS_ORIGIN:-http://localhost:4200}
+    ports:
+      - "${MINIO_PORT:-9002}:9000"
+      - "${MINIO_CONSOLE_PORT:-9003}:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      ADDR: :8080
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}?sslmode=disable
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me-in-production}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-1h}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-168h}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:4200}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_IOS_CLIENT_ID: ${GOOGLE_IOS_CLIENT_ID:-}
+      # Maps Platform key (Places API New enabled) for the government-hospital importer.
+      # Industries Observatory: server-side key for the UDYAM data.gov.in feed.
+      DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY:-}
+      APP_FEATURE_FLAGS: ${APP_FEATURE_FLAGS:-}
+      BUDGET_WATCH_ENABLED: ${BUDGET_WATCH_ENABLED:-true}
+      # S3-compatible media storage.
+      STORAGE_PROVISION_BUCKETS: ${STORAGE_PROVISION_BUCKETS:-true}
+      STORAGE_PROVISION_REPLACE_POLICY: ${STORAGE_PROVISION_REPLACE_POLICY:-false}
+      STORAGE_ENDPOINT: ${STORAGE_ENDPOINT:-http://minio:9000}
+      STORAGE_EXTERNAL_ENDPOINT: ${STORAGE_EXTERNAL_ENDPOINT:-http://localhost:9002}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-${MINIO_BUCKET:-nammatn-uploads}}
+      STORAGE_REGION: ${STORAGE_REGION:-us-east-1}
+      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:-${MINIO_ROOT_USER:-minioadmin}}
+      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:-${MINIO_ROOT_PASSWORD:-minioadmin}}
+      STORAGE_PUBLIC_BASE: ${STORAGE_PUBLIC_BASE:-http://localhost:9002/${STORAGE_BUCKET:-${MINIO_BUCKET:-nammatn-uploads}}}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+
+  seed:
+    # Keep in step with backend/go.mod's `go` directive and backend/Dockerfile —
+    # an older toolchain here fails closed: "go.mod requires go >= 1.25.0".
+    image: golang:1.26.12-alpine
+    working_dir: /src
+    command: ["sh", "-c", "go mod download && go run ./cmd/seed"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}?sslmode=disable
+      DATA_DIR: /data/lgd
+      FORCE_SEED: ${FORCE_SEED:-false}
+    volumes:
+      - ./backend:/src
+      - ./data/lgd:/data/lgd:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - seed
+
+  # One-shot statewide TNGIS GIS pull (boundaries, office coords, all village
+  # boundaries). On the VPS this MUST include the prod overlay, or compose
+  # recreates the db container from this file alone and it loses prod's restart
+  # policy:
+  #   docker compose -f docker-compose.yml -f docker-compose.prod.yml \
+  #     --profile tngis run --rm synctngis
+  # Locally: docker compose --profile tngis run --rm synctngis
+  synctngis:
+    # Keep in step with backend/go.mod's `go` directive and backend/Dockerfile.
+    image: golang:1.26.12-alpine
+    working_dir: /src
+    command: ["sh", "-c", "apk add --no-cache ca-certificates && go mod download && go run ./cmd/synctngis"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}?sslmode=disable
+    volumes:
+      - ./backend:/src
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - tngis
+
+  # One-shot Industries Observatory refresh. Suitable for a host cron/systemd
+  # timer; it updates source-owned UDYAM/SIPCOT rows and never auto-publishes
+  # MoU candidates.
+  #   INDUSTRY_SYNC_SOURCE=all docker compose --profile industries run --rm syncindustries
+  syncindustries:
+    image: golang:1.26.12-alpine
+    working_dir: /src
+    command: ["sh", "-c", "apk add --no-cache ca-certificates && go mod download && go run ./cmd/syncindustries -source $${INDUSTRY_SYNC_SOURCE:-all}"]
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}?sslmode=disable
+      DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY:-}
+      INDUSTRY_SYNC_SOURCE: ${INDUSTRY_SYNC_SOURCE:-all}
+    volumes:
+      - ./backend:/src
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles:
+      - industries
+
+volumes:
+  postgres_data:
+  minio_data:

@@ -1,0 +1,842 @@
+[
+ {
+  "file": "users-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-1440-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-1440-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-1440-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-1440-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-390-light-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-390-dark-en.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-390-light-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ },
+ {
+  "file": "users-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin",
+  "consoleErrors": false
+ },
+ {
+  "file": "moderation-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=moderation",
+  "consoleErrors": false
+ },
+ {
+  "file": "officials-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "representatives-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=representatives",
+  "consoleErrors": false
+ },
+ {
+  "file": "police-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=police",
+  "consoleErrors": false
+ },
+ {
+  "file": "categories-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=categories",
+  "consoleErrors": false
+ },
+ {
+  "file": "sync-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin?tab=sync",
+  "consoleErrors": false
+ },
+ {
+  "file": "provision-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/users/new",
+  "consoleErrors": false
+ },
+ {
+  "file": "feedback-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-directory-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/directory",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-officials-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/officials",
+  "consoleErrors": false
+ },
+ {
+  "file": "x-feedback-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/social/feedback",
+  "consoleErrors": false
+ },
+ {
+  "file": "industries-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/industries",
+  "consoleErrors": false
+ },
+ {
+  "file": "portals-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin/constituency-portals",
+  "consoleErrors": false
+ },
+ {
+  "file": "admin-login-390-dark-ta.png",
+  "h1": 1,
+  "overflow": 0,
+  "url": "/admin-login",
+  "consoleErrors": false
+ }
+]

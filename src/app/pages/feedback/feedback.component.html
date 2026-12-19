@@ -1,0 +1,169 @@
+@if (!enabled()) {
+  <ui-page width="narrow">
+    <ui-empty-state title="Feedback is opening soon" [titleLevel]="1" message="We are preparing a private way to share ideas and report problems with the platform.">
+      <svg [lucideIcon]="icons.messages" aria-hidden="true"></svg>
+      <a actions hlmBtn variant="outline" size="sm" routerLink="/">{{ i18n.t('Return home') }} <svg [lucideIcon]="icons.arrow" class="h-4 w-4" aria-hidden="true"></svg></a>
+    </ui-empty-state>
+  </ui-page>
+} @else {
+  <ui-form-page>
+    <ui-page-header class="fp-head"
+      [title]="i18n.t('Tell us what could be better.')"
+      [description]="i18n.t('Found a rough edge, an incorrect detail or a useful idea? Send it directly to the team building NammaTN.')" />
+
+    <ui-notice class="fp-notice" [icon]="icons.shield" [title]="i18n.t('This stays with the NammaTN team')">
+      {{ i18n.t('It is not sent to any government department, Minister, MLA or their office.') }}
+    </ui-notice>
+
+    <div class="fp-body">
+      <section hlmCard class="fp-main fp-card fb-card" aria-labelledby="feedback-form-title">
+        @if (receipt(); as sent) {
+          <div class="receipt" aria-live="polite">
+            <span class="receipt-icon"><svg [lucideIcon]="icons.check" aria-hidden="true"></svg></span>
+            <p class="fb-eyebrow">{{ i18n.t('FEEDBACK RECEIVED') }}</p>
+            <h2 id="feedback-form-title" class="fb-title">{{ i18n.t('Thank you for helping us improve.') }}</h2>
+            <p class="fb-copy">{{ i18n.t('Your reference number is') }}</p>
+            <strong class="reference-code">{{ sent.referenceCode }}</strong>
+            @if (sent.signedIn) {
+              <p class="fb-copy">{{ i18n.t('You can follow its status below. We will also notify you when the team responds.') }}</p>
+            } @else {
+              <p class="fb-copy">{{ i18n.t('Save this number for your records. Anonymous feedback cannot receive a reply in this first release.') }}</p>
+            }
+            <button hlmBtn variant="secondary" type="button" (click)="startAnother()">{{ i18n.t('Share more feedback') }}</button>
+          </div>
+        } @else {
+          <form class="fb-form" (ngSubmit)="submit()" novalidate>
+            <fieldset class="fb-step">
+              <legend class="fb-legend">
+                <span class="step-number" aria-hidden="true">01</span>
+                <span id="feedback-form-title">{{ i18n.t('How did NammaTN feel today?') }}</span>
+                <span hlmBadge [variant]="rating ? 'brand' : 'secondary'" class="rating-word" aria-live="polite">{{ ratingLabel() }}</span>
+              </legend>
+              <hlm-radio-group class="rating-row" [value]="rating || null" (valueChange)="selectRating($any($event))"
+                [attr.aria-label]="i18n.t('Rate your experience from 1 to 5')">
+                @for (value of ratings; track value) {
+                  <label class="choice rating-choice" [class.is-selected]="rating === value" [class.is-before]="rating >= value">
+                    <hlm-radio [value]="value" [aria-label]="value + ' — ' + ratingLabel(value)"><hlm-radio-indicator indicator /></hlm-radio>
+                    <span class="rating-num">{{ value }}</span>
+                  </label>
+                }
+              </hlm-radio-group>
+            </fieldset>
+
+            <fieldset class="fb-step">
+              <legend class="fb-legend"><span class="step-number" aria-hidden="true">02</span> {{ i18n.t('What is this about?') }}</legend>
+              <hlm-radio-group class="category-grid" [value]="category" (valueChange)="selectCategory($any($event))"
+                [attr.aria-label]="i18n.t('What is this about?')">
+                @for (option of categories; track option.value) {
+                  <label class="choice category-choice" [class.is-selected]="category === option.value">
+                    <hlm-radio [value]="option.value"><hlm-radio-indicator indicator /></hlm-radio>
+                    <svg [lucideIcon]="option.icon" class="choice-icon" aria-hidden="true"></svg>
+                    <span class="choice-text"><strong>{{ i18n.t(option.label) }}</strong><small>{{ i18n.t(option.hint) }}</small></span>
+                  </label>
+                }
+              </hlm-radio-group>
+            </fieldset>
+
+            <div class="fb-step fp-field">
+              <label class="fb-legend" for="feedback-message"><span class="step-number" aria-hidden="true">03</span> {{ i18n.t('What should we know?') }}</label>
+              <p class="field-hint" id="feedback-message-hint">{{ i18n.t('Please avoid passwords, Aadhaar numbers, phone numbers or other sensitive personal information.') }}</p>
+              <textarea
+                id="feedback-message"
+                name="message"
+                hlmInput
+                rows="7"
+                maxlength="4000"
+                required
+                aria-describedby="feedback-message-hint"
+                [(ngModel)]="message"
+                [placeholder]="i18n.t('Tell us what happened, what you expected, or what you would change…')"
+              ></textarea>
+              <span class="character-count">{{ message.length | number: '1.0-0' }} / 4,000</span>
+            </div>
+
+            @if (auth.isAuthenticated()) {
+              <label class="contact-choice fp-field">
+                <hlm-checkbox name="allowContact" [(ngModel)]="allowContact" />
+                <span class="choice-text">
+                  <strong>{{ i18n.t('The NammaTN team may contact me about this feedback') }}</strong>
+                  <small>{{ i18n.t('We will use the email linked to your signed-in account only for this feedback.') }}</small>
+                </span>
+              </label>
+            } @else {
+              <ui-notice tone="muted" class="fp-field" [icon]="icons.lock" [title]="i18n.t('Submitting anonymously')">
+                {{ i18n.t('No account or email will be attached. Sign in first if you want status updates and a reply.') }}
+              </ui-notice>
+            }
+
+            <label class="honeypot" aria-hidden="true">Website<input hlmInput name="website" tabindex="-1" autocomplete="off" [(ngModel)]="website" /></label>
+
+            @if (error()) { <ui-notice tone="critical" boxed live>{{ error() }}</ui-notice> }
+
+            <div class="submit-row">
+              <button hlmBtn type="submit" class="fp-submit" [disabled]="submitting()">
+                @if (submitting()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }
+                {{ submitting() ? i18n.t('Sending…') : i18n.t('Send feedback') }}
+                @if (!submitting()) { <svg [lucideIcon]="icons.arrow" class="h-4 w-4" aria-hidden="true"></svg> }
+              </button>
+              <p>{{ i18n.t('Private to NammaTN') }} · <a routerLink="/privacy">{{ i18n.t('Read our privacy policy') }}</a></p>
+            </div>
+          </form>
+        }
+      </section>
+
+      <aside class="fp-rail fb-aside">
+        <section hlmCard class="fb-side-card">
+          <p class="fb-eyebrow">{{ i18n.t('THE RIGHT PLACE') }}</p>
+          <h2 class="fb-side-title">{{ i18n.t('Platform feedback or civic issue?') }}</h2>
+          <div class="boundary-row is-current">
+            <svg [lucideIcon]="icons.messages" aria-hidden="true"></svg>
+            <span class="choice-text"><strong>{{ i18n.t('Use this page') }}</strong><small>{{ i18n.t('For NammaTN design, content, accessibility or technical problems.') }}</small></span>
+          </div>
+          <a routerLink="/report" class="boundary-row is-link">
+            <svg [lucideIcon]="icons.arrow" aria-hidden="true"></svg>
+            <span class="choice-text"><strong>{{ i18n.t('Report a civic issue') }}</strong><small>{{ i18n.t('For roads, water, waste, safety and other community concerns.') }}</small></span>
+          </a>
+        </section>
+
+        <ui-notice tone="muted" [icon]="icons.lock" [title]="i18n.t('Not public by default')">
+          {{ i18n.t('Your message is visible only to authorised NammaTN administrators.') }}
+        </ui-notice>
+      </aside>
+    </div>
+
+    @if (auth.isAuthenticated()) {
+      <section class="fp-after history" aria-labelledby="feedback-history-title">
+        <ui-page-header [level]="2" [bordered]="false" class="history-head" [eyebrow]="i18n.t('YOUR CONVERSATION')"
+          [title]="i18n.t('Feedback you have shared')">
+          <span actions hlmBadge variant="secondary">{{ mine().length }} {{ i18n.t(mine().length === 1 ? 'entry' : 'entries') }}</span>
+        </ui-page-header>
+        <ui-async [state]="mineState()" skeleton="cards" [skeletonRows]="2"
+          [emptyText]="i18n.t('Your signed-in feedback will appear here.')" [errorText]="mineError()" (retry)="loadMine()">
+          <ol class="history-list">
+            @for (item of mineView().items; track item.id) {
+              <li>
+                <ui-list-card [title]="categoryLabel(item.category) + ' · ' + item.rating + '/5'"
+                  [trailing]="(item.createdAt | date: 'mediumDate') ?? ''">
+                  <ng-container badges>
+                    <span hlmBadge [variant]="statusBadge(item.status)">{{ statusLabel(item.status) }}</span>
+                    <span hlmBadge variant="outline" class="ref">{{ item.referenceCode }}</span>
+                  </ng-container>
+                  <p class="history-msg">{{ item.message }}</p>
+                  @if (item.adminResponse) {
+                    <ui-notice class="response" [title]="i18n.t('Response from NammaTN')">{{ item.adminResponse }}</ui-notice>
+                  }
+                </ui-list-card>
+              </li>
+            }
+          </ol>
+          @if (mineView().pageCount > 1) {
+            <ui-pager class="pager" [page]="mineView().page" [hasMore]="mineView().page < mineView().pageCount" [lastPage]="mineView().pageCount"
+              [pageSize]="historySize" [pageSizes]="[historySize]" [sizeLabel]="i18n.t('Entries per page')"
+              (first)="historyPage.set(1)" (prev)="historyPage.set(mineView().page - 1)"
+              (next)="historyPage.set(mineView().page + 1)" (last)="historyPage.set(mineView().pageCount)" />
+          }
+        </ui-async>
+      </section>
+    }
+  </ui-form-page>
+}

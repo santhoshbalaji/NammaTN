@@ -1,0 +1,145 @@
+<ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Heritage site')">
+  <ui-breadcrumb [items]="crumbs()" />
+
+  <ui-async class="dt-content" [state]="state()" skeleton="cards" [skeletonRows]="3" [emptyText]="i18n.t('This heritage site could not be found.')">
+    <a emptyActions hlmBtn variant="outline" size="sm" routerLink="/heritage">{{ i18n.t('Browse all sites') }}</a>
+    @if (site(); as s) {
+      <!-- ── Header ──────────────────────────────────────────── -->
+      <ui-page-header class="dt-head" [title]="s.name" [subtitle]="i18n.lang() === 'ta' ? '' : (s.nameLocal ?? '')">
+        <p meta class="dt-meta">
+          <span>
+            <svg lucideMapPin aria-hidden="true"></svg>
+            {{ s.location || s.district }}@if (s.location && s.district && !s.location.includes(s.district)) {, {{ s.district }} {{ i18n.t('district') }}}
+          </span>
+          @if (s.dynasty) { <span><svg lucideLandmark aria-hidden="true"></svg>{{ i18n.t('Built under') }}: {{ s.dynasty }}</span> }
+        </p>
+        <div meta class="dt-badges">
+          @if (s.protection === 'UNESCO') { <span hlmBadge class="unesco-badge">UNESCO {{ i18n.t('World Heritage') }}</span> }
+          @else if (s.protection) { <span hlmBadge variant="civic">{{ s.protection }} {{ i18n.t('protected') }}</span> }
+          <span hlmBadge variant="outline" class="era-badge" [style.--era]="eraMeta(s.era).color">
+            {{ eraLabel(s.era) }}@if (s.builtLabel) { · {{ s.builtLabel }} }
+          </span>
+        </div>
+        <ui-source-note meta [asOfLabel]="i18n.t('Checked')" [asOf]="s.referenceCheckedOn || ''" [sources]="sources()"
+          [coverage]="s.referenceCheckedOn ? i18n.t(s.referenceScope || '') : i18n.t('Historical description retained. A current site-specific source review is pending.')" />
+        <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/heritage/timeline">{{ i18n.t('Tamil Nadu through time') }}</a>
+        <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="reportParams()">
+          <svg lucideMegaphone aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+        </a>
+      </ui-page-header>
+
+      <div class="dt-body">
+        <div class="dt-main">
+          <ui-panel [title]="i18n.t('About this site')" [level]="2">
+            <p class="summary">{{ displaySummary(s) }}</p>
+          </ui-panel>
+
+          <!-- Position on the era band -->
+          <ui-panel [title]="i18n.t('On the timeline')" [level]="2">
+            <a actions hlmBtn variant="link" size="sm" class="more-link" [routerLink]="['/heritage']" [queryParams]="{ era: s.era }">
+              {{ i18n.t('See every site from this era') }} <svg lucideArrowRight aria-hidden="true"></svg>
+            </a>
+            <div class="band" aria-hidden="true">
+              @for (e of eras; track e.id) {
+                <span class="band-seg" [class.on]="e.id === s.era" [style.background]="e.color">
+                  @if (e.id === s.era) { ◆ }
+                </span>
+              }
+            </div>
+            <div class="band-labels" aria-hidden="true">
+              <span>300 BCE</span><span>{{ i18n.t('today') }}</span>
+            </div>
+          </ui-panel>
+
+          <!-- Related sites -->
+          @if (related().length) {
+            <ui-panel [title]="i18n.t('More from this era')" [level]="2">
+              <ul class="related">
+                @for (r of related(); track r.id) {
+                  <li>
+                    <ui-list-card dense chevron [title]="siteName(r)" [link]="['/heritage', r.slug]" [level]="3">
+                      <ng-container meta>
+                        @if (r.district) { <span><svg lucideMapPin aria-hidden="true"></svg>{{ r.district }}</span> }
+                        @if (r.builtLabel) { <span>{{ r.builtLabel }}</span> }
+                      </ng-container>
+                    </ui-list-card>
+                  </li>
+                }
+              </ul>
+            </ui-panel>
+          }
+
+          <!-- Civic tie-in: citizens watching over their monuments -->
+          <ui-panel [title]="i18n.t('Civic status around this site')" [level]="2">
+            <ui-async [state]="!nearbyLoaded() ? 'loading' : 'ready'" skeleton="cards" [skeletonRows]="1">
+              @if (nearby().length) {
+                <p class="lead">
+                  <strong>{{ nearby().length }}</strong> {{ i18n.t('open issues reported within 1 km') }}
+                  @if (nearbyByCategory()) { — {{ nearbyByCategory() }} }
+                </p>
+                <ul class="dt-list">
+                  @for (issue of nearby(); track issue.id) {
+                    <li>
+                      <ui-list-card dense chevron [title]="issue.title" [link]="['/issues', issue.id]" [level]="3">
+                        @if (issue.categoryName) { <ng-container meta><span>{{ issue.categoryName }}</span></ng-container> }
+                      </ui-list-card>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <ui-notice tone="resolved" [icon]="'circle-check'">{{ i18n.t('No open issues reported near this site.') }}</ui-notice>
+              }
+            </ui-async>
+          </ui-panel>
+        </div>
+
+        <aside class="dt-rail" [attr.aria-label]="i18n.t('Visit and civic status')">
+          <ui-panel [title]="i18n.t('Where it stands')" [level]="2">
+            <ui-detail-map [lat]="s.latitude" [lng]="s.longitude" [title]="siteName(s)" [district]="s.district" />
+          </ui-panel>
+
+          <!-- Plan your visit — curated hours / fee class / access -->
+          <ui-panel [title]="i18n.t('Plan your visit')" [level]="2">
+            @if (hasVisitInfo()) {
+              <dl class="dt-facts">
+                @if (s.visitHours) {
+                  <div><dt>{{ i18n.t('Timings') }}</dt><dd>{{ s.visitHours }}</dd></div>
+                }
+                @if (s.visitEntry) {
+                  <div><dt>{{ i18n.t('Entry') }}</dt><dd>{{ s.visitEntry }}</dd></div>
+                }
+                @if (s.visitAccess) {
+                  <div><dt>{{ i18n.t('Getting there') }}</dt><dd>{{ s.visitAccess }}</dd></div>
+                }
+              </dl>
+              <p class="note">{{ i18n.t('Timings can change — please verify before you travel.') }}</p>
+            } @else {
+              <p class="note">{{ i18n.t('Current visiting hours and fees have not been confirmed. Check with the site before travelling.') }}</p>
+            }
+            @if (hasVisitInfo()) {
+              <ui-source-note foot compact [asOfLabel]="i18n.t('Checked')" [asOf]="s.referenceCheckedOn || ''"
+                [sources]="[{ label: i18n.t('Published visiting information'), href: s.referenceSourceUrl }]" />
+            }
+          </ui-panel>
+
+          <!-- District identity — GI-registered products -->
+          @if (identity()?.giProducts?.length) {
+            <ui-panel [title]="identity()!.district + ' · ' + i18n.t('Made only here — GI registered')" [level]="2">
+              <div class="gi">
+                @for (p of identity()!.giProducts; track p) { <span hlmBadge variant="civic" class="gi-chip">{{ p }}</span> }
+              </div>
+            </ui-panel>
+          }
+        </aside>
+      </div>
+
+      @if (s.districtId) {
+        <nav class="dt-related" [attr.aria-label]="i18n.t('Related')">
+          <a hlmBtn variant="link" size="sm" [routerLink]="['/heritage']" [queryParams]="{ district: s.districtId }">
+            {{ i18n.t('More heritage in') }} {{ s.district }} <svg lucideArrowRight aria-hidden="true"></svg>
+          </a>
+        </nav>
+      }
+    }
+  </ui-async>
+</ui-detail-page>

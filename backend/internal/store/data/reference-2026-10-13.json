@@ -1,0 +1,2244 @@
+{
+  "version": "reference-2026-10-13-v1",
+  "checkedOn": "2026-10-13",
+  "sources": [
+    {
+      "url": "https://assembly.tn.gov.in/17thassembly_members.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "cdfc41bdacb6d20036aeb3ea515fbd13a1f2262e993c6a10993b01f8c40f4e29"
+    },
+    {
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S2235.htm",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5f85352495a4131c7bb18894eaa1a00a2226e97eda68d04dd69821eeefcea6e8"
+    },
+    {
+      "url": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S22101.htm",
+      "retrievedOn": "2026-10-13",
+      "sha256": "85cd49c37ccdabf54eafcc29ecbaf68b627350db297d0b41ebc36a10dc2fc291"
+    },
+    {
+      "url": "https://www.tn.gov.in/secret_to_govt.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "fe16bc81f8b9984a3364eaa7a8e67c4411a46009b0724169a79983487e07840b"
+    },
+    {
+      "url": "https://www.tn.gov.in/district_collector.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "3c89faedec7b15b82f0f79cf90f2ea8c24d59437ff31f7b52a93422e67fd678e"
+    },
+    {
+      "url": "https://theni.nic.in/whos-who/",
+      "retrievedOn": "2026-10-13",
+      "sha256": "90dd0e589a060766ad08f5b11e052eded9dfa33ed8d00dd82bf5551f34c1ce04"
+    },
+    {
+      "url": "https://www.tn.gov.in/governor.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "8456301f71b5f76ad738a814cafbc0e9b2775cc5b233941a751c16ca0f486f6c"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "a429e0ee36238a455ceb80744232173cf2a0fa5c564b729e314c53769c817acf"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_819.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c7c264bb039516a712be4de58a9f7b30f0e6006779367dfb151ea36fe756cc07"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_808.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "5b87d57a134f0c6cb8e498c931db21c7c4cf4d2f10ffe2ced2ed33c46b0beb32"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_809.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "96518c5f63be6a6084dd0f8011e669b3b01843399cfb09b34f4622dea4497cec"
+    },
+    {
+      "url": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_811.pdf",
+      "retrievedOn": "2026-10-13",
+      "sha256": "c6b1195cc3b57d55e36bd8c055f99eadf6256595d61ce465a3173dd3cbadd48e"
+    },
+    {
+      "url": "https://www.tn.gov.in/minister_list.php",
+      "retrievedOn": "2026-10-13",
+      "sha256": "1cddd87bd927dab511fe174a0b7de78fe2f65b6a42370f0620c8967491daaac4"
+    }
+  ],
+  "assembly": [
+    {
+      "acNumber": 1,
+      "constituency": "GUMMIDIPOONDI",
+      "name": "S.VIJAYAKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 2,
+      "constituency": "PONNERI",
+      "name": "DR.RAVI.M.S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 3,
+      "constituency": "TIRUTTANI",
+      "name": "G.HARI",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 4,
+      "constituency": "THIRUVALLUR",
+      "name": "DR. T. ARUNKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 5,
+      "constituency": "POONAMALLEE",
+      "name": "PRAKASAM.R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 6,
+      "constituency": "AVADI",
+      "name": "R.RAMESH KUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 7,
+      "constituency": "MADURAVOYAL",
+      "name": "RHEVANTH CHARAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 8,
+      "constituency": "AMBATTUR",
+      "name": "BALAMURUGAN.G",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 9,
+      "constituency": "MADAVARAM",
+      "name": "M.L.VIJAYPRABHU",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 10,
+      "constituency": "THIRUVOTTIYUR",
+      "name": "SENTHIL KUMAR. N",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 11,
+      "constituency": "DR.RADHAKRISHNAN NAGAR",
+      "name": "N. MARIE WILSON",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 12,
+      "constituency": "PERAMBUR",
+      "name": "C. JOSEPH VIJAY",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 13,
+      "constituency": "KOLATHUR",
+      "name": "V. S. BABU",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 14,
+      "constituency": "VILLIVAKKAM",
+      "name": "AADHAV ARJUNA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 15,
+      "constituency": "THIRU-VI-KA-NAGAR",
+      "name": "M. R. PALLAVI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 16,
+      "constituency": "EGMORE",
+      "name": "RAJMOHAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 17,
+      "constituency": "ROYAPURAM",
+      "name": "K.V. VIJAY DAMU",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 18,
+      "constituency": "HARBOUR",
+      "name": "P K SEKARBABU",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 19,
+      "constituency": "CHEPAUK-THIRUVALLIKENI",
+      "name": "UDHAYANIDHI STALIN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 20,
+      "constituency": "THOUSAND LIGHTS",
+      "name": "PRABHAKAR.J.C.D",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 21,
+      "constituency": "ANNA NAGAR",
+      "name": "V.K.RAMKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 22,
+      "constituency": "VIRUGAMPAKKAM",
+      "name": "SABARINATHAN.R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 23,
+      "constituency": "SAIDAPET",
+      "name": "ARUL PRAKASAM. M",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 24,
+      "constituency": "THIYAGARAYANAGAR",
+      "name": "ANAND N",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 25,
+      "constituency": "MYLAPORE",
+      "name": "VENKATARAMANAN. P",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 26,
+      "constituency": "VELACHERY",
+      "name": "KUMAR. R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 27,
+      "constituency": "SHOZHINGANALLUR",
+      "name": "ECR P SARAVANAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 28,
+      "constituency": "ALANDUR",
+      "name": "M.HARISH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 29,
+      "constituency": "SRIPERUMBUDUR",
+      "name": "THENNARASU.K",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 30,
+      "constituency": "PALLAVARAM",
+      "name": "J.KAMATCHI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 31,
+      "constituency": "TAMBARAM",
+      "name": "D.SARATHKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 32,
+      "constituency": "CHENGALPATTU",
+      "name": "S. THIYAGARAJAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 33,
+      "constituency": "THIRUPORUR",
+      "name": "B.VIJAYARAJ",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 34,
+      "constituency": "CHEYYUR",
+      "name": "RAJASEKAR. E",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 35,
+      "constituency": "MADURANTAKAM",
+      "name": "K. MARAGATHAM KUMARAVEL",
+      "party": "TVK",
+      "sourceUrl": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S2235.htm"
+    },
+    {
+      "acNumber": 36,
+      "constituency": "UTHIRAMERUR",
+      "name": "MUNIRATHINAM.J",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 37,
+      "constituency": "KANCHEEPURAM",
+      "name": "R.V. RANJITHKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 38,
+      "constituency": "ARAKKONAM",
+      "name": "V. GANDHIRAJ",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 39,
+      "constituency": "SHOLINGUR",
+      "name": "G.KAPIL",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 40,
+      "constituency": "KATPADI",
+      "name": "DR M SUDHAKAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 41,
+      "constituency": "RANIPET",
+      "name": "THAHIRA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 42,
+      "constituency": "ARCOT",
+      "name": "S.M.SUKUMAR",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 43,
+      "constituency": "VELLORE",
+      "name": "M.M.VINOTH KANNAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 44,
+      "constituency": "ANAIKATTU",
+      "name": "D.VELAZHAGAN",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 45,
+      "constituency": "KILVAITHINANKUPPAM",
+      "name": "THENRAL KUMAR. E",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 46,
+      "constituency": "GUDIYATTAM",
+      "name": "K.SINDU",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 47,
+      "constituency": "VANIYAMBADI",
+      "name": "SYED FAROOQ BASHA SSB",
+      "party": "IUML",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 48,
+      "constituency": "AMBUR",
+      "name": "VILWANATHAN. A.C.",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 49,
+      "constituency": "JOLARPET",
+      "name": "VEERAMANI K.C.",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 50,
+      "constituency": "TIRUPPATTUR",
+      "name": "DR.THIRUPATHI. N",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 51,
+      "constituency": "UTHANGARAI",
+      "name": "N ELAIYARAJA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 52,
+      "constituency": "BARGUR",
+      "name": "E.C. GOVINDARASAN",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 53,
+      "constituency": "KRISHNAGIRI",
+      "name": "MUKUNDHAN.P",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 54,
+      "constituency": "VEPPANAHALLI",
+      "name": "SRINIVASAN.P.S",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 55,
+      "constituency": "HOSUR",
+      "name": "BALAKRISHNAREDDY. P",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 56,
+      "constituency": "THALLI",
+      "name": "RAMACHANDRAN. T",
+      "party": "CPI",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 57,
+      "constituency": "PALACODU",
+      "name": "ANBALAGAN. K.P.",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 58,
+      "constituency": "PENNAGARAM",
+      "name": "GAJENDRAN. S.",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 59,
+      "constituency": "DHARMAPURI",
+      "name": "SOWMIYA ANBUMANI",
+      "party": "PMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 60,
+      "constituency": "PAPPIREDDIPATTI",
+      "name": "MARAGATHAM VETRIVEL",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 61,
+      "constituency": "HARUR",
+      "name": "SAMPATHKUMAR. V",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 62,
+      "constituency": "CHENGAM",
+      "name": "S.VELU",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 63,
+      "constituency": "TIRUVANNAMALAI",
+      "name": "VELU. E.V",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 64,
+      "constituency": "KILPENNATHUR",
+      "name": "RAMACHANDRAN.S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 65,
+      "constituency": "KALASAPAKKAM",
+      "name": "AGRI KRISHNAMURTHY. S S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 66,
+      "constituency": "POLUR",
+      "name": "ABISHEK. R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 67,
+      "constituency": "ARANI",
+      "name": "JAYASUDHA. L",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 68,
+      "constituency": "CHEYYAR",
+      "name": "MUKKUR N. SUBRAMANIAN",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 69,
+      "constituency": "VANDAVASI",
+      "name": "AMBETHKUMAR. S",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 70,
+      "constituency": "GINGEE",
+      "name": "GANESHKUMAR A",
+      "party": "PMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 71,
+      "constituency": "MAILAM",
+      "name": "SHANMUGAM C VE",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 72,
+      "constituency": "TINDIVANAM",
+      "name": "VANNI ARASU",
+      "party": "VCK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 73,
+      "constituency": "VANUR",
+      "name": "GOWTHAM D",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 74,
+      "constituency": "VILUPPURAM",
+      "name": "LAKSHMANAN R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 75,
+      "constituency": "VIKRAVANDI",
+      "name": "SIVAKUMAR C",
+      "party": "PMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 76,
+      "constituency": "TIRUKKOYILUR",
+      "name": "PALANISAMY S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 77,
+      "constituency": "ULUNDURPETTAI",
+      "name": "VASANTHAVEL G R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 78,
+      "constituency": "RISHIVANDIYAM",
+      "name": "KARTHIKEYAN K",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 79,
+      "constituency": "SANKARAPURAM",
+      "name": "RAKESH R",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 80,
+      "constituency": "KALLAKURICHI",
+      "name": "ARUL VIGNESH C",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 81,
+      "constituency": "GANGAVALLI",
+      "name": "NALLATHAMBI. A",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 82,
+      "constituency": "ATTUR",
+      "name": "JAYASANKARAN. A.P.",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 83,
+      "constituency": "YERCAUD",
+      "name": "USHARANI. P",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 84,
+      "constituency": "OMALUR",
+      "name": "MANI. R",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 85,
+      "constituency": "METTUR",
+      "name": "VENKATACHALAM. G",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 86,
+      "constituency": "EDAPPADI",
+      "name": "EDAPPADI PALANISWAMI. K",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 87,
+      "constituency": "SANKARI",
+      "name": "VETRIVEL. S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 88,
+      "constituency": "SALEM (WEST)",
+      "name": "LAKSHMANAN.S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 89,
+      "constituency": "SALEM (NORTH)",
+      "name": "SIVAKUMAR. K",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 90,
+      "constituency": "SALEM (SOUTH)",
+      "name": "VIJAY TAMILAN PARTHIBAN. A",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 91,
+      "constituency": "VEERAPANDI",
+      "name": "PALANIVEL. M.S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 92,
+      "constituency": "RASIPURAM",
+      "name": "LOGESH TAMILSELVAN D",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 93,
+      "constituency": "SENTHAMANGALAM",
+      "name": "P CHANDRASEKAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 94,
+      "constituency": "NAMAKKAL",
+      "name": "DILIP C S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 95,
+      "constituency": "PARAMATHI-VELUR",
+      "name": "SEKAR S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 96,
+      "constituency": "TIRUCHENGODU",
+      "name": "ARUNRAJ K G",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 97,
+      "constituency": "KUMARAPALAYAM",
+      "name": "C.VIJAYALAKSHMI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 98,
+      "constituency": "ERODE (EAST)",
+      "name": "M.VIJAY BALAJI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 99,
+      "constituency": "ERODE (WEST)",
+      "name": "ANANTH MOGHAN K.K.",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 100,
+      "constituency": "MODAKKURICHI",
+      "name": "D.SHANMUGAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 101,
+      "constituency": "DHARAPURAM",
+      "name": "SATHYABAMA.P",
+      "party": "TVK",
+      "sourceUrl": "https://results.eci.gov.in/ResultAcByeOct2026/candidateswise-S22101.htm"
+    },
+    {
+      "acNumber": 102,
+      "constituency": "KANGAYAM",
+      "name": "NSN NATARAJ",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 103,
+      "constituency": "PERUNDURAI",
+      "name": "JAYAKUMAR. S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 104,
+      "constituency": "BHAVANI",
+      "name": "KARUPPANAN. K.C",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 105,
+      "constituency": "ANTHIYUR",
+      "name": "HARIBASKAR.P",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 106,
+      "constituency": "GOBICHETTIPALAYAM",
+      "name": "SENGOTTAIYAN.K.A",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 107,
+      "constituency": "BHAVANISAGAR",
+      "name": "V.P.TAMILSELVI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 108,
+      "constituency": "UDHAGAMANDALAM",
+      "name": "BHOJARAJAN.M",
+      "party": "BJP",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 109,
+      "constituency": "GUDALUR",
+      "name": "DHRAVIDAMANI.M",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 110,
+      "constituency": "COONOOR",
+      "name": "M. RAJU",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 111,
+      "constituency": "METTUPPALAYAM",
+      "name": "SUNILANAND",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 112,
+      "constituency": "AVANASHI",
+      "name": "KAMALI.S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 113,
+      "constituency": "TIRUPPUR (NORTH)",
+      "name": "V.SATHYABAMA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 114,
+      "constituency": "TIRUPPUR (SOUTH)",
+      "name": "BALAMURUGAN. S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 115,
+      "constituency": "PALLADAM",
+      "name": "K.RAMKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 116,
+      "constituency": "SULUR",
+      "name": "NM.SUKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 117,
+      "constituency": "KAVUNDAMPALAYAM",
+      "name": "KANIMOZHI SANTHOSH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 118,
+      "constituency": "COIMBATORE (NORTH)",
+      "name": "V. SAMPATHKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 119,
+      "constituency": "THONDAMUTHUR",
+      "name": "S.P.VELUMANI",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 120,
+      "constituency": "COIMBATORE (SOUTH)",
+      "name": "V SENTHILBALAJI",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 121,
+      "constituency": "SINGANALLUR",
+      "name": "K.S.SRI GIRI PRASATH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 122,
+      "constituency": "KINATHUKADAVU",
+      "name": "VIGNESH K",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 123,
+      "constituency": "POLLACHI",
+      "name": "K. NITHYANANDHAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 124,
+      "constituency": "VALPARAI",
+      "name": "KUTTY (ALIAS) SUDHAKAR. A",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 125,
+      "constituency": "UDUMALAIPETTAI",
+      "name": "JAYAKUMAR M.",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 126,
+      "constituency": "MADATHUKULAM",
+      "name": "R JAYARAMAKRISHNAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 127,
+      "constituency": "PALANI",
+      "name": "RAVIMANOHARAN. K",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 128,
+      "constituency": "ODDANCHATRAM",
+      "name": "SAKKARAPANI. R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 129,
+      "constituency": "ATHOOR",
+      "name": "I. PERIASAMY",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 130,
+      "constituency": "NILAKKOTTAI",
+      "name": "AYYANAR.R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 131,
+      "constituency": "NATHAM",
+      "name": "NATHAM VISWANATHAN R",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 132,
+      "constituency": "DINDIGUL",
+      "name": "SENTHILKUMAR. I.P",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 133,
+      "constituency": "VEDASANDUR",
+      "name": "SAMINATHAN. T",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 134,
+      "constituency": "ARAVAKURICHI",
+      "name": "ELANGO. R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 135,
+      "constituency": "KARUR",
+      "name": "M.R. VIJAYABHASKAR",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 136,
+      "constituency": "KRISHNARAYAPURAM",
+      "name": "SATHYA. M",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 137,
+      "constituency": "KULITHALAI",
+      "name": "SURIYANUR. A. CHANDRAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 138,
+      "constituency": "MANAPPARAI",
+      "name": "R. KATHIRAVAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 139,
+      "constituency": "SRIRANGAM",
+      "name": "RAMESH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 140,
+      "constituency": "TIRUCHIRAPPALLI (WEST)",
+      "name": "K.N.NEHRU",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 141,
+      "constituency": "TIRUCHIRAPPALLI (EAST)",
+      "name": "Vacant",
+      "party": "",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 142,
+      "constituency": "THIRUVERUMBUR",
+      "name": "VIJAYAKUMAR (A) NAVALPATTU S. VIJI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 143,
+      "constituency": "LALGUDI",
+      "name": "LEEMAROSE MARTIN",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 144,
+      "constituency": "MANACHANALLUR",
+      "name": "KATHIRAVAN. S",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 145,
+      "constituency": "MUSIRI",
+      "name": "M.VIGNESH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 146,
+      "constituency": "THURAIYUR",
+      "name": "RAVISANKAR.M",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 147,
+      "constituency": "PERAMBALUR",
+      "name": "SIVAKUMAR. K",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 148,
+      "constituency": "KUNNAM",
+      "name": "SIVASANKAR. S.S",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 149,
+      "constituency": "ARIYALUR",
+      "name": "RAJENDRAN S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 150,
+      "constituency": "JAYANKONDAM",
+      "name": "VAITHILINGAM G.",
+      "party": "PMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 151,
+      "constituency": "TITTAKUDI",
+      "name": "GANESAN C.V",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 152,
+      "constituency": "VRIDDHACHALAM",
+      "name": "PREMALLATHA VIJAYAKANT",
+      "party": "DMDK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 153,
+      "constituency": "NEYVELI",
+      "name": "RAJENDRAN.R",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 154,
+      "constituency": "PANRUTI",
+      "name": "MOHAN. K",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 155,
+      "constituency": "CUDDALORE",
+      "name": "B.RAJKUMAR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 156,
+      "constituency": "KURINJIPADI",
+      "name": "M.R.K.PANNEERSELVAM",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 157,
+      "constituency": "BHUVANAGIRI",
+      "name": "ARUNMOZHITHEVAN . A",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 158,
+      "constituency": "CHIDAMBARAM",
+      "name": "THAMIMUN ANSARI. M",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 159,
+      "constituency": "KATTUMANNARKOIL",
+      "name": "L.E. JOTHIMANI",
+      "party": "VCK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 160,
+      "constituency": "SIRKAZHI",
+      "name": "SENTHILSELVAN.R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 161,
+      "constituency": "MAYILADUTHURAI",
+      "name": "JAMAL MOHAMED YOUNOOS. Y.N",
+      "party": "INC",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 162,
+      "constituency": "POOMPUHAR",
+      "name": "NIVEDHA M MURUGAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 163,
+      "constituency": "NAGAPATTINAM",
+      "name": "M.H.JAWAHIRULLAH",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 164,
+      "constituency": "KILVELUR",
+      "name": "LATHA. T",
+      "party": "CPI (M)",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 165,
+      "constituency": "VEDARANYAM",
+      "name": "MANIAN. O.S",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 166,
+      "constituency": "THIRUTHURAIPOONDI",
+      "name": "MARIMUTHU.K",
+      "party": "CPI",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 167,
+      "constituency": "MANNARGUDI",
+      "name": "KAMARAJ. S",
+      "party": "AMMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 168,
+      "constituency": "THIRUVARUR",
+      "name": "KALAIVANAN POONDI K",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 169,
+      "constituency": "NANNILAM",
+      "name": "KAMARAJ. R",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 170,
+      "constituency": "THIRUVIDAIMARUDUR",
+      "name": "GOVI.CHEZHIAAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 171,
+      "constituency": "KUMBAKONAM",
+      "name": "VINOTH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 172,
+      "constituency": "PAPANASAM",
+      "name": "A.M. SHAHJAHAN",
+      "party": "IUML",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 173,
+      "constituency": "THIRUVAIYARU",
+      "name": "DURAI. CHANDRASEKARAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 174,
+      "constituency": "THANJAVUR",
+      "name": "R. VIJAYSARAVANAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 175,
+      "constituency": "ORATHANADU",
+      "name": "R. VAITHILINGAM",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 176,
+      "constituency": "PATTUKKOTTAI",
+      "name": "ANNADURAI K",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 177,
+      "constituency": "PERAVURANI",
+      "name": "ASHOKKUMAR. N",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 178,
+      "constituency": "GANDHARVAKOTTAI",
+      "name": "N. SUBRAMANIAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 179,
+      "constituency": "VIRALIMALAI",
+      "name": "VIJAYABASKAR. C",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 180,
+      "constituency": "PUDUKKOTTAI",
+      "name": "V. MUTHURAJA",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 181,
+      "constituency": "THIRUMAYAM",
+      "name": "REGUPATHY.S",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 182,
+      "constituency": "ALANGUDI",
+      "name": "SIVA.V.MEYYANATHAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 183,
+      "constituency": "ARANTHANGI",
+      "name": "MOHAMED FARVAS. J",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 184,
+      "constituency": "KARAIKUDI",
+      "name": "DR.PRABHU. TK",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 185,
+      "constituency": "TIRUPPATTUR",
+      "name": "SEENIVASA SETHUPATHY. R",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 186,
+      "constituency": "SIVAGANGA",
+      "name": "KULANTHAI RANI A",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 187,
+      "constituency": "MANAMADURAI",
+      "name": "ELANGOVAN.D",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 188,
+      "constituency": "MELUR",
+      "name": "P.VISWANATHAN",
+      "party": "INC",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 189,
+      "constituency": "MADURAI EAST",
+      "name": "KARTHIKEYAN S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 190,
+      "constituency": "SHOLAVANDAN",
+      "name": "KARUPPAIAH.M.V",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 191,
+      "constituency": "MADURAI NORTH",
+      "name": "A.KALLANAI",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 192,
+      "constituency": "MADURAI SOUTH",
+      "name": "M.M.GOPISON",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 193,
+      "constituency": "MADURAI CENTRAL",
+      "name": "MADHAR BADHURUDEEN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 194,
+      "constituency": "MADURAI WEST",
+      "name": "THANGAPANDI SR",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 195,
+      "constituency": "THIRUPARANKUNDRAM",
+      "name": "NIRMALKUMAR. R.",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 196,
+      "constituency": "THIRUMANGALAM",
+      "name": "MANIMARAN.M",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 197,
+      "constituency": "USILAMPATTI",
+      "name": "VIJAY. M",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 198,
+      "constituency": "ANDIPATTI",
+      "name": "MAHARAJAN.A",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 199,
+      "constituency": "PERIYAKULAM",
+      "name": "SABARI IYNGARAN G.",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 200,
+      "constituency": "BODINAYAKANUR",
+      "name": "PANNEERSELVAM.O",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 201,
+      "constituency": "CUMBUM",
+      "name": "JEGANATHMISHRA PLA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 202,
+      "constituency": "RAJAPALAYAM",
+      "name": "JEGADESHWARI. K",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 203,
+      "constituency": "SRIVILLIPUTHUR",
+      "name": "KARTHIK.A",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 204,
+      "constituency": "SATTUR",
+      "name": "KADARKARAIRAJ. A",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 205,
+      "constituency": "SIVAKASI",
+      "name": "KEERTHANA S",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 206,
+      "constituency": "VIRUDHUNAGAR",
+      "name": "SELVAM P",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 207,
+      "constituency": "ARUPPUKKOTTAI",
+      "name": "RAMACHANDRAN. K.K.S.S.R",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 208,
+      "constituency": "TIRUCHULI",
+      "name": "THANGAM THENARASU",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 209,
+      "constituency": "PARAMAKUDI",
+      "name": "ADVOCATE. KATHIRAVAN. K.K",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 210,
+      "constituency": "TIRUVADANAI",
+      "name": "RAJEEV",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 211,
+      "constituency": "RAMANATHAPURAM",
+      "name": "KATHARBATCHA MUTHURAMALINGAM",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 212,
+      "constituency": "MUDHUKULATHUR",
+      "name": "R.S.RAJAKANNAPPAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 213,
+      "constituency": "VILATHIKULAM",
+      "name": "MARKANDAYAN G V",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 214,
+      "constituency": "THOOTHUKKUDI",
+      "name": "SRINATH",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 215,
+      "constituency": "TIRUCHENDUR",
+      "name": "ANITHA R. RADHAKRISHNAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 216,
+      "constituency": "SRIVAIKUNTAM",
+      "name": "SARAVANAN. G",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 217,
+      "constituency": "OTTAPIDARAM",
+      "name": "P .MATHANRAJA",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 218,
+      "constituency": "KOVILPATTI",
+      "name": "KARUNANITHI.K",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 219,
+      "constituency": "SANKARANKOVIL",
+      "name": "DR. DHILIPAN JAISHANKAR",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 220,
+      "constituency": "VASUDEVANALLUR",
+      "name": "E. RAJA",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 221,
+      "constituency": "KADAYANALLUR",
+      "name": "RAJENDRAN. T. M",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 222,
+      "constituency": "TENKASI",
+      "name": "DR.KALAI KATHIRAVAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 223,
+      "constituency": "ALANGULAM",
+      "name": "PAUL MANOJ PANDIAN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 224,
+      "constituency": "TIRUNELVELI",
+      "name": "MURUGHAN.R.S.",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 225,
+      "constituency": "AMBASAMUDRAM",
+      "name": "DR.ESAKKI SUBAYA",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 226,
+      "constituency": "PALAYAMKOTTAI",
+      "name": "M.ABDUL WAHAB",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 227,
+      "constituency": "NANGUNERI",
+      "name": "REDDIARPATTI V. NARAYANAN",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 228,
+      "constituency": "RADHAPURAM",
+      "name": "DR.SATHISH CHRISTOPHER",
+      "party": "TVK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 229,
+      "constituency": "KANNIYAKUMARI",
+      "name": "THALAVAI SUNDARAM. N",
+      "party": "AIADMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 230,
+      "constituency": "NAGERCOIL",
+      "name": "AUSTIN",
+      "party": "DMK",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 231,
+      "constituency": "COLACHAL",
+      "name": "THARAHAI CUTHBERT",
+      "party": "INC",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 232,
+      "constituency": "PADMANABHAPURAM",
+      "name": "CHELLASWAMY. R",
+      "party": "CPI (M)",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 233,
+      "constituency": "VILAVANCODE",
+      "name": "PRAVEEN T.T",
+      "party": "INC",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    },
+    {
+      "acNumber": 234,
+      "constituency": "KILLIYOOR",
+      "name": "RAJESH KUMAR. S",
+      "party": "INC",
+      "sourceUrl": "https://assembly.tn.gov.in/17thassembly_members.php"
+    }
+  ],
+  "secretaries": [
+    {
+      "slug": "agriculture",
+      "department": "Agriculture - Farmers Welfare Department",
+      "name": "",
+      "designation": "Agricultural Production Commissioner and Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "animal-husbandry",
+      "department": "Animal Husbandry, Dairying, Fisheries and Fishermen Welfare Department",
+      "name": "Tmt Anu George, IAS",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "it",
+      "department": "Artificial Intelligence, Information Technology and Digital Services Department",
+      "name": "Dr Atul Anand IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "bc-mbc",
+      "department": "BC, MBC & Minorities Welfare Department",
+      "name": "Thiru V. Dakshinamoorthy, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "commercial-taxes",
+      "department": "Commercial Taxes and Registration Department",
+      "name": "Thiru J. Kumaragurubaran, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "cooperation-food",
+      "department": "Co-operation, Food and Consumer Protection Department",
+      "name": "Tmt P. Amudha, IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "energy",
+      "department": "Energy Department",
+      "name": "Thiru Anil Meshram, IAS,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "environment-forests",
+      "department": "Environment, Climate Change and Forests Department",
+      "name": "Tmt Kakarla Usha, I.A.S.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "finance",
+      "department": "Finance Department",
+      "name": "Thiru M.A. Siddique IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "handlooms",
+      "department": "Handlooms, Handicrafts, Textiles and Khadi Department",
+      "name": "Tmt R. Lilly, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "health",
+      "department": "Health and Family Welfare Department",
+      "name": "Dr Darez Ahamed, IAS",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "higher-education",
+      "department": "Higher Education Department",
+      "name": "Thiru Dheeraj Kumar, IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "highways",
+      "department": "Highways and Minor Ports Department",
+      "name": "Thiru Shunchonngam Jatak Chiru, IAS.,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "hr-ce",
+      "department": "Hindu Religious and Charitable Endowments Department",
+      "name": "Thiru V. Rajaraman, IAS.,",
+      "designation": "Secretary to Government (FAC)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "home",
+      "department": "Home, Prohibition and Excise Department",
+      "name": "Dr K. Manivasan, IAS",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "housing-urban",
+      "department": "Housing and Urban Development Department",
+      "name": "Thiru R. Kirlosh Kumar, IAS.,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "hr-management",
+      "department": "Human Resources Management Department",
+      "name": "Thiru C. Samayamoorthy, IAS.,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "industries",
+      "department": "Industries, Investment Promotion & Commerce Department",
+      "name": "Dr S. Vijayakumar, IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "labour",
+      "department": "Labour Welfare and Skill Development Department",
+      "name": "Thiru K. Veera Raghava Rao IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "law",
+      "department": "Law Department",
+      "name": "Tmt P. Sumathi",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "msme",
+      "department": "Micro , Small and Medium Enterprises Department",
+      "name": "Thiru Pradeep Yadav, IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "mudhalvarin-mugavari",
+      "department": "Mudalvarin Mugavari Department",
+      "name": "Tmt P. Amudha, IAS",
+      "designation": "Additional Chief Secretary to Government / Special Officer (FAC)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "municipal-admin",
+      "department": "Municipal Administration and Water Supply Department",
+      "name": "Thiru Gagandeep Singh Bedi, IAS.,",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "natural-resources",
+      "department": "Natural Resources Department",
+      "name": "Thiru Shunchonngam Jatak Chiru, IAS",
+      "designation": "Additional Chief Secretary to Government (FAC)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "planning",
+      "department": "Planning and Development Department",
+      "name": "Tmt Sandhya Venugopal Sharma, IAS",
+      "designation": "Additional Chief Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "public",
+      "department": "Public Department",
+      "name": "Tmt E. Sundaravalli, IAS.,",
+      "designation": "Secretary to Government (Public and Rehabilitation)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "public-works",
+      "department": "Public Works Department",
+      "name": "Dr R. Selvaraj IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "revenue-disaster-management",
+      "department": "Revenue and Disaster Management Department",
+      "name": "Dr K.S Palanisamy IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "rural-development",
+      "department": "Rural Development and Panchayat Raj Department",
+      "name": "Thiru Dharmendra Pratap Yadav, IAS.,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "school-education",
+      "department": "School Education Department",
+      "name": "Tmt J. Innocent Divya, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "social-justice",
+      "department": "Social Justice Department",
+      "name": "Dr N. Subbaiyan, IAS",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "social-reforms",
+      "department": "Social Reforms Department",
+      "name": "Dr M. Vallalar, IAS",
+      "designation": "Secretary to Government(FAC)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "social-welfare",
+      "department": "Social Welfare and Women Empowerment Department",
+      "name": "Tmt Mariam Pallavi Baldev, IAS",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "special-programme",
+      "department": "Special Programme Implementation",
+      "name": "Tmt S. Madumathi, IAS.,",
+      "designation": "Secretary to Government (FAC)",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "tamil-development",
+      "department": "Tamil Dev. and Information Department",
+      "name": "Thiru V. Rajaraman, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "tourism-culture",
+      "department": "Tourism, Culture and Special Initiatives Department",
+      "name": "Dr S. Swarna, IAS.,",
+      "designation": "Principal Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "transport",
+      "department": "Transport Department",
+      "name": "Thiru Nirmal Raj, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "water-resources",
+      "department": "Water Resources Department",
+      "name": "Thiru Prashant M Wadnere, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "differently-abled",
+      "department": "Welfare of Differently Abled Persons",
+      "name": "Tmt S. Madumathi, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    },
+    {
+      "slug": "youth-sports",
+      "department": "Youth Welfare and Sports Development Department",
+      "name": "Thiru Sandeep Nanduri, IAS.,",
+      "designation": "Secretary to Government",
+      "sourceUrl": "https://www.tn.gov.in/secret_to_govt.php"
+    }
+  ],
+  "collectors": [
+    {
+      "district": "Ariyalur",
+      "name": "Tmt N. Mirunalini, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Chengalpattu",
+      "name": "Dr M. Veerappan, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Chennai",
+      "name": "Tmt S. Malathi Helen, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Coimbatore",
+      "name": "Thiru Pavankumar G Giriyappanavar, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Cuddalore",
+      "name": "Thiru Sibi Adhithya Senthil Kumar IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Dharmapuri",
+      "name": "Thiru V. Saravanan, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Dindigul",
+      "name": "Tmt Durgamoorthi, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Erode",
+      "name": "Thiru S. Kandasamy, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Kallakurichi",
+      "name": "Tmt J.E. Padmaja, IAS",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Kancheepuram",
+      "name": "Tmt D. Sneha IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Kanniyakumari",
+      "name": "Thiru M. Prathap, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Karur",
+      "name": "Thiru C. Muthukumaran, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Krishnagiri",
+      "name": "Thiru C. Dinesh Kumar, IAS",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Madurai",
+      "name": "Thiru Nishant Krishna, IAS.",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Mayiladuthurai",
+      "name": "Thiru H.S Srikanth, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Nagapattinam",
+      "name": "Thiru K.J. Praveen Kumar, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Namakkal",
+      "name": "Thiru L. Madhubalan, IAS",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Perambalur",
+      "name": "Thiru F. Abdul Razick, I.A.S",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Pudukkottai",
+      "name": "Tmt M. Aruna, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Ramanathapuram",
+      "name": "Thiru M. Sivaguru Prabhakaran, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Ranipet",
+      "name": "Tmt N. Priya, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Salem",
+      "name": "Thiru K. Elambahavath, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Sivaganga",
+      "name": "Thiru P. Akash, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tenkasi",
+      "name": "Thiru Ranjeet Singh, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Thanjavur",
+      "name": "Tmt R. Revathi, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Theni",
+      "name": "Thiru V. Sivakrishnamurthy, I.A.S.,",
+      "sourceUrl": "https://theni.nic.in/whos-who/"
+    },
+    {
+      "district": "The Nilgiris",
+      "name": "Tmt Lakshmi Bhavya Tanneeru IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Thoothukudi",
+      "name": "Thiru Vishu Mahajan, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tiruchirappalli",
+      "name": "Thiru Pratik Tayal, I.A.S.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tirunelveli",
+      "name": "Thiru Anand Mohan, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tirupathur",
+      "name": "Thiru V. Nallasivan, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tiruppur",
+      "name": "Dr Manish Narnaware, IAS",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tiruvallur",
+      "name": "Tmt S. Kavitha, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tiruvannamalai",
+      "name": "Tmt Vandana Garg, IAS",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Tiruvarur",
+      "name": "Thiru V. Mohanachandran, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Vellore",
+      "name": "Tmt P.S. Leela Alex, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Viluppuram",
+      "name": "Thiru S. Shiek Abdul Rahman, IAS.,",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    },
+    {
+      "district": "Virudhunagar",
+      "name": "Tmt Sharanya Ari, I.A.S",
+      "sourceUrl": "https://www.tn.gov.in/district_collector.php"
+    }
+  ],
+  "heads": [
+    {
+      "office": "Governor",
+      "name": "Thiru Rajendra Vishwanath Arlekar",
+      "title": "Governor of Tamil Nadu"
+    },
+    {
+      "office": "Chief Minister",
+      "name": "Thiru C. Joseph Vijay",
+      "title": "Chief Minister of Tamil Nadu"
+    },
+    {
+      "office": "Chief Justice",
+      "name": "Thiru Sushrut Arvind Dharmadhikari",
+      "title": "Chief Justice, Madras High Court"
+    }
+  ],
+  "achievements": [
+    {
+      "key": "dipr-2026-816",
+      "departmentSlug": "environment-forests",
+      "title": "Wildlife ambulance launched for Chennai and surrounding areas",
+      "description": "The Forest Minister flagged off a wildlife ambulance at Guindy on 8 October. The release also records publication of a marine-turtle conservation SOP. This records the launch; treatment coverage and outcomes are not established.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_816.pdf"
+    },
+    {
+      "key": "dipr-2026-819",
+      "departmentSlug": "environment-forests",
+      "title": "TNPCB opens OCMMS application help desk",
+      "description": "TNPCB opened its OCMMS help desk at Guindy on 9 October for consent and authorisation applications. Working-day assistance: 10:00–17:45; 044-43722000; helpdesk@tnpcb.gov.in. In-person assistance is offered on Fridays. The release does not measure approval-time improvements.",
+      "achievedDate": "2026-10-09",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr091026_e_819.pdf"
+    },
+    {
+      "key": "dipr-2026-808",
+      "departmentSlug": "health",
+      "title": "Tamil Nadu launches the TB-free JOSH volunteer initiative",
+      "description": "The Health Minister launched the state JOSH initiative on 8 October. Cuddalore, Dharmapuri, Tiruchirappalli, Theni and Thoothukudi were selected for the initial phase. This is a programme launch, not evidence that tuberculosis has been eliminated.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_808.pdf"
+    },
+    {
+      "key": "dipr-2026-809",
+      "departmentSlug": "youth-sports",
+      "title": "Dream Olympics scheme launched; athlete incentives distributed",
+      "description": "The Chief Minister launched Dream Olympics on 8 October. The government reported distributing athlete incentives totalling ₹8.57 crore at the event. This amount is the reported incentive distribution, not the scheme’s annual budget or a measured sporting outcome.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_809.pdf"
+    },
+    {
+      "key": "dipr-2026-811",
+      "departmentSlug": "housing-urban",
+      "title": "Building-permit certification and delegation orders issued",
+      "description": "The 8 October release records third-party certification arrangements for eligible industrial buildings and wider building-permit powers for local bodies. This records issue of the orders; it does not establish approvals granted or construction completed.",
+      "achievedDate": "2026-10-08",
+      "sourceUrl": "https://cms.tn.gov.in/cms_migrated/document/press_release/pr081026_t_811.pdf"
+    }
+  ]
+}

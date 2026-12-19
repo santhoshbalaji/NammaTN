@@ -1,0 +1,92 @@
+<!-- The directory pattern (ui-directory-page): header · source notice · KPI
+     strip · type chips · search + district toolbar · count · place grid · pager. -->
+<ui-directory-page>
+  <ui-page-header class="dp-head"
+    [title]="i18n.t('Hospitals')"
+    [subtitle]="i18n.lang() === 'ta' ? '' : 'அரசு மருத்துவமனைகள்'"
+    [description]="i18n.t('Tamil Nadu government hospitals — Medical Colleges, District Headquarters, Taluk Hospitals, PHCs, ESI, and AYUSH facilities across all 38 districts.')" />
+
+  <ui-notice class="dp-notice" tone="muted" [icon]="'info'">
+    {{ i18n.t('Official facility names and locations were reviewed on 13 October 2026. The GIS source does not publish a survey date; it does not verify current staffing, bed availability or opening hours.') }}
+    <a href="/open-data#reference-sources">{{ i18n.t('Source dates and coverage') }}</a>
+  </ui-notice>
+
+  <div class="dp-kpis" role="list" [attr.aria-label]="i18n.t('Hospitals')">
+    <ui-stat-tile role="listitem" [loading]="!stats()" [value]="stats()?.total | number" [label]="i18n.t('Hospitals')" />
+    <ui-stat-tile role="listitem" [loading]="!stats()" [value]="stats()?.districts | number" [label]="i18n.t('Districts')" />
+    <ui-stat-tile role="listitem" [loading]="!stats()" [value]="stats()?.medicalColleges | number" [label]="i18n.t('Medical Colleges')" />
+    <ui-stat-tile role="listitem" [loading]="!stats()" [value]="stats()?.phcs | number" [label]="i18n.t('PHCs')" />
+  </div>
+
+  @if (!error()) {
+    <ui-filter-chips class="dp-chips" controlled [options]="typeChips()" [value]="list.get('type') || 'all'"
+      [ariaLabel]="i18n.t('Hospital type')" (picked)="setType($event)" />
+
+    @if (hasFilters()) {
+      <div class="dp-applied">
+        @if (list.get('type'); as t) {
+          <ui-filter-tag (remove)="setType('all')">{{ i18n.t(t) }}</ui-filter-tag>
+        }
+        @if (districtName(); as dn) {
+          <ui-filter-tag [icon]="'map-pin'" (remove)="setDistrict('')">{{ dn }}</ui-filter-tag>
+        }
+        @if (list.get('q'); as q) {
+          <ui-filter-tag (remove)="list.setFilters({ q: '' })">"{{ q }}"</ui-filter-tag>
+        }
+        <button hlmBtn variant="link" size="xs" type="button" (click)="clearAll()">{{ i18n.t('Clear all') }}</button>
+      </div>
+    }
+
+    <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="onSearch($event)"
+      [placeholder]="i18n.t('Search hospitals, districts or specialties…')">
+      <select hlmSelect [attr.aria-label]="i18n.t('Filter by district')" (change)="setDistrict($any($event.target).value)">
+        <option value="" [selected]="!list.get('district')">{{ i18n.t('All districts') }}</option>
+        @for (d of districts(); track d.id) {
+          <option [value]="d.id" [selected]="d.id === list.get('district')">{{ d.name }}</option>
+        }
+      </select>
+    </ui-directory-toolbar>
+  }
+
+  <ui-async [state]="state()" skeleton="cards" [skeletonRows]="6" [emptyText]="emptyText()"
+    [errorText]="i18n.t('Could not load the hospitals directory.')" (retry)="load()">
+    @if (hasFilters()) {
+      <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="clearAll()">{{ i18n.t('Clear filters') }}</button>
+    }
+    <ui-result-count #listTop class="dp-count" [start]="view().start" [end]="view().end" [total]="view().total" [noun]="i18n.t('hospitals')" />
+
+    <ul class="dp-grid" data-grid="places">
+      @for (h of view().items; track h.id) {
+        <li>
+          <ui-list-card [title]="h.name" [description]="h.nameLocal" [link]="['/hospitals', h.id]" [level]="2" chevron>
+            <ng-container badges>
+              <span hlmBadge [variant]="typeBadge(h.hospitalType)">{{ i18n.t(h.hospitalType) }}</span>
+              @if (h.isDistrictHead) {
+                <span hlmBadge variant="brand" [title]="i18n.t('District headquarters / apex government hospital')">★ {{ i18n.t('District HQ') }}</span>
+              }
+              @if (h.is24h) { <span hlmBadge variant="resolved">{{ i18n.t('24 h') }}</span> }
+              @if (h.isEmergency) { <span hlmBadge variant="pending">{{ i18n.t('Emergency') }}</span> }
+              @for (acc of h.accreditation; track acc) { <span hlmBadge variant="outline">{{ acc }}</span> }
+            </ng-container>
+            <ng-container meta>
+              <span><svg lucideMapPin aria-hidden="true"></svg>{{ place(h) }}</span>
+            </ng-container>
+            @if (h.bedsTotal > 0 || h.specialties.length) {
+              <ng-container stats>
+                @if (h.bedsTotal > 0) { <span><strong>{{ h.bedsTotal | number }}</strong> {{ i18n.t('beds') }}</span> }
+                @if (h.specialties.length) { <span><strong>{{ h.specialties.length }}</strong> {{ i18n.t('specialties') }}</span> }
+              </ng-container>
+            }
+          </ui-list-card>
+        </li>
+      }
+    </ul>
+
+    @if (view().total > pageSizes[0]) {
+      <ui-pager class="dp-pager" [page]="view().page" [hasMore]="view().page < view().pageCount" [lastPage]="view().pageCount"
+        [pageSize]="list.pageSize()" [pageSizes]="pageSizes" [sizeLabel]="i18n.t('Hospitals per page')"
+        (first)="go(1)" (prev)="go(view().page - 1)" (next)="go(view().page + 1)" (last)="go(view().pageCount)"
+        (pageSizeChange)="list.setPageSize($event)" />
+    }
+  </ui-async>
+</ui-directory-page>

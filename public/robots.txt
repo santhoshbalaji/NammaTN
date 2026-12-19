@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /gov/
+Disallow: /rep/
+
+Sitemap: https://nammatn.in/sitemap.xml

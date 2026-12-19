@@ -1,0 +1,391 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head"
+    [title]="i18n.t('Industries & Investment Observatory')"
+    [subtitle]="i18n.lang() === 'ta' ? '' : 'தொழில் மற்றும் முதலீட்டு கண்காணிப்பகம்'"
+    [description]="i18n.t('How Tamil Nadu’s industry is doing, and where to go next. Every figure shows its period and links to its official source.')">
+    <a actions hlmBtn variant="outline" size="sm" class="db-link" routerLink="/departments/industries/dashboard">
+      {{ i18n.t('Industries Department public record') }}
+    </a>
+  </ui-page-header>
+
+  <ui-tab-nav class="db-tabs" [tabs]="tabNav()" [active]="activeTab()" queryParamsHandling="merge"
+    [ariaLabel]="i18n.t('Industries Observatory navigation')" />
+
+  <!-- ui-async only for loading/error: projected content would be created
+       before ui-async attaches it, and Leaflet would measure a 0×0 map. -->
+  @if (state() !== 'ready') {
+    <ui-async [state]="state()" [skeletonRows]="6" skeleton="cards"
+      [errorText]="error() || i18n.t('Industries data is unavailable')" (retry)="load()" />
+  } @else if (overview(); as data) {
+              @switch (activeTab()) {
+                @case ('overview') {
+                  <app-industries-overview [data]="data" (openDistrict)="openProfile($event)" />
+                }
+
+                @case ('compare') {
+                  <div class="io-view">
+                    <app-industries-compare [measure]="list.get('measure')" (measureChange)="setMeasure($event)" />
+                  </div>
+                }
+                @case ('investment') {
+                  <div class="io-view">
+                    <p class="db-lead"><strong>{{ i18n.t('Investment events') }}</strong> —
+                      {{ i18n.t('Totals are as the Government reported them. News reports are not used as a source.') }}</p>
+                    <div class="io-event-grid">
+                      @for (event of data.events; track event.id) {
+                        <article hlmCard class="io-card io-pad io-event" [class.io-event--wide]="!!event.reportedSummary">
+                          <div class="io-event-meta">
+                            <span>{{ date(event.occurredOn) }}</span>
+                            <span hlmBadge [variant]="event.captureStatus === 'capture_open' ? 'pending' : 'secondary'">{{ i18n.t(event.captureStatus.replaceAll('_', ' ')) }}</span>
+                          </div>
+                          <h3 class="io-h io-event-title">{{ event.name }}</h3>
+                          <p class="io-muted">{{ event.description }}</p>
+                          @if (event.reportedSummary; as summary) {
+                            <p class="io-kicker">{{ i18n.t('Official event total') }} · {{ date(summary.statusAsOf) }}</p>
+                            <div class="io-tiles io-tiles--3" role="list">
+                              <ui-stat-tile role="listitem" wrap [value]="summary.companyMouCount" [label]="i18n.t('Company MoUs')" />
+                              <ui-stat-tile role="listitem" wrap [value]="crore(summary.committedInvestmentCrore)" [label]="i18n.t('Committed investment')" />
+                              <ui-stat-tile role="listitem" wrap [value]="number(summary.projectedJobs)" [label]="i18n.t('Projected jobs')" />
+                            </div>
+                            <div class="io-facts" [attr.aria-label]="i18n.t('Reported conclave coverage')">
+                              @if (summary.projectCount != null) { <span hlmBadge variant="outline"><strong>{{ summary.projectCount }}</strong> {{ i18n.t('projects') }}</span> }
+                              @if (summary.sectorCount != null) { <span hlmBadge variant="outline"><strong>{{ summary.sectorCount }}</strong> {{ i18n.t('sectors') }}</span> }
+                              @if (summary.districtCount != null) { <span hlmBadge variant="outline"><strong>{{ summary.districtCount }}</strong> {{ i18n.t('districts') }}</span> }
+                              @if (summary.institutionalPactCount) { <span hlmBadge variant="outline"><strong>{{ summary.institutionalPactCount }}</strong> {{ i18n.t('institutional pacts') }}</span> }
+                            </div>
+                            @if (summary.institutionalPartners.length) {
+                              <p class="io-meta"><strong>{{ i18n.t('Institutional MoU partners named') }}:</strong> {{ summary.institutionalPartners.join(' · ') }}</p>
+                            }
+                            <ui-notice tone="muted" [title]="i18n.tf('{n} of {total} company MoUs have their own official figures', { n: event.mouCount ?? 0, total: summary.companyMouCount })">
+                              {{ i18n.t('The Government has not published a company-wise list. The agreements under MoUs & projects are those an official release describes one by one; they are examples, not added up to the total.') }}
+                              @if (summary.evidenceNote) { {{ summary.evidenceNote }} }
+                            </ui-notice>
+                            @for (item of event.breakdowns; track item.id) {
+                              @if (item.scope === 'implementation') {
+                                <p class="io-meta"><strong>{{ i18n.t(item.category) }}:</strong> {{ item.projectCount }} {{ i18n.t('projects') }} · {{ crore(item.committedInvestmentCrore) }}
+                                  @if (item.sourcePage) { · {{ pages(item.sourcePage) }} }</p>
+                              }
+                            }
+                            @if (hasEventSplits(event)) {
+                            <div class="io-breakdown">
+                              <section class="io-sub">
+                                <h4 class="io-sub-title">{{ i18n.t('Largest reported sectors') }} · {{ i18n.t('first 100 days') }}</h4>
+                                <dl class="io-rows">
+                                  @for (item of event.breakdowns; track item.id) {
+                                    @if (item.scope === 'first_100_days' && item.dimension === 'sector') {
+                                      <div><dt>{{ item.category }}</dt><dd>{{ crore(item.committedInvestmentCrore) }}</dd></div>
+                                    }
+                                  }
+                                </dl>
+                              </section>
+                              <section class="io-sub">
+                                <h4 class="io-sub-title">{{ i18n.t('District signals') }} · {{ i18n.t('reported') }}</h4>
+                                <dl class="io-rows">
+                                  @for (item of event.breakdowns; track item.id) {
+                                    @if (item.scope === 'event' && item.dimension === 'district') {
+                                      <div><dt>{{ item.districtName || item.category }}</dt><dd>@if (item.committedInvestmentCrore != null) { {{ crore(item.committedInvestmentCrore) }} } @else { {{ item.projectCount }} {{ i18n.t('projects') }} }</dd></div>
+                                    }
+                                  }
+                                </dl>
+                              </section>
+                            </div>
+                            }
+                            @if (summary.first100DaysInvestmentCrore != null) {
+                              <ui-notice tone="muted">
+                                <strong>{{ i18n.t('Separate 100-day government total') }}:</strong> {{ crore(summary.first100DaysInvestmentCrore) }} · {{ number(summary.first100DaysProjectedJobs) }} {{ i18n.t('projected jobs') }}. {{ i18n.t('This broader scope is not presented as the conclave-only total.') }}
+                              </ui-notice>
+                            }
+                          } @else if (event.verificationState === 'verified') {
+                            <div class="io-tiles io-tiles--3" role="list">
+                              <ui-stat-tile role="listitem" wrap [value]="event.mouCount ?? 0" [label]="i18n.t('Verified MoUs')" />
+                              <ui-stat-tile role="listitem" wrap [value]="crore(event.investmentCrore)" [label]="i18n.t('Investment')" />
+                              <ui-stat-tile role="listitem" wrap [value]="number(event.committedJobs)" [label]="i18n.t('Proposed jobs')" />
+                            </div>
+                          } @else {
+                            <ui-notice tone="warn" [title]="i18n.t('Publication held') + ': ' + i18n.t('Official event register required')">
+                              {{ i18n.t('No MoU count, investment, jobs or district breakdown is published from secondary reporting.') }}
+                            </ui-notice>
+                          }
+                          <footer class="io-event-foot">
+                            @if (event.verificationState === 'verified') {
+                              <span hlmBadge variant="resolved"><svg lucideFileCheck2 class="h-3 w-3" aria-hidden="true"></svg>{{ i18n.t('Official source') }}</span>
+                            } @else {
+                              <span hlmBadge variant="pending"><svg lucideCircleHelp class="h-3 w-3" aria-hidden="true"></svg>{{ i18n.t('Primary source pending') }}</span>
+                            }
+                            @if (event.sourceUrl) {
+                              <a class="io-link" [href]="event.sourceUrl" target="_blank" rel="noopener">{{ event.reportedSummary?.sourcePage ? (event.sourceName || i18n.t('Open source')) + ', ' + pages(event.reportedSummary?.sourcePage) : i18n.t('Open source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                            }
+                          </footer>
+                        </article>
+                      }
+                    </div>
+                  </div>
+                  <div class="io-view">
+                    <p class="db-lead"><strong>{{ i18n.t('MoUs and their current project stage') }}</strong> —
+                      {{ i18n.t('Each agreement here has its own amount in an official government release. A signed MoU is a promise; it is not shown as built or operating without later official evidence.') }}</p>
+                    @if (headlineAggregate(); as agg) {
+                      <ui-notice tone="muted" [title]="i18n.t('Why the list is shorter than the official total')">
+                        {{ i18n.tf('The Government reports {n} MoUs ({amount}, {period}) only as a total. A record appears here only when an official source gives that agreement’s own amount; companies it names without amounts are listed on the overview.', { n: number(agg.mouCount), amount: crore(agg.investmentCrore), period: i18n.t(agg.periodLabel) }) }}
+                      </ui-notice>
+                    }
+
+                    <ui-filter-chips controlled [options]="stageChips()" [value]="list.get('stage') || 'all'"
+                      [ariaLabel]="i18n.t('Project stage')" (picked)="setStage($event)" />
+
+                    <div class="io-filters">
+                      <label class="io-field">
+                        <span>{{ i18n.t('Sector') }}</span>
+                        <select hlmSelect (change)="list.setFilters({ sector: $any($event.target).value })">
+                          <option value="" [selected]="!list.get('sector')">{{ i18n.t('All sectors') }}</option>
+                          @for (sector of sectors(); track sector) { <option [value]="sector" [selected]="sector === list.get('sector')">{{ sector }}</option> }
+                        </select>
+                      </label>
+                      <label class="io-field">
+                        <span>{{ i18n.t('District') }}</span>
+                        <select hlmSelect (change)="list.setFilters({ district: $any($event.target).value })">
+                          <option value="" [selected]="!list.get('district')">{{ i18n.t('All districts') }}</option>
+                          @for (district of data.districts; track district.lgdCode) {
+                            <option [value]="district.lgdCode" [selected]="'' + district.lgdCode === list.get('district')">{{ i18n.pick(district.name, district.nameLocal) }}</option>
+                          }
+                        </select>
+                      </label>
+                      <span class="io-count" aria-live="polite"><strong>{{ filteredMous().length }}</strong> {{ i18n.t('verified records') }}</span>
+                      @if (hasMouFilters()) {
+                        <button hlmBtn variant="link" size="xs" type="button" (click)="clearMouFilters()">{{ i18n.t('Clear filters') }}</button>
+                      }
+                    </div>
+
+                    <div #listTop class="io-list-top"></div>
+                    @if (filteredMous().length) {
+                      <p class="io-range"><strong>{{ mouView().start }}–{{ mouView().end }}</strong> {{ i18n.t('of') }} <strong>{{ mouView().total }}</strong></p>
+                      <ul class="io-cards">
+                        @for (mou of mouView().items; track mou.id) {
+                          <li>
+                            <ui-list-card [title]="primaryParty(mou)" [description]="mou.title" [level]="3"
+                              [trailing]="mou.statusAsOf ? i18n.t('as of') + ' ' + date(mou.statusAsOf) : ''">
+                              <ng-container badges>
+                                <span hlmBadge [variant]="stageBadge(mou.projectStage)">{{ i18n.t(stageLabel(mou.projectStage)) }}</span>
+                                @if (mou.sector) { <span hlmBadge variant="outline">{{ mou.sector }}</span> }
+                              </ng-container>
+                              <ng-container meta>
+                                <span><svg lucideMapPin aria-hidden="true"></svg>{{ districtNames(mou) }}</span>
+                                <span><strong>{{ crore(mou.committedInvestmentCrore) }}</strong></span>
+                                <span>{{ mou.committedJobs == null ? i18n.t('Jobs not published') : number(mou.committedJobs) + ' ' + i18n.t('proposed jobs') }}</span>
+                                @if (mou.sourceUrl) {
+                                  <a class="io-link" [href]="mou.sourceUrl" target="_blank" rel="noopener">{{ mou.sourceName || i18n.t('Official source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                                } @else { <span>{{ i18n.t('Source link missing') }}</span> }
+                              </ng-container>
+                              <hlm-collapsible class="io-more">
+                                <button hlmCollapsibleTrigger hlmBtn variant="ghost" size="xs" type="button" class="io-more-btn">
+                                  {{ i18n.t('Agreement details') }}
+                                </button>
+                                <hlm-collapsible-content>
+                                  <dl class="io-detail">
+                                    <div><dt>{{ i18n.t('Agreement status') }}</dt><dd>{{ i18n.t(mou.agreementStatus === 'signed' ? 'Signed' : mou.agreementStatus) }}</dd></div>
+                                    <div><dt>{{ i18n.t('Signed') }}</dt><dd>{{ date(mou.signedOn) }}</dd></div>
+                                    <div><dt>{{ i18n.t('Event') }}</dt><dd>{{ mou.eventName || i18n.t('Not linked') }}</dd></div>
+                                    <div class="io-detail-note"><dt>{{ i18n.t('Source details') }}</dt><dd>{{ mou.evidenceNote || i18n.t('No public evidence note.') }}</dd></div>
+                                  </dl>
+                                </hlm-collapsible-content>
+                              </hlm-collapsible>
+                            </ui-list-card>
+                          </li>
+                        }
+                      </ul>
+                      @if (mouView().pageCount > 1 || list.pageSize() !== pageSizes[0]) {
+                        <ui-pager class="io-pager" [page]="mouView().page" [hasMore]="mouView().page < mouView().pageCount" [lastPage]="mouView().pageCount"
+                          [pageSize]="list.pageSize()" [pageSizes]="pageSizes" [sizeLabel]="i18n.t('Agreements per page')"
+                          (first)="go(1)" (prev)="go(mouView().page - 1)" (next)="go(mouView().page + 1)" (last)="go(mouView().pageCount)"
+                          (pageSizeChange)="list.setPageSize($event)" />
+                      }
+                    } @else {
+                      <ui-async state="empty" [emptyText]="i18n.t('No verified agreements match these filters.')">
+                        @if (hasMouFilters()) {
+                          <button emptyActions hlmBtn variant="outline" size="sm" type="button" (click)="clearMouFilters()">{{ i18n.t('Clear filters') }}</button>
+                        }
+                      </ui-async>
+                    }
+                  </div>
+                }
+
+                @case ('districts') {
+                  <div class="io-view">
+                    <app-industries-district-profile id="io-district-profile" [districts]="data.districts" [lgd]="selectedDistrictLgd()" [udyamAsOf]="udyamAsOf()"
+                      (lgdChange)="profileDistrict($event)" (openLand)="openDistrictLand($event)" (openMous)="openDistrictMous($event)" />
+                    <ui-panel [level]="2" [title]="i18n.t('Business, manufacturing and readiness by district')" [count]="filteredDistricts().length"
+                      [description]="i18n.t('Registered businesses (Udyam), manufacturing output (DES 2023-24, provisional) and SIPCOT land on offer, each from its official source.')">
+                    <div class="io-search">
+                      <svg lucideSearch class="io-search-icon" aria-hidden="true"></svg>
+                      <input hlmInput type="search" class="io-search-input" [value]="list.get('q')" (input)="onSearch($any($event.target).value)"
+                        [placeholder]="i18n.t('Search district…')" [attr.aria-label]="i18n.t('Search districts')" />
+                    </div>
+                    <ui-data-table class="io-table" [columns]="districtColumns()" [rows]="filteredDistricts()" [rowKey]="districtKey"
+                      [caption]="i18n.t('Business, manufacturing and readiness by district')" [paginate]="false"
+                      [emptyText]="i18n.t('No district matches this search.')" [sort]="districtSort()" (sortChange)="districtSort.set($event)">
+                      <ng-template uiCell="name" let-d>
+                        <button hlmBtn variant="link" size="xs" type="button" class="io-cell-btn" (click)="profileDistrict(d.lgdCode)">{{ i18n.pick(d.name, d.nameLocal) }}</button>
+                      </ng-template>
+                      <ng-template uiCell="udyamTotal" let-d>
+                        <span class="io-cell-main">{{ number(d.udyamTotal) }}</span>
+                        <span class="io-cell-sub">{{ number(d.udyamManufacturing) }} {{ i18n.t('manufacturing-activity registrations') }}</span>
+                      </ng-template>
+                      <ng-template uiCell="manufacturingGvaCrore" let-d>
+                        <span class="io-cell-main">{{ crore(d.manufacturingGvaCrore) }}</span>
+                        <span class="io-cell-sub">{{ i18n.t('2023–24 provisional') }}</span>
+                      </ng-template>
+                      <ng-template uiCell="industrialAvailableAcres" let-d>
+                        <span class="io-cell-main">{{ number(d.industrialAvailableAcres, 1) }} {{ i18n.t('acres') }}</span>
+                        <span class="io-cell-sub">{{ d.industrialSites }} {{ i18n.t('listed parks') }}</span>
+                      </ng-template>
+                    </ui-data-table>
+                    </ui-panel>
+                  </div>
+                }
+
+                @case ('structure') {
+                  <app-industries-structure />
+                }
+
+                @case ('sources') {
+                  <div class="io-view">
+                    <p class="db-lead"><strong>{{ i18n.t('Where every figure comes from') }}</strong> —
+                      {{ i18n.t('Each source below is an official government publication or register. The date is the latest data each one holds on NammaTN; daily sources refresh themselves.') }}</p>
+                    <ui-panel plain [level]="2" [title]="i18n.t('Registers and reports NammaTN reads')" [count]="data.sources.length">
+                      <ul class="io-source-grid">
+                        @for (source of data.sources; track source.id) {
+                          <li hlmCard class="io-card io-pad io-source">
+                            <div class="io-source-top">
+                              <span hlmBadge [variant]="source.kind === 'derived' ? 'pending' : source.kind === 'official' ? 'civic' : 'outline'">{{ i18n.t(source.kind) }}</span>
+                              <time class="io-meta">{{ date(source.dataAsOf || source.lastSuccessAt) }}</time>
+                            </div>
+                            <h3 class="io-source-name">{{ source.name }}</h3>
+                            @if (cadenceLabel(source.cadence); as c) { <p class="io-meta"><strong>{{ i18n.t(c) }}</strong></p> }
+                            <p class="io-muted">{{ source.methodologyNote }}</p>
+                            @if (source.url) {
+                              <a class="io-link io-source-link" [href]="source.url" target="_blank" rel="noopener">{{ source.publisher }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                            } @else { <span class="io-meta io-source-link">{{ source.publisher }}</span> }
+                          </li>
+                        }
+                      </ul>
+                    </ui-panel>
+                    <ui-panel plain [level]="2" [title]="i18n.t('National tables used for comparisons')" [count]="referenceSources.length"
+                      [description]="i18n.t('Fixed snapshots checked against each publisher on 26 Nov 2026; updated when a new year is published.')">
+                      <ul class="io-source-grid">
+                        @for (source of referenceSources; track source.href) {
+                          <li hlmCard class="io-card io-pad io-source">
+                            <div class="io-source-top">
+                              <span hlmBadge variant="civic">{{ i18n.t('official') }}</span>
+                              <span class="io-meta">{{ i18n.t(source.usedFor) }}</span>
+                            </div>
+                            <h3 class="io-source-name">{{ source.label }}</h3>
+                            <a class="io-link io-source-link" [href]="source.href" target="_blank" rel="noopener">{{ i18n.t('Open the source') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a>
+                          </li>
+                        }
+                      </ul>
+                    </ui-panel>
+                    <ui-source-note compact [coverage]="i18n.t('NammaTN is independent and not affiliated with the Government of Tamil Nadu. Figures are reproduced for public-awareness use; verify important decisions against the linked official source.')" />
+                  </div>
+                }
+
+                @case ('gis') {
+                  <div class="io-view">
+                    <p class="db-lead"><strong>{{ i18n.t('Industrial land') }}</strong> —
+                      {{ i18n.t('SIPCOT publishes two lists: its established industrial parks with their total area, and the land still on offer in each park, which it updates as plots are allotted. NammaTN reads the second list daily.') }}</p>
+                    <div class="io-atlas-grid io-atlas-grid--gis io-atlas-grid--single">
+                      <ui-panel [level]="2" class="io-atlas" [title]="selectedMetricLabel()" [description]="i18n.t('By district')">
+                          <label actions class="io-field io-field--inline">
+                            <span>{{ i18n.t('Map metric') }}</span>
+                            <select hlmSelect class="io-select" (change)="mapMetric.set($any($event.target).value)">
+                              @for (metric of metricOptions; track metric.key) {
+                                <option [value]="metric.key" [selected]="metric.key === mapMetric()">{{ i18n.t(metric.label) }}</option>
+                              }
+                            </select>
+                          </label>
+                        <div class="io-map-frame io-map-frame--tall">
+                          <app-district-choropleth [metrics]="mapMetrics()" [metricLabel]="selectedMetricLabel()"
+                            [selectedLgdCode]="gisDistrictLgd().toString()" [ariaLabel]="i18n.t('Tamil Nadu district industry GIS map')"
+                            (selectDistrict)="selectDistrict($event)" />
+                        </div>
+                      </ui-panel>
+                    </div>
+
+                    @if (data.parkRegister; as reg) {
+                      <ui-panel [level]="2" [description]="i18n.t('Official SIPCOT park register')"
+                        [title]="(gisDistrictLgd() && selectedDistrict() ? i18n.pick(selectedDistrict()!.name, selectedDistrict()!.nameLocal) : i18n.t('All districts')) + ' · ' + registerParks().length + ' ' + i18n.t('parks') + ' · ' + number(registerAcres(), 2) + ' ' + i18n.t('acres')">
+                        @if (gisDistrictLgd()) {
+                          <button actions hlmBtn variant="outline" size="sm" type="button" (click)="setSiteDistrict(0)">{{ i18n.t('Show all') }}</button>
+                        }
+                        <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('SIPCOT parks in numbers')">
+                          <ui-stat-tile role="listitem" wrap [value]="reg.parkCount" [label]="i18n.t('SIPCOT industrial parks')" [hint]="i18n.tf('{n} with an SEZ inside', { n: reg.sezCount })" />
+                          <ui-stat-tile role="listitem" wrap [value]="number(reg.totalExtentAcres, 2)" [label]="i18n.t('Total extent (acres)')" [hint]="i18n.tf('across {n} districts', { n: reg.districtCount })" />
+                          @if (metric('sipcot_units_facilitated'); as m) { <ui-stat-tile role="listitem" wrap [value]="number(m.value)" [label]="i18n.t('Units in SIPCOT parks')" [hint]="m.sourceNote || ''" /> }
+                          @if (metric('sipcot_jobs_generated'); as m) { <ui-stat-tile role="listitem" wrap [value]="compact(m.value)" [label]="i18n.t('Jobs generated')" [hint]="i18n.tf('{amount} investment attracted', { amount: crore(metric('sipcot_investment_attracted_crore')?.value) })" /> }
+                        </div>
+                        <ui-data-table class="io-table" [columns]="parkColumns()" [rows]="registerParks()" [rowKey]="parkKey"
+                          [caption]="i18n.t('Official SIPCOT park register')" [paginate]="false" [sort]="parkSort()" (sortChange)="parkSort.set($event)"
+                          [emptyText]="i18n.t('No SIPCOT park in this district.')">
+                          <ng-template uiCell="totalExtentAcres" let-p>{{ number(p.totalExtentAcres, 2) }}</ng-template>
+                          <ng-template uiCell="sezAcres" let-p>{{ p.sezAcres == null ? '—' : number(p.sezAcres, 2) }}</ng-template>
+                        </ui-data-table>
+                        <ui-source-note foot compact [sources]="[{ label: reg.sourceName + ', ' + pages(reg.sourcePage), href: reg.sourceUrl }]"
+                          [coverage]="i18n.t('The 54 parks add up to the note’s total of 50,059.75 acres. The land list below is a different SIPCOT list: it splits parks into phases and shows only land still on offer, so it has more rows.')" />
+                        <p class="io-meta"><a class="io-link" href="https://sipcotgis.tn.gov.in/mainpage.aspx" target="_blank" rel="noopener">{{ i18n.t('See park locations on SIPCOT’s official map') }} <svg lucideArrowUpRight aria-hidden="true"></svg></a></p>
+                      </ui-panel>
+                    }
+
+                    <ui-panel plain [level]="2" [description]="i18n.t('Land on offer now · SIPCOT, updated daily')"
+                      [title]="(gisDistrictLgd() && selectedDistrict() ? i18n.pick(selectedDistrict()!.name, selectedDistrict()!.nameLocal) : i18n.t('All districts')) + ' · ' + selectedDistrictSites().length + ' ' + i18n.t('parks')">
+                        @if (gisDistrictLgd()) {
+                          <button actions hlmBtn variant="outline" size="sm" type="button" (click)="setSiteDistrict(0)">{{ i18n.t('Show all') }}</button>
+                        }
+                      <div class="io-finder">
+                        <label class="io-field io-field--inline">
+                          <span>{{ i18n.t('District') }}</span>
+                          <select hlmSelect class="io-select" (change)="setSiteDistrict(+$any($event.target).value)">
+                            <option value="0" [selected]="!gisDistrictLgd()">{{ i18n.t('All districts') }}</option>
+                            @for (o of districtOptions(); track o.lgdCode) {
+                              <option [value]="o.lgdCode" [selected]="o.lgdCode === gisDistrictLgd()">{{ o.label }}</option>
+                            }
+                          </select>
+                        </label>
+                        <label class="io-field io-field--inline">
+                          <ui-switch [checked]="onlyWithLand()" [ariaLabel]="i18n.t('Only parks with land on offer')" (checkedChange)="setOnlyWithLand($event)" />
+                          <span>{{ i18n.t('Only parks with land on offer') }}</span>
+                        </label>
+                      </div>
+                      <div #listTop class="io-list-top"></div>
+                      @if (gisLoading()) {
+                        <ui-async state="loading" skeleton="cards" [skeletonRows]="3" />
+                      } @else if (selectedDistrictSites().length) {
+                        <ul class="io-cards io-cards--3">
+                          @for (site of siteView().items; track site.id) {
+                            <li>
+                              <ui-list-card dense [level]="4" [title]="site.name">
+                                <ng-container badges>
+                                  <span hlmBadge variant="outline">{{ site.districtName || site.sourceDistrict }}</span>
+                                  @if (site.districtCategory && site.districtCategory !== '0') { <span hlmBadge variant="secondary">{{ i18n.t('Category') }} {{ site.districtCategory }}</span> }
+                                </ng-container>
+                                <dl class="io-rows io-rows--2">
+                                  <div><dt>{{ i18n.t('Industrial land on offer') }}</dt><dd>{{ site.industrialAvailableAcres == null ? i18n.t('None listed') : number(site.industrialAvailableAcres, 2) + ' ' + i18n.t('acres') }}</dd></div>
+                                  <div><dt>{{ i18n.t('Listed cost / acre') }}</dt><dd>{{ site.industrialCostLakhPerAcre == null ? '—' : '₹' + number(site.industrialCostLakhPerAcre, 2) + 'L' }}</dd></div>
+                                </dl>
+                              </ui-list-card>
+                            </li>
+                          }
+                        </ul>
+                        @if (siteView().pageCount > 1 || list.pageSize() !== pageSizes[0]) {
+                          <ui-pager class="io-pager" [page]="siteView().page" [hasMore]="siteView().page < siteView().pageCount" [lastPage]="siteView().pageCount"
+                            [pageSize]="list.pageSize()" [pageSizes]="pageSizes" [sizeLabel]="i18n.t('Parks per page')"
+                            (first)="go(1)" (prev)="go(siteView().page - 1)" (next)="go(siteView().page + 1)" (last)="go(siteView().pageCount)"
+                            (pageSizeChange)="list.setPageSize($event)" />
+                        }
+                      } @else {
+                        <ui-async state="empty" [emptyText]="i18n.t('No industrial site records for this selection.')" />
+                      }
+                    </ui-panel>
+                  </div>
+                }
+              }
+  }
+
+</ui-dashboard-page>

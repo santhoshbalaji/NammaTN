@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.nammatn.app",
+      "sha256_cert_fingerprints": [
+        "39:51:85:F9:DC:D4:10:58:22:0B:D6:49:24:C9:45:55:7E:BD:5B:42:BA:88:79:96:0C:72:B0:A4:D2:34:20:BA",
+        "DF:BB:43:A2:D0:30:F5:B6:BA:F4:17:AE:B1:02:6F:19:30:54:A8:A5:B1:FA:B7:3D:35:F8:D5:92:64:59:3D:74"
+      ]
+    }
+  }
+]

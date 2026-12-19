@@ -1,0 +1,223 @@
+name: NammaTN
+options:
+  bundleIdPrefix: in.nammatn
+  deploymentTarget:
+    iOS: "17.0"
+  # Xcode 26 compiles the layered Icon Composer AppIcon.icon (Liquid Glass).
+  # The legacy AppIcon.appiconset stays as the fallback for iOS 16.4 and earlier.
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+fileGroups:
+  - Config
+
+packages:
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: "8.0.0"
+
+configs:
+  Debug: debug
+  Release: release
+
+# App version, shared by the app AND the widget extension (an embedded extension
+# must carry the same CFBundleShortVersionString / CFBundleVersion as its host).
+# Marketing version stays decimal "1.0"; CI bumps the build number with
+#   xcodebuild … CURRENT_PROJECT_VERSION=<n>
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  NammaTN:
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NammaTN
+        excludes:
+          - "**/.DS_Store"
+      # Shared with the widget extension: App Group snapshot + Live Activity attributes.
+      - path: NammaTNShared
+        excludes:
+          - "**/.DS_Store"
+    attributes:
+      ProvisioningStyle: Automatic
+      # Push Notifications + Sign in with Apple, enabled with the paid Apple team
+      # (see NammaTN.entitlements + AppConfig.Features). Automatic signing turns the
+      # matching capabilities on for App ID in.nammatn.ios via -allowProvisioningUpdates.
+      SystemCapabilities:
+        com.apple.Push:
+          enabled: 1
+        com.apple.developer.applesignin:
+          enabled: 1
+    dependencies:
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: GoogleSignIn
+        product: GoogleSignInSwift
+      # Embed the WidgetKit extension into the app's PlugIns.
+      - target: NammaTNWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: in.nammatn.ios
+        SWIFT_VERSION: "6.0"
+        INFOPLIST_FILE: NammaTN/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NammaTN/Resources/NammaTN.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_BITCODE: NO
+        SWIFT_STRICT_CONCURRENCY: complete
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # iPhone-only (device family 1). iPad is intentionally not a target, so
+        # App Review runs only on iPhone — no iPad layout to maintain or review.
+        TARGETED_DEVICE_FAMILY: "1"
+      configs:
+        Debug:
+          DEBUG_INFORMATION_FORMAT: dwarf
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          API_BASE_URL: "https://nammatn.in/api/v1"
+        Release:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          API_BASE_URL: "https://nammatn.in/api/v1"
+    info:
+      path: NammaTN/Resources/Info.plist
+      properties:
+        CFBundleName: NammaTN
+        CFBundleDisplayName: NammaTN
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        # Supported app languages — drives the en/ta .lproj bundle resolution
+        # used by the in-app English ⇄ தமிழ் toggle.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - ta
+        # Allow APNs remote-notification delivery while backgrounded.
+        UIBackgroundModes:
+          - remote-notification
+        # Noto Sans Tamil (SIL OFL 1.1, Resources/Fonts/NotoSansTamil-OFL.txt) —
+        # used for every line of the X share images so Tamil shapes correctly.
+        UIAppFonts:
+          - NotoSansTamil.ttf
+        # Enables ActivityKit Live Activities (open-report 5-stage progress).
+        NSSupportsLiveActivities: true
+        UILaunchScreen:
+          UIColorName: BackgroundColor
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: "NammaTN needs your location to tag civic issues and show nearby reports."
+        NSCameraUsageDescription: "NammaTN needs the camera to photograph civic issues."
+        NSPhotoLibraryUsageDescription: "NammaTN needs photo library access to attach existing photos to reports."
+        NSPhotoLibraryAddUsageDescription: "NammaTN saves photos of civic issues you report."
+        API_BASE_URL: "$(API_BASE_URL)"
+        # Google Sign In — iOS OAuth 2.0 client. Bound to bundle `in.nammatn.ios`:
+        # when the app moved off `in.nammatn.app` (the current Apple team), the existing
+        # GCP iOS client's Bundle-ID field was updated to `in.nammatn.ios`, so the
+        # client ID + reversed scheme below stay the same and sign-in keeps working.
+        GIDClientID: "875300393873-lmpglccpl03gv6ahn4d5csk6uuvb998n.apps.googleusercontent.com"
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLSchemes:
+              - "com.googleusercontent.apps.875300393873-lmpglccpl03gv6ahn4d5csk6uuvb998n"
+          # Custom scheme for App Intents / widget / Live Activity deep links
+          # (nammatn://issues/<id>, nammatn://report).
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: in.nammatn.ios
+            CFBundleURLSchemes:
+              - "nammatn"
+
+  # WidgetKit extension: home-screen "My reports" widget + the open-report Live
+  # Activity (Lock Screen + Dynamic Island). Shares NammaTNShared with the app and
+  # reads its snapshot via the App Group group.in.nammatn.app.shared.
+  NammaTNWidgets:
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NammaTNWidgets
+        excludes:
+          - "**/.DS_Store"
+      - path: NammaTNShared
+        excludes:
+          - "**/.DS_Store"
+      # The app's English/Tamil string tables, so widget + Live Activity copy
+      # (stage titles, "My reports", …) follows the device language too.
+      - path: NammaTN/Resources
+        includes:
+          - "*.lproj/Localizable.strings"
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: in.nammatn.ios.widgets
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        INFOPLIST_FILE: NammaTNWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: NammaTNWidgets/NammaTNWidgets.entitlements
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_BITCODE: NO
+        # iPhone-only, matching the host app.
+        TARGETED_DEVICE_FAMILY: "1"
+        # Marks this as a WidgetKit extension bundle.
+        SKIP_INSTALL: YES
+      configs:
+        Debug:
+          DEBUG_INFORMATION_FORMAT: dwarf
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    info:
+      path: NammaTNWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: NammaTN
+        CFBundleName: NammaTNWidgets
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - ta
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  # Unit tests — logic tests hosted by the app target. Cover the APIClient
+  # single-flight token refresh and the ReportOutbox enqueue→flush→replay loop.
+  NammaTNTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NammaTNTests
+        excludes:
+          - "**/.DS_Store"
+    dependencies:
+      - target: NammaTN
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: in.nammatn.ios.tests
+        # Match the iPhone-only host app.
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  NammaTN:
+    build:
+      targets:
+        NammaTN: all
+        NammaTNTests: [test]
+    test:
+      targets:
+        - NammaTNTests
+      gatherCoverageData: false

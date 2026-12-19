@@ -1,0 +1,6 @@
+*                       @santhoshbalaji
+/.github/**             @santhoshbalaji
+/Dockerfile*            @santhoshbalaji
+/backend/Dockerfile     @santhoshbalaji
+/docker-compose*.yml    @santhoshbalaji
+/scripts/ci/**          @santhoshbalaji

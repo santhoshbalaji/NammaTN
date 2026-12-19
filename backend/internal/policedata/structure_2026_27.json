@@ -1,0 +1,2690 @@
+{
+ "source_url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/police_e_pn_2026_27.pdf",
+ "source_title": "Home, Prohibition & Excise Department — Tamil Nadu Police — Demand No. 22 — Policy Note 2026-2027",
+ "note_year": "2026-27",
+ "data_to": "2026-07-31",
+ "retrieved": "2026-11-17",
+ "page_convention": "Pages are the note's printed page numbers (PDF page = printed page + 3). Charts I and II are on printed pages 222-223.",
+ "digigov_source": "https://www.police.tn.gov.in/digigov/contactUs/getDistrict (ORGANIZATION_ID)",
+ "strength": [
+  {
+   "rank": "Director General of Police / Head of Police Force",
+   "abbr": "DGP/HoPF",
+   "sanctioned": 1
+  },
+  {
+   "rank": "Director General of Police",
+   "abbr": "DGP",
+   "sanctioned": 12
+  },
+  {
+   "rank": "Additional Director General of Police",
+   "abbr": "ADGP",
+   "sanctioned": 19
+  },
+  {
+   "rank": "Inspector General of Police",
+   "abbr": "IGP",
+   "sanctioned": 44
+  },
+  {
+   "rank": "Deputy Inspector General of Police",
+   "abbr": "DIG",
+   "sanctioned": 38
+  },
+  {
+   "rank": "Superintendent of Police",
+   "abbr": "SP",
+   "sanctioned": 176
+  },
+  {
+   "rank": "Deputy Commissioner in Armed Reserve",
+   "abbr": "",
+   "sanctioned": 10
+  },
+  {
+   "rank": "Commandant (TSP)",
+   "abbr": "",
+   "sanctioned": 9
+  },
+  {
+   "rank": "Additional Superintendent of Police",
+   "abbr": "Addl. SP",
+   "sanctioned": 210
+  },
+  {
+   "rank": "Deputy Superintendent of Police",
+   "abbr": "DSP",
+   "sanctioned": 992
+  },
+  {
+   "rank": "Deputy Commandant (TSP)",
+   "abbr": "",
+   "sanctioned": 16
+  },
+  {
+   "rank": "Assistant Commandant (TSP)",
+   "abbr": "",
+   "sanctioned": 54
+  },
+  {
+   "rank": "Inspector of Police",
+   "abbr": "Insp.",
+   "sanctioned": 3736
+  },
+  {
+   "rank": "Sub-Inspector of Police",
+   "abbr": "SI",
+   "sanctioned": 10910
+  },
+  {
+   "rank": "Other Police Personnel",
+   "abbr": "",
+   "sanctioned": 118440
+  }
+ ],
+ "strength_page": "4-5",
+ "strength_total": 134667,
+ "stations": [
+  {
+   "key": "law_and_order",
+   "label": "Law and Order police stations",
+   "count": 1385,
+   "page": "8"
+  },
+  {
+   "key": "all_women",
+   "label": "All Women police stations",
+   "count": 245,
+   "page": "8"
+  },
+  {
+   "key": "traffic",
+   "label": "Traffic and Investigation police stations",
+   "count": 290,
+   "page": "8"
+  },
+  {
+   "key": "railway",
+   "label": "Railway police stations",
+   "count": 47,
+   "page": "8"
+  },
+  {
+   "key": "cyber",
+   "label": "Cyber Crime police stations",
+   "count": 54,
+   "page": "8"
+  },
+  {
+   "key": "outpost",
+   "label": "Law and Order outposts",
+   "count": 29,
+   "page": "8"
+  },
+  {
+   "key": "marine",
+   "label": "Marine police stations (Coastal Security Group)",
+   "count": 42,
+   "page": "150"
+  }
+ ],
+ "stations_total": 2050,
+ "stations_total_note": "The note's total of 2,050 covers the first six rows (page 8); marine stations are counted separately under the Coastal Security Group (page 150).",
+ "counts": {
+  "zones": 4,
+  "ranges": 11,
+  "police_districts": 37,
+  "railway_police_districts": 2,
+  "commissionerates": 9,
+  "sub_divisions": 277
+ },
+ "groups": [
+  {
+   "key": "law_and_order",
+   "label": "Law & Order",
+   "page": "223"
+  },
+  {
+   "key": "intelligence",
+   "label": "Intelligence",
+   "page": "223"
+  },
+  {
+   "key": "crime",
+   "label": "Crime",
+   "page": "223"
+  },
+  {
+   "key": "field",
+   "label": "Field",
+   "page": "223"
+  },
+  {
+   "key": "other_units",
+   "label": "Other Units",
+   "page": "223"
+  },
+  {
+   "key": "training",
+   "label": "Training",
+   "page": "223"
+  },
+  {
+   "key": "board_corporation",
+   "label": "Board / Corporation",
+   "page": "223"
+  },
+  {
+   "key": "police_hq",
+   "label": "Police Head Quarters",
+   "page": "222"
+  }
+ ],
+ "shared_revenue_districts": [
+  "Chennai",
+  "Chengalpattu",
+  "Kanchipuram",
+  "Thiruvallur"
+ ],
+ "shared_revenue_districts_note": "Mapping safeguard, not a published fact: revenue districts that Greater Chennai, Tambaram or Avadi police may share with a police district (Avadi took stations from Tiruvallur district, page 36; Tambaram was carved out of the erstwhile Greater Chennai Police, page 31). Stations there are mapped only by the official station lists or the officer roster, never by revenue district alone.",
+ "units": [
+  {
+   "slug": "tn-police",
+   "name": "Tamil Nadu Police",
+   "kind": "state_hq",
+   "page": "3",
+   "head_rank": "DGP",
+   "head_title": "Director General of Police / Head of Police Force",
+   "summary": "Functions under the Home Department. The DGP/HoPF supervises and directs all police activities across the State.",
+   "facts": [
+    {
+     "label": "Sanctioned strength",
+     "value": 134667,
+     "page": "4-5"
+    },
+    {
+     "label": "Ministerial staff",
+     "value": 9807,
+     "page": "5"
+    },
+    {
+     "label": "Police sub-divisions (ASP/DSP)",
+     "value": 277,
+     "page": "8"
+    },
+    {
+     "label": "Women police officers and personnel (actual)",
+     "value": 27353,
+     "page": "10"
+    }
+   ],
+   "chart": "222",
+   "parent": "",
+   "sort": 1,
+   "holder": {
+    "name": "Dr. Mahesh Kumar Aggarwal",
+    "title": "Director General of Police, Head of Police Force, Tamil Nadu",
+    "source_url": "https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls",
+    "source_label": "police.tn.gov.in",
+    "as_of": "2026-10-12",
+    "seen": "2026-11-17",
+    "note": "The DGP profile the official police.tn.gov.in home page shows; as_of is the record's last-updated date (lstUpdtDt), not a posting date."
+   }
+  },
+  {
+   "slug": "police-headquarters",
+   "name": "Police Head Quarters",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "222",
+   "group": "police_hq",
+   "summary": "Shown on Chart I beside Law & Order, with four branches. Its head is not stated in the note.",
+   "chart": "222",
+   "sort": 2
+  },
+  {
+   "slug": "phq-administration",
+   "name": "Administration",
+   "kind": "unit",
+   "parent": "police-headquarters",
+   "page": "222",
+   "group": "police_hq",
+   "chart": "222",
+   "sort": 3
+  },
+  {
+   "slug": "phq-headquarters",
+   "name": "Head Quarters",
+   "kind": "unit",
+   "parent": "police-headquarters",
+   "page": "222",
+   "group": "police_hq",
+   "chart": "222",
+   "sort": 4
+  },
+  {
+   "slug": "phq-welfare",
+   "name": "Welfare",
+   "kind": "unit",
+   "parent": "police-headquarters",
+   "page": "222",
+   "group": "police_hq",
+   "chart": "222",
+   "sort": 5
+  },
+  {
+   "slug": "phq-modernisation",
+   "name": "Modernisation",
+   "kind": "unit",
+   "parent": "police-headquarters",
+   "page": "222",
+   "group": "police_hq",
+   "chart": "222",
+   "sort": 6
+  },
+  {
+   "slug": "zone-north",
+   "name": "North Zone",
+   "kind": "zone",
+   "parent": "tn-police",
+   "page": "5-7",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 7
+  },
+  {
+   "slug": "range-kanchipuram",
+   "name": "Kanchipuram Range",
+   "kind": "range",
+   "parent": "zone-north",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 8
+  },
+  {
+   "slug": "district-kanchipuram",
+   "name": "Kanchipuram District Police",
+   "kind": "district",
+   "parent": "range-kanchipuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000525"
+   ],
+   "revenue_districts": [
+    "Kanchipuram"
+   ],
+   "sort": 9
+  },
+  {
+   "slug": "district-thiruvallur",
+   "name": "Thiruvallur District Police",
+   "kind": "district",
+   "parent": "range-kanchipuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000548"
+   ],
+   "revenue_districts": [
+    "Thiruvallur"
+   ],
+   "sort": 10
+  },
+  {
+   "slug": "district-chengalpattu",
+   "name": "Chengalpattu District Police",
+   "kind": "district",
+   "parent": "range-kanchipuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000518"
+   ],
+   "revenue_districts": [
+    "Chengalpattu"
+   ],
+   "sort": 11
+  },
+  {
+   "slug": "range-vellore",
+   "name": "Vellore Range",
+   "kind": "range",
+   "parent": "zone-north",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 12
+  },
+  {
+   "slug": "district-vellore",
+   "name": "Vellore District Police",
+   "kind": "district",
+   "parent": "range-vellore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000552"
+   ],
+   "revenue_districts": [
+    "Vellore"
+   ],
+   "sort": 13
+  },
+  {
+   "slug": "district-tirupathur",
+   "name": "Tirupathur District Police",
+   "kind": "district",
+   "parent": "range-vellore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000544"
+   ],
+   "revenue_districts": [
+    "Tirupathur"
+   ],
+   "sort": 14
+  },
+  {
+   "slug": "district-ranipet",
+   "name": "Ranipet District Police",
+   "kind": "district",
+   "parent": "range-vellore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000538"
+   ],
+   "revenue_districts": [
+    "Ranipet"
+   ],
+   "sort": 15
+  },
+  {
+   "slug": "district-tiruvannamalai",
+   "name": "Tiruvannamalai District Police",
+   "kind": "district",
+   "parent": "range-vellore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000549"
+   ],
+   "revenue_districts": [
+    "Tiruvannamalai"
+   ],
+   "sort": 16
+  },
+  {
+   "slug": "range-villupuram",
+   "name": "Villupuram Range",
+   "kind": "range",
+   "parent": "zone-north",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 17
+  },
+  {
+   "slug": "district-villupuram",
+   "name": "Villupuram District Police",
+   "kind": "district",
+   "parent": "range-villupuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000553"
+   ],
+   "revenue_districts": [
+    "Villupuram"
+   ],
+   "sort": 18
+  },
+  {
+   "slug": "district-kallakurichi",
+   "name": "Kallakurichi District Police",
+   "kind": "district",
+   "parent": "range-villupuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000524"
+   ],
+   "revenue_districts": [
+    "Kallakurichi"
+   ],
+   "sort": 19
+  },
+  {
+   "slug": "district-cuddalore",
+   "name": "Cuddalore District Police",
+   "kind": "district",
+   "parent": "range-villupuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000520"
+   ],
+   "revenue_districts": [
+    "Cuddalore"
+   ],
+   "sort": 20
+  },
+  {
+   "slug": "zone-central",
+   "name": "Central Zone",
+   "kind": "zone",
+   "parent": "tn-police",
+   "page": "5-7",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 21
+  },
+  {
+   "slug": "range-tiruchirappalli",
+   "name": "Tiruchirappalli Range",
+   "kind": "range",
+   "parent": "zone-central",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 22
+  },
+  {
+   "slug": "district-tiruchirappalli",
+   "name": "Tiruchirappalli District Police",
+   "kind": "district",
+   "parent": "range-tiruchirappalli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000551"
+   ],
+   "revenue_districts": [
+    "Tiruchirappalli"
+   ],
+   "sort": 23
+  },
+  {
+   "slug": "district-perambalur",
+   "name": "Perambalur District Police",
+   "kind": "district",
+   "parent": "range-tiruchirappalli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000535"
+   ],
+   "revenue_districts": [
+    "Perambalur"
+   ],
+   "sort": 24
+  },
+  {
+   "slug": "district-karur",
+   "name": "Karur District Police",
+   "kind": "district",
+   "parent": "range-tiruchirappalli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000527"
+   ],
+   "revenue_districts": [
+    "Karur"
+   ],
+   "sort": 25
+  },
+  {
+   "slug": "district-ariyalur",
+   "name": "Ariyalur District Police",
+   "kind": "district",
+   "parent": "range-tiruchirappalli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000517"
+   ],
+   "revenue_districts": [
+    "Ariyalur"
+   ],
+   "sort": 26
+  },
+  {
+   "slug": "district-pudukkottai",
+   "name": "Pudukkottai District Police",
+   "kind": "district",
+   "parent": "range-tiruchirappalli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000536"
+   ],
+   "revenue_districts": [
+    "Pudukkottai"
+   ],
+   "sort": 27
+  },
+  {
+   "slug": "range-thanjavur",
+   "name": "Thanjavur Range",
+   "kind": "range",
+   "parent": "zone-central",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 28
+  },
+  {
+   "slug": "district-thanjavur",
+   "name": "Thanjavur District Police",
+   "kind": "district",
+   "parent": "range-thanjavur",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000542"
+   ],
+   "revenue_districts": [
+    "Thanjavur"
+   ],
+   "sort": 29
+  },
+  {
+   "slug": "district-nagapattinam",
+   "name": "Nagapattinam District Police",
+   "kind": "district",
+   "parent": "range-thanjavur",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000532"
+   ],
+   "revenue_districts": [
+    "Nagapattinam"
+   ],
+   "sort": 30
+  },
+  {
+   "slug": "district-mayiladuthurai",
+   "name": "Mayiladuthurai District Police",
+   "kind": "district",
+   "parent": "range-thanjavur",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000530"
+   ],
+   "revenue_districts": [
+    "Mayiladuthurai"
+   ],
+   "sort": 31
+  },
+  {
+   "slug": "district-tiruvarur",
+   "name": "Tiruvarur District Police",
+   "kind": "district",
+   "parent": "range-thanjavur",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000550"
+   ],
+   "revenue_districts": [
+    "Thiruvarur"
+   ],
+   "sort": 32
+  },
+  {
+   "slug": "zone-west",
+   "name": "West Zone",
+   "kind": "zone",
+   "parent": "tn-police",
+   "page": "5-7",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 33
+  },
+  {
+   "slug": "range-coimbatore",
+   "name": "Coimbatore Range",
+   "kind": "range",
+   "parent": "zone-west",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 34
+  },
+  {
+   "slug": "district-coimbatore",
+   "name": "Coimbatore District Police",
+   "kind": "district",
+   "parent": "range-coimbatore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000519"
+   ],
+   "revenue_districts": [
+    "Coimbatore"
+   ],
+   "sort": 35
+  },
+  {
+   "slug": "district-erode",
+   "name": "Erode District Police",
+   "kind": "district",
+   "parent": "range-coimbatore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000523",
+    "70027261"
+   ],
+   "revenue_districts": [
+    "Erode"
+   ],
+   "sort": 36
+  },
+  {
+   "slug": "district-tiruppur",
+   "name": "Tiruppur District Police",
+   "kind": "district",
+   "parent": "range-coimbatore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000547"
+   ],
+   "revenue_districts": [
+    "Tiruppur"
+   ],
+   "sort": 37
+  },
+  {
+   "slug": "district-the-nilgiris",
+   "name": "The Nilgiris District Police",
+   "kind": "district",
+   "parent": "range-coimbatore",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000534",
+    "70027262"
+   ],
+   "revenue_districts": [
+    "The Nilgiris"
+   ],
+   "sort": 38
+  },
+  {
+   "slug": "range-salem",
+   "name": "Salem Range",
+   "kind": "range",
+   "parent": "zone-west",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 39
+  },
+  {
+   "slug": "district-salem",
+   "name": "Salem District Police",
+   "kind": "district",
+   "parent": "range-salem",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000539"
+   ],
+   "revenue_districts": [
+    "Salem"
+   ],
+   "sort": 40
+  },
+  {
+   "slug": "district-namakkal",
+   "name": "Namakkal District Police",
+   "kind": "district",
+   "parent": "range-salem",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000533"
+   ],
+   "revenue_districts": [
+    "Namakkal"
+   ],
+   "sort": 41
+  },
+  {
+   "slug": "district-dharmapuri",
+   "name": "Dharmapuri District Police",
+   "kind": "district",
+   "parent": "range-salem",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000521"
+   ],
+   "revenue_districts": [
+    "Dharmapuri"
+   ],
+   "sort": 42
+  },
+  {
+   "slug": "district-krishnagiri",
+   "name": "Krishnagiri District Police",
+   "kind": "district",
+   "parent": "range-salem",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000528"
+   ],
+   "revenue_districts": [
+    "Krishnagiri"
+   ],
+   "sort": 43
+  },
+  {
+   "slug": "zone-south",
+   "name": "South Zone",
+   "kind": "zone",
+   "parent": "tn-police",
+   "page": "5-7",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 44
+  },
+  {
+   "slug": "range-madurai",
+   "name": "Madurai Range",
+   "kind": "range",
+   "parent": "zone-south",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 45
+  },
+  {
+   "slug": "district-madurai",
+   "name": "Madurai District Police",
+   "kind": "district",
+   "parent": "range-madurai",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000529"
+   ],
+   "revenue_districts": [
+    "Madurai"
+   ],
+   "sort": 46
+  },
+  {
+   "slug": "district-virudhunagar",
+   "name": "Virudhunagar District Police",
+   "kind": "district",
+   "parent": "range-madurai",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000554"
+   ],
+   "revenue_districts": [
+    "Virudhunagar"
+   ],
+   "sort": 47
+  },
+  {
+   "slug": "range-dindigul",
+   "name": "Dindigul Range",
+   "kind": "range",
+   "parent": "zone-south",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 48
+  },
+  {
+   "slug": "district-dindigul",
+   "name": "Dindigul District Police",
+   "kind": "district",
+   "parent": "range-dindigul",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000522"
+   ],
+   "revenue_districts": [
+    "Dindigul"
+   ],
+   "sort": 49
+  },
+  {
+   "slug": "district-theni",
+   "name": "Theni District Police",
+   "kind": "district",
+   "parent": "range-dindigul",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000543",
+    "70027258"
+   ],
+   "revenue_districts": [
+    "Theni"
+   ],
+   "sort": 50
+  },
+  {
+   "slug": "range-ramanathapuram",
+   "name": "Ramanathapuram Range",
+   "kind": "range",
+   "parent": "zone-south",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 51
+  },
+  {
+   "slug": "district-ramanathapuram",
+   "name": "Ramanathapuram District Police",
+   "kind": "district",
+   "parent": "range-ramanathapuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000537",
+    "70027260"
+   ],
+   "revenue_districts": [
+    "Ramanathapuram"
+   ],
+   "sort": 52
+  },
+  {
+   "slug": "district-sivagangai",
+   "name": "Sivagangai District Police",
+   "kind": "district",
+   "parent": "range-ramanathapuram",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000540",
+    "70027259"
+   ],
+   "revenue_districts": [
+    "Sivaganga"
+   ],
+   "sort": 53
+  },
+  {
+   "slug": "range-tirunelveli",
+   "name": "Tirunelveli Range",
+   "kind": "range",
+   "parent": "zone-south",
+   "page": "5-7",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "law_and_order",
+   "sort": 54
+  },
+  {
+   "slug": "district-tirunelveli",
+   "name": "Tirunelveli District Police",
+   "kind": "district",
+   "parent": "range-tirunelveli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000546"
+   ],
+   "revenue_districts": [
+    "Tirunelveli"
+   ],
+   "sort": 55
+  },
+  {
+   "slug": "district-tenkasi",
+   "name": "Tenkasi District Police",
+   "kind": "district",
+   "parent": "range-tirunelveli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000541"
+   ],
+   "revenue_districts": [
+    "Tenkasi"
+   ],
+   "sort": 56
+  },
+  {
+   "slug": "district-thoothukudi",
+   "name": "Thoothukudi District Police",
+   "kind": "district",
+   "parent": "range-tirunelveli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000545"
+   ],
+   "revenue_districts": [
+    "Tuticorin"
+   ],
+   "sort": 57
+  },
+  {
+   "slug": "district-kanniyakumari",
+   "name": "Kanniyakumari District Police",
+   "kind": "district",
+   "parent": "range-tirunelveli",
+   "page": "6-8",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70000526"
+   ],
+   "revenue_districts": [
+    "Kanniyakumari"
+   ],
+   "sort": 58
+  },
+  {
+   "slug": "cp-greater-chennai",
+   "name": "Greater Chennai Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "23",
+   "head_rank": "ADGP",
+   "head_title": "Commissioner of Police (Additional Director General of Police cadre)",
+   "group": "law_and_order",
+   "facts": [
+    {
+     "label": "Law and Order police stations",
+     "value": 103,
+     "page": "23"
+    },
+    {
+     "label": "All Women police stations",
+     "value": 39,
+     "page": "23"
+    },
+    {
+     "label": "Traffic police stations",
+     "value": 72,
+     "page": "23"
+    },
+    {
+     "label": "Specialised units",
+     "value": 28,
+     "page": "23"
+    },
+    {
+     "label": "Police personnel",
+     "value": 23673,
+     "page": "23"
+    },
+    {
+     "label": "Population served",
+     "value": "nearly 72 lakh",
+     "page": "23"
+    },
+    {
+     "label": "Zonal cyber crime police stations",
+     "value": 4,
+     "page": "81"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Additional Commissioner of Police",
+     "rank": "Addl. CP",
+     "page": "23",
+     "sanctioned": 5
+    },
+    {
+     "title": "Joint Commissioner of Police",
+     "rank": "Jt. CP",
+     "page": "23",
+     "sanctioned": 8
+    },
+    {
+     "title": "Deputy Commissioner of Police",
+     "rank": "DCP",
+     "page": "23",
+     "sanctioned": 31
+    }
+   ],
+   "digigov_org_ids": [
+    "70002111"
+   ],
+   "revenue_districts": [
+    "Chennai"
+   ],
+   "sort": 59
+  },
+  {
+   "slug": "cp-tambaram",
+   "name": "Tambaram Police Commissionerate",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "31-32",
+   "head_rank": "DGP/ADGP",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "facts": [
+    {
+     "label": "Formed by",
+     "value": "trifurcating the erstwhile Greater Chennai Police",
+     "page": "31"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Additional Commissioner of Police",
+     "rank": "Addl. CP",
+     "page": "32",
+     "sanctioned": 1
+    },
+    {
+     "title": "Joint Commissioner of Police",
+     "rank": "Jt. CP",
+     "page": "32",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Commissioner of Police",
+     "rank": "DCP",
+     "page": "32",
+     "sanctioned": 6
+    },
+    {
+     "title": "Additional Deputy Commissioner of Police",
+     "rank": "Addl. DCP",
+     "page": "32",
+     "sanctioned": 6
+    },
+    {
+     "title": "Assistant Commissioner of Police",
+     "rank": "ACP",
+     "page": "32",
+     "sanctioned": 23
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "32",
+     "sanctioned": 96
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "32",
+     "sanctioned": 377
+    }
+   ],
+   "digigov_org_ids": [
+    "70002116"
+   ],
+   "sort": 60
+  },
+  {
+   "slug": "cp-avadi",
+   "name": "Avadi Police Commissionerate",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "36-37",
+   "head_rank": "ADGP",
+   "head_title": "Commissioner of Police (Additional Director General of Police cadre)",
+   "group": "law_and_order",
+   "facts": [
+    {
+     "label": "Law and Order districts",
+     "value": 2,
+     "page": "36"
+    },
+    {
+     "label": "Police sub-divisions",
+     "value": 9,
+     "page": "36"
+    },
+    {
+     "label": "Police stations",
+     "value": 30,
+     "page": "36"
+    },
+    {
+     "label": "All Women police stations",
+     "value": 8,
+     "page": "36"
+    },
+    {
+     "label": "Traffic police stations",
+     "value": 8,
+     "page": "36"
+    },
+    {
+     "label": "Armed Reserve unit",
+     "value": 1,
+     "page": "36"
+    },
+    {
+     "label": "Police personnel",
+     "value": 4972,
+     "page": "37"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Additional Commissioner of Police",
+     "rank": "Addl. CP",
+     "page": "37",
+     "sanctioned": 1
+    },
+    {
+     "title": "Joint Commissioner of Police",
+     "rank": "Jt. CP",
+     "page": "37",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Commissioner of Police",
+     "rank": "DCP",
+     "page": "37",
+     "sanctioned": 6
+    },
+    {
+     "title": "Additional Deputy Commissioner of Police",
+     "rank": "Addl. DCP",
+     "page": "37",
+     "sanctioned": 4
+    },
+    {
+     "title": "Assistant Commissioner of Police",
+     "rank": "ACP",
+     "page": "37",
+     "sanctioned": 24
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "37",
+     "sanctioned": 113
+    }
+   ],
+   "digigov_org_ids": [
+    "70002112",
+    "70026925"
+   ],
+   "sort": 61
+  },
+  {
+   "slug": "cp-tiruchirappalli",
+   "name": "Tiruchirappalli City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002120"
+   ],
+   "revenue_districts": [
+    "Tiruchirappalli"
+   ],
+   "sort": 62
+  },
+  {
+   "slug": "cp-coimbatore",
+   "name": "Coimbatore City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002113"
+   ],
+   "revenue_districts": [
+    "Coimbatore"
+   ],
+   "sort": 63
+  },
+  {
+   "slug": "cp-salem",
+   "name": "Salem City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002117"
+   ],
+   "revenue_districts": [
+    "Salem"
+   ],
+   "sort": 64
+  },
+  {
+   "slug": "cp-madurai",
+   "name": "Madurai City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002115"
+   ],
+   "revenue_districts": [
+    "Madurai"
+   ],
+   "sort": 65
+  },
+  {
+   "slug": "cp-tirunelveli",
+   "name": "Tirunelveli City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002118"
+   ],
+   "revenue_districts": [
+    "Tirunelveli"
+   ],
+   "sort": 66
+  },
+  {
+   "slug": "cp-tiruppur",
+   "name": "Tiruppur City Police",
+   "kind": "commissionerate",
+   "parent": "tn-police",
+   "page": "7",
+   "head_rank": "IGP/DIG",
+   "head_title": "Commissioner of Police",
+   "group": "law_and_order",
+   "digigov_org_ids": [
+    "70002119"
+   ],
+   "revenue_districts": [
+    "Tiruppur"
+   ],
+   "sort": 67
+  },
+  {
+   "slug": "cp-avadi-ld-avadi",
+   "name": "Avadi Law and Order District",
+   "kind": "cp_district",
+   "parent": "cp-avadi",
+   "page": "36",
+   "group": "law_and_order",
+   "sort": 68
+  },
+  {
+   "slug": "cp-avadi-ld-red-hills",
+   "name": "Red Hills (Sengunram) Law and Order District",
+   "kind": "cp_district",
+   "parent": "cp-avadi",
+   "page": "36",
+   "group": "law_and_order",
+   "sort": 69
+  },
+  {
+   "slug": "hc-cases-cell",
+   "name": "High Court Cases Monitoring Cell",
+   "kind": "unit",
+   "parent": "tn-police",
+   "page": "21",
+   "head_rank": "SP",
+   "head_title": "Assistant Inspector General of Police (Superintendent of Police rank)",
+   "group": "law_and_order",
+   "facts": [
+    {
+     "label": "Ministerial staff",
+     "value": 3,
+     "page": "21"
+    },
+    {
+     "label": "Police officers / personnel on other duty",
+     "value": 26,
+     "page": "21"
+    }
+   ],
+   "sort": 70
+  },
+  {
+   "slug": "nri-cell",
+   "name": "NRI Cell",
+   "kind": "unit",
+   "parent": "tn-police",
+   "page": "17",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "law_and_order",
+   "summary": "Redresses the grievances of Non-Resident Tamils and their families.",
+   "sort": 71
+  },
+  {
+   "slug": "social-media-centre",
+   "name": "Social Media Centre",
+   "kind": "unit",
+   "parent": "tn-police",
+   "page": "19",
+   "group": "law_and_order",
+   "summary": "Runs the official Tamil Nadu Police social media accounts.",
+   "sort": 72
+  },
+  {
+   "slug": "intelligence",
+   "name": "Intelligence Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "53",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police (Intelligence)",
+   "group": "intelligence",
+   "sort": 73
+  },
+  {
+   "slug": "sb-cid",
+   "name": "Special Branch CID",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "54",
+   "group": "intelligence",
+   "abbr": "SB-CID",
+   "digigov_org_ids": [
+    "70027318"
+   ],
+   "sort": 74
+  },
+  {
+   "slug": "security-branch-cid",
+   "name": "Security Branch CID",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "73",
+   "group": "intelligence",
+   "facts": [
+    {
+     "label": "Sanctioned strength",
+     "value": 424,
+     "page": "73"
+    }
+   ],
+   "sort": 75
+  },
+  {
+   "slug": "q-branch-cid",
+   "name": "'Q' Branch CID",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "65",
+   "group": "intelligence",
+   "abbr": "Q Branch",
+   "digigov_org_ids": [
+    "70003140"
+   ],
+   "sort": 76
+  },
+  {
+   "slug": "special-division",
+   "name": "Special Division",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "69",
+   "group": "intelligence",
+   "sort": 77
+  },
+  {
+   "slug": "ociu",
+   "name": "Organised Crime Intelligence Unit",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "64",
+   "group": "intelligence",
+   "abbr": "OCIU",
+   "digigov_org_ids": [
+    "70027401"
+   ],
+   "sort": 78
+  },
+  {
+   "slug": "ats",
+   "name": "Anti-Terrorism Squad",
+   "kind": "sub_wing",
+   "parent": "intelligence",
+   "page": "68-69",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "intelligence",
+   "abbr": "ATS",
+   "facts": [
+    {
+     "label": "Sanctioned strength",
+     "value": 383,
+     "page": "69"
+    },
+    {
+     "label": "Ministerial staff",
+     "value": 36,
+     "page": "69"
+    }
+   ],
+   "digigov_org_ids": [
+    "70002714",
+    "70026916",
+    "70026920"
+   ],
+   "sort": 79
+  },
+  {
+   "slug": "cb-cid",
+   "name": "Crime Branch Criminal Investigation Department",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "85",
+   "head_rank": "DGP",
+   "head_title": "Director General of Police",
+   "group": "crime",
+   "abbr": "CB-CID",
+   "facts": [
+    {
+     "label": "Detachments",
+     "value": 36,
+     "page": "85"
+    },
+    {
+     "label": "Organised Crime Units",
+     "value": 7,
+     "page": "85"
+    },
+    {
+     "label": "Counter Currency Units",
+     "value": 4,
+     "page": "85"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Inspector General of Police",
+     "rank": "IGP",
+     "page": "85",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Inspector General of Police",
+     "rank": "DIG",
+     "page": "85",
+     "sanctioned": 1
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "85",
+     "sanctioned": 6
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "85",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "85",
+     "sanctioned": 22
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "85",
+     "sanctioned": 71
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "85",
+     "sanctioned": 87
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "85",
+     "sanctioned": 521
+    }
+   ],
+   "digigov_org_ids": [
+    "70027195",
+    "70027196",
+    "70027197",
+    "70027198",
+    "70002737",
+    "70002738"
+   ],
+   "sort": 80
+  },
+  {
+   "slug": "cyber-crime-wing",
+   "name": "Cyber Crime Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "77",
+   "head_rank": "DGP",
+   "head_title": "Director General of Police",
+   "group": "crime",
+   "facts": [
+    {
+     "label": "Headquarters sanctioned strength",
+     "value": 225,
+     "page": "77"
+    },
+    {
+     "label": "Cyber crime police stations",
+     "value": 54,
+     "page": "81"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "77",
+     "sanctioned": 4
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "77",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "77",
+     "sanctioned": 10
+    }
+   ],
+   "sort": 81
+  },
+  {
+   "slug": "ccw-sccc",
+   "name": "State Cyber Command Centre (1930 helpline)",
+   "kind": "sub_wing",
+   "parent": "cyber-crime-wing",
+   "page": "77",
+   "group": "crime",
+   "sort": 82
+  },
+  {
+   "slug": "ccw-sccic",
+   "name": "State Cyber Crime Investigation Centre",
+   "kind": "sub_wing",
+   "parent": "cyber-crime-wing",
+   "page": "77",
+   "group": "crime",
+   "sort": 83
+  },
+  {
+   "slug": "ccw-cyber-arangam",
+   "name": "Cyber Arangam",
+   "kind": "sub_wing",
+   "parent": "cyber-crime-wing",
+   "page": "77",
+   "group": "crime",
+   "sort": 84
+  },
+  {
+   "slug": "eow",
+   "name": "Economic Offences Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "99",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "crime",
+   "abbr": "EOW",
+   "summary": "Five functional zones (Headquarters Chennai, North, South, West, Central), each headed by a Superintendent of Police, under one ADGP and one IGP.",
+   "facts": [
+    {
+     "label": "Functional zones",
+     "value": 5,
+     "page": "99"
+    },
+    {
+     "label": "Sanctioned strength",
+     "value": 649,
+     "page": "99"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Inspector General of Police",
+     "rank": "IGP",
+     "page": "99",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "99",
+     "sanctioned": 24
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "99",
+     "sanctioned": 57
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "99",
+     "sanctioned": 106
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "99",
+     "sanctioned": 462
+    }
+   ],
+   "digigov_org_ids": [
+    "70002972"
+   ],
+   "sort": 85
+  },
+  {
+   "slug": "eb-cid",
+   "name": "Enforcement Bureau CID",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "159-160",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "crime",
+   "abbr": "EB-CID",
+   "summary": "Formed in 2022 by merging the Prohibition Enforcement Wing units with NIB-CID.",
+   "posts": [
+    {
+     "title": "Inspector General of Police (Crime)",
+     "rank": "IGP",
+     "page": "160",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Inspector General of Police (Enforcement)",
+     "rank": "DIG",
+     "page": "160",
+     "sanctioned": 1
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "160",
+     "sanctioned": 5
+    }
+   ],
+   "sort": 86
+  },
+  {
+   "slug": "nib-cid",
+   "name": "Narcotics Intelligence Bureau CID",
+   "kind": "sub_wing",
+   "parent": "eb-cid",
+   "page": "160",
+   "group": "crime",
+   "abbr": "NIB-CID",
+   "facts": [
+    {
+     "label": "Units",
+     "value": 15,
+     "page": "160"
+    }
+   ],
+   "digigov_org_ids": [
+    "70003055"
+   ],
+   "sort": 87
+  },
+  {
+   "slug": "antf",
+   "name": "Anti-Narcotics Task Force",
+   "kind": "sub_wing",
+   "parent": "eb-cid",
+   "page": "160-162",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "crime",
+   "abbr": "ANTF",
+   "summary": "New. Ordered by G.O. (Ms.) No.29, Home, Prohibition & Excise Department, dated 10.05.2026: 65 dedicated ANTF police stations (one in each of the 37 districts, 28 in cities). Units work under district SPs and city Commissioners.",
+   "facts": [
+    {
+     "label": "ANTF police stations ordered",
+     "value": 65,
+     "page": "160-161"
+    },
+    {
+     "label": "Posts sanctioned",
+     "value": 2079,
+     "page": "161"
+    }
+   ],
+   "sort": 88
+  },
+  {
+   "slug": "prohibition-enforcement",
+   "name": "Prohibition Enforcement units",
+   "kind": "sub_wing",
+   "parent": "eb-cid",
+   "page": "180",
+   "group": "crime",
+   "summary": "Notified as police stations under the Tamil Nadu Prohibition Act, 1937; supervised by DSPs in districts and ACPs in cities.",
+   "sort": 89
+  },
+  {
+   "slug": "iprec",
+   "name": "Intellectual Property Rights Enforcement Cell",
+   "kind": "sub_wing",
+   "parent": "eb-cid",
+   "page": "185",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "crime",
+   "abbr": "IPREC",
+   "facts": [
+    {
+     "label": "Units",
+     "value": 12,
+     "page": "185"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "185",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "185",
+     "sanctioned": 1
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "185",
+     "sanctioned": 12
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "185",
+     "sanctioned": 14
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "185",
+     "sanctioned": 78
+    }
+   ],
+   "digigov_org_ids": [
+    "70003040"
+   ],
+   "sort": 90
+  },
+  {
+   "slug": "idol-wing-cid",
+   "name": "Idol Wing CID",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "202-203",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "crime",
+   "summary": "Established in 1983 under CB-CID; now an independent unit.",
+   "facts": [
+    {
+     "label": "Police officers / personnel",
+     "value": 161,
+     "page": "203"
+    }
+   ],
+   "sort": 91
+  },
+  {
+   "slug": "civil-supplies-cid",
+   "name": "Civil Supplies CID",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "193",
+   "head_rank": "DGP/ADGP",
+   "head_title": "Director General of Police / Additional Director General of Police",
+   "group": "crime",
+   "abbr": "CSCID",
+   "summary": "One Superintendent of Police in each of four zones: Chennai, Coimbatore, Tiruchirappalli and Madurai.",
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "193",
+     "sanctioned": 4
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "193",
+     "sanctioned": 12
+    }
+   ],
+   "digigov_org_ids": [
+    "70003074",
+    "70003075",
+    "70003077",
+    "70003076"
+   ],
+   "sort": 92
+  },
+  {
+   "slug": "caw-wing",
+   "name": "Crime against Women and Children Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "87",
+   "group": "crime",
+   "summary": "All Women Police Stations, Anti-Human Trafficking Units, Investigation Units for Crimes against Women, Special Juvenile Police Units, Child Welfare Police Officers and Anti-Child Trafficking Units work under this wing. One Additional SP in each district.",
+   "facts": [
+    {
+     "label": "All Women police stations",
+     "value": 245,
+     "page": "8"
+    }
+   ],
+   "sort": 93
+  },
+  {
+   "slug": "singappen-stf",
+   "name": "'Singappen' Special Task Force",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "94-95",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "crime",
+   "summary": "New. A statewide task force for the safety of women and children.",
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "95",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "95",
+     "sanctioned": 2
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "95",
+     "sanctioned": 4
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "95",
+     "sanctioned": 8
+    }
+   ],
+   "sort": 94
+  },
+  {
+   "slug": "armed-police",
+   "name": "Armed Police",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "131",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police, Armed Police",
+   "group": "field",
+   "posts": [
+    {
+     "title": "Inspector General of Police",
+     "rank": "IGP",
+     "page": "131"
+    },
+    {
+     "title": "Deputy Inspector General of Police",
+     "rank": "DIG",
+     "page": "131"
+    },
+    {
+     "title": "Commandant",
+     "rank": "",
+     "page": "131",
+     "sanctioned": 16
+    },
+    {
+     "title": "Deputy Commandant",
+     "rank": "",
+     "page": "131",
+     "sanctioned": 16
+    },
+    {
+     "title": "Assistant Commandant",
+     "rank": "",
+     "page": "131",
+     "sanctioned": 54
+    }
+   ],
+   "sort": 95
+  },
+  {
+   "slug": "tsp-battalions",
+   "name": "Tamil Nadu Special Police Battalions",
+   "kind": "battalion",
+   "parent": "armed-police",
+   "page": "131",
+   "group": "field",
+   "abbr": "TSP",
+   "facts": [
+    {
+     "label": "Battalions",
+     "value": 15,
+     "page": "131"
+    }
+   ],
+   "sort": 96
+  },
+  {
+   "slug": "tsp-training-centre",
+   "name": "Training Centre and Small Arms Unit, Avadi",
+   "kind": "unit",
+   "parent": "armed-police",
+   "page": "131",
+   "head_rank": "DIG",
+   "head_title": "Deputy Inspector General of Police",
+   "group": "field",
+   "sort": 97
+  },
+  {
+   "slug": "grp",
+   "name": "Government Railway Police",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "144-146",
+   "group": "field",
+   "abbr": "GRP",
+   "facts": [
+    {
+     "label": "Railway police stations",
+     "value": 47,
+     "page": "8"
+    }
+   ],
+   "sort": 98
+  },
+  {
+   "slug": "railway-chennai",
+   "name": "Chennai Railway Police District",
+   "kind": "railway_district",
+   "parent": "grp",
+   "page": "145",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "field",
+   "facts": [
+    {
+     "label": "Sub-divisions (DSP)",
+     "value": 4,
+     "page": "145"
+    },
+    {
+     "label": "Railway police stations",
+     "value": 23,
+     "page": "146"
+    },
+    {
+     "label": "Outposts",
+     "value": 4,
+     "page": "146"
+    }
+   ],
+   "digigov_org_ids": [
+    "70002134"
+   ],
+   "sort": 99
+  },
+  {
+   "slug": "railway-tiruchirappalli",
+   "name": "Tiruchirappalli Railway Police District",
+   "kind": "railway_district",
+   "parent": "grp",
+   "page": "146",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "field",
+   "facts": [
+    {
+     "label": "Sub-divisions (DSP)",
+     "value": 3,
+     "page": "146"
+    },
+    {
+     "label": "Police circles",
+     "value": 7,
+     "page": "146"
+    },
+    {
+     "label": "Mobile railway police stations",
+     "value": 24,
+     "page": "146"
+    },
+    {
+     "label": "Outposts",
+     "value": 6,
+     "page": "146"
+    }
+   ],
+   "digigov_org_ids": [
+    "70002135"
+   ],
+   "sort": 100
+  },
+  {
+   "slug": "stf",
+   "name": "Special Task Force",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "126",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "field",
+   "abbr": "STF",
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "126",
+     "sanctioned": 2
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "126",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "126",
+     "sanctioned": 4
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "126",
+     "sanctioned": 9
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "126",
+     "sanctioned": 27
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "126",
+     "sanctioned": 198
+    }
+   ],
+   "sort": 101
+  },
+  {
+   "slug": "operations",
+   "name": "Operations Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "104",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police (Operations)",
+   "group": "field",
+   "sort": 102
+  },
+  {
+   "slug": "tncf",
+   "name": "Tamil Nadu Commando Force",
+   "kind": "unit",
+   "parent": "operations",
+   "page": "104-105",
+   "group": "field",
+   "sort": 103
+  },
+  {
+   "slug": "tncs",
+   "name": "Tamil Nadu Commando School",
+   "kind": "unit",
+   "parent": "operations",
+   "page": "104-106",
+   "group": "field",
+   "sort": 104
+  },
+  {
+   "slug": "tndrf",
+   "name": "Tamil Nadu Disaster Response Force",
+   "kind": "unit",
+   "parent": "operations",
+   "page": "104",
+   "group": "field",
+   "sort": 105
+  },
+  {
+   "slug": "csg",
+   "name": "Coastal Security Group",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "149-150",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "field",
+   "abbr": "CSG",
+   "summary": "One DIG at Chennai and one SP each at Nagapattinam and Ramanathapuram.",
+   "facts": [
+    {
+     "label": "Zonal offices",
+     "value": 6,
+     "page": "150"
+    },
+    {
+     "label": "Unit offices",
+     "value": 11,
+     "page": "150"
+    },
+    {
+     "label": "Marine police stations",
+     "value": 42,
+     "page": "150"
+    },
+    {
+     "label": "Outposts",
+     "value": 8,
+     "page": "150"
+    },
+    {
+     "label": "Check posts",
+     "value": 98,
+     "page": "150"
+    },
+    {
+     "label": "Jetties",
+     "value": 6,
+     "page": "150"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Deputy Inspector General of Police",
+     "rank": "DIG",
+     "page": "149",
+     "sanctioned": 1
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "149",
+     "sanctioned": 2
+    },
+    {
+     "title": "Commandant",
+     "rank": "",
+     "page": "149",
+     "sanctioned": 1
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "149",
+     "sanctioned": 2
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "149",
+     "sanctioned": 4
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "149",
+     "sanctioned": 11
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "149",
+     "sanctioned": 54
+    },
+    {
+     "title": "Other ranks",
+     "rank": "",
+     "page": "149",
+     "sanctioned": 634
+    }
+   ],
+   "digigov_org_ids": [
+    "70002920",
+    "70002921"
+   ],
+   "sort": 106
+  },
+  {
+   "slug": "home-guards",
+   "name": "Civil Defence and Home Guards",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "156",
+   "group": "field",
+   "facts": [
+    {
+     "label": "Home Guards sanctioned (men)",
+     "value": 13752,
+     "page": "156"
+    },
+    {
+     "label": "Home Guards sanctioned (women)",
+     "value": 2920,
+     "page": "156"
+    },
+    {
+     "label": "Home Guards sanctioned (transgender)",
+     "value": 50,
+     "page": "156"
+    }
+   ],
+   "sort": 107
+  },
+  {
+   "slug": "sjhr",
+   "name": "Social Justice and Human Rights Wing",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "122-123",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "field",
+   "abbr": "SJ&HR",
+   "facts": [
+    {
+     "label": "SJ&HR units in districts and commissionerates",
+     "value": 46,
+     "page": "123"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "122-123",
+     "sanctioned": 38
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "123",
+     "sanctioned": 10
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "123",
+     "sanctioned": 67
+    },
+    {
+     "title": "Police personnel",
+     "rank": "",
+     "page": "123",
+     "sanctioned": 151
+    }
+   ],
+   "digigov_org_ids": [
+    "70027263"
+   ],
+   "sort": 108
+  },
+  {
+   "slug": "traffic-road-safety",
+   "name": "Traffic and Road Safety Cell",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "188",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police",
+   "group": "other_units",
+   "posts": [
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "188",
+     "sanctioned": 1
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "188",
+     "sanctioned": 2
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "188",
+     "sanctioned": 3
+    },
+    {
+     "title": "Sub-Inspector of Police (Technical)",
+     "rank": "SI",
+     "page": "188",
+     "sanctioned": 1
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "188",
+     "sanctioned": 9
+    }
+   ],
+   "sort": 109
+  },
+  {
+   "slug": "scrb",
+   "name": "State Crime Records Bureau",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "110",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police",
+   "group": "other_units",
+   "abbr": "SCRB",
+   "digigov_org_ids": [
+    "70027461"
+   ],
+   "sort": 110
+  },
+  {
+   "slug": "pcw",
+   "name": "Police Computer Wing",
+   "kind": "sub_wing",
+   "parent": "scrb",
+   "page": "110",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
+   "group": "other_units",
+   "sort": 111
+  },
+  {
+   "slug": "fpb",
+   "name": "Finger Print Bureau",
+   "kind": "sub_wing",
+   "parent": "scrb",
+   "page": "110",
+   "group": "other_units",
+   "abbr": "FPB",
+   "digigov_org_ids": [
+    "70027462"
+   ],
+   "sort": 112
+  },
+  {
+   "slug": "mob",
+   "name": "Modus Operandi Bureau",
+   "kind": "sub_wing",
+   "parent": "scrb",
+   "page": "110",
+   "group": "other_units",
+   "sort": 113
+  },
+  {
+   "slug": "statistical-cell",
+   "name": "Statistical Cell",
+   "kind": "sub_wing",
+   "parent": "scrb",
+   "page": "110",
+   "group": "other_units",
+   "sort": 114
+  },
+  {
+   "slug": "technical-services",
+   "name": "Technical Services",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "185",
+   "group": "other_units",
+   "summary": "The Police Radio Branch, established in 1948, now known as Technical Services.",
+   "sort": 115
+  },
+  {
+   "slug": "ptc-hq",
+   "name": "Police Training Headquarters",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "138-139",
+   "head_rank": "DGP",
+   "head_title": "Director General of Police (Training)",
+   "group": "training",
+   "summary": "At Oonamancherry, Vandaloor. Eight permanent Police Training Schools.",
+   "facts": [
+    {
+     "label": "Permanent Police Training Schools",
+     "value": 8,
+     "page": "139"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Inspector General of Police (Training)",
+     "rank": "IGP",
+     "page": "138",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Inspector General of Police (Training)",
+     "rank": "DIG",
+     "page": "138",
+     "sanctioned": 1
+    }
+   ],
+   "sort": 116
+  },
+  {
+   "slug": "tnpa",
+   "name": "Tamil Nadu Police Academy",
+   "kind": "wing",
+   "parent": "tn-police",
+   "page": "142",
+   "head_rank": "ADGP",
+   "head_title": "Director / Additional Director General of Police",
+   "group": "training",
+   "facts": [
+    {
+     "label": "Police officers / personnel",
+     "value": 161,
+     "page": "142"
+    },
+    {
+     "label": "Ministerial staff",
+     "value": 64,
+     "page": "142"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Additional Director (Inspector General of Police rank)",
+     "rank": "IGP",
+     "page": "142",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Director (Superintendent of Police rank)",
+     "rank": "SP",
+     "page": "142",
+     "sanctioned": 2
+    },
+    {
+     "title": "Deputy Director (Technical)",
+     "rank": "",
+     "page": "142",
+     "sanctioned": 1
+    }
+   ],
+   "sort": 117
+  },
+  {
+   "slug": "tnusrb",
+   "name": "Tamil Nadu Uniformed Services Recruitment Board",
+   "kind": "unit",
+   "parent": "tn-police",
+   "page": "195",
+   "group": "board_corporation",
+   "abbr": "TNUSRB",
+   "summary": "Established in 1991; recruits for Police, Prisons and Fire & Rescue Services.",
+   "sort": 118
+  },
+  {
+   "slug": "tnphc",
+   "name": "Tamil Nadu Police Housing Corporation",
+   "kind": "unit",
+   "parent": "tn-police",
+   "page": "198",
+   "head_rank": "DGP",
+   "head_title": "Director General of Police / Chairman and Managing Director",
+   "group": "board_corporation",
+   "abbr": "TNPHC",
+   "facts": [
+    {
+     "label": "Circle offices",
+     "value": 3,
+     "page": "198"
+    },
+    {
+     "label": "Divisional offices",
+     "value": 9,
+     "page": "198"
+    },
+    {
+     "label": "Staff strength",
+     "value": 425,
+     "page": "199"
+    }
+   ],
+   "sort": 119
+  }
+ ]
+}

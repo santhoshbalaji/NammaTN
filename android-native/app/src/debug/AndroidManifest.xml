@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Debug overlay: point the app at the debug network-security config so the
+         emulator can reach the local HTTP dev backend. -->
+    <application
+        android:networkSecurityConfig="@xml/network_security_config" />
+</manifest>

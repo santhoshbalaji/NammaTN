@@ -1,0 +1,394 @@
+<div class="landing">
+  <div class="welcome-heritage-bg" aria-hidden="true"></div>
+
+  <!-- ── Top nav ─────────────────────────────────────────────── -->
+  <header class="nav">
+    <a class="brand" routerLink="/welcome">
+      <img class="brand-badge" src="assets/logo/logo-mark.svg?v=cs1" alt="" aria-hidden="true" width="36" height="36" />
+      <span class="brand-text">
+        <span class="brand-title">NammaTN</span>
+        <span class="brand-sub" lang="ta">நம்ம தமிழ்நாடு</span>
+      </span>
+    </a>
+    <nav class="nav-links" [attr.aria-label]="i18n.t('Main')">
+      <a routerLink="/report">{{ i18n.t('Report') }}</a>
+      <a routerLink="/issues">{{ i18n.t('Track') }}</a>
+      <a routerLink="/government">{{ i18n.t('Government') }}</a>
+      <a routerLink="/tamil-nadu">{{ i18n.t('Tamil Nadu') }}</a>
+    </nav>
+    <div class="nav-cta">
+      <button hlmBtn variant="outline" size="sm" type="button" class="nav-lang" [class.nav-lang--ta]="i18n.lang() === 'en'"
+              [attr.lang]="i18n.lang() === 'en' ? 'ta' : 'en'" (click)="i18n.toggle()" [disabled]="i18n.loading()" [attr.aria-busy]="i18n.loading() || null">
+        {{ i18n.lang() === 'en' ? 'தமிழ்' : 'English' }}
+      </button>
+      <app-theme-toggle variant="nav" [showLabel]="false" />
+      <a hlmBtn variant="ghost" size="sm" routerLink="/login" class="nav-signin">{{ i18n.t('Sign in') }}</a>
+      <a hlmBtn size="sm" class="nav-join" routerLink="/login" [queryParams]="{ returnUrl: '/welcome' }"><span>{{ i18n.t('Join free') }}</span></a>
+    </div>
+  </header>
+
+  <!-- ── Hero — reporting is the tactile primary action ─────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> {{ i18n.t('Tamil Nadu · Citizen platform') }}</p>
+      <p class="sangam-verse">
+        <span class="verse-ta" lang="ta">யாதும் ஊரே — யாவரும் கேளிர்</span>
+        @if (i18n.lang() === 'en') { <span class="verse-en">"All towns are our own — all people are our kin"</span> }
+      </p>
+      <h1>{{ i18n.t('Report a civic issue.') }}<br /><span class="grad">{{ i18n.t('Track it to a fix.') }}</span></h1>
+      <p class="lede">
+        {{ i18n.t('Raise the problems you face, let your neighbours verify them, and track community-confirmed fixes in the open.') }}
+      </p>
+
+      <div class="starter">
+        <p class="starter-lab">
+          <svg [lucideIcon]="icons.megaphone" aria-hidden="true"></svg>
+          {{ i18n.t('What would you like to report?') }}
+        </p>
+        <div class="starter-chips">
+          @for (c of categoryChips; track c.slug) {
+            <a hlmBtn variant="outline" size="sm" class="scat" routerLink="/report" [queryParams]="{ category: c.slug }">
+              <svg [lucideIcon]="c.icon" aria-hidden="true"></svg>
+              {{ i18n.lang() === 'ta' ? c.labelTa : c.label }}
+            </a>
+          }
+          <a hlmBtn variant="ghost" size="sm" class="scat scat-more" routerLink="/report">{{ i18n.t('+ more') }}</a>
+        </div>
+        <div class="starter-actions">
+          <a hlmBtn size="lg" routerLink="/report">
+            <svg [lucideIcon]="icons.megaphone" aria-hidden="true"></svg>
+            {{ i18n.t('Report an issue') }}
+          </a>
+          <a hlmBtn variant="secondary" size="lg" routerLink="/issues">
+            <svg [lucideIcon]="icons.search" aria-hidden="true"></svg>
+            {{ i18n.t('Track a report') }}
+          </a>
+        </div>
+        <p class="trust">
+          <svg [lucideIcon]="icons.lockOpen" aria-hidden="true"></svg>
+          {{ i18n.t('No account needed to explore') }} ·
+          <b [appCountUp]="summary()?.total ?? null">—</b>&nbsp;{{ i18n.t('reported') }} ·
+          <b [appCountUp]="summary()?.resolved ?? null">—</b>&nbsp;{{ i18n.t('resolved') }}
+        </p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- The layer switch only means something once the map is there, so it
+           loads with it (keeps the prerendered HTML lean); the placeholder
+           reserves its row. -->
+      @defer (on idle) {
+        <div hlmToggleGroup variant="segment" size="sm" [spacing]="0.5" type="single" [nullable]="false" class="map-layer-toggle"
+             [value]="heroLayer()" (valueChange)="setHeroLayer($any($event))" [attr.aria-label]="i18n.t('Map layer')">
+          <button hlmToggleGroupItem type="button" value="issues" class="mlt-btn">
+            <span class="live-dot" aria-hidden="true"></span> {{ i18n.t('Live issues') }}
+          </button>
+          <button hlmToggleGroupItem type="button" value="heritage" class="mlt-btn">
+            <svg [lucideIcon]="icons.landmark" aria-hidden="true"></svg>
+            {{ i18n.t('Heritage') }}@if (i18n.lang() === 'en') { · <span lang="ta">மரபு</span>}
+          </button>
+        </div>
+
+        <div class="hero-map-wrap">
+          <app-welcome-map [layer]="heroLayer()" />
+        </div>
+      } @placeholder {
+        <div class="mlt-placeholder" aria-hidden="true"></div>
+        <div class="hero-map-wrap"><div class="map-defer-skeleton" aria-hidden="true"></div></div>
+      }
+
+      @if (heroLayer() === 'issues' && tickerIssue(); as t) {
+        <div class="live-ticker-wrap">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="lt-label">{{ i18n.t('Live') }}</span>
+          @for (f of [t]; track f.id) {
+            <a class="live-ticker" [routerLink]="['/issues', f.id]">
+              <svg [lucideIcon]="catStyle(f.categorySlug || '').icon" class="lt-ic" [style.color]="catStyle(f.categorySlug || '').color" aria-hidden="true"></svg>
+              <span class="lt-title">{{ f.title || f.categoryName || i18n.t('Issue') }}</span>
+              <span class="lt-meta">· {{ f.districtName }} · {{ relTime(f.createdAt) }}</span>
+            </a>
+          }
+        </div>
+      }
+
+      @if (heroLayer() === 'heritage') {
+        <div class="map-era-legend">
+          @for (e of heritageEras; track e.id) {
+            <span class="mel-item" aria-hidden="true"><span class="mel-dot" [style.background]="e.color"></span>{{ i18n.lang() === 'ta' ? e.labelTa : e.label }}</span>
+          }
+          <a class="mel-more" routerLink="/heritage">{{ i18n.t('Open the heritage map') }} →</a>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- ── Tracking — the issue journey, in the open (primary content) ── -->
+  <section class="section track" id="track" aria-labelledby="track-title">
+    <img class="section-accent section-accent--left track-report-accent"
+         src="assets/illustrations/landing-accents/line-track-report.png" alt="" aria-hidden="true"
+         width="500" height="640" loading="lazy" decoding="async" />
+    <img class="section-accent section-accent--right track-resolve-accent"
+         src="assets/illustrations/landing-accents/line-track-resolve.png" alt="" aria-hidden="true"
+         width="640" height="536" loading="lazy" decoding="async" />
+    <div class="track-inner">
+      <div class="sec-head" appReveal>
+        <p class="eyebrow"><svg [lucideIcon]="icons.checkCheck" aria-hidden="true"></svg> {{ i18n.t('How tracking works') }}</p>
+        <h2 id="track-title">{{ i18n.t('Every issue, tracked in the open') }}</h2>
+        <p>{{ i18n.t('From a report to a community-verified fix — see what citizens confirmed and what remains unresolved.') }}</p>
+      </div>
+
+      <!-- funnel: the issue lifecycle as /issues KPI tiles -->
+      <div class="funnel" appReveal>
+        @for (st of funnelStages(); track st.key) {
+          <ui-stat-tile wrap [icon]="st.icon" [tone]="st.tone" [label]="i18n.lang() === 'ta' ? st.labelTa : st.label"
+                        [hint]="st.pct + '% ' + i18n.t('of reported')">
+            <span value [appCountUp]="st.count">—</span>
+          </ui-stat-tile>
+        }
+      </div>
+
+      <div class="track-dashboard">
+        <!-- sample tracker (illustrative workflow explainer) -->
+        <section hlmCard class="tcard track-journey" appReveal aria-labelledby="tc-journey">
+          <div class="tcard-head">
+            <h3 class="tcard-title" id="tc-journey"><svg [lucideIcon]="icons.search" aria-hidden="true"></svg> {{ i18n.t('How a report moves') }}</h3>
+            <span hlmBadge variant="secondary">{{ i18n.t('Example') }}</span>
+          </div>
+          <p class="issue-title">{{ i18n.t('Overflowing garbage bin near a bus stop') }}</p>
+          <div class="issue-meta">
+            <span><svg [lucideIcon]="icons.trash" aria-hidden="true"></svg> {{ i18n.t('Garbage & sanitation') }}</span>
+            <span><svg [lucideIcon]="icons.mapPin" aria-hidden="true"></svg> {{ i18n.t('Your neighbourhood') }}</span>
+            <span><svg [lucideIcon]="icons.camera" aria-hidden="true"></svg> {{ i18n.t('Photo + GPS') }}</span>
+          </div>
+          <ol class="jsteps">
+            @for (s of trackerSteps; track s.name) {
+              <li class="jstep" [style.--step-color]="s.colorVar">
+                <div class="jstep-rail" aria-hidden="true"><span class="jstep-dot"></span><span class="jstep-line"></span></div>
+                <div class="jstep-body">
+                  <p class="jstep-name">{{ i18n.lang() === 'ta' ? s.nameTa : s.name }}
+                    @if (s.verified) { <span hlmBadge variant="verified" class="jstep-badge"><svg [lucideIcon]="icons.checkCheck" aria-hidden="true"></svg>{{ i18n.t('Verified') }}</span> }
+                  </p>
+                  <p class="jstep-desc">{{ i18n.lang() === 'ta' ? s.descTa : s.desc }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <!-- status breakdown (donut from live summary) -->
+        <section hlmCard class="tcard track-status" appReveal aria-labelledby="tc-status">
+          <div class="tcard-head"><h3 class="tcard-title" id="tc-status"><svg [lucideIcon]="icons.circleCheck" aria-hidden="true"></svg> {{ i18n.t('Where reports stand') }}</h3></div>
+          <div class="trend-top">
+            <p class="trend-big"><span [appCountUp]="resolutionPct()">—</span>%</p>
+            <p class="stat-sub">{{ i18n.t('resolved & verified') }}</p>
+          </div>
+          @if (statusDonutOption(); as opt) {
+            <!-- Defer ECharts (~234 KB) until the chart scrolls into view — it's
+                 below the fold, so it stays off the initial-load critical path. -->
+            @defer (on viewport) {
+              <app-echart [option]="opt" height="128px" [ariaLabel]="i18n.t('Where reports stand')" />
+            } @placeholder {
+              <div class="chart-ph chart-ph--donut" aria-hidden="true"></div>
+            }
+          }
+          <ul class="trend-legend">
+            @for (b of statusBuckets(); track b.key) {
+              <li><span class="swatch" [style.background]="'var(' + b.colorVar + ')'"></span>{{ i18n.lang() === 'ta' ? b.labelTa : b.label }} · <strong>{{ fmt(b.value) }}</strong></li>
+            }
+          </ul>
+        </section>
+
+        <!-- top categories + associated department classification -->
+        <section hlmCard class="tcard track-categories" appReveal aria-labelledby="tc-cats">
+          <div class="tcard-head"><h3 class="tcard-title" id="tc-cats"><svg [lucideIcon]="icons.tag" aria-hidden="true"></svg> {{ i18n.t('Top issue types') }}</h3></div>
+          <ul class="cat2-list">
+            @for (c of topCats(); track c.slug) {
+              <li>
+                <a class="cat2" routerLink="/issues" [queryParams]="{ category: c.slug }" [style.--cat]="c.style.color" [style.--cat-bg]="c.style.bg">
+                  <span class="cat2-ic"><svg [lucideIcon]="c.style.icon" aria-hidden="true"></svg></span>
+                  <span class="cat2-main">
+                    <span class="cat2-row">
+                      <span><span class="cat2-name">{{ i18n.lang() === 'ta' && c.nameLocal ? c.nameLocal : c.name }}</span>@if (c.dept) { <span class="cat2-dept">→ {{ c.dept }}</span> }</span>
+                      <span class="cat2-count">{{ fmt(c.count) }}</span>
+                    </span>
+                    <hlm-progress class="cat2-track" [value]="c.pct" [attr.aria-label]="(i18n.lang() === 'ta' && c.nameLocal ? c.nameLocal : c.name)"><hlm-progress-indicator class="cat2-fill" /></hlm-progress>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- community verification explainer -->
+        <section hlmCard class="tcard track-verify" appReveal aria-labelledby="tc-verify">
+          <div class="tcard-head"><h3 class="tcard-title" id="tc-verify"><svg [lucideIcon]="icons.users" aria-hidden="true"></svg> {{ i18n.t('Verified by your neighbours') }}</h3></div>
+          <p class="verify-lead">{{ i18n.t('A report becomes Verified when 3 nearby citizens confirm it is real — creating a trusted public record that cannot be quietly buried.') }}</p>
+          <div class="confirm-row">
+            <span class="confirm-dots" aria-hidden="true">
+              <span class="confirm-dot"><svg [lucideIcon]="icons.circleCheck"></svg></span>
+              <span class="confirm-dot"><svg [lucideIcon]="icons.circleCheck"></svg></span>
+              <span class="confirm-dot"><svg [lucideIcon]="icons.circleCheck"></svg></span>
+            </span>
+            <div><p class="confirm-title">{{ i18n.t('3 confirmations = Verified') }}</p><p class="stat-sub">{{ i18n.t('by you and your community') }}</p></div>
+          </div>
+          <div class="verify-stats">
+            <ui-stat-tile wrap tone="verified" [label]="i18n.t('community-verified reports')"><span value [appCountUp]="summary()?.verified ?? null">—</span></ui-stat-tile>
+            <ui-stat-tile wrap [label]="i18n.t('departments in the public directory')"><span value [appCountUp]="deptCount()">—</span></ui-stat-tile>
+          </div>
+        </section>
+      </div>
+
+      <ui-notice class="platform-disclosure" [icon]="icons.shieldAlert">
+        {{ i18n.t('NammaTN is an independent civic platform, not a government grievance portal. Reports are classified for public tracking and are not sent to or acknowledged by any department, Minister, MLA or their offices.') }}
+      </ui-notice>
+    </div>
+  </section>
+
+  <!-- ── Subtle live-data ribbon — portal breadth in one quiet line ── -->
+  <section class="ribbon" [attr.aria-label]="i18n.t('Powering every report')">
+    <div class="ribbon-inner">
+      <span class="ribbon-lab">{{ i18n.t('Powering every report') }}</span>
+      <div class="ribbon-items">
+        @for (r of ribbonItems(); track r.label) {
+          <a [routerLink]="r.link" [queryParams]="r.query">
+            <svg [lucideIcon]="r.icon" aria-hidden="true"></svg>
+            <b [appCountUp]="r.value">—</b> {{ i18n.lang() === 'ta' ? r.labelTa : r.label }}
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Beyond issues — everything else, secondary + scalable ─────── -->
+  <section class="section beyond" id="beyond" aria-labelledby="beyond-title">
+    <img class="section-accent section-accent--left beyond-government-accent"
+         src="assets/illustrations/landing-accents/line-beyond-services.png" alt="" aria-hidden="true"
+         width="491" height="640" loading="lazy" decoding="async" />
+    <img class="section-accent section-accent--right beyond-services-accent"
+         src="assets/illustrations/landing-accents/line-beyond-government.png" alt="" aria-hidden="true"
+         width="502" height="640" loading="lazy" decoding="async" />
+    <div class="beyond-inner">
+      <div class="sec-head" appReveal>
+        <p class="eyebrow eyebrow--muted">{{ i18n.t('Beyond issues') }}</p>
+        <h2 id="beyond-title">{{ i18n.t('Explore all of Tamil Nadu') }}</h2>
+        <p>{{ i18n.t('Every report connects to real government data — the departments, budgets and services behind it are all open to explore.') }}</p>
+      </div>
+
+      <div class="beyond-grid">
+        <a hlmCard class="gov-card" appReveal routerLink="/government">
+          <span class="gov-ic"><svg [lucideIcon]="icons.landmark" aria-hidden="true"></svg></span>
+          <h3>{{ i18n.t('Know your government') }}</h3>
+          <p>{{ i18n.t('The cabinet, departments and the IAS · IPS · IFS officers who run all 38 districts, and every pledge tracked against official records.') }}</p>
+          @if (scorecard(); as sc) {
+            <div class="gov-score-txt">
+              <p class="gov-big"><span [appCountUp]="sc.overall.withOfficialStep">—</span> <span>{{ i18n.tf('of {n} pledges have an official step', { n: sc.overall.total }) }}</span></p>
+              <div class="promise-bar" aria-hidden="true">
+                @for (s of stageBar(); track s.key) { <span [style.width.%]="s.pct" [style.background]="s.color"></span> }
+              </div>
+              <div class="promise-key">
+                @for (s of stageBar(); track s.key) {
+                  @if (s.n) { <span><b [style.background]="s.color"></b> {{ s.n }} {{ i18n.lang() === 'ta' ? s.labelTa : s.label.toLowerCase() }}</span> }
+                }
+              </div>
+            </div>
+          }
+          <span class="gov-cta">{{ i18n.t('Explore government & commitments') }} <svg [lucideIcon]="icons.arrowRight" aria-hidden="true"></svg></span>
+        </a>
+
+        <nav hlmCard class="beyond-mods" appReveal [attr.aria-label]="i18n.t('Explore all of Tamil Nadu')">
+          <ul>
+            @for (m of beyondModules; track m.link) {
+              <li>
+                <a class="bmod" [routerLink]="m.link" [style.--acc]="m.accent">
+                  <span class="bmod-ic"><svg [lucideIcon]="m.icon" aria-hidden="true"></svg></span>
+                  <span class="bmod-tx">
+                    <b>{{ i18n.lang() === 'ta' ? m.labelTa : m.label }}</b>
+                    <small>{{ i18n.lang() === 'ta' ? m.descTa : m.desc }}</small>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      </div>
+      <div class="beyond-more">
+        <a hlmBtn variant="secondary" routerLink="/explore">{{ i18n.t('See all modules') }} <svg [lucideIcon]="icons.arrowRight" aria-hidden="true"></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA band ────────────────────────────────────────────── -->
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-band-inner">
+      <p class="cta-ta" lang="ta">உங்கள் குரல் கேட்கப்படும்</p>
+      <h2 id="cta-title">{{ i18n.t('Ready to make your voice heard?') }}</h2>
+      @if (visitors.stats(); as v) {
+        <p>
+          {{ i18n.t('Join the') }} <strong class="cta-num" [appCountUp]="v.totalVisitors">—</strong> {{ i18n.t("citizens exploring NammaTN — report, verify and hold Tamil Nadu's government accountable.") }}
+        </p>
+      } @else {
+        <p>{{ i18n.t("Report, verify and hold Tamil Nadu's government accountable — one verified issue at a time.") }}</p>
+      }
+      <div class="cta-actions">
+        <a hlmBtn size="lg" routerLink="/login" [queryParams]="{ returnUrl: '/welcome' }">{{ i18n.t('Create free account') }}</a>
+        <a hlmBtn variant="secondary" size="lg" routerLink="/login">{{ i18n.t('Sign in') }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand">
+          <img class="brand-badge" src="assets/logo/logo-mark.svg?v=cs1" alt="" aria-hidden="true" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-title">NammaTN</span>
+            <span class="brand-sub" lang="ta">நம்ம தமிழ்நாடு</span>
+          </span>
+        </div>
+        <p>{{ i18n.t('An open civic platform for transparency and participation in Tamil Nadu.') }}</p>
+        <p class="foot-motto"><span lang="ta">நம் ஊர் நம் பொறுப்பு</span>@if (i18n.lang() === 'en') { <span class="foot-motto-en">— Our town is our responsibility</span>}</p>
+      </div>
+      <nav class="foot-col" [attr.aria-label]="i18n.t('Report & track')">
+        <h3>{{ i18n.t('Report & track') }}</h3>
+        <a routerLink="/report">{{ i18n.t('Report an issue') }}</a>
+        <a routerLink="/issues">{{ i18n.t('Issues board') }}</a>
+        <a routerLink="/makkal-arangam">{{ i18n.t('NammaTN Makkal Arangam') }}</a>
+      </nav>
+      <nav class="foot-col" [attr.aria-label]="i18n.t('Transparency')">
+        <h3>{{ i18n.t('Transparency') }}</h3>
+        <a routerLink="/budget">{{ i18n.t('Budget & spending') }}</a>
+        <a routerLink="/announcements">{{ i18n.t('Commitments & delivery') }}</a>
+      </nav>
+      <nav class="foot-col" [attr.aria-label]="i18n.t('Explore')">
+        <h3>{{ i18n.t('Explore') }}</h3>
+        <a routerLink="/government">{{ i18n.t('Government') }}</a>
+        <a routerLink="/tamil-nadu">{{ i18n.t('Tamil Nadu') }}</a>
+        <a routerLink="/hospitals">{{ i18n.t('Health & hospitals') }}</a>
+        <a routerLink="/heritage">{{ i18n.t('Heritage & history') }}</a>
+        @if (showOpenData()) {
+          <a routerLink="/open-data">{{ i18n.t('Open Data') }}</a>
+        }
+      </nav>
+    </div>
+    <div class="foot-base">
+      @if (visitors.stats(); as v) {
+        <span class="foot-visitors" [title]="i18n.t('Unique visitors — counted without cookies or any personal data')">
+          <svg [lucideIcon]="icons.eye" aria-hidden="true"></svg>
+          <strong>{{ fmt(v.totalVisitors) }}</strong> {{ i18n.t('visitors') }}
+        </span>
+        <span class="foot-sep" aria-hidden="true">·</span>
+      }
+      <span>{{ i18n.t('Built for civic transparency · Open data') }}</span>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      @if (showProductFeedback()) {
+        <a routerLink="/feedback" [queryParams]="{ from: '/welcome' }" class="foot-link">{{ i18n.t('Share feedback') }}</a>
+        <span class="foot-sep" aria-hidden="true">·</span>
+      }
+      <span>{{ i18n.t('Built by') }} <a routerLink="/about" class="foot-link">Santhosh Balaji S</a></span>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      <a routerLink="/about" class="foot-link">{{ i18n.t('About') }}</a>
+    </div>
+  </footer>
+</div>

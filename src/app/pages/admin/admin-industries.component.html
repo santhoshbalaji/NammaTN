@@ -1,0 +1,557 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [bordered]="false"
+    [title]="i18n.t('Industries Data Desk')"
+    [description]="i18n.t('Capture investment events now, verify each agreement against evidence, then append project milestones without rewriting history.')">
+    <a actions hlmBtn variant="outline" size="sm" routerLink="/industries">
+      {{ i18n.t('Open public observatory') }} <svg lucideExternalLink class="h-3.5 w-3.5" aria-hidden="true"></svg>
+    </a>
+  </ui-page-header>
+
+  <app-admin-nav active="industries" />
+
+  <ui-notice [icon]="icons.fileCheck" [title]="i18n.t('Review gate active')">
+    {{ i18n.t('Imported agreements remain private candidates until accepted.') }}
+  </ui-notice>
+
+  <ui-async [state]="deskState()" skeleton="cards" [skeletonRows]="4"
+    [errorText]="i18n.t('Could not load the industries data desk.')" (retry)="load()">
+    <div class="ind-desk">
+      <section class="ind-tiles" [attr.aria-label]="i18n.t('Data desk status')">
+        <ui-stat-tile wrap tone="pending" [value]="candidates().length" [label]="i18n.t('Pending review')"
+          [hint]="i18n.t('secondary-source rows stay private until primary evidence is linked')" />
+        <ui-stat-tile wrap tone="resolved" [value]="verifiedMous().length" [label]="i18n.t('Verified register')"
+          [hint]="i18n.t('public agreements')" />
+        <ui-stat-tile wrap [tone]="staleMous().length ? 'critical' : 'default'" [value]="staleMous().length" [label]="i18n.t('Status gaps')"
+          [hint]="i18n.t('need current evidence')" />
+        <ui-stat-tile wrap [value]="sources().length" [label]="i18n.t('Source feeds')"
+          [hint]="i18n.t('registered provenance records')" />
+      </section>
+
+      <div class="ui-tab-panels">
+        <ui-tab-nav class="db-tabs" [tabs]="tabNav()" [active]="activePanel()" queryParamsHandling="merge" [ariaLabel]="i18n.t('Industries data desk sections')" />
+
+        <!-- ── Event capture ─────────────────────────────────────────── -->
+        @if (activePanel() === 'capture') {
+          <div class="ind-panel">
+          @if (activePanel() === 'capture') {
+            <ui-page-header class="db-head" [level]="2" [bordered]="false"
+              [title]="i18n.t('Open the event, then stage its agreements')"
+              [description]="i18n.t('An event shell may expose only its verification state. Numeric claims stay private until reviewed primary evidence is linked; every MoU row enters the deduplicated review queue.')">
+              <span actions hlmBadge variant="outline">{{ i18n.t('01 Event → 02 Evidence → 03 Review') }}</span>
+            </ui-page-header>
+
+            <div class="ind-grid">
+              <form hlmCard class="ind-card" #eventEditor="ngForm" (ngSubmit)="saveEvent()" aria-labelledby="ind-event-h">
+                <div class="ind-card-head">
+                  <span class="ind-card-icon"><svg lucideFactory aria-hidden="true"></svg></span>
+                  <div><p class="ind-kicker">{{ i18n.t('Step 01') }}</p><h3 id="ind-event-h" class="ind-h3">{{ i18n.t('Event shell') }}</h3></div>
+                </div>
+                <div class="ind-fields">
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ev-name">{{ i18n.t('Event name') }}</label>
+                    <input hlmInput id="ind-ev-name" name="eventName" [(ngModel)]="eventForm.name" required />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-slug">{{ i18n.t('Stable slug') }}</label>
+                    <input hlmInput id="ind-ev-slug" name="eventSlug" [(ngModel)]="eventForm.slug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-date">{{ i18n.t('Date') }}</label>
+                    <input hlmInput id="ind-ev-date" name="eventDate" type="date" [(ngModel)]="eventForm.occurredOn" />
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ev-venue">{{ i18n.t('Venue') }}</label>
+                    <input hlmInput id="ind-ev-venue" name="eventVenue" [(ngModel)]="eventForm.venue" [placeholder]="i18n.t('Venue or city')" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-capture">{{ i18n.t('Capture state') }}</label>
+                    <select hlmSelect id="ind-ev-capture" name="captureStatus" [(ngModel)]="eventForm.captureStatus">
+                      <option value="planned">{{ i18n.t('Planned') }}</option>
+                      <option value="capture_open">{{ i18n.t('Capture open') }}</option>
+                      <option value="concluded">{{ i18n.t('Concluded') }}</option>
+                      <option value="cancelled">{{ i18n.t('Cancelled') }}</option>
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-verify">{{ i18n.t('Evidence state') }}</label>
+                    <select hlmSelect id="ind-ev-verify" name="eventVerification" [(ngModel)]="eventForm.verificationState">
+                      <option value="candidate">{{ i18n.t('Candidate') }}</option>
+                      <option value="verified">{{ i18n.t('Verified') }}</option>
+                      <option value="rejected">{{ i18n.t('Rejected') }}</option>
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-source">{{ i18n.t('Registered source') }}</label>
+                    <select hlmSelect id="ind-ev-source" name="eventSource" [(ngModel)]="eventForm.sourceKey">
+                      <option value="">{{ i18n.t('No source linked yet') }}</option>
+                      @for (source of sources(); track source.key) { <option [value]="source.key">{{ source.name }}</option> }
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ev-url">{{ i18n.t('Direct source URL') }}</label>
+                    <input hlmInput id="ind-ev-url" name="eventSourceUrl" type="url" [(ngModel)]="eventForm.sourceUrl" placeholder="https://…" />
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ev-desc">{{ i18n.t('Description') }}</label>
+                    <textarea hlmInput id="ind-ev-desc" name="eventDescription" rows="3" [(ngModel)]="eventForm.description"></textarea>
+                  </div>
+                </div>
+                <label class="ind-check">
+                  <hlm-checkbox name="eventPublic" [(ngModel)]="eventForm.public" />
+                  <span><strong>{{ i18n.t('Show verification shell publicly') }}</strong>
+                    <small>{{ i18n.t('Unverified shells publish no counts, investment, jobs, breakdowns or secondary-source link.') }}</small></span>
+                </label>
+                <div class="ind-actions">
+                  <button hlmBtn type="submit" [disabled]="eventEditor.invalid || running() !== null">
+                    @if (isRunning('event')) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg lucideSave class="h-4 w-4" aria-hidden="true"></svg> }
+                    {{ i18n.t('Save event shell') }}
+                  </button>
+                </div>
+              </form>
+
+              <section hlmCard class="ind-card" aria-labelledby="ind-intake-h">
+                <div class="ind-card-head">
+                  <span class="ind-card-icon"><svg lucideClipboardList aria-hidden="true"></svg></span>
+                  <div><p class="ind-kicker">{{ i18n.t('Step 02') }}</p><h3 id="ind-intake-h" class="ind-h3">{{ i18n.t('Agreement intake') }}</h3></div>
+                </div>
+                <p class="ind-muted">{{ i18n.t('Use one row per agreement. Company and district lists use a vertical bar (|). Blank investment or jobs remain “not published”—never zero.') }}</p>
+                <div class="ind-row">
+                  <button hlmBtn variant="outline" size="sm" type="button" (click)="csvFile.click()">
+                    <svg lucideUpload class="h-3.5 w-3.5" aria-hidden="true"></svg>{{ i18n.t('Choose CSV') }}
+                  </button>
+                  <input hlmInput #csvFile class="sr-only" type="file" accept=".csv,text/csv" tabindex="-1" aria-hidden="true" (change)="onCsvFile($event)" />
+                  <a hlmBtn variant="link" size="sm" download="industry-mou-template.csv"
+                    href="data:text/csv;charset=utf-8,external_ref%2Ctitle%2Ccompany%2Csector%2Cevent_slug%2Csigned_on%2Cagreement_status%2Cproject_stage%2Ccommitted_investment_crore%2Ccommitted_jobs%2Cdistrict_lgd_codes%2Csource_key%2Csource_url%2Cevidence_note%2Cstatus_as_of">{{ i18n.t('Download header') }}</a>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-csv">{{ i18n.t('CSV rows') }}</label>
+                  <textarea hlmInput id="ind-csv" class="ind-csv" rows="15" [(ngModel)]="csvText" aria-describedby="ind-csv-help" spellcheck="false"></textarea>
+                </div>
+                <ui-notice id="ind-csv-help" tone="muted" [icon]="icons.fileCheck">
+                  {{ i18n.t('Required:') }} <code>external_ref</code>, <code>title</code>, <code>company</code>, <code>source_key</code>.
+                  {{ i18n.t('Re-importing the same source/reference updates the candidate instead of duplicating it.') }}
+                </ui-notice>
+                <div class="ind-actions">
+                  <button hlmBtn type="button" (click)="importCsv()" [disabled]="running() !== null">
+                    @if (isRunning('csv')) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg> }
+                    {{ i18n.t('Stage candidates for review') }}
+                  </button>
+                </div>
+              </section>
+            </div>
+          }
+        </div>
+        }
+
+        <!-- ── Evidence review ───────────────────────────────────────── -->
+        @if (activePanel() === 'review') {
+          <div class="ind-panel">
+          @if (activePanel() === 'review') {
+            <ui-page-header class="db-head" [level]="2" [bordered]="false"
+              [title]="i18n.t('Evidence review queue')"
+              [description]="i18n.t('Check the official page, company identity, amounts, jobs and district LGD codes before accepting.')">
+              <span actions hlmBadge variant="pending">{{ i18n.tf('{n} pending', { n: candidates().length }) }}</span>
+            </ui-page-header>
+
+            @if (candidates().length === 0) {
+              <ui-empty-state title="Review queue is clear" message="No private agreement candidates are waiting.">
+                <svg lucideCheck aria-hidden="true"></svg>
+                <button actions hlmBtn variant="outline" size="sm" type="button" (click)="activePanel.set('capture')">{{ i18n.t('Open event capture') }}</button>
+              </ui-empty-state>
+            } @else {
+              <ul class="ind-list">
+                @for (candidate of candidateView().items; track candidate.id) {
+                  <li>
+                    <ui-list-card [title]="candidateTitle(candidate)" [description]="candidateCompanies(candidate)"
+                      [trailing]="i18n.t('Staged') + ' ' + (candidate.createdAt | date:'d MMM y, h:mm a')">
+                      <ng-container badges>
+                        <span hlmBadge variant="outline" class="ind-mono">{{ candidate.externalRef || candidate.dedupeKey }}</span>
+                        <span hlmBadge variant="secondary">{{ confidenceLabel(candidate) }}</span>
+                      </ng-container>
+
+                      <dl class="ind-facts">
+                        <div><dt>{{ i18n.t('Sector') }}</dt><dd>{{ candidateSector(candidate) }}</dd></div>
+                        <div><dt>{{ i18n.t('District') }}</dt><dd>{{ candidateDistricts(candidate) }}</dd></div>
+                        <div><dt>{{ i18n.t('Signed') }}</dt><dd>{{ candidateSignedOn(candidate) || i18n.t('Not published') }}</dd></div>
+                        <div><dt>{{ i18n.t('Project stage') }}</dt><dd>{{ candidateStage(candidate) }}</dd></div>
+                        <div><dt>{{ i18n.t('Committed investment') }}</dt><dd>@if (candidateAmount(candidate) !== null) { ₹{{ candidateAmount(candidate) | number:'1.0-2' }} {{ i18n.t('crore') }} } @else { {{ i18n.t('Not published') }} }</dd></div>
+                        <div><dt>{{ i18n.t('Proposed jobs') }}</dt><dd>@if (candidateJobs(candidate) !== null) { {{ candidateJobs(candidate) | number }} } @else { {{ i18n.t('Not published') }} }</dd></div>
+                      </dl>
+
+                      <ui-notice class="ind-evidence" [tone]="candidateSourceUrl(candidate) ? 'civic' : 'warn'"
+                        [icon]="candidateSourceUrl(candidate) ? null : icons.alert" [title]="i18n.t('Evidence note')">
+                        {{ candidateEvidence(candidate) }}
+                        @if (!candidateSourceUrl(candidate)) { <strong class="ind-missing">{{ i18n.t('Source URL missing') }}</strong> }
+                        @if (candidateSourceUrl(candidate)) {
+                          <a actions hlmBtn variant="outline" size="sm" [href]="candidateSourceUrl(candidate)" target="_blank" rel="noopener">
+                            {{ i18n.t('Verify source') }} <svg lucideExternalLink class="h-3.5 w-3.5" aria-hidden="true"></svg>
+                          </a>
+                        }
+                      </ui-notice>
+
+                      <div class="ind-field ind-note">
+                        <label hlmLabel [for]="'ind-note-' + candidate.id">{{ i18n.t('Reviewer note') }}</label>
+                        <textarea hlmInput [id]="'ind-note-' + candidate.id" rows="2" [(ngModel)]="reviewNotes[candidate.id]"
+                          [placeholder]="i18n.t('Record corrections, exclusions or verification detail')"></textarea>
+                      </div>
+
+                      <div class="ind-actions">
+                        <button hlmBtn variant="destructive" size="sm" type="button" (click)="review(candidate, 'reject')" [disabled]="running() !== null">
+                          <svg lucideX class="h-3.5 w-3.5" aria-hidden="true"></svg>{{ i18n.t('Reject') }}
+                        </button>
+                        <button hlmBtn size="sm" type="button" (click)="review(candidate, 'accept')" [disabled]="running() !== null || !candidateSourceUrl(candidate)">
+                          @if (isRunning('review-' + candidate.id)) { <hlm-spinner class="h-3.5 w-3.5" aria-hidden="true" /> } @else { <svg lucideCheck class="h-3.5 w-3.5" aria-hidden="true"></svg> }
+                          {{ i18n.t('Accept as verified') }}
+                        </button>
+                      </div>
+                    </ui-list-card>
+                  </li>
+                }
+              </ul>
+              @if (candidateView().pageCount > 1 || candidateList.pageSize() !== candidateSizes[0]) {
+                <ui-pager [page]="candidateView().page" [hasMore]="candidateView().page < candidateView().pageCount" [lastPage]="candidateView().pageCount"
+                  [pageSize]="candidateList.pageSize()" [pageSizes]="candidateSizes" [sizeLabel]="i18n.t('Candidates per page')"
+                  (first)="candidateList.go(1)" (prev)="candidateList.go(candidateView().page - 1)" (next)="candidateList.go(candidateView().page + 1)"
+                  (last)="candidateList.go(candidateView().pageCount)" (pageSizeChange)="candidateList.setPageSize($event)" />
+              }
+            }
+          }
+        </div>
+        }
+
+        <!-- ── Project progress ──────────────────────────────────────── -->
+        @if (activePanel() === 'progress') {
+          <div class="ind-panel">
+          @if (activePanel() === 'progress') {
+            <ui-page-header class="db-head" [level]="2" [bordered]="false"
+              [title]="i18n.t('Record a verified project milestone')"
+              [description]="i18n.t('A milestone updates the current stage while retaining its date, evidence and audit record.')">
+              <span actions hlmBadge [variant]="staleMous().length ? 'critical' : 'outline'">{{ i18n.tf('{n} status gaps', { n: staleMous().length }) }}</span>
+            </ui-page-header>
+
+            <div class="ind-grid ind-grid--aside">
+              <form hlmCard class="ind-card" #milestoneEditor="ngForm" (ngSubmit)="saveMilestone()" aria-labelledby="ind-ms-h">
+                <div class="ind-card-head">
+                  <span class="ind-card-icon"><svg lucideFileCheck2 aria-hidden="true"></svg></span>
+                  <div><p class="ind-kicker">{{ i18n.t('Verified update') }}</p><h3 id="ind-ms-h" class="ind-h3">{{ i18n.t('New milestone') }}</h3></div>
+                </div>
+                @if (verifiedMous().length === 0) {
+                  <ui-notice tone="warn" [icon]="icons.alert">{{ i18n.t('Accept an agreement before recording milestones.') }}</ui-notice>
+                }
+                <div class="ind-fields">
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ms-mou">{{ i18n.t('Agreement') }}</label>
+                    <select hlmSelect id="ind-ms-mou" name="milestoneMou" [(ngModel)]="milestoneForm.mouId" required>
+                      <option [ngValue]="null">{{ i18n.t('Choose a verified agreement') }}</option>
+                      @for (mou of verifiedMous(); track mou.id) { <option [ngValue]="mou.id">{{ mouLabel(mou) }}</option> }
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ms-stage">{{ i18n.t('New project stage') }}</label>
+                    <select hlmSelect id="ind-ms-stage" name="milestoneStage" [(ngModel)]="milestoneForm.stage" required>
+                      @for (stage of projectStages; track stage) { <option [value]="stage">{{ stageLabel(stage) }}</option> }
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ms-date">{{ i18n.t('Milestone date') }}</label>
+                    <input hlmInput id="ind-ms-date" name="milestoneDate" type="date" [(ngModel)]="milestoneForm.milestoneOn" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ms-status">{{ i18n.t('Milestone state') }}</label>
+                    <select hlmSelect id="ind-ms-status" name="milestoneStatus" [(ngModel)]="milestoneForm.milestoneStatus">
+                      <option value="completed">{{ i18n.t('Completed') }}</option>
+                      <option value="planned">{{ i18n.t('Planned') }}</option>
+                      <option value="delayed">{{ i18n.t('Delayed') }}</option>
+                      <option value="blocked">{{ i18n.t('Blocked') }}</option>
+                    </select>
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-ms-source">{{ i18n.t('Registered source') }}</label>
+                    <select hlmSelect id="ind-ms-source" name="milestoneSource" [(ngModel)]="milestoneForm.sourceKey">
+                      <option value="">{{ i18n.t('Use direct URL only') }}</option>
+                      @for (source of sources(); track source.key) { <option [value]="source.key">{{ source.name }}</option> }
+                    </select>
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ms-url">{{ i18n.t('Official source URL') }}</label>
+                    <input hlmInput id="ind-ms-url" name="milestoneUrl" type="url" [(ngModel)]="milestoneForm.sourceUrl" required placeholder="https://…" />
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-ms-note">{{ i18n.t('What changed') }}</label>
+                    <textarea hlmInput id="ind-ms-note" name="milestoneNote" rows="4" [(ngModel)]="milestoneForm.note" required
+                      [placeholder]="i18n.t('State only what the linked evidence confirms')"></textarea>
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <button hlmBtn type="submit" [disabled]="milestoneEditor.invalid || !milestoneForm.mouId || running() !== null">
+                    @if (isRunning('milestone')) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg lucideSave class="h-4 w-4" aria-hidden="true"></svg> }
+                    {{ i18n.t('Append milestone') }}
+                  </button>
+                </div>
+              </form>
+
+              <aside hlmCard class="ind-card" aria-labelledby="ind-watch-h">
+                <div>
+                  <h3 id="ind-watch-h" class="ind-h3">{{ i18n.t('Evidence watch') }}</h3>
+                  <p class="ind-muted">{{ i18n.t('Verified agreements whose latest implementation evidence is absent or stale.') }}</p>
+                </div>
+                @if (staleMous().length === 0) {
+                  <ui-notice tone="resolved">{{ i18n.t('No current status gaps.') }}</ui-notice>
+                } @else {
+                  <ul class="ind-watch">
+                    @for (mou of staleMous(); track mou.id) {
+                      <li>
+                        <button hlmBtn variant="ghost" type="button" class="ind-watch-btn"
+                          [attr.aria-pressed]="milestoneForm.mouId === mou.id" (click)="milestoneForm.mouId = mou.id">
+                          <span class="ind-watch-title">{{ mouLabel(mou) }}</span>
+                          <small>{{ stageLabel(mou.projectStage) }} · {{ i18n.t('as of') }} {{ mou.statusAsOf || i18n.t('not published') }}</small>
+                        </button>
+                      </li>
+                    }
+                  </ul>
+                }
+              </aside>
+            </div>
+          }
+        </div>
+        }
+
+        <!-- ── Issues & gaps ─────────────────────────────────────────── -->
+        @if (activePanel() === 'gaps') {
+          <div class="ind-panel">
+          @if (activePanel() === 'gaps') {
+            <ui-page-header class="db-head" [level]="2" [bordered]="false"
+              [title]="i18n.t('Record an issue or improvement area')"
+              [description]="i18n.t('Attach a blocker to a district, an agreement, or both. Public issues appear in the observatory’s improvement queue.')" />
+
+            <form hlmCard class="ind-card" #constraintEditor="ngForm" (ngSubmit)="saveConstraint()" aria-labelledby="ind-gap-h">
+              <div class="ind-card-head">
+                <span class="ind-card-icon ind-card-icon--warn"><svg lucideTriangleAlert aria-hidden="true"></svg></span>
+                <div><p class="ind-kicker">{{ i18n.t('Evidence-backed gap') }}</p><h3 id="ind-gap-h" class="ind-h3">{{ i18n.t('Issue register entry') }}</h3></div>
+              </div>
+              <div class="ind-fields ind-fields--3">
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-district">{{ i18n.t('District') }}</label>
+                  <select hlmSelect id="ind-gap-district" name="constraintDistrict" [(ngModel)]="constraintForm.districtLgd">
+                    <option [ngValue]="null">{{ i18n.t('Not district-specific') }}</option>
+                    @for (district of districts(); track district.lgdCode) { <option [ngValue]="district.lgdCode">{{ district.name }}</option> }
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-mou">{{ i18n.t('Agreement') }}</label>
+                  <select hlmSelect id="ind-gap-mou" name="constraintMou" [(ngModel)]="constraintForm.mouId">
+                    <option [ngValue]="null">{{ i18n.t('Not agreement-specific') }}</option>
+                    @for (mou of verifiedMous(); track mou.id) { <option [ngValue]="mou.id">{{ mouLabel(mou) }}</option> }
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-cat">{{ i18n.t('Category') }}</label>
+                  <select hlmSelect id="ind-gap-cat" name="constraintCategory" [(ngModel)]="constraintForm.category">
+                    <option value="land">{{ i18n.t('Land') }}</option>
+                    <option value="power">{{ i18n.t('Power') }}</option>
+                    <option value="water">{{ i18n.t('Water') }}</option>
+                    <option value="skills">{{ i18n.t('Skills') }}</option>
+                    <option value="logistics">{{ i18n.t('Logistics') }}</option>
+                    <option value="approvals">{{ i18n.t('Approvals') }}</option>
+                    <option value="finance">{{ i18n.t('Finance') }}</option>
+                    <option value="evidence">{{ i18n.t('Evidence / data gap') }}</option>
+                    <option value="other">{{ i18n.t('Other') }}</option>
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-sev">{{ i18n.t('Severity') }}</label>
+                  <select hlmSelect id="ind-gap-sev" name="constraintSeverity" [(ngModel)]="constraintForm.severity">
+                    <option value="low">{{ i18n.t('Low') }}</option>
+                    <option value="medium">{{ i18n.t('Medium') }}</option>
+                    <option value="high">{{ i18n.t('High') }}</option>
+                    <option value="critical">{{ i18n.t('Critical') }}</option>
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-status">{{ i18n.t('Status') }}</label>
+                  <select hlmSelect id="ind-gap-status" name="constraintStatus" [(ngModel)]="constraintForm.status">
+                    <option value="open">{{ i18n.t('Open') }}</option>
+                    <option value="monitoring">{{ i18n.t('Monitoring') }}</option>
+                    <option value="resolved">{{ i18n.t('Resolved') }}</option>
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-date">{{ i18n.t('Raised on') }}</label>
+                  <input hlmInput id="ind-gap-date" name="constraintDate" type="date" [(ngModel)]="constraintForm.raisedOn" />
+                </div>
+                <div class="ind-field ind-span-all">
+                  <label hlmLabel for="ind-gap-title">{{ i18n.t('Issue / improvement title') }}</label>
+                  <input hlmInput id="ind-gap-title" name="constraintTitle" [(ngModel)]="constraintForm.title" required
+                    [placeholder]="i18n.t('Specific, decision-useful statement')" />
+                </div>
+                <div class="ind-field ind-span-all">
+                  <label hlmLabel for="ind-gap-detail">{{ i18n.t('Detail') }}</label>
+                  <textarea hlmInput id="ind-gap-detail" name="constraintDetail" rows="4" [(ngModel)]="constraintForm.detail"
+                    [placeholder]="i18n.t('Evidence, impact, proposed next action and what would close the issue')"></textarea>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-owner">{{ i18n.t('Owner') }}</label>
+                  <input hlmInput id="ind-gap-owner" name="constraintOwner" [(ngModel)]="constraintForm.owner" [placeholder]="i18n.t('Responsible team / department')" />
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-source">{{ i18n.t('Registered source') }}</label>
+                  <select hlmSelect id="ind-gap-source" name="constraintSource" [(ngModel)]="constraintForm.sourceKey">
+                    <option value="">{{ i18n.t('No registered source') }}</option>
+                    @for (source of sources(); track source.key) { <option [value]="source.key">{{ source.name }}</option> }
+                  </select>
+                </div>
+                <div class="ind-field">
+                  <label hlmLabel for="ind-gap-url">{{ i18n.t('Source URL') }}</label>
+                  <input hlmInput id="ind-gap-url" name="constraintUrl" type="url" [(ngModel)]="constraintForm.sourceUrl" placeholder="https://…" />
+                </div>
+              </div>
+              <div class="ind-footer">
+                <label class="ind-check">
+                  <hlm-checkbox name="constraintPublic" [(ngModel)]="constraintForm.public" />
+                  <span><strong>{{ i18n.t('Show in the public improvement queue') }}</strong>
+                    <small>{{ i18n.t('Keep internal coordination notes private.') }}</small></span>
+                </label>
+                <button hlmBtn type="submit" [disabled]="constraintEditor.invalid || (!constraintForm.districtLgd && !constraintForm.mouId) || running() !== null">
+                  @if (isRunning('constraint')) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg lucideSave class="h-4 w-4" aria-hidden="true"></svg> }
+                  {{ i18n.t('Record issue') }}
+                </button>
+              </div>
+            </form>
+          }
+        </div>
+        }
+
+        <!-- ── Source register ───────────────────────────────────────── -->
+        @if (activePanel() === 'sources') {
+          <div class="ind-panel">
+          @if (activePanel() === 'sources') {
+            <ui-page-header class="db-head" [level]="2" [bordered]="false"
+              [title]="i18n.t('Source register and automated feeds')"
+              [description]="i18n.t('Every metric or public agreement should resolve to a registered source, period and methodology note.')" />
+
+            <div class="ind-grid">
+              <ui-list-card asideCompact [title]="i18n.t('UDYAM district snapshot')" [description]="i18n.t('Requires DATA_GOV_IN_API_KEY on the backend.')">
+                <span media class="ind-media"><svg lucideDatabase aria-hidden="true"></svg></span>
+                <div aside>
+                  <button hlmBtn variant="outline" size="sm" type="button" (click)="sync('udyam')" [disabled]="running() !== null">
+                    @if (isRunning('sync-udyam')) { <hlm-spinner class="h-3.5 w-3.5" aria-hidden="true" /> } @else { <svg lucideRefreshCw class="h-3.5 w-3.5" aria-hidden="true"></svg> }
+                    {{ i18n.t('Sync now') }}
+                  </button>
+                </div>
+              </ui-list-card>
+              <ui-list-card asideCompact [title]="i18n.t('SIPCOT land availability')" [description]="i18n.t('Parser stops safely if the official page layout changes.')">
+                <span media class="ind-media"><svg lucideMapPin aria-hidden="true"></svg></span>
+                <div aside>
+                  <button hlmBtn variant="outline" size="sm" type="button" (click)="sync('sipcot')" [disabled]="running() !== null">
+                    @if (isRunning('sync-sipcot')) { <hlm-spinner class="h-3.5 w-3.5" aria-hidden="true" /> } @else { <svg lucideRefreshCw class="h-3.5 w-3.5" aria-hidden="true"></svg> }
+                    {{ i18n.t('Sync now') }}
+                  </button>
+                </div>
+              </ui-list-card>
+            </div>
+
+            <div class="ind-grid ind-grid--source">
+              <form hlmCard class="ind-card" #sourceEditor="ngForm" (ngSubmit)="saveSource()" aria-labelledby="ind-src-h">
+                <div class="ind-card-head">
+                  <span class="ind-card-icon"><svg lucideDatabase aria-hidden="true"></svg></span>
+                  <div><p class="ind-kicker">{{ i18n.t('Provenance entry') }}</p><h3 id="ind-src-h" class="ind-h3">{{ i18n.t('Add or update source') }}</h3></div>
+                </div>
+                <div class="ind-fields">
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-key">{{ i18n.t('Stable key') }}</label>
+                    <input hlmInput id="ind-src-key" name="sourceKey" [(ngModel)]="sourceForm.key" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-kind">{{ i18n.t('Source kind') }}</label>
+                    <select hlmSelect id="ind-src-kind" name="sourceKind" [(ngModel)]="sourceForm.kind">
+                      <option value="official">{{ i18n.t('Official') }}</option>
+                      <option value="operator">{{ i18n.t('Operator / company') }}</option>
+                      <option value="derived">{{ i18n.t('Derived') }}</option>
+                    </select>
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-src-name">{{ i18n.t('Name') }}</label>
+                    <input hlmInput id="ind-src-name" name="sourceName" [(ngModel)]="sourceForm.name" required />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-pub">{{ i18n.t('Publisher') }}</label>
+                    <input hlmInput id="ind-src-pub" name="sourcePublisher" [(ngModel)]="sourceForm.publisher" required />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-date">{{ i18n.t('Data as of') }}</label>
+                    <input hlmInput id="ind-src-date" name="sourceDate" type="date" [(ngModel)]="sourceForm.dataAsOf" />
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-src-url">{{ i18n.t('URL') }}</label>
+                    <input hlmInput id="ind-src-url" name="sourceUrl" type="url" [(ngModel)]="sourceForm.url" placeholder="https://…" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-res">{{ i18n.t('Resource ID') }}</label>
+                    <input hlmInput id="ind-src-res" name="sourceResource" [(ngModel)]="sourceForm.resourceId" [placeholder]="i18n.t('Dataset / resource UUID')" />
+                  </div>
+                  <div class="ind-field">
+                    <label hlmLabel for="ind-src-cad">{{ i18n.t('Refresh cadence') }}</label>
+                    <input hlmInput id="ind-src-cad" name="sourceCadence" [(ngModel)]="sourceForm.cadence" [placeholder]="i18n.t('monthly, annual, event…')" />
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-src-method">{{ i18n.t('Methodology / caveat') }}</label>
+                    <textarea hlmInput id="ind-src-method" name="sourceMethod" rows="4" [(ngModel)]="sourceForm.methodologyNote" required></textarea>
+                  </div>
+                  <div class="ind-field ind-span-2">
+                    <label hlmLabel for="ind-src-lic">{{ i18n.t('Licence note') }}</label>
+                    <input hlmInput id="ind-src-lic" name="sourceLicence" [(ngModel)]="sourceForm.licenceNote" />
+                  </div>
+                </div>
+                <div class="ind-actions">
+                  <button hlmBtn type="submit" [disabled]="sourceEditor.invalid || running() !== null">
+                    @if (isRunning('source')) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> } @else { <svg lucideSave class="h-4 w-4" aria-hidden="true"></svg> }
+                    {{ i18n.t('Save source') }}
+                  </button>
+                </div>
+              </form>
+
+              <section class="ind-register" aria-labelledby="ind-reg-h">
+                <div class="ind-row">
+                  <h3 id="ind-reg-h" class="ind-h3">{{ i18n.t('Registered sources') }}</h3>
+                  <span hlmBadge variant="secondary">{{ sources().length }}</span>
+                </div>
+                @if (sources().length === 0) {
+                  <ui-empty-state variant="inline" message="No sources registered yet.">
+                    <svg lucideDatabase aria-hidden="true"></svg>
+                  </ui-empty-state>
+                } @else {
+                  <ul class="ind-list">
+                    @for (source of sourceView().items; track source.key) {
+                      <li>
+                        <ui-list-card dense [level]="4" [title]="source.name" [description]="source.publisher + ' · ' + (source.cadence || i18n.t('manual refresh'))">
+                          <ng-container badges>
+                            <span hlmBadge [variant]="sourceKindBadge(source.kind)">{{ sourceKindLabel(source.kind) }}</span>
+                            <span hlmBadge variant="outline" class="ind-mono">{{ source.key }}</span>
+                          </ng-container>
+                          @if (source.methodologyNote) { <p class="ind-small">{{ source.methodologyNote }}</p> }
+                          <ng-container meta>
+                            <span>@if (source.dataAsOf) { {{ i18n.t('Data as of') }} {{ source.dataAsOf }} } @else { {{ i18n.t('Period not supplied') }} }</span>
+                            @if (source.url) {
+                              <a class="ind-link" [href]="source.url" target="_blank" rel="noopener">{{ i18n.t('Open') }} <svg lucideExternalLink aria-hidden="true"></svg></a>
+                            }
+                          </ng-container>
+                        </ui-list-card>
+                      </li>
+                    }
+                  </ul>
+                  @if (sourceView().pageCount > 1 || sourceList.pageSize() !== sourceSizes[0]) {
+                    <ui-pager [page]="sourceView().page" [hasMore]="sourceView().page < sourceView().pageCount" [lastPage]="sourceView().pageCount"
+                      [pageSize]="sourceList.pageSize()" [pageSizes]="sourceSizes" [sizeLabel]="i18n.t('Sources per page')"
+                      (first)="sourceList.go(1)" (prev)="sourceList.go(sourceView().page - 1)" (next)="sourceList.go(sourceView().page + 1)"
+                      (last)="sourceList.go(sourceView().pageCount)" (pageSizeChange)="sourceList.setPageSize($event)" />
+                  }
+                }
+              </section>
+            </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+  </ui-async>
+</ui-dashboard-page>

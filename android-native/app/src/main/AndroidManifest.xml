@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:name=".NammaTNApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.NammaTN"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/Theme.NammaTN.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- App Links (verified via public/.well-known/assetlinks.json):
+                 https://nammatn.in/issues/{id}  — issue page
+                 https://nammatn.in/i/{id}       — X share card for an issue
+                 https://nammatn.in/report?…     — report form, optionally pre-filled
+                 Parsed by core/di/DeepLinks.kt. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="nammatn.in" />
+                <data android:pathPrefix="/issues/" />
+                <data android:pathPrefix="/i/" />
+                <data android:path="/report" />
+            </intent-filter>
+
+            <!-- Share-target: sharing a photo into NammaTN starts a pre-filled report. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+
+            <!-- Launcher App Shortcuts (long-press the icon). -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <!-- FCM push. Inert without a google-services.json (FCM won't start the
+             service, and FcmRegistration guards every Firebase call), so the app
+             runs fine until push credentials are dropped in. -->
+        <service
+            android:name=".core.fcm.NammaFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Route FCM's default notifications to our channel + monochrome icon. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="issue_updates" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_launcher_monochrome" />
+
+        <!-- One-tap "Confirm" action on a report-verification push. Only ever
+             triggered by our own PendingIntents, so not exported. -->
+        <receiver
+            android:name=".core.fcm.NotificationActionReceiver"
+            android:exported="false" />
+
+        <!-- "Post on X with image": the share chooser's target-chosen callback.
+             Only our own PendingIntent targets it, so not exported. -->
+        <receiver
+            android:name=".feature.xaccountability.XShareChosenReceiver"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Home-screen Glance widget ("My reports" + near-me counts). Glance drives
+             the RemoteViews; a periodic WorkManager job keeps the snapshot fresh. -->
+        <receiver
+            android:name=".feature.widget.NammaWidgetReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/namma_widget_info" />
+        </receiver>
+    </application>
+</manifest>

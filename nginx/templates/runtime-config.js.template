@@ -1,0 +1,3 @@
+window.__NAMMATN_RUNTIME_CONFIG__ = Object.freeze({
+  cartoBasemapApiKey: "${CARTO_BASEMAP_API_KEY}"
+});

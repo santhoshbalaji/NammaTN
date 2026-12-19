@@ -1,0 +1,38 @@
+name,fuel,utility,installed_mw,commissioned_year,latitude,longitude
+North Chennai Thermal Power Station,coal,TNPGCL,2630,1995,13.261,80.323
+Mettur Thermal Power Station,coal,TNPGCL,1440,1987,11.786,77.801
+Tuticorin Thermal Power Station,coal,TNPGCL,1050,1979,8.762,78.183
+Ennore Thermal Power Station,coal,TNPGCL,450,1970,13.231,80.322
+Udangudi Supercritical Thermal Power Station,coal,TNPGCL,1320,2024,8.436,78.061
+NTPC Vallur Thermal Power Station,coal,NTPC,1500,2014,13.283,80.318
+"NLC Tamil Nadu Power (NTPL), Tuticorin",coal,NLC,1000,2015,8.769,78.201
+"Coastal Energen Thermal Power Plant, Tuticorin",coal,private,1200,2013,8.792,78.151
+"IL&FS Tamil Nadu Power (ITPCL), Cuddalore",coal,private,1200,2015,11.752,79.781
+"OPG Power Plant, Gummidipoondi",coal,private,414,2013,13.401,80.108
+"IND-Barath Power Plant, Tuticorin",coal,private,300,2013,8.801,78.142
+Neyveli Thermal Power Station (NLC),lignite,NLC,2490,1962,11.606,79.474
+NLC New Neyveli Thermal Power Station,lignite,NLC,1000,2021,11.545,79.487
+"ST-CMS Lignite Power Plant, Neyveli",lignite,private,250,2002,11.590,79.470
+Kudankulam Nuclear Power Plant,nuclear,NPCIL,2000,2013,8.168,77.712
+Madras Atomic Power Station (Kalpakkam),nuclear,NPCIL,440,1984,12.558,80.175
+Valuthur Gas Turbine Power Station,gas,TNPGCL,187,1998,9.417,78.808
+Basin Bridge Gas Turbine Station,gas,TNPGCL,120,1998,13.108,80.271
+Kuttalam Gas Turbine Power Station,gas,TNPGCL,101,2000,11.130,79.540
+"PPN Power Plant, Pillaiperumalnallur",gas,private,330,2001,10.930,79.830
+Kadamparai Pumped Storage Hydro,hydro,TNGECL,400,1987,10.362,76.953
+Kundah Hydro Electric Scheme,hydro,TNGECL,585,1962,11.350,76.600
+Mettur Hydro Electric Power Station,hydro,TNGECL,200,1966,11.795,77.802
+Lower Periyar Hydro Electric Power Station,hydro,TNGECL,180,1989,9.900,77.220
+Pykara Ultimate Stage Hydro (PUSHEP),hydro,TNGECL,150,2004,11.420,76.560
+Kodayar Hydro Electric Scheme,hydro,TNGECL,100,1962,8.350,77.350
+Sholayar Hydro Electric Power Station,hydro,TNGECL,95,1971,10.325,76.752
+Aliyar Hydro Electric Power Station,hydro,TNGECL,60,1966,10.480,76.970
+Pykara Hydro Electric Power Station,hydro,TNGECL,59,1932,11.425,76.545
+Papanasam Hydro Electric Power Station,hydro,TNGECL,56,1944,8.705,77.355
+Moyar Hydro Electric Power Station,hydro,TNGECL,36,1958,11.555,76.850
+Sarkarpathy Hydro Electric Power Station,hydro,TNGECL,30,1966,10.420,76.900
+Bhavani Kattalai Barrage Hydro Electric Power Station,hydro,TNGECL,30,1998,11.445,77.680
+Servalar Hydro Electric Power Station,hydro,TNGECL,20,1985,8.680,77.300
+Muppandal Wind Farm,wind,private,1500,1990,8.254,77.547
+Kamuthi Solar Power Project,solar,private,648,2016,9.351,78.393
+"NLC Solar Power Plant, Neyveli",solar,NLC,140,2017,11.600,79.450

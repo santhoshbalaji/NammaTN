@@ -1,0 +1,15 @@
+# report	kind	page	ocr	printed	note
+116197	fix	57	equivalent to 26,547.25 crore	equivalent to ₹6,547.25 crore	page image: ₹6,547.25 crore (pass A read the rupee sign as a 2; pass B read it right)
+116197	fix	57	extent of 9,138.32 crore	extent of ₹9,138.32 crore	page image: rupee sign printed before 9,138.32
+116197	fix	57	loss of 12,623.41 crore	loss of ₹12,623.41 crore	page image: rupee sign printed before 12,623.41
+119486	passb	30	is	ts	pass B misread "is" ("ts"); pass A and the sentence read "is fixed"
+119486	passb	35	is	ts	pass B misread "is" ("ts"); pass A and the sentence read "is conducted"
+112857	fix	12	tax of 21.15 lakh	tax of ₹21.15 lakh	page image: rupee sign printed before 21.15 (the OCR dropped it)
+117578	fix	11	Surcharge of 1.20 crore	Surcharge of ₹1.20 crore	page image: rupee sign printed before 1.20 (the OCR dropped it)
+114335	fix	17	grant of 11.52 crore	grant of ₹11.52 crore	page image: rupee sign printed before 11.52 (the OCR dropped it)
+118801	fix	11	efc.) were	etc.) were	page image: "PAN, etc.) were" (OCR read t as f)
+118801	fix	11	“Government land’	‘Government land’	page image: single quotes around Government land
+118801	fix	13	function keys, efc.	function keys, etc.	page image: "use of function keys, etc."
+118801	fix	32	debentures, efc.	debentures, etc.	page image: "securing debentures, etc."
+118801	passb	11	etc	efc	pass B misread "etc" ("efc"); pass A and the image read "etc."
+118801	passb	55	NLRMP	NLURMP	pass B misread "NLRMP"; pass A and the image read NLRMP

@@ -1,0 +1,24 @@
+name: Data correction
+description: Report inaccurate or outdated public reference data
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Affected record or page
+      description: Include the district, office, constituency or record identifier and a NammaTN link if available.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: Describe the current entry and what should change. Omit private contact details and other personal data.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: Link to the official publication or roster and give its date in the correction above when available.
+    validations:
+      required: true

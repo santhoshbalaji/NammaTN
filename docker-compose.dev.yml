@@ -1,0 +1,69 @@
+# Dev stack on VPS — access via the private network IP, never exposed to the internet.
+#
+# Usage on the dev host (from the checkout directory):
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#
+# From your Mac, access:
+#   Angular dev server  →  http://<private-ip>:4201
+#   Go backend          →  http://<private-ip>:8082
+#   PostgreSQL          →  postgres://app:app@<private-ip>:5433/app
+#
+# VS Code Remote SSH:  ssh ubuntu@<private-ip>  (then open this folder)
+# Hot reload:          the backend and frontend volumes are bind-mounted from
+#                      the cloned repo, so saving a file triggers a rebuild.
+
+services:
+  db:
+    ports:
+      # Expose on private-network port (5433 avoids clash with prod 5432)
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: appdev
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: appdev
+
+  backend:
+    # Build from source on the VPS — no pre-built image needed for dev
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      ADDR: :8080
+      DATABASE_URL: postgres://app:appdev@db:5432/appdev?sslmode=disable
+      JWT_SECRET: dev-only-not-for-production
+      JWT_ACCESS_TTL: 24h
+      JWT_REFRESH_TTL: 720h
+      CORS_ORIGINS: "http://localhost:4201,http://0.0.0.0:4201"
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123dev
+      ALLOW_REGISTRATION: "true"
+      APP_ENV: development
+    ports:
+      # Accessible from Mac browser via the private network IP
+      - "8082:8080"
+    volumes:
+      # Hot-reload: rebuild with  docker compose restart backend
+      - ./backend:/src
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    # Angular dev server with hot reload via ng serve
+    image: node:22-alpine
+    working_dir: /app
+    command: >
+      sh -c "npm ci --prefer-offline &&
+             npx ng serve --host 0.0.0.0 --port 4200
+               --proxy-config proxy.conf.dev.json
+               --configuration development"
+    environment:
+      NODE_ENV: development
+    ports:
+      # Accessible from Mac browser via the private network IP
+      - "4201:4200"
+    volumes:
+      - .:/app
+      - /app/node_modules   # anonymous volume — don't bind-mount Mac's node_modules
+    depends_on:
+      - backend

@@ -1,0 +1,30 @@
+/* /admin-login — outside the app shell, same layout as /login: brand mark over
+   one helm card whose header is the page <h1>. */
+.auth-screen {
+  min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+  padding: var(--ds-space-lg) var(--ds-space-md);
+  background: radial-gradient(1200px 600px at 50% -10%, var(--brand-soft) 0%, var(--surface-page) 55%, var(--surface-page) 100%);
+}
+.auth-wrap { width: 100%; max-width: 26rem; display: flex; flex-direction: column; gap: var(--ds-space-lg); }
+
+.auth-brand { display: flex; align-items: center; justify-content: center; gap: var(--ds-space-sm); }
+.auth-brand-badge { width: 2.75rem; height: 2.75rem; border-radius: var(--ds-radius-md); object-fit: contain; box-shadow: var(--ds-shadow-md); }
+.auth-brand-text { display: flex; flex-direction: column; }
+.auth-brand-title { font-size: var(--ds-text-card-title); font-weight: 700; line-height: var(--ds-text-card-title-leading); color: var(--text-primary); }
+.auth-brand-sub { font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading); color: var(--text-secondary); }
+
+/* Unlayered: beats the helm card recipe. */
+.auth-card {
+  gap: 0; padding: 0; border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-md);
+  background: var(--surface-card); border: 1px solid var(--border-default); overflow: hidden;
+}
+.auth-head { justify-content: center; text-align: center; padding: var(--ds-space-lg) var(--ds-space-lg) var(--ds-space-xs); }
+.auth-body { display: flex; flex-direction: column; gap: var(--ds-space-md); padding: var(--ds-space-md) var(--ds-space-lg) var(--ds-space-lg); }
+.auth-field { display: flex; flex-direction: column; gap: var(--ds-space-xs); }
+.auth-submit { width: 100%; }
+.auth-spinner { width: 1rem; height: 1rem; }
+.auth-foot {
+  display: flex; align-items: center; justify-content: center; margin: 0;
+  padding: var(--ds-space-sm) var(--ds-space-lg); border-top: 1px solid var(--border-soft); background: var(--surface-muted);
+  font-size: var(--ds-text-meta); color: var(--text-muted);
+}

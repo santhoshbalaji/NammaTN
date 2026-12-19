@@ -1,0 +1,1689 @@
+[
+ {
+  "fiscalYear": "2025-26",
+  "month": "2026-01",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-MKI-Jan-2026-0699826a8d00936-01677832.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 331568.76,
+    "actual": 225137.22,
+    "pctOfBudget": 67.9,
+    "prevYearPct": 73.84,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 278916.07,
+    "actual": 201052.86,
+    "pctOfBudget": 72.08,
+    "prevYearPct": 77.23,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 93619.74,
+    "actual": 59010.27,
+    "pctOfBudget": 63.03,
+    "prevYearPct": 80.25,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 26109.88,
+    "actual": 20643.33,
+    "pctOfBudget": 79.06,
+    "prevYearPct": 74.61,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 235.13,
+    "actual": 138.1,
+    "pctOfBudget": 58.73,
+    "prevYearPct": 67.79,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 70309.85,
+    "actual": 52906.42,
+    "pctOfBudget": 75.25,
+    "prevYearPct": 71.81,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 12944,
+    "actual": 9690.51,
+    "pctOfBudget": 74.86,
+    "prevYearPct": 75.02,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 58021.5,
+    "actual": 46491.12,
+    "pctOfBudget": 80.13,
+    "prevYearPct": 87.93,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 17675.98,
+    "actual": 12173.11,
+    "pctOfBudget": 68.87,
+    "prevYearPct": 59.15,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 28818.58,
+    "actual": 10691.86,
+    "pctOfBudget": 37.1,
+    "prevYearPct": 60.91,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 23834.11,
+    "actual": 13392.5,
+    "pctOfBudget": 56.19,
+    "prevYearPct": 55.28,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 107724.15,
+    "actual": 104119.48,
+    "pctOfBudget": 96.65,
+    "prevYearPct": 73.48,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 755.89,
+    "actual": 1544.67,
+    "pctOfBudget": 204.35,
+    "prevYearPct": 22.81,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 106963.22,
+    "actual": 102557.34,
+    "pctOfBudget": 95.88,
+    "prevYearPct": 75.69,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 439292.91,
+    "actual": 329256.7,
+    "pctOfBudget": 74.95,
+    "prevYearPct": 73.74,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 376781.79,
+    "actual": 290523.73,
+    "pctOfBudget": 77.11,
+    "prevYearPct": 74.77,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 69113.61,
+    "actual": 47819.65,
+    "pctOfBudget": 69.19,
+    "prevYearPct": 68.65,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 73518.18,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 46214.09,
+    "actual": 35546.75,
+    "pctOfBudget": 76.92,
+    "prevYearPct": 78.12,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 59531.33,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 57677.87,
+    "actual": 34473.76,
+    "pctOfBudget": 59.77,
+    "prevYearPct": 56,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 434459.65,
+    "actual": 324997.49,
+    "pctOfBudget": 74.8,
+    "prevYearPct": 72.53,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 10343.75,
+    "actual": 4259.22,
+    "pctOfBudget": 41.18,
+    "prevYearPct": 63.36,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -45213.03,
+    "actual": -65386.51,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -112473.72,
+    "actual": -102557.35,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -43360.11,
+    "actual": -54737.7,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2025-26",
+  "month": "2026-02",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-merged-MKI-Feb-2026-069ba9d98a17ac2-51040392.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 331568.76,
+    "actual": 250011.58,
+    "pctOfBudget": 75.4,
+    "prevYearPct": 80.47,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 278916.07,
+    "actual": 222774.55,
+    "pctOfBudget": 79.87,
+    "prevYearPct": 84.9,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 93619.74,
+    "actual": 65410.38,
+    "pctOfBudget": 69.87,
+    "prevYearPct": 87.24,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 26109.88,
+    "actual": 22919.92,
+    "pctOfBudget": 87.78,
+    "prevYearPct": 83.35,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 235.13,
+    "actual": 157.39,
+    "pctOfBudget": 66.94,
+    "prevYearPct": 71.08,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 70309.85,
+    "actual": 58384.66,
+    "pctOfBudget": 83.04,
+    "prevYearPct": 79.33,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 12944,
+    "actual": 10738.18,
+    "pctOfBudget": 82.96,
+    "prevYearPct": 83.01,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 58021.5,
+    "actual": 51655.19,
+    "pctOfBudget": 89.03,
+    "prevYearPct": 96.78,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 17675.98,
+    "actual": 13508.84,
+    "pctOfBudget": 76.42,
+    "prevYearPct": 65.24,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 28818.58,
+    "actual": 12076.23,
+    "pctOfBudget": 41.9,
+    "prevYearPct": 63.43,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 23834.11,
+    "actual": 15160.8,
+    "pctOfBudget": 63.61,
+    "prevYearPct": 56.43,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 107558.16,
+    "actual": 118456.63,
+    "pctOfBudget": 110.13,
+    "prevYearPct": 75.56,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 755.89,
+    "actual": 1573.55,
+    "pctOfBudget": 208.17,
+    "prevYearPct": 23.37,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 106797.23,
+    "actual": 116862.43,
+    "pctOfBudget": 109.42,
+    "prevYearPct": 77.84,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 439126.92,
+    "actual": 368468.21,
+    "pctOfBudget": 83.91,
+    "prevYearPct": 79.12,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 412344.44,
+    "actual": 323820.83,
+    "pctOfBudget": 78.53,
+    "prevYearPct": 80.11,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 69113.61,
+    "actual": 51741.09,
+    "pctOfBudget": 74.86,
+    "prevYearPct": 74.83,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 74618.55,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 46214.09,
+    "actual": 38512.59,
+    "pctOfBudget": 83.34,
+    "prevYearPct": 84.67,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 72433.63,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 62226.58,
+    "actual": 39004.83,
+    "pctOfBudget": 62.68,
+    "prevYearPct": 61.57,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 474571.02,
+    "actual": 362825.66,
+    "pctOfBudget": 76.45,
+    "prevYearPct": 77.9,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 13149.38,
+    "actual": 5642.55,
+    "pctOfBudget": 42.91,
+    "prevYearPct": 66.49,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -80775.68,
+    "actual": -73809.25,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -155390.71,
+    "actual": -116862.43,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -86277.1,
+    "actual": -65121.34,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2025-26",
+  "month": "2026-03",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-MKI-March-S-2026-06a4742978edaa9-60878946.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 331568.76,
+    "actual": 291114,
+    "pctOfBudget": 87.8,
+    "prevYearPct": 93.9,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 278916.07,
+    "actual": 249312.36,
+    "pctOfBudget": 89.39,
+    "prevYearPct": 95.01,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 93619.74,
+    "actual": 72008.54,
+    "pctOfBudget": 76.92,
+    "prevYearPct": 96.07,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 26109.88,
+    "actual": 25510.92,
+    "pctOfBudget": 97.71,
+    "prevYearPct": 93.62,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 235.13,
+    "actual": 170.83,
+    "pctOfBudget": 72.65,
+    "prevYearPct": 75.04,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 70309.85,
+    "actual": 65177.56,
+    "pctOfBudget": 92.7,
+    "prevYearPct": 89.58,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 12944,
+    "actual": 11835.82,
+    "pctOfBudget": 91.44,
+    "prevYearPct": 90.27,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 58021.5,
+    "actual": 56819.23,
+    "pctOfBudget": 97.93,
+    "prevYearPct": 105.5,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 17675.98,
+    "actual": 17789.45,
+    "pctOfBudget": 100.64,
+    "prevYearPct": 87.23,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 28818.58,
+    "actual": 23724.03,
+    "pctOfBudget": 82.32,
+    "prevYearPct": 102.67,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 23834.11,
+    "actual": 18077.62,
+    "pctOfBudget": 75.85,
+    "prevYearPct": 70.69,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 107558.16,
+    "actual": 135530.8,
+    "pctOfBudget": 126.01,
+    "prevYearPct": 92.37,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 755.89,
+    "actual": 2793.01,
+    "pctOfBudget": 369.5,
+    "prevYearPct": 79.48,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 106797.23,
+    "actual": 132707.64,
+    "pctOfBudget": 124.26,
+    "prevYearPct": 92.9,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 439126.92,
+    "actual": 426644.8,
+    "pctOfBudget": 97.16,
+    "prevYearPct": 93.48,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 412344.44,
+    "actual": 368623.52,
+    "pctOfBudget": 89.4,
+    "prevYearPct": 88.51,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 69113.61,
+    "actual": 67797.43,
+    "pctOfBudget": 98.1,
+    "prevYearPct": 95.92,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 74618.55,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 46214.09,
+    "actual": 43461.65,
+    "pctOfBudget": 94.04,
+    "prevYearPct": 95.57,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 72433.63,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 62226.58,
+    "actual": 51224.89,
+    "pctOfBudget": 82.32,
+    "prevYearPct": 86.21,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 474571.02,
+    "actual": 419848.41,
+    "pctOfBudget": 88.47,
+    "prevYearPct": 88.21,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 13149.38,
+    "actual": 6796.39,
+    "pctOfBudget": 51.69,
+    "prevYearPct": 69.86,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -80775.68,
+    "actual": -77509.52,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -155390.71,
+    "actual": -132707.64,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -86277.1,
+    "actual": -64910.21,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2026-27",
+  "month": "2026-04",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-APRIL-2026-MKI-06a0bed720e3c21-51774174.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 344575.31,
+    "actual": 21551.29,
+    "pctOfBudget": 6.25,
+    "prevYearPct": 5.82,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 292109.77,
+    "actual": 20544.54,
+    "pctOfBudget": 7.03,
+    "prevYearPct": 6.01,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 87049.65,
+    "actual": 7893.87,
+    "pctOfBudget": 9.07,
+    "prevYearPct": 5.7,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 31881.37,
+    "actual": 1640.67,
+    "pctOfBudget": 5.15,
+    "prevYearPct": 7.25,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 264.96,
+    "actual": 8.21,
+    "pctOfBudget": 3.1,
+    "prevYearPct": 6.61,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 75366.83,
+    "actual": 4998.23,
+    "pctOfBudget": 6.63,
+    "prevYearPct": 5.77,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 13668.15,
+    "actual": 1022.33,
+    "pctOfBudget": 7.48,
+    "prevYearPct": 7.15,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 62530.65,
+    "actual": 3596.29,
+    "pctOfBudget": 5.75,
+    "prevYearPct": 5.75,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 21348.16,
+    "actual": 1384.94,
+    "pctOfBudget": 6.49,
+    "prevYearPct": 6.8,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 27703.87,
+    "actual": 994.2,
+    "pctOfBudget": 3.59,
+    "prevYearPct": 3.43,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 24761.66,
+    "actual": 12.55,
+    "pctOfBudget": 0.05,
+    "prevYearPct": 6.52,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 122688.42,
+    "actual": 7799.1,
+    "pctOfBudget": 6.36,
+    "prevYearPct": 13.34,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 722.06,
+    "actual": 116.62,
+    "pctOfBudget": 16.15,
+    "prevYearPct": 33.19,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 121949.36,
+    "actual": 7679.27,
+    "pctOfBudget": 6.3,
+    "prevYearPct": 13.2,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 467263.73,
+    "actual": 29350.39,
+    "pctOfBudget": 6.28,
+    "prevYearPct": 7.66,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 394588.17,
+    "actual": 28327.49,
+    "pctOfBudget": 7.18,
+    "prevYearPct": 8.77,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 76451.8,
+    "actual": 3267.76,
+    "pctOfBudget": 4.27,
+    "prevYearPct": 4.46,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 77310.51,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 61599.66,
+    "actual": 5421.97,
+    "pctOfBudget": 8.8,
+    "prevYearPct": 11.24,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 61096.75,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 59602.71,
+    "actual": 1011.27,
+    "pctOfBudget": 1.7,
+    "prevYearPct": 1.24,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 454190.88,
+    "actual": 29338.76,
+    "pctOfBudget": 6.46,
+    "prevYearPct": 7.77,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 14430.37,
+    "actual": 11.63,
+    "pctOfBudget": 0.08,
+    "prevYearPct": 0.04,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -50012.86,
+    "actual": -6776.2,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -123306.88,
+    "actual": -7679.27,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -46855.08,
+    "actual": -4411.51,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2026-27",
+  "month": "2026-05",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-MKI-MAY-2026-06a353cdd84a5f6-28988387.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 344575.31,
+    "actual": 42240.1,
+    "pctOfBudget": 12.26,
+    "prevYearPct": 10.99,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 292109.77,
+    "actual": 39696.7,
+    "pctOfBudget": 13.59,
+    "prevYearPct": 11.72,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 87049.65,
+    "actual": 14085.2,
+    "pctOfBudget": 16.18,
+    "prevYearPct": 11.69,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 31881.37,
+    "actual": 3587.17,
+    "pctOfBudget": 11.25,
+    "prevYearPct": 14.96,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 264.96,
+    "actual": 22,
+    "pctOfBudget": 8.3,
+    "prevYearPct": 15.99,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 75366.83,
+    "actual": 10137.49,
+    "pctOfBudget": 13.45,
+    "prevYearPct": 14.4,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 13668.15,
+    "actual": 1935.47,
+    "pctOfBudget": 14.16,
+    "prevYearPct": 14.55,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 62530.65,
+    "actual": 7192.58,
+    "pctOfBudget": 11.5,
+    "prevYearPct": 5.75,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 21348.16,
+    "actual": 2736.8,
+    "pctOfBudget": 12.82,
+    "prevYearPct": 13.96,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 27703.87,
+    "actual": 2026.53,
+    "pctOfBudget": 7.31,
+    "prevYearPct": 6.83,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 24761.66,
+    "actual": 516.87,
+    "pctOfBudget": 2.09,
+    "prevYearPct": 7.41,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 122688.42,
+    "actual": 11249.97,
+    "pctOfBudget": 9.17,
+    "prevYearPct": 16.24,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 722.06,
+    "actual": 171.66,
+    "pctOfBudget": 23.77,
+    "prevYearPct": 39.33,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 121949.36,
+    "actual": 11073.74,
+    "pctOfBudget": 9.08,
+    "prevYearPct": 16.07,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 467263.73,
+    "actual": 53490.07,
+    "pctOfBudget": 11.45,
+    "prevYearPct": 12.27,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 394588.17,
+    "actual": 51123.6,
+    "pctOfBudget": 12.96,
+    "prevYearPct": 13.84,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 76451.8,
+    "actual": 7836.51,
+    "pctOfBudget": 10.25,
+    "prevYearPct": 9.76,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 77310.51,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 61599.66,
+    "actual": 8751.17,
+    "pctOfBudget": 14.21,
+    "prevYearPct": 18.2,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 61096.75,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 59602.71,
+    "actual": 2337.53,
+    "pctOfBudget": 3.92,
+    "prevYearPct": 3.16,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 454190.88,
+    "actual": 53461.13,
+    "pctOfBudget": 11.77,
+    "prevYearPct": 12.43,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 14430.37,
+    "actual": 28.94,
+    "pctOfBudget": 0.2,
+    "prevYearPct": 1.2,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -50012.86,
+    "actual": -8883.5,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -123306.88,
+    "actual": -11073.74,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -46855.08,
+    "actual": -3237.23,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2026-27",
+  "month": "2026-06",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-MKI-JUNE-2026-06a5b9b7d5b6468-16650221.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 344575.31,
+    "actual": 64944.97,
+    "pctOfBudget": 18.85,
+    "prevYearPct": 19.23,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 292109.77,
+    "actual": 60061.72,
+    "pctOfBudget": 20.56,
+    "prevYearPct": 20.21,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 87049.65,
+    "actual": 20478.39,
+    "pctOfBudget": 23.52,
+    "prevYearPct": 16.84,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 31881.37,
+    "actual": 5888.75,
+    "pctOfBudget": 18.47,
+    "prevYearPct": 22.48,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 264.96,
+    "actual": 30.03,
+    "pctOfBudget": 11.33,
+    "prevYearPct": 22.04,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 75366.83,
+    "actual": 15975.45,
+    "pctOfBudget": 21.2,
+    "prevYearPct": 21.27,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 13668.15,
+    "actual": 2990.94,
+    "pctOfBudget": 21.88,
+    "prevYearPct": 22.44,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 62530.65,
+    "actual": 10788.87,
+    "pctOfBudget": 17.25,
+    "prevYearPct": 22.92,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 21348.16,
+    "actual": 3909.3,
+    "pctOfBudget": 18.31,
+    "prevYearPct": 19.97,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 27703.87,
+    "actual": 3172.43,
+    "pctOfBudget": 11.45,
+    "prevYearPct": 10.05,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 24761.66,
+    "actual": 1710.81,
+    "pctOfBudget": 6.91,
+    "prevYearPct": 18.85,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 122688.42,
+    "actual": 21133.23,
+    "pctOfBudget": 17.23,
+    "prevYearPct": 18.31,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 722.06,
+    "actual": 246.66,
+    "pctOfBudget": 34.16,
+    "prevYearPct": 45.6,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 121949.36,
+    "actual": 20881.25,
+    "pctOfBudget": 17.12,
+    "prevYearPct": 18.12,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 467263.73,
+    "actual": 86078.2,
+    "pctOfBudget": 18.42,
+    "prevYearPct": 19,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 394588.17,
+    "actual": 82627.17,
+    "pctOfBudget": 20.94,
+    "prevYearPct": 21.04,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 76451.8,
+    "actual": 14618.33,
+    "pctOfBudget": 19.12,
+    "prevYearPct": 18.08,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 77310.51,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 61599.66,
+    "actual": 13200.24,
+    "pctOfBudget": 21.43,
+    "prevYearPct": 26.83,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 61096.75,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 59602.71,
+    "actual": 3293.9,
+    "pctOfBudget": 5.53,
+    "prevYearPct": 7.26,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 454190.88,
+    "actual": 85921.07,
+    "pctOfBudget": 18.92,
+    "prevYearPct": 19.22,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 14430.37,
+    "actual": 157.12,
+    "pctOfBudget": 1.09,
+    "prevYearPct": 3.08,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -50012.86,
+    "actual": -17682.2,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -123306.88,
+    "actual": -20881.24,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -46855.08,
+    "actual": -6262.91,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ },
+ {
+  "fiscalYear": "2026-27",
+  "month": "2026-07",
+  "sourceUrl": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-MKI-JULY-2026-06a859a5f281090-36012275.pdf",
+  "indicators": [
+   {
+    "key": "revenue_receipts",
+    "label": "Revenue Receipts",
+    "budgetEstimate": 344575.31,
+    "actual": 89718.47,
+    "pctOfBudget": 26.04,
+    "prevYearPct": 25.9,
+    "order": 0
+   },
+   {
+    "key": "tax_revenue",
+    "label": "Tax Revenue",
+    "budgetEstimate": 292109.77,
+    "actual": 82566.57,
+    "pctOfBudget": 28.27,
+    "prevYearPct": 27.33,
+    "order": 1
+   },
+   {
+    "key": "sgst",
+    "label": "Goods and Service Tax (SGST)",
+    "budgetEstimate": 87049.65,
+    "actual": 27384.03,
+    "pctOfBudget": 31.46,
+    "prevYearPct": 23.7,
+    "order": 2
+   },
+   {
+    "key": "stamps_registration",
+    "label": "Stamps and Registration Fees",
+    "budgetEstimate": 31881.37,
+    "actual": 8295.68,
+    "pctOfBudget": 26.02,
+    "prevYearPct": 30.81,
+    "order": 3
+   },
+   {
+    "key": "land_revenue",
+    "label": "Land Revenue",
+    "budgetEstimate": 264.96,
+    "actual": 48.26,
+    "pctOfBudget": 18.21,
+    "prevYearPct": 28.4,
+    "order": 4
+   },
+   {
+    "key": "sales_tax",
+    "label": "Taxes on Sales, Trade etc",
+    "budgetEstimate": 75366.83,
+    "actual": 22133.53,
+    "pctOfBudget": 29.37,
+    "prevYearPct": 28.16,
+    "order": 5
+   },
+   {
+    "key": "state_excise",
+    "label": "State Excise Duties",
+    "budgetEstimate": 13668.15,
+    "actual": 4084.09,
+    "pctOfBudget": 29.88,
+    "prevYearPct": 30.32,
+    "order": 6
+   },
+   {
+    "key": "union_tax_share",
+    "label": "State's share of Union Taxes",
+    "budgetEstimate": 62530.65,
+    "actual": 15255.35,
+    "pctOfBudget": 24.4,
+    "prevYearPct": 30.13,
+    "order": 7
+   },
+   {
+    "key": "other_taxes",
+    "label": "Other Taxes and Duties",
+    "budgetEstimate": 21348.16,
+    "actual": 5365.63,
+    "pctOfBudget": 25.13,
+    "prevYearPct": 26.65,
+    "order": 8
+   },
+   {
+    "key": "non_tax_revenue",
+    "label": "Non-Tax Revenue",
+    "budgetEstimate": 27703.87,
+    "actual": 4069.98,
+    "pctOfBudget": 14.69,
+    "prevYearPct": 13.21,
+    "order": 9
+   },
+   {
+    "key": "grants_in_aid",
+    "label": "Grants-in-Aid and Contributions",
+    "budgetEstimate": 24761.66,
+    "actual": 3081.92,
+    "pctOfBudget": 12.45,
+    "prevYearPct": 24.55,
+    "order": 10
+   },
+   {
+    "key": "capital_receipts",
+    "label": "Capital Receipts",
+    "budgetEstimate": 122688.42,
+    "actual": 33244.57,
+    "pctOfBudget": 27.1,
+    "prevYearPct": 29.09,
+    "order": 11
+   },
+   {
+    "key": "loan_recoveries",
+    "label": "Recovery of Loans and Advances",
+    "budgetEstimate": 722.06,
+    "actual": 312.63,
+    "pctOfBudget": 43.3,
+    "prevYearPct": 49.07,
+    "order": 12
+   },
+   {
+    "key": "borrowings",
+    "label": "Borrowings and Other Liabilities",
+    "budgetEstimate": 121949.36,
+    "actual": 32925.09,
+    "pctOfBudget": 27,
+    "prevYearPct": 28.94,
+    "order": 13
+   },
+   {
+    "key": "total_receipts",
+    "label": "Total Receipts",
+    "budgetEstimate": 467263.73,
+    "actual": 122963.04,
+    "pctOfBudget": 26.32,
+    "prevYearPct": 26.68,
+    "order": 14
+   },
+   {
+    "key": "revenue_expenditure",
+    "label": "Revenue Expenditure",
+    "budgetEstimate": 394588.17,
+    "actual": 114985.02,
+    "pctOfBudget": 29.14,
+    "prevYearPct": 29.08,
+    "order": 15
+   },
+   {
+    "key": "interest",
+    "label": "Expenditure on Interest Payment",
+    "budgetEstimate": 76451.8,
+    "actual": 21175.73,
+    "pctOfBudget": 27.7,
+    "prevYearPct": 26.99,
+    "order": 16
+   },
+   {
+    "key": "salaries",
+    "label": "Expenditure on Salaries and Wages",
+    "budgetEstimate": 77310.51,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 17
+   },
+   {
+    "key": "pension",
+    "label": "Expenditure on Pension",
+    "budgetEstimate": 61599.66,
+    "actual": 17237.16,
+    "pctOfBudget": 27.98,
+    "prevYearPct": 35.04,
+    "order": 18
+   },
+   {
+    "key": "subsidy",
+    "label": "Expenditure on Subsidy",
+    "budgetEstimate": 61096.75,
+    "actual": null,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 19
+   },
+   {
+    "key": "capital_expenditure",
+    "label": "Capital Expenditure",
+    "budgetEstimate": 59602.71,
+    "actual": 7730.51,
+    "pctOfBudget": 12.97,
+    "prevYearPct": 12.9,
+    "order": 20
+   },
+   {
+    "key": "total_expenditure",
+    "label": "Total Expenditure",
+    "budgetEstimate": 454190.88,
+    "actual": 122715.53,
+    "pctOfBudget": 27.02,
+    "prevYearPct": 26.94,
+    "order": 21
+   },
+   {
+    "key": "loans_disbursed",
+    "label": "Loans and Advances Disbursed",
+    "budgetEstimate": 14430.37,
+    "actual": 247.51,
+    "pctOfBudget": 1.72,
+    "prevYearPct": 6.03,
+    "order": 22
+   },
+   {
+    "key": "revenue_balance",
+    "label": "Revenue Surplus(+)/Deficit(-)",
+    "budgetEstimate": -50012.86,
+    "actual": -25266.55,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 23
+   },
+   {
+    "key": "fiscal_balance",
+    "label": "Fiscal Surplus(+)/Deficit(-)",
+    "budgetEstimate": -123306.88,
+    "actual": -32925.09,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 24
+   },
+   {
+    "key": "primary_balance",
+    "label": "Primary Deficit(-)/Surplus(+)",
+    "budgetEstimate": -46855.08,
+    "actual": -11749.36,
+    "pctOfBudget": null,
+    "prevYearPct": null,
+    "order": 25
+   }
+  ]
+ }
+]

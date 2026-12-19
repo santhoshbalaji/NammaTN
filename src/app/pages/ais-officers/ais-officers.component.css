@@ -1,0 +1,25 @@
+/* IAS · IPS · IFS officers — the directory pattern (ui-directory-page).
+   Token-only: no hex, no bare radii / font sizes. */
+:host { display: block; }
+
+/* Layout, spacing and the card grid come from ui-directory-page. */
+.evidence { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading); color: var(--text-muted); }
+.evidence a { color: var(--text-brand); font-weight: 600; text-decoration: none; }
+.evidence a:hover { text-decoration: underline; }
+.evidence-note { display: block; }
+
+.card-actions { display: flex; gap: var(--ds-space-2xs); flex-direction: row; flex-wrap: wrap; justify-content: flex-end; width: auto; }
+.card-actions .danger:hover { color: var(--status-critical-fg); background: var(--status-critical-bg); }
+
+/* ---- Add / edit dialog form ---- */
+.form { display: flex; flex-direction: column; gap: var(--ds-space-md); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ds-space-sm) var(--ds-space-md); }
+.field { display: flex; flex-direction: column; gap: var(--ds-space-2xs); min-width: 0; }
+.field--span2 { grid-column: 1 / -1; }
+.field-label { font-size: var(--ds-text-label); font-weight: 600; color: var(--text-secondary); }
+.field-label em { color: var(--status-critical-fg); font-style: normal; }
+.form-foot { display: flex; justify-content: flex-end; gap: var(--ds-space-xs); }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}

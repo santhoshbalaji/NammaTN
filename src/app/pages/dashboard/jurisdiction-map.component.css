@@ -1,0 +1,19 @@
+/* Jurisdiction map — the frame (ui-map-frame) owns the shell, controls, legend
+   and Leaflet chrome; only the revenue-map labels live here (global — Leaflet-
+   injected DOM). */
+
+app-jurisdiction-map { display: block; width: 100%; height: 100%; }
+@media (max-width: 1023px) {
+  app-jurisdiction-map ui-map-frame[data-size='fill'] { height: 70vh; }
+}
+
+/* Permanent place-name labels */
+.jmap-label-icon { background: transparent; border: none; white-space: nowrap; }
+.jmap-label {
+  display: inline-block; transform: translate(-50%, -50%);
+  font-size: var(--ds-text-micro); font-weight: 650; color: var(--map-label-primary);
+  text-shadow: 0 1px 2px var(--surface-page), 0 0 3px var(--surface-page), 1px 0 2px var(--surface-page), -1px 0 2px var(--surface-page);
+}
+/* Village names sit one step down from taluk/district labels — they're dense and
+   numerous, so they read as the mosaic's captions rather than competing with it. */
+.jmap-label-village { font-weight: 600; color: var(--map-label-secondary); }

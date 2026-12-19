@@ -1,0 +1,48 @@
+Location wise regional summary of all India installed capacity (IN MW) of power stations as on 31/10/2026
+Modewise breakup
+Region | Ownership/Sector | Grand Total
+Thermal | Renewable
+Coal | Lignite | Gas | Diesel | Total | Hydro | RES | Nuclear
+Northern
+1 | STATE SECTOR | 21505.00 | 0.00 | 2610.90 | 0.00 | 24115.90 | 5325.24 | 892.21 | 0.00 | 30333.35
+2 | PVT SECTOR | 13174.00 | 1080.00 | 664.00 | 0.00 | 14918.00 | 3328.00 | 63999.96 | 0.00 | 82245.96
+3 | CENTRAL SECTOR | 15830.00 | 250.00 | 2344.06 | 0.00 | 18424.06 | 13412.52 | 6026.49 | 2220.00 | 40083.07
+Total of Northern | 50509.00 | 1330.00 | 5618.96 | 0.00 | 57457.96 | 22065.76 | 70918.66 | 2220.00 | 152662.38
+Western
+4 | STATE SECTOR | 22120.00 | 900.00 | 2693.72 | 0.00 | 25713.72 | 5391.00 | 15438.91 | 0.00 | 46543.63
+5 | PVT SECTOR | 41431.01 | 500.00 | 2910.00 | 0.00 | 44841.01 | 481.00 | 78285.69 | 0.00 | 123607.70
+6 | CENTRAL SECTOR | 19600.00 | 0.00 | 3280.67 | 0.00 | 22880.67 | 1520.00 | 4954.09 | 3240.00 | 32594.76
+Total of Western | 83151.01 | 1400.00 | 8884.39 | 0.00 | 93435.40 | 7392.00 | 98678.69 | 3240.00 | 202746.09
+Eastern
+7 | STATE SECTOR | 7630.00 | 0.00 | 0.00 | 57.52 | 7687.52 | 4470.55 | 426.47 | 0.00 | 12584.54
+8 | PVT SECTOR | 7225.00 | 0.00 | 0.00 | 35.19 | 7260.19 | 512.00 | 3313.76 | 0.00 | 11085.95
+9 | CENTRAL SECTOR | 27650.00 | 0.00 | 0.00 | 0.00 | 27650.00 | 1005.20 | 43.10 | 0.00 | 28698.30
+Total of Eastern | 42505.00 | 0.00 | 0.00 | 92.71 | 42597.71 | 5987.75 | 3783.33 | 0.00 | 52368.79
+Southern
+10 | STATE SECTOR | 25790.00 | 0.00 | 796.63 | 122.83 | 26709.46 | 11916.15 | 1457.35 | 0.00 | 40082.96
+11 | PVT SECTOR | 11262.50 | 250.00 | 1834.50 | 36.80 | 13383.80 | 1680.00 | 72878.51 | 0.00 | 87942.31
+12 | CENTRAL SECTOR | 11100.00 | 3390.00 | 359.58 | 0.00 | 14849.58 | 0.00 | 2054.62 | 3320.00 | 20224.20
+Total of Southern | 48152.50 | 3640.00 | 2990.71 | 159.63 | 54942.84 | 13596.15 | 76390.49 | 3320.00 | 148249.48
+North Eastern
+13 | STATE SECTOR | 0.00 | 0.00 | 396.35 | 36.00 | 432.35 | 422.00 | 239.19 | 0.00 | 1093.54
+14 | PVT SECTOR | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 1035.46 | 0.00 | 1035.46
+15 | CENTRAL SECTOR | 750.00 | 0.00 | 1253.60 | 0.00 | 2003.60 | 2851.00 | 102.99 | 0.00 | 4957.59
+Total of North Eastern | 750.00 | 0.00 | 1649.95 | 36.00 | 2435.95 | 3273.00 | 1377.64 | 0.00 | 7086.60
+ALL INDIA
+16 | STATE SECTOR | 77045.00 | 900.00 | 6497.60 | 216.35 | 84658.96 | 27524.94 | 18454.13 | 0.00 | 130638.03
+17 | PVT SECTOR | 73092.51 | 1830.00 | 5408.50 | 71.99 | 80403.00 | 6001.00 | 219513.39 | 0.00 | 305917.39
+18 | CENTRAL SECTOR | 74930.00 | 3640.00 | 7237.91 | 0.00 | 85807.91 | 18788.72 | 13181.29 | 8780.00 | 126557.92
+Total of ALL INDIA | 225067.51 | 6370.00 | 19144.01 | 288.34 | 250869.87 | 52314.66 | 251148.81 | 8780.00 | 563113.33
+Break up of RES all India as on 31/10/2026 is given below (in MW):
+Bio-Power
+Small Hydro
+Wind Power | Solar Power | Total Capacity
+Power
+BM Power/Congen | Waste to Energy
+5189.26 | 59529.67 | 10869.17 | 1013.66 | 174547.05 | 251148.81
+Remarks:- | Coal based Capacity of 2825 MW, Gas based Capacity of 4400.84 MW and Nuclear Capacity of 100 MW, which is under outage for
+very long time, have been removed temporarily w.e.f. 30.04.2025. Further, Coal & Lignite based Capacity of 370 MW, Gas based
+Capacity of 978.4 MW and Diesel based Capacity of 300.861 MW, which is under outage for very long time, have been removed
+temporarily w.e.f. 31.08.2026. Whenever, any generating unit, out of these, starts generating again shall intimate OPM division of CEA,
+then that unit shall be added back.
+https://npp.gov.in | 17/11/2026 11.59.44 | Page 1 of | 1

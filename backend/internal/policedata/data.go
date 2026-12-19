@@ -1,0 +1,112 @@
+// Package policedata holds classification helpers for Tamil Nadu Police data
+// synced from the official citizen portal (police.tn.gov.in). It maps free-text
+// designations to a seniority order and classifies organisation names into
+// office types — no database or network dependencies, so it is easily testable.
+package policedata
+
+import "strings"
+
+// RankOrder returns a seniority rank for a designation (1 = most senior).
+// Used to sort officers command-first and to decide is_command / is_ips.
+func RankOrder(designation string) int {
+	d := strings.ToUpper(designation)
+	switch {
+	case strings.Contains(d, "DIRECTOR GENERAL") && strings.Contains(d, "ADDITIONAL"):
+		return 2 // ADGP
+	case strings.Contains(d, "DIRECTOR GENERAL"):
+		return 1 // DGP
+	case strings.Contains(d, "DEPUTY INSPECTOR GENERAL"):
+		return 4 // DIG (before IGP: "DEPUTY INSPECTOR GENERAL" contains "INSPECTOR GENERAL")
+	case strings.Contains(d, "INSPECTOR GENERAL"):
+		return 3 // IGP
+	case strings.Contains(d, "COMMISSIONER") && strings.Contains(d, "ADDITIONAL"):
+		return 6 // Addl Commissioner
+	case strings.Contains(d, "COMMISSIONER") && !strings.Contains(d, "ASSISTANT") && !strings.Contains(d, "DEPUTY"):
+		return 5 // Commissioner of Police
+	case strings.Contains(d, "SUPERINTENDENT") && strings.Contains(d, "ADDITIONAL"):
+		return 8 // Addl SP
+	case strings.Contains(d, "SUPERINTENDENT") && strings.Contains(d, "ASSISTANT"):
+		return 9 // ASP (IPS probationer)
+	case strings.Contains(d, "SUPERINTENDENT") && strings.Contains(d, "DEPUTY"):
+		return 11 // DSP
+	case strings.Contains(d, "SUPERINTENDENT"):
+		return 7 // SP
+	case strings.Contains(d, "DEPUTY COMMISSIONER"):
+		return 10 // DCP
+	case strings.Contains(d, "ASSISTANT COMMISSIONER"):
+		return 12 // ACP
+	case strings.Contains(d, "CIRCLE INSPECTOR"):
+		return 13
+	case strings.Contains(d, "INSPECTOR"):
+		return 14
+	case strings.Contains(d, "SUB INSPECTOR") && strings.Contains(d, "SPECIAL"):
+		return 16 // SSI
+	case strings.Contains(d, "SUB INSPECTOR"):
+		return 15 // SI
+	case strings.Contains(d, "HEAD CONSTABLE"):
+		return 17
+	case strings.Contains(d, "CONSTABLE"):
+		return 18
+	default:
+		return 99
+	}
+}
+
+// IsCommand reports whether a rank holds jurisdictional charge (DSP/ACP and
+// above) — these are the "officers in charge" a citizen looks for.
+func IsCommand(rankOrder int) bool { return rankOrder <= 12 }
+
+// ClassifyUnit returns "City", "District", or "Special Unit" for an organisation.
+// The authoritative signal is matchedRevenueDistrict — whether the org name
+// resolves to one of TN's revenue districts. A name containing "CITY" is a city
+// commissionerate; a name that maps to a revenue district is a police district;
+// everything else (CB-CID, GRP, squads, wings, DSP sub-offices, …) is a special
+// unit. Defaulting the unknown case to "Special Unit" avoids mislabelling the
+// many functional units as districts.
+func ClassifyUnit(name string, matchedRevenueDistrict bool) string {
+	u := strings.ToUpper(strings.TrimSpace(name))
+	if strings.HasSuffix(u, " CITY") || strings.Contains(u, " CITY ") || strings.HasSuffix(u, " CITY POLICE") {
+		return "City"
+	}
+	if matchedRevenueDistrict {
+		return "District"
+	}
+	return "Special Unit"
+}
+
+// ParsePincode pulls the trailing 6-digit PIN code from an address, or "".
+func ParsePincode(address string) string {
+	digits := []rune{}
+	// scan from the end for a run of 6 digits
+	run := []rune{}
+	for _, r := range address {
+		if r >= '0' && r <= '9' {
+			run = append(run, r)
+			if len(run) > 6 {
+				run = run[1:]
+			}
+		} else {
+			if len(run) == 6 {
+				digits = append([]rune{}, run...)
+			}
+			run = run[:0]
+		}
+	}
+	if len(run) == 6 {
+		digits = run
+	}
+	return string(digits)
+}
+
+// SortWeight orders unit types for display: districts first, then cities,
+// then special units.
+func SortWeight(unitType string) int {
+	switch unitType {
+	case "District":
+		return 0
+	case "City":
+		return 1
+	default:
+		return 2
+	}
+}

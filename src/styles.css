@@ -1,0 +1,363 @@
+@layer theme, base, components, utilities;
+
+/* Self-hosted fonts (@fontsource) — no request to Google leaves the visitor's
+   browser. Weights mirror the old fonts.googleapis.com stylesheet, plus Tamil
+   400 for body text. */
+@import '@fontsource/plus-jakarta-sans/400.css' layer(base);
+@import '@fontsource/plus-jakarta-sans/400-italic.css' layer(base);
+@import '@fontsource/plus-jakarta-sans/500.css' layer(base);
+@import '@fontsource/plus-jakarta-sans/600.css' layer(base);
+@import '@fontsource/plus-jakarta-sans/700.css' layer(base);
+@import '@fontsource/plus-jakarta-sans/800.css' layer(base);
+@import '@fontsource/noto-sans-tamil/400.css' layer(base);
+@import '@fontsource/noto-sans-tamil/500.css' layer(base);
+@import '@fontsource/noto-sans-tamil/600.css' layer(base);
+@import '@fontsource/noto-sans-tamil/700.css' layer(base);
+
+/* Design system — THE single source of truth for every color/spacing/etc token.
+   Imported before the Tailwind utilities so the --* custom properties are available to
+   Tailwind's `var(--token)`-bound utilities and to every component. maps must
+   load AFTER design-tokens (its --map-* tokens are var() refs into it).
+   To change any color, edit src/styles/design-tokens.css — never hardcode hex. */
+@import './styles/design-tokens.css' layer(base);
+/* Manual light/dark overrides — MUST load after design-tokens (which pulls in
+   _tokens-generated.css) so the [data-theme] selectors win over the OS media
+   query. Set by ThemeService when the user picks a theme explicitly. */
+@import './styles/theme-overrides.css' layer(base);
+@import './styles/maps-design-tokens.css' layer(base);
+
+@import 'tailwindcss';
+
+/* spartan/ui — the component layer (src/app/ui/helm). The brain preset adds
+   the CDK overlay CSS, tw-animate-css, the data-* state variants and the
+   semantic colour utilities (bg-primary, border-input, …); spartan-theme.css
+   aliases every one of those variables onto our design tokens. Our own
+   @theme / @theme inline blocks below load AFTER the preset, so the app's
+   font stack and pinned radius/shadow geometry still win. */
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import './styles/spartan-theme.css' layer(base);
+
+/* The preset binds `dark:` to a `.dark` class; this app's dark mode is the
+   resolved [data-theme] attribute ThemeService always writes on <html>. (No
+   OS-media fallback on purpose: it would double every helm `dark:` utility,
+   and the tokens — which carry the real dark palette — already have one.) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --font-tamil: 'Noto Sans Tamil', 'Plus Jakarta Sans', sans-serif;
+
+  --color-brand-2: var(--brand-light, #e57878);
+  --color-brand: var(--brand, #a00000);
+  --color-brand-mid: var(--brand-mid, #b81c1c);
+  --color-brand-soft: var(--brand-soft, #fdeeee);
+  --color-brand-hover: var(--brand-hover, #7a0000);
+
+  --color-civic-navy: var(--stone-900, #25272c);
+  --color-civic-navy-mid: var(--stone-800, #383a40);
+  --color-civic-sand: var(--civic, #bcc8d8);
+  --color-civic-sand-soft: var(--civic-soft, #f3f6fa);
+  --color-civic-sand-hover: var(--civic-hover, #a7b5c8);
+
+  --color-ink-2: var(--text-secondary, #4e525a);
+  --color-ink: var(--text-primary, #25282d);
+
+  --color-surface-page: var(--surface-page, #fcfcfe);
+  --color-surface-card: var(--surface-card, #ffffff);
+  --color-surface-elevated: var(--surface-card, #ffffff);
+  --color-surface-muted: var(--surface-muted, #f8f9fc);
+
+  --color-status-reported: var(--status-reported-fg, #3b82f6);
+  --color-status-verified: var(--status-verified-fg, #0d9488);
+  --color-status-pending: var(--status-pending-fg, #d97706);
+  --color-status-resolved: var(--status-resolved-fg, #16a34a);
+  --color-status-disputed: var(--status-disputed-fg, #ea580c);
+  --color-status-critical: var(--status-critical-fg, #dc2626);
+}
+
+/* Keep v3 utility geometry distinct from the application tokens with the
+   same names. Inline values prevent the design-token radius/shadow variables
+   from changing existing utility-styled controls after the v4 migration. */
+@theme inline {
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* The /issues look as Tailwind utilities — design-tokens/tokens.json "scale"
+   (→ --ds-* in _tokens-generated.css). Named, not t-shirt, so they never
+   collide with the pinned v3 geometry above: rounded-ds-sm|md|lg|pill,
+   text-ds-<role> (size + weight + line-height), shadow-ds-xs|md and
+   p-/m-/gap-ds-2xs…2xl. helm's class merge knows these names
+   (src/app/ui/helm/utils/src/lib/hlm.ts). */
+@theme inline {
+  /* helm's destructive button uses text-destructive-foreground, which the
+     brain preset does not map — without it the label inherited the page ink. */
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --radius-ds-sm: var(--ds-radius-sm);
+  --radius-ds-md: var(--ds-radius-md);
+  --radius-ds-lg: var(--ds-radius-lg);
+  --radius-ds-pill: var(--ds-radius-pill);
+  --text-ds-headline: var(--ds-text-headline);
+  --text-ds-headline--line-height: var(--ds-text-headline-leading);
+  --text-ds-headline--font-weight: var(--ds-text-headline-weight);
+  --text-ds-page-title: var(--ds-text-page-title);
+  --text-ds-page-title--line-height: var(--ds-text-page-title-leading);
+  --text-ds-page-title--font-weight: var(--ds-text-page-title-weight);
+  --text-ds-section-title: var(--ds-text-section-title);
+  --text-ds-section-title--line-height: var(--ds-text-section-title-leading);
+  --text-ds-section-title--font-weight: var(--ds-text-section-title-weight);
+  --text-ds-card-title: var(--ds-text-card-title);
+  --text-ds-card-title--line-height: var(--ds-text-card-title-leading);
+  --text-ds-card-title--font-weight: var(--ds-text-card-title-weight);
+  --text-ds-stat: var(--ds-text-stat);
+  --text-ds-stat--line-height: var(--ds-text-stat-leading);
+  --text-ds-stat--font-weight: var(--ds-text-stat-weight);
+  --text-ds-body: var(--ds-text-body);
+  --text-ds-body--line-height: var(--ds-text-body-leading);
+  --text-ds-body--font-weight: var(--ds-text-body-weight);
+  --text-ds-label: var(--ds-text-label);
+  --text-ds-label--line-height: var(--ds-text-label-leading);
+  --text-ds-label--font-weight: var(--ds-text-label-weight);
+  --text-ds-meta: var(--ds-text-meta);
+  --text-ds-meta--line-height: var(--ds-text-meta-leading);
+  --text-ds-meta--font-weight: var(--ds-text-meta-weight);
+  --text-ds-tagline: var(--ds-text-tagline);
+  --text-ds-tagline--line-height: var(--ds-text-tagline-leading);
+  --text-ds-tagline--font-weight: var(--ds-text-tagline-weight);
+  --text-ds-micro: var(--ds-text-micro);
+  --text-ds-micro--line-height: var(--ds-text-micro-leading);
+  --text-ds-micro--font-weight: var(--ds-text-micro-weight);
+  --shadow-ds-xs: var(--ds-shadow-xs);
+  --shadow-ds-md: var(--ds-shadow-md);
+  --spacing-ds-2xs: var(--ds-space-2xs);
+  --spacing-ds-xs: var(--ds-space-xs);
+  --spacing-ds-sm: var(--ds-space-sm);
+  --spacing-ds-md: var(--ds-space-md);
+  --spacing-ds-lg: var(--ds-space-lg);
+  --spacing-ds-xl: var(--ds-space-xl);
+  --spacing-ds-2xl: var(--ds-space-2xl);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* Noto Sans Tamil sits in the stack so Tamil glyphs render in a consistent
+     designed face instead of whatever the OS falls back to. */
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text the server writes inside <app-root> (nginx SSI, /__seo/body), shown
+   until Angular starts and renders the page itself. */
+.seo-body {
+  box-sizing: border-box;
+  /* rem, not ch: the column must not move when the web font arrives. */
+  max-width: 45rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--ds-space-xl) var(--ds-space-md);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-text-body-leading);
+  overflow-wrap: anywhere;
+
+  h1 {
+    margin: 0 0 var(--ds-space-sm);
+    font-size: var(--ds-text-page-title);
+    line-height: var(--ds-text-page-title-leading);
+    font-weight: var(--ds-text-page-title-weight);
+  }
+
+  h2 {
+    margin: var(--ds-space-lg) 0 var(--ds-space-xs);
+    font-size: var(--ds-text-section-title);
+    line-height: var(--ds-text-section-title-leading);
+    font-weight: var(--ds-text-section-title-weight);
+  }
+
+  p { margin: 0 0 var(--ds-space-sm); }
+  ul { margin: 0; padding-left: var(--ds-space-lg); list-style: disc; }
+  li { margin-bottom: var(--ds-space-xs); }
+  a { text-decoration: underline; }
+
+  /* A report's photo: its space is held before it loads, so nothing shifts. */
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    margin-bottom: var(--ds-space-sm);
+  }
+}
+
+/* Slim, modern scrollbars — warm stone, not cold indigo */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--stone-300) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--stone-300);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--stone-400);
+}
+
+/* ============================================================
+   ACCESSIBILITY (WCAG 2.1 AA / GIGW)
+   ============================================================ */
+
+/* ── Skip link — first focusable element, jumps to <main>.
+   Off-screen until focused, then slides into the top-left. ── */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  margin: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--brand-fill);
+  color: var(--brand-fg);
+  border-radius: var(--radius-md, 0.5rem);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-md, 0 4px 12px rgba(0, 0, 0, 0.18));
+  transform: translateY(-150%);
+  transition: transform var(--duration-fast, 120ms) var(--ease-out, ease);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--brand-fg);
+  outline-offset: 2px;
+}
+
+/* ── Visible keyboard focus everywhere.
+   :focus-visible only paints for keyboard/AT users, so mouse clicks stay
+   clean while every interactive control gets a clear ring when tabbed to. ── */
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible,
+[role='link']:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm, 0.25rem);
+}
+
+/* Leaflet maps: kill the stray rectangle that appears when a boundary / marker
+   is clicked. Two sources, both suppressed here without hurting keyboard users:
+
+   1. Interactive vector features (constituency / district / taluk boundaries,
+      circle markers) render as SVG <path class="leaflet-interactive"> elements.
+      On click the browser paints a focus outline around the path's bounding box
+      — a square around the clicked shape. These paths carry no tabindex, so they
+      never take keyboard focus; suppressing their :focus outline costs nothing.
+
+   2. The map container (.leaflet-container) has tabindex="0", so the app-wide
+      [tabindex]:focus-visible ring above lands a rectangle around the whole map.
+      Leaflet keeps mouse clicks clean via its own preventOutline(), but that
+      relies on a defeasible inline style; :focus:not(:focus-visible) makes the
+      pointer-focus case explicit while leaving the keyboard ring intact. */
+.leaflet-interactive:focus {
+  outline: none;
+}
+.leaflet-container:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Visually-hidden text that stays available to screen readers (e.g. labels for
+   icon-only controls, live-region status text). */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Respect "reduce motion": gut animations/transitions for users who ask
+   for it. Near-zero (not 0) keeps transitionend/animationend handlers firing
+   so code that waits on them still resolves. ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── spartan/ui overlays (CDK) ───────────────────────────────
+   Dialogs, popovers and menus render in the CDK overlay container. Keep it
+   above Leaflet panes/controls (≤1000), as the pre-spartan dialogs (z 2000) were. */
+.cdk-overlay-container {
+  z-index: 2000;
+}
+
+/* helm base recipes as single classes (step 3b). The button, card and badge
+   recipes used to emit ~400-570 characters of utilities on EVERY host — which
+   bloated prerendered HTML (/welcome). The base now lives here, in the
+   components layer, and the host gets one class. Variant/size utilities and
+   page classes are in the utilities layer, so they still win exactly as
+   tailwind-merge let them win before. The group/* markers stay on the host
+   (descendants select on them). */
+@layer components {
+  .hlm-btn { @apply focus-visible:ring-ring focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 rounded-lg text-sm font-semibold [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)] inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50 [&_ng-icon]:pointer-events-none [&_ng-icon]:shrink-0; }
+  .hlm-card { @apply border border-(--border-default) bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-ds-lg py-(--card-spacing) text-sm shadow-ds-xs [--card-spacing:--spacing(6)] has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(4)] *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl flex flex-col; }
+  .hlm-badge { @apply h-5 gap-1 rounded-ds-pill border border-transparent px-2.5 py-0.5 text-ds-micro transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>ng-icon]:text-[length:--spacing(3)] focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:ring-[3px] [&>ng-icon]:pointer-events-none; }
+}

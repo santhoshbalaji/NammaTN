@@ -1,0 +1,217 @@
+{
+ "fiscalYear": "2027-28",
+ "version": "BE",
+ "unitNote": "TEST FIXTURE: invented numbers for tests only, not official data.",
+ "generatedBy": "hand-written test fixture",
+ "columns": [
+  {
+   "key": "accounts_2025_26",
+   "fiscalYear": "2025-26",
+   "stage": "accounts",
+   "label": "Accounts 2025-26"
+  },
+  {
+   "key": "be_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "be",
+   "label": "BE 2026-27"
+  },
+  {
+   "key": "re_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "re",
+   "label": "RE 2026-27"
+  },
+  {
+   "key": "be_2027_28",
+   "fiscalYear": "2027-28",
+   "stage": "be",
+   "label": "BE 2027-28"
+  }
+ ],
+ "demands": [
+  {
+   "demandNo": 19,
+   "title": "HEALTH AND FAMILY WELFARE DEPARTMENT",
+   "sourceUrl": "https://example.invalid/test-fixture/DemandBook_19.pdf",
+   "grossPage": 12,
+   "voted": {
+    "revenue": 100.0,
+    "capital": 20.0,
+    "loan": 0.0,
+    "total": 120.0
+   },
+   "charged": {
+    "revenue": 1.0,
+    "capital": 0.0,
+    "loan": 0.0,
+    "total": 1.0
+   },
+   "net": {
+    "values": {
+     "accounts_2025_26": 90.0,
+     "be_2026_27": 110.0,
+     "re_2026_27": 105.0,
+     "be_2027_28": 120.0
+    }
+   },
+   "majorHeads": [
+    {
+     "code": "2210",
+     "name": "MEDICAL AND PUBLIC HEALTH",
+     "values": {
+      "accounts_2025_26": 80.0,
+      "be_2026_27": 95.0,
+      "re_2026_27": 92.0,
+      "be_2027_28": 101.0
+     }
+    },
+    {
+     "code": "4210",
+     "name": "CAPITAL OUTLAY ON MEDICAL AND PUBLIC HEALTH",
+     "values": {
+      "accounts_2025_26": 10.0,
+      "be_2026_27": 15.0,
+      "re_2026_27": 13.0,
+      "be_2027_28": 19.0
+     }
+    }
+   ],
+   "units": [
+    {
+     "code": "01",
+     "name": "TEST UNIT A",
+     "voted": {
+      "revenue": 60.0,
+      "capital": 20.0,
+      "loan": 0.0,
+      "total": 80.0
+     },
+     "charged": {
+      "revenue": 1.0,
+      "capital": 0.0,
+      "loan": 0.0,
+      "total": 1.0
+     },
+     "pages": "1-3"
+    },
+    {
+     "code": "02",
+     "name": "TEST UNIT B",
+     "voted": {
+      "revenue": 40.0,
+      "capital": 0.0,
+      "loan": 0.0,
+      "total": 40.0
+     },
+     "charged": null,
+     "pages": "4-5"
+    }
+   ]
+  },
+  {
+   "demandNo": 43,
+   "title": "SCHOOL EDUCATION DEPARTMENT",
+   "sourceUrl": "https://example.invalid/test-fixture/DemandBook_43.pdf",
+   "grossPage": 9,
+   "voted": {
+    "revenue": 200.0,
+    "capital": 10.0,
+    "loan": 0.0,
+    "total": 210.0
+   },
+   "charged": null,
+   "net": {
+    "values": {
+     "accounts_2025_26": 180.0,
+     "be_2026_27": 200.0,
+     "re_2026_27": 198.0,
+     "be_2027_28": 209.5
+    }
+   },
+   "majorHeads": [
+    {
+     "code": "2202",
+     "name": "GENERAL EDUCATION",
+     "values": {
+      "accounts_2025_26": 175.0,
+      "be_2026_27": 192.0,
+      "re_2026_27": 190.0,
+      "be_2027_28": 200.0
+     }
+    },
+    {
+     "code": "4202",
+     "name": "CAPITAL OUTLAY ON EDUCATION, SPORTS, ART AND CULTURE",
+     "values": {
+      "accounts_2025_26": 5.0,
+      "be_2026_27": 8.0,
+      "re_2026_27": 8.0,
+      "be_2027_28": 9.5
+     }
+    }
+   ],
+   "units": [
+    {
+     "code": "01",
+     "name": "TEST UNIT C",
+     "voted": {
+      "revenue": 200.0,
+      "capital": 10.0,
+      "loan": 0.0,
+      "total": 210.0
+     },
+     "charged": null,
+     "pages": "1-8"
+    }
+   ]
+  },
+  {
+   "demandNo": 56,
+   "title": "DEBT CHARGES",
+   "sourceUrl": "https://example.invalid/test-fixture/DemandBook_56.pdf",
+   "grossPage": 3,
+   "voted": null,
+   "charged": {
+    "revenue": 500.0,
+    "capital": 0.0,
+    "loan": 0.0,
+    "total": 500.0
+   },
+   "net": {
+    "values": {
+     "accounts_2025_26": 450.0,
+     "be_2026_27": 480.0,
+     "re_2026_27": 490.0,
+     "be_2027_28": 500.0
+    }
+   },
+   "majorHeads": [
+    {
+     "code": "2049",
+     "name": "INTEREST PAYMENTS",
+     "values": {
+      "accounts_2025_26": 450.0,
+      "be_2026_27": 480.0,
+      "re_2026_27": 490.0,
+      "be_2027_28": 500.0
+     }
+    }
+   ],
+   "units": [
+    {
+     "code": "01",
+     "name": "TEST UNIT D",
+     "voted": null,
+     "charged": {
+      "revenue": 500.0,
+      "capital": 0.0,
+      "loan": 0.0,
+      "total": 500.0
+     },
+     "pages": "1-2"
+    }
+   ]
+  }
+ ]
+}

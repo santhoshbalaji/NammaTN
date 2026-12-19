@@ -1,0 +1,11 @@
+.page-head { padding: 0 0 var(--ds-space-md); }
+.fph-tiles { display: grid; gap: var(--ds-space-xs); grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+@media (max-width: 30rem) { .fph-tiles { grid-template-columns: 1fr 1fr; } }
+.fph-muted { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.fph-strong { color: var(--text-primary); font-weight: 600; }
+.fph-editors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--ds-space-xs); }
+.fph-ic { display: grid; place-items: center; width: 100%; height: 100%; color: var(--text-brand); background: var(--brand-soft); }
+.fph-ic svg { width: 1.4rem; height: 1.4rem; }
+.fph-feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.fph-feed li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-xs); padding: var(--ds-space-xs) 0; border-top: 1px solid var(--border-soft); font-size: var(--ds-text-label); }
+.fph-feed li:first-child { border-top: 0; }

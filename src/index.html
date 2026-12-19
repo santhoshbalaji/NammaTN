@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NammaTN</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#A00000">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="description" content="NammaTN — report civic issues and track government progress across Tamil Nadu.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+  <!-- Loaded synchronously before Angular so browser-visible provider settings
+       can be rotated by the production container without rebuilding the SPA. -->
+  <script src="/runtime-config.js"></script>
+  <!-- Preload the LCP hero background so it is discovered immediately instead of
+       after CSS parse (a CSS background-image is otherwise invisible to the
+       preload scanner). Responsive: the ≤560px art (tn-bg-m) vs the wider art
+       (tn-heritage-bg); `type` guards each so non-AVIF browsers skip it and fall
+       back to the WebP/JPG in the stylesheet's image-set(). -->
+  <link rel="preload" as="image" href="assets/illustrations/tn-bg-m.avif" type="image/avif" media="(max-width: 560px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/illustrations/tn-heritage-bg.avif" type="image/avif" media="(min-width: 561px)" fetchpriority="high">
+  <!-- Fonts are self-hosted (see styles.css) and the Google Sign-In script is
+       loaded on demand by the login page — anonymous visitors make no
+       third-party requests at all. -->
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

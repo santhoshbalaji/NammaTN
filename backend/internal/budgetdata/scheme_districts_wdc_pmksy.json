@@ -1,0 +1,1137 @@
+{
+ "scheme": "wdc-pmksy",
+ "departmentSlugs": [
+  "agriculture"
+ ],
+ "asOf": "2026-12-03",
+ "source": {
+  "portal": "https://wdcpmksy.dolr.gov.in/reports?roleId=1",
+  "reports": [
+   {
+    "id": "P1",
+    "title": "Projects sanctioned",
+    "url": "https://wdcpmksy.dolr.gov.in/rptProjectStatus"
+   },
+   {
+    "id": "PF3",
+    "title": "PFMS expenditure by district",
+    "url": "https://wdcpmksy.dolr.gov.in/distwiseExpenditure?stcode=33"
+   },
+   {
+    "id": "PF4",
+    "title": "Expenditure by year",
+    "url": "https://wdcpmksy.dolr.gov.in/getStateExpenditureReport"
+   },
+   {
+    "id": "PF1",
+    "title": "Union release orders",
+    "url": "https://wdcpmksy.dolr.gov.in/getGoiReleaseToStateTreasury"
+   },
+   {
+    "id": "PF2",
+    "title": "Treasury receipts to the State Level Nodal Agency",
+    "url": "https://wdcpmksy.dolr.gov.in/pfmstrerecipt"
+   },
+   {
+    "id": "O1",
+    "title": "Person-days and farmers benefitted",
+    "url": "https://wdcpmksy.dolr.gov.in/getDistWiseStatusAdditionalParameter?stcode=33"
+   },
+   {
+    "id": "A3",
+    "title": "Physical targets and achievements",
+    "url": "https://wdcpmksy.dolr.gov.in/getPhysicalTarAchReport"
+   }
+  ]
+ },
+ "state": {
+  "projects": 34,
+  "areaHa": 166207.0,
+  "costLakh": 36865.54,
+  "centralLakh": 22119.29,
+  "stateLakh": 14746.18,
+  "expenditureRs": 2709913751,
+  "stateLevelExpenditureRs": 181344985,
+  "personDays": 1408637,
+  "farmers": 162718,
+  "farmersWomen": 42871,
+  "outputs": [
+   {
+    "code": "1",
+    "label": "Afforestation and agriculture area",
+    "unit": "ha",
+    "target": 5809.56,
+    "achieved": 5069.43
+   },
+   {
+    "code": "2",
+    "label": "Horticulture area",
+    "unit": "ha",
+    "target": 8373.89,
+    "achieved": 6295.96
+   },
+   {
+    "code": "3",
+    "label": "Soil and moisture conservation area",
+    "unit": "ha",
+    "target": 19.42,
+    "achieved": 19.42
+   },
+   {
+    "code": "4",
+    "label": "Water harvesting structures built (new)",
+    "unit": "nos",
+    "target": 6692.0,
+    "achieved": 4718.0
+   },
+   {
+    "code": "5",
+    "label": "Water harvesting structures renovated",
+    "unit": "nos",
+    "target": 2171.0,
+    "achieved": 1517.0
+   },
+   {
+    "code": "6",
+    "label": "Protective irrigation, new structures",
+    "unit": "ha",
+    "target": 2699.88,
+    "achieved": 3203.41
+   },
+   {
+    "code": "7",
+    "label": "Protective irrigation, renovated structures",
+    "unit": "ha",
+    "target": 124.0,
+    "achieved": 0.0
+   }
+  ]
+ },
+ "years": [
+  {
+   "fy": "2021-22",
+   "goiReleaseRs": 107523000,
+   "centralToSlnaRs": 107523000,
+   "stateToSlnaRs": 71682000,
+   "expenditureLakh": null
+  },
+  {
+   "fy": "2022-23",
+   "goiReleaseRs": 428400000,
+   "centralToSlnaRs": 86000000,
+   "stateToSlnaRs": 628000000,
+   "expenditureLakh": 8101.8
+  },
+  {
+   "fy": "2023-24",
+   "goiReleaseRs": 805400000,
+   "centralToSlnaRs": 805400000,
+   "stateToSlnaRs": 536967000,
+   "expenditureLakh": 11537.18
+  },
+  {
+   "fy": "2024-25",
+   "goiReleaseRs": 0,
+   "centralToSlnaRs": 231400000,
+   "stateToSlnaRs": 154200000,
+   "expenditureLakh": 7460.15
+  },
+  {
+   "fy": "2025-26",
+   "goiReleaseRs": 0,
+   "centralToSlnaRs": 0,
+   "stateToSlnaRs": 33000,
+   "expenditureLakh": 0.0
+  }
+ ],
+ "goiReleases": [
+  {
+   "fy": "2021-22",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu-S. No 2",
+   "date": "2022-01-21",
+   "amountRs": 21505000
+  },
+  {
+   "fy": "2021-22",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu-S. No 3",
+   "date": "2022-01-21",
+   "amountRs": 1075000
+  },
+  {
+   "fy": "2021-22",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu-S. No 1",
+   "date": "2022-01-24",
+   "amountRs": 84943000
+  },
+  {
+   "fy": "2022-23",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu Sl No 1",
+   "date": "2022-09-29",
+   "amountRs": 171200000
+  },
+  {
+   "fy": "2022-23",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu Sl No 2",
+   "date": "2022-09-29",
+   "amountRs": 43000000
+  },
+  {
+   "fy": "2022-23",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/ Tamil Nadu S.No 3",
+   "date": "2023-02-07",
+   "amountRs": 171200000
+  },
+  {
+   "fy": "2022-23",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/ Tamil Nadu S.No 4",
+   "date": "2023-02-07",
+   "amountRs": 43000000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC2/ Tamil Nadu/Sl.No. 1",
+   "date": "2023-05-31",
+   "amountRs": 94200000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC2/ Tamil Nadu/Sl.No. 2",
+   "date": "2023-05-31",
+   "amountRs": 23500000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC2.0/Tamil Nadu/ S. No 03",
+   "date": "2023-06-09",
+   "amountRs": 5250000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC2.0/Tamil Nadu S. No 4",
+   "date": "2023-08-24",
+   "amountRs": 94200000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC2.0/Tamil Nadu S. No 5",
+   "date": "2023-08-24",
+   "amountRs": 23500000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu/Sl. No. 6",
+   "date": "2023-10-13",
+   "amountRs": 138900000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/Tamil Nadu/Sl. No. 7",
+   "date": "2023-10-13",
+   "amountRs": 50000000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/TamilNadu/S No 8",
+   "date": "2024-01-30",
+   "amountRs": 250000000
+  },
+  {
+   "fy": "2023-24",
+   "sanctionNo": "K-11011/22/2022-WDC-2.0/TamilNadu/S No 9",
+   "date": "2024-01-30",
+   "amountRs": 125850000
+  }
+ ],
+ "districts": [
+  {
+   "lgdCode": 571,
+   "name": "Dharmapuri",
+   "sourceName": "DHARMAPURI",
+   "projects": 5,
+   "areaHa": 25775.0,
+   "costLakh": 5970.5,
+   "centralLakh": 3582.29,
+   "stateLakh": 2388.19,
+   "expenditureRs": 403051983,
+   "expenditureByLevel": {
+    "district": 218086110,
+    "block": 0,
+    "gram": 0,
+    "village": 184965873
+   },
+   "personDays": 204316,
+   "farmers": 20857,
+   "farmersWomen": 5230,
+   "projectList": [
+    {
+     "name": "DHARMAPURI-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5403.0,
+     "costLakh": 1188.66,
+     "centralLakh": 713.19,
+     "stateLakh": 475.46
+    },
+    {
+     "name": "DHARMAPURI-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5622.0,
+     "costLakh": 1236.84,
+     "centralLakh": 742.1,
+     "stateLakh": 494.73
+    },
+    {
+     "name": "DHARMAPURI-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4750.0,
+     "costLakh": 1045.0,
+     "centralLakh": 627.0,
+     "stateLakh": 418.0
+    },
+    {
+     "name": "DHARMAPURI-WDC - 4 /2022-23",
+     "fy": "2022-23",
+     "sanctioned": "2023-03-27",
+     "areaHa": 5000.0,
+     "costLakh": 1400.0,
+     "centralLakh": 840.0,
+     "stateLakh": 560.0
+    },
+    {
+     "name": "DHARMAPURI-WDC - 5 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 699.0,
+     "achieved": 521.0
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 1585.2,
+     "achieved": 1377.2
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 19.42,
+     "achieved": 19.42
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 969.0,
+     "achieved": 723.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 75.0,
+     "achieved": 62.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 469.6,
+     "achieved": 469.6
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 572,
+   "name": "Dindigul",
+   "sourceName": "DINDIGUL",
+   "projects": 6,
+   "areaHa": 26347.0,
+   "costLakh": 5796.34,
+   "centralLakh": 3477.8,
+   "stateLakh": 2318.53,
+   "expenditureRs": 439128929,
+   "expenditureByLevel": {
+    "district": 64069976,
+    "block": 0,
+    "gram": 0,
+    "village": 375058953
+   },
+   "personDays": 185794,
+   "farmers": 25434,
+   "farmersWomen": 7012,
+   "projectList": [
+    {
+     "name": "DINDIGUL-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 3800.0,
+     "costLakh": 836.0,
+     "centralLakh": 501.6,
+     "stateLakh": 334.4
+    },
+    {
+     "name": "DINDIGUL-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 3400.0,
+     "costLakh": 748.0,
+     "centralLakh": 448.8,
+     "stateLakh": 299.2
+    },
+    {
+     "name": "DINDIGUL-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4500.0,
+     "costLakh": 990.0,
+     "centralLakh": 594.0,
+     "stateLakh": 396.0
+    },
+    {
+     "name": "DINDIGUL-WDC - 4 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5267.0,
+     "costLakh": 1158.74,
+     "centralLakh": 695.24,
+     "stateLakh": 463.49
+    },
+    {
+     "name": "DINDIGUL-WDC - 5 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4100.0,
+     "costLakh": 902.0,
+     "centralLakh": 541.2,
+     "stateLakh": 360.8
+    },
+    {
+     "name": "DINDIGUL-WDC - 6 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5280.0,
+     "costLakh": 1161.6,
+     "centralLakh": 696.96,
+     "stateLakh": 464.64
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 589.25,
+     "achieved": 483.25
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 1863.69,
+     "achieved": 1064.95
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 1344.0,
+     "achieved": 864.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 37.0,
+     "achieved": 34.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 529.78,
+     "achieved": 529.78
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 577,
+   "name": "Krishnagiri",
+   "sourceName": "KRISHNAGIRI",
+   "projects": 4,
+   "areaHa": 21520.0,
+   "costLakh": 4734.4,
+   "centralLakh": 2840.62,
+   "stateLakh": 1893.74,
+   "expenditureRs": 363390609,
+   "expenditureByLevel": {
+    "district": 86286277,
+    "block": 0,
+    "gram": 0,
+    "village": 277104332
+   },
+   "personDays": 176985,
+   "farmers": 24056,
+   "farmersWomen": 5770,
+   "projectList": [
+    {
+     "name": "KRISHNAGIRI-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4908.0,
+     "costLakh": 1079.76,
+     "centralLakh": 647.85,
+     "stateLakh": 431.9
+    },
+    {
+     "name": "KRISHNAGIRI-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5522.0,
+     "costLakh": 1214.84,
+     "centralLakh": 728.9,
+     "stateLakh": 485.93
+    },
+    {
+     "name": "KRISHNAGIRI-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5773.0,
+     "costLakh": 1270.06,
+     "centralLakh": 762.03,
+     "stateLakh": 508.02
+    },
+    {
+     "name": "KRISHNAGIRI-WDC - 4 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5317.0,
+     "costLakh": 1169.74,
+     "centralLakh": 701.84,
+     "stateLakh": 467.89
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 1263.7,
+     "achieved": 1120.8
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 770.2,
+     "achieved": 847.72
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 709.0,
+     "achieved": 648.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 37.0,
+     "achieved": 18.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 516.83,
+     "achieved": 894.91
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 581,
+   "name": "Perambalur",
+   "sourceName": "PERAMBALUR",
+   "projects": 3,
+   "areaHa": 11855.0,
+   "costLakh": 2608.1,
+   "centralLakh": 1564.86,
+   "stateLakh": 1043.24,
+   "expenditureRs": 213329558,
+   "expenditureByLevel": {
+    "district": 20029725,
+    "block": 0,
+    "gram": 0,
+    "village": 193299833
+   },
+   "personDays": 95478,
+   "farmers": 10733,
+   "farmersWomen": 2620,
+   "projectList": [
+    {
+     "name": "PERAMBALUR-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4285.0,
+     "costLakh": 942.7,
+     "centralLakh": 565.62,
+     "stateLakh": 377.08
+    },
+    {
+     "name": "PERAMBALUR-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4520.0,
+     "costLakh": 994.4,
+     "centralLakh": 596.64,
+     "stateLakh": 397.76
+    },
+    {
+     "name": "PERAMBALUR-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 3050.0,
+     "costLakh": 671.0,
+     "centralLakh": 402.6,
+     "stateLakh": 268.4
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 477.02,
+     "achieved": 156.1
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 255.8,
+     "achieved": 164.17
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 589.0,
+     "achieved": 402.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 50.0,
+     "achieved": 31.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 194.25,
+     "achieved": 0.0
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 124.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 583,
+   "name": "Ramanathapuram",
+   "sourceName": "RAMANATHAPURAM",
+   "projects": 4,
+   "areaHa": 20000.0,
+   "costLakh": 4400.0,
+   "centralLakh": 2640.0,
+   "stateLakh": 1760.0,
+   "expenditureRs": 241118930,
+   "expenditureByLevel": {
+    "district": 58166751,
+    "block": 4666896,
+    "gram": 8198344,
+    "village": 170086939
+   },
+   "personDays": 176732,
+   "farmers": 21160,
+   "farmersWomen": 6199,
+   "projectList": [
+    {
+     "name": "RAMANATHAPURAM-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5120.0,
+     "costLakh": 1126.4,
+     "centralLakh": 675.84,
+     "stateLakh": 450.56
+    },
+    {
+     "name": "RAMANATHAPURAM-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5880.0,
+     "costLakh": 1293.6,
+     "centralLakh": 776.16,
+     "stateLakh": 517.44
+    },
+    {
+     "name": "RAMANATHAPURAM-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4000.0,
+     "costLakh": 880.0,
+     "centralLakh": 528.0,
+     "stateLakh": 352.0
+    },
+    {
+     "name": "RAMANATHAPURAM-WDC - 4 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 611.0,
+     "achieved": 565.0
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 651.5,
+     "achieved": 277.9
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 297.0,
+     "achieved": 185.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 1203.0,
+     "achieved": 768.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 2.2,
+     "achieved": 6.2
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 733,
+   "name": "Tenkasi",
+   "sourceName": "TENKASI",
+   "projects": 1,
+   "areaHa": 5280.0,
+   "costLakh": 1161.6,
+   "centralLakh": 696.96,
+   "stateLakh": 464.64,
+   "expenditureRs": 0,
+   "expenditureByLevel": {
+    "district": 0,
+    "block": 0,
+    "gram": 0,
+    "village": 0
+   },
+   "personDays": 75362,
+   "farmers": 4207,
+   "farmersWomen": 1345,
+   "projectList": [
+    {
+     "name": "TUTICORIN-WDC - 8 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5280.0,
+     "costLakh": 1161.6,
+     "centralLakh": 696.96,
+     "stateLakh": 464.64
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 95.0,
+     "achieved": 95.0
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 760.0,
+     "achieved": 760.0
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 109.0,
+     "achieved": 109.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 66.0,
+     "achieved": 66.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 594,
+   "name": "Tuticorin",
+   "sourceName": "TUTICORIN",
+   "projects": 7,
+   "areaHa": 35430.0,
+   "costLakh": 7794.6,
+   "centralLakh": 4676.76,
+   "stateLakh": 3117.84,
+   "expenditureRs": 575319328,
+   "expenditureByLevel": {
+    "district": 67362503,
+    "block": 2841350,
+    "gram": 0,
+    "village": 505115475
+   },
+   "personDays": 303928,
+   "farmers": 35837,
+   "farmersWomen": 9264,
+   "projectList": [
+    {
+     "name": "TUTICORIN-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5280.0,
+     "costLakh": 1161.6,
+     "centralLakh": 696.96,
+     "stateLakh": 464.64
+    },
+    {
+     "name": "TUTICORIN-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    },
+    {
+     "name": "TUTICORIN-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    },
+    {
+     "name": "TUTICORIN-WDC - 4 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5750.0,
+     "costLakh": 1265.0,
+     "centralLakh": 759.0,
+     "stateLakh": 506.0
+    },
+    {
+     "name": "TUTICORIN-WDC - 5 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4430.0,
+     "costLakh": 974.6,
+     "centralLakh": 584.76,
+     "stateLakh": 389.84
+    },
+    {
+     "name": "TUTICORIN-WDC - 6 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4970.0,
+     "costLakh": 1093.4,
+     "centralLakh": 656.04,
+     "stateLakh": 437.36
+    },
+    {
+     "name": "TUTICORIN-WDC - 7 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 992.0,
+     "achieved": 1052.0
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 1291.0,
+     "achieved": 642.0
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 1951.0,
+     "achieved": 1223.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 218.0,
+     "achieved": 172.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 769.72,
+     "achieved": 1085.42
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  },
+  {
+   "lgdCode": 597,
+   "name": "Virudhunagar",
+   "sourceName": "VIRUDHUNAGAR",
+   "projects": 4,
+   "areaHa": 20000.0,
+   "costLakh": 4400.0,
+   "centralLakh": 2640.0,
+   "stateLakh": 1760.0,
+   "expenditureRs": 293229429,
+   "expenditureByLevel": {
+    "district": 16918496,
+    "block": 0,
+    "gram": 0,
+    "village": 276310933
+   },
+   "personDays": 190042,
+   "farmers": 20434,
+   "farmersWomen": 5431,
+   "projectList": [
+    {
+     "name": "VIRUDHUNAGAR-WDC - 1 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5500.0,
+     "costLakh": 1210.0,
+     "centralLakh": 726.0,
+     "stateLakh": 484.0
+    },
+    {
+     "name": "VIRUDHUNAGAR-WDC - 2 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 4500.0,
+     "costLakh": 990.0,
+     "centralLakh": 594.0,
+     "stateLakh": 396.0
+    },
+    {
+     "name": "VIRUDHUNAGAR-WDC - 3 /2021-22",
+     "fy": "2021-22",
+     "sanctioned": "2022-01-19",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    },
+    {
+     "name": "VIRUDHUNAGAR-WDC - 4 /2025-26",
+     "fy": "2025-26",
+     "sanctioned": "2025-04-25",
+     "areaHa": 5000.0,
+     "costLakh": 1100.0,
+     "centralLakh": 660.0,
+     "stateLakh": 440.0
+    }
+   ],
+   "outputs": [
+    {
+     "code": "1",
+     "label": "Afforestation and agriculture area",
+     "unit": "ha",
+     "target": 1082.59,
+     "achieved": 1076.28
+    },
+    {
+     "code": "2",
+     "label": "Horticulture area",
+     "unit": "ha",
+     "target": 1196.5,
+     "achieved": 1162.02
+    },
+    {
+     "code": "3",
+     "label": "Soil and moisture conservation area",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    },
+    {
+     "code": "4",
+     "label": "Water harvesting structures built (new)",
+     "unit": "nos",
+     "target": 724.0,
+     "achieved": 564.0
+    },
+    {
+     "code": "5",
+     "label": "Water harvesting structures renovated",
+     "unit": "nos",
+     "target": 485.0,
+     "achieved": 366.0
+    },
+    {
+     "code": "6",
+     "label": "Protective irrigation, new structures",
+     "unit": "ha",
+     "target": 217.5,
+     "achieved": 217.5
+    },
+    {
+     "code": "7",
+     "label": "Protective irrigation, renovated structures",
+     "unit": "ha",
+     "target": 0.0,
+     "achieved": 0.0
+    }
+   ]
+  }
+ ]
+}

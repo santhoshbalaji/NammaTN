@@ -1,0 +1,152 @@
+[
+ {
+  "page": 8,
+  "find": "$2,10      26,32,74,75        7,17,79,77               $2,10",
+  "replace": "52,10      26,32,74,75        7,17,79,77               52,10",
+  "why": "Grant 4 Voted row: image shows Loan provision 52,10 and Loan expenditure 52,10 (\"$\" is a misread 5)"
+ },
+ {
+  "page": 12,
+  "find": "Charged               3,02",
+  "replace": "Charged               5,02",
+  "why": "Grant 24 Charged row: image shows Revenue provision 5,02 (italic 5 read as 3)"
+ },
+ {
+  "page": 14,
+  "find": "Charged              198 ",
+  "replace": "Charged              1,98 ",
+  "why": "Grant 28 Charged row: image shows Revenue provision 1,98 (comma lost in OCR)"
+ },
+ {
+  "page": 51,
+  "find": "(-)7,93 98,92",
+  "replace": "(-)7,93,98,92",
+  "why": "Grant 5 Revenue Voted saving: image shows (-)7,93,98,92 (comma lost)"
+ },
+ {
+  "page": 51,
+  "find": "5,79                        (6",
+  "replace": "5,79                        (-)6",
+  "why": "Grant 5 Revenue Charged saving: image shows (-)6"
+ },
+ {
+  "page": 92,
+  "find": "$2,29,49",
+  "replace": "52,29,49",
+  "why": "Grant 7 Revenue Voted surrender: image shows 52,29,49 (\"$\" is a misread 5)"
+ },
+ {
+  "page": 105,
+  "find": "(4)3,22",
+  "replace": "(+)3,22",
+  "why": "Grant 10 Loans Voted excess: image shows (+)3,22"
+ },
+ {
+  "page": 111,
+  "find": "Voted\nSupplementary                                 42,43",
+  "replace": "Voted\nOriginal                                    2,00,03\nSupplementary                                 42,43",
+  "why": "Grant 12 Loans Voted: OCR dropped the Original line; image shows Original 2,00,03"
+ },
+ {
+  "page": 140,
+  "find": "Original                                              vi   |",
+  "replace": "Original                                              1   |",
+  "why": "Grant 19 Capital Charged: image shows italic Original 1"
+ },
+ {
+  "page": 185,
+  "find": "9,48                                          (1",
+  "replace": "9,48                                          (-)1",
+  "why": "Grant 21 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 192,
+  "find": "27,76                          (1",
+  "replace": "27,76                          (-)1",
+  "why": "Grant 23 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 192,
+  "find": "§2,58,64",
+  "replace": "52,58,64",
+  "why": "Grant 23 Capital Voted surrender: image shows 52,58,64"
+ },
+ {
+  "page": 254,
+  "find": "15,00                        (5",
+  "replace": "15,00                        (-)5",
+  "why": "Grant 36 Revenue Charged saving: image shows italic (-)5"
+ },
+ {
+  "page": 261,
+  "find": "(-)5,5 1,68",
+  "replace": "(-)5,51,68",
+  "why": "Grant 38 Loans Voted saving: image shows (-)5,51,68 (split by OCR)"
+ },
+ {
+  "page": 268,
+  "find": "Original                                               yj   |",
+  "replace": "Original                                               1   |",
+  "why": "Grant 39 Capital Charged: image shows italic Original 1"
+ },
+ {
+  "page": 268,
+  "find": "Supplementary                       ws ",
+  "replace": "Supplementary                       .. ",
+  "why": "Grant 39 Capital Charged: image shows Supplementary \"..\" (nil)"
+ },
+ {
+  "page": 327,
+  "find": "1                   +                   (-)1",
+  "replace": "1                   ..                   (-)1",
+  "why": "Grant 44 Revenue Charged: image shows actual \"..\" (nil) and saving (-)1"
+ },
+ {
+  "page": 366,
+  "find": "&,00,00                       800,00",
+  "replace": "8,00,00                       8,00,00",
+  "why": "Grant 47 Revenue Charged: image shows total 8,00,00 and actual 8,00,00"
+ },
+ {
+  "page": 370,
+  "find": "os                   (1",
+  "replace": "os                   (-)1",
+  "why": "Grant 48 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 374,
+  "find": "(-)\nAmount",
+  "replace": "(-)1\nAmount",
+  "why": "Grant 49 Revenue Charged saving: image shows italic (-)1 (OCR lost the 1)"
+ },
+ {
+  "page": 386,
+  "find": "4,80                                         Ol",
+  "replace": "4,80                                         (-)1",
+  "why": "Grant 51 Revenue Charged saving: image shows italic (-)1"
+ },
+ {
+  "page": 391,
+  "find": "Original                                                y   |",
+  "replace": "Original                                                1   |",
+  "why": "Grant 52 Revenue Charged: image shows italic Original 1"
+ },
+ {
+  "page": 391,
+  "find": ".-                   Ci",
+  "replace": "..                   (-)1",
+  "why": "Grant 52 Revenue Charged: image shows actual \"..\" and saving italic (-)1"
+ },
+ {
+  "page": 401,
+  "find": "yi                   a                   C)",
+  "replace": "1                   ..                   (-)1",
+  "why": "Grant 53 Revenue Charged: image shows total italic 1, actual \"..\", saving (-)1"
+ },
+ {
+  "page": 402,
+  "find": "Original                                           Le      |",
+  "replace": "Original                                           ..      |",
+  "why": "Grant 54 Revenue Charged: image shows Original \"..\" (nil)"
+ }
+]

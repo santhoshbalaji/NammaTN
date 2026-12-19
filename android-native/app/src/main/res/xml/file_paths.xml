@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="captures" path="captures/" />
+    <!-- X accountability share images (feature/xaccountability). -->
+    <cache-path name="share_cards" path="share/" />
+    <files-path name="images" path="images/" />
+    <external-files-path name="external_images" path="Pictures/" />
+    <!-- Pre-Q data-export saved to the public Downloads dir, shared via FileProvider. -->
+    <external-path name="external_downloads" path="Download/" />
+</paths>

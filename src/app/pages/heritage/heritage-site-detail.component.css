@@ -1,0 +1,30 @@
+:host { display: block; }
+
+/* Era badge: hairline + ink in the era's data colour (mixed toward the text
+   colour so it stays legible in both themes). */
+.era-badge {
+  border-color: color-mix(in srgb, var(--era) 45%, transparent);
+  color: color-mix(in srgb, var(--era) 72%, var(--text-primary));
+  gap: 0.3rem;
+}
+.era-badge::before { content: ''; width: 0.45rem; height: 0.45rem; flex-shrink: 0; border-radius: var(--ds-radius-pill); background: var(--era); }
+.unesco-badge { background: var(--heritage-unesco); color: var(--text-inverse); border-color: transparent; letter-spacing: 0.04em; }
+
+.summary { margin: 0; font-size: var(--ds-text-body); line-height: 1.7; color: var(--text-primary); max-width: 68ch; }
+.more-link { padding-inline: 0; height: auto; font-weight: 600; white-space: normal; }
+
+/* Timeline position (data graphic). */
+.band { display: flex; height: 1.1rem; border-radius: var(--ds-radius-pill); overflow: hidden; }
+.band-seg { flex: 1; display: grid; place-items: center; color: var(--text-inverse); font-size: var(--ds-text-micro); opacity: 0.35; }
+.band-seg.on { opacity: 1; flex: 1.6; }
+.band-labels { display: flex; justify-content: space-between; font-size: var(--ds-text-micro); color: var(--text-muted); }
+
+.related { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); gap: var(--ds-space-xs); }
+.related > li { display: flex; min-width: 0; }
+.related ui-list-card { flex: 1; min-width: 0; }
+
+.note { margin: 0; font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading); color: var(--text-secondary); }
+.lead { margin: 0 0 var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
+.lead strong { color: var(--text-primary); }
+.gi { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); }
+.gi-chip { height: auto; white-space: normal; }

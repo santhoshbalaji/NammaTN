@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Static launcher App Shortcuts (long-press the app icon). Each fires MainActivity
+  with a custom action that MainActivity maps to a pending navigation target, applied
+  once the session is ready (mirrors the App Link / share-target flow).
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="report"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_report"
+        android:shortcutShortLabel="@string/shortcut_report_short"
+        android:shortcutLongLabel="@string/shortcut_report_long">
+        <intent
+            android:action="app.nammatn.action.REPORT"
+            android:targetPackage="in.nammatn.app"
+            android:targetClass="app.nammatn.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="my_reports"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_my_reports"
+        android:shortcutShortLabel="@string/shortcut_my_reports_short"
+        android:shortcutLongLabel="@string/shortcut_my_reports_long">
+        <intent
+            android:action="app.nammatn.action.MY_REPORTS"
+            android:targetPackage="in.nammatn.app"
+            android:targetClass="app.nammatn.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="report_women_safety"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_women_safety"
+        android:shortcutShortLabel="@string/shortcut_women_safety_short"
+        android:shortcutLongLabel="@string/shortcut_women_safety_long">
+        <intent
+            android:action="app.nammatn.action.REPORT_SENSITIVE"
+            android:targetPackage="in.nammatn.app"
+            android:targetClass="app.nammatn.MainActivity" />
+        <categories android:name="android.shortcut.conversation" />
+    </shortcut>
+
+</shortcuts>

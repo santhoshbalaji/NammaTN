@@ -1,0 +1,534 @@
+/* App shell — LIGHT warm-neutral chrome (design-tokens.css + rules.md).
+   The sidebar recedes as warm beige; white content cards pop forward; green is
+   only the active-item accent. All colors come from tokens — the --sb-* family
+   is defined globally in design-tokens.css (do NOT shadow it here). */
+:host {
+  --sidebar-width: 16rem;
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--surface-page);
+}
+
+/* ── Sidebar ────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  background: var(--sb-bg);
+  color: var(--sb-text);
+  border-right: 1px solid var(--sb-border);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-100%);
+  transition: transform var(--duration-slow) var(--ease-out);
+  border-top: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Gradient top stripe — forest → green → lime (in-system Tamil nod) */
+.sidebar::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-700) 0%, var(--brand-500) 50%, var(--civic-500) 100%);
+  z-index: 1;
+}
+
+.sidebar.is-open {
+  transform: translateX(0);
+}
+
+/* ── Brand area ─────────────────────────────────────────── */
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 4rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--sb-border);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-badge,
+.user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-badge {
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 0.65rem;
+  object-fit: contain;
+  box-shadow: var(--shadow-brand-sm);
+}
+
+.brand-badge--sm {
+  height: 1.75rem;
+  width: 1.75rem;
+  border-radius: 0.5rem;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
+  color: var(--sb-text-strong);
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+}
+
+.brand-subtitle {
+  color: var(--sb-muted);
+  font-size: 0.72rem;
+}
+
+.brand-subtitle--ta {
+  font-family: var(--font-tamil);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--text-brand);
+  letter-spacing: 0.01em;
+}
+
+/* ── Nav ────────────────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+}
+
+.nav-section-label {
+  margin: 0.75rem 0 0.4rem 0.75rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sb-muted);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.2rem;
+  border-radius: 0.65rem;
+  color: var(--sb-text);
+  text-decoration: none;
+  position: relative;
+  transition: var(--transition-colors);
+}
+
+/* Compact = single-line (icon + label, no description) for the longer
+   reference/workspace sections, so the sidebar stays within one viewport. */
+.nav-link--compact {
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.05rem;
+}
+.nav-link--compact .nav-label-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* hover is always warm-neutral, never green */
+.nav-link:hover {
+  background: var(--sb-bg-hover);
+  color: var(--sb-text-hover);
+}
+
+/* selected = warm tint + green label + 3px green bar (green never fills) */
+.nav-link.is-active {
+  background: var(--sb-active-bg);
+  color: var(--sb-active-fg);
+}
+
+.nav-link.is-active .nav-icon {
+  color: var(--brand);
+}
+
+.nav-link.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sb-indicator);
+}
+
+.nav-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+  color: var(--stone-500);
+}
+
+.nav-link:hover .nav-icon {
+  color: var(--sb-text-hover);
+}
+
+.nav-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.nav-label-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.is-active .nav-label-title {
+  font-weight: 700;
+  color: var(--sb-active-fg);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.sidebar-footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--sb-border);
+  background: transparent;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0.5rem;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0.5rem;
+  transition: var(--transition-colors);
+}
+.user-card:hover {
+  background: var(--surface-hover);
+}
+
+.user-avatar {
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--brand-100);
+  color: var(--brand-800);
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 1px solid var(--border-brand);
+}
+
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.user-name,
+.user-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-name {
+  color: var(--sb-text-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.user-email {
+  color: var(--text-muted-warm);
+  font-size: 0.72rem;
+}
+
+/* Account action row: icon-only bell, Logout, one-letter language toggle and
+   theme — a single compact row under the user card. On mobile the desktop bell
+   is hidden (the topbar carries it), so Logout simply takes its place. */
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.account-actions .bell-wrap--desktop { flex: 0 0 auto; }
+.account-actions .logout-button { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+
+/* Buttons in the shell are `uiBtn` (src/app/ui/ui-btn.directive.ts): the helm
+   look without tailwind-merge in the initial bundle. Classes below only size
+   them in their rows — component CSS is unlayered and would beat the variant
+   utilities, so never restyle colour/padding/border here. */
+.logout-button { width: 100%; }
+
+/* Report CTA — the primary (red) button fill, same as every page's
+   "Report an issue" button (owner, 2026-11-16). */
+.cta-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 0.65rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.cta-button:hover {
+  background: var(--brand-fill-hover);
+}
+
+.guest-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted-warm);
+}
+
+.guest-links a {
+  color: var(--text-brand);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.guest-links a:hover {
+  text-decoration: underline;
+  color: var(--brand-hover);
+}
+
+.feedback-footer-link {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.feedback-footer-link a {
+  color: var(--text-muted-warm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.feedback-footer-link a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+/* Meta row: visitor count + Open Data on a single centred line. */
+.footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.footer-meta-sep { color: var(--text-muted-warm); font-size: 0.74rem; }
+
+.visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  color: var(--text-muted-warm);
+}
+.visitor-count svg { color: var(--brand-light); }
+.visitor-count strong { color: var(--brand); font-weight: 800; }
+
+.legal-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+  color: var(--text-muted-warm);
+}
+
+.legal-links a {
+  color: var(--text-muted-warm);
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+/* ── Open-data link (feature-flagged) ───────────────────── */
+.open-data-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted-warm);
+  text-decoration: none;
+}
+.open-data-link:hover {
+  color: var(--brand);
+}
+
+/* ── Soft "new version available" banner ────────────────── */
+.update-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 105rem;
+  margin: 0 auto 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--border-brand);
+  border-radius: var(--radius-lg);
+  background: var(--brand-soft);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+.update-banner > svg {
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.update-banner span {
+  flex: 1;
+}
+/* ── Sidebar backdrop ───────────────────────────────────── */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--surface-backdrop);
+  backdrop-filter: blur(2px);
+}
+
+/* ── Main content area ──────────────────────────────────── */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mobile-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 3.5rem;
+  padding: 0 1rem;
+  background: var(--surface-card);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.mobile-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.app-content {
+  flex: 1;
+  padding: 1.5rem 1rem;
+}
+
+.content-inner {
+  max-width: 105rem;
+  margin: 0 auto;
+}
+
+/* ── Language toggle ──────────────────────────────────── */
+/* Preferences row: language toggle + theme toggle side by side. */
+.prefs-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.lang-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: flex-start;
+  font-family: var(--font-tamil);
+}
+
+/* Compact single-letter language toggle for the signed-in action row. */
+.lang-toggle--compact {
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.lang-toggle-flag {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.mobile-lang-toggle {
+  color: var(--text-brand);
+  font-weight: 800;
+  font-family: var(--font-tamil);
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: none;
+  }
+
+  .app-main {
+    padding-left: var(--sidebar-width);
+  }
+
+  .mobile-topbar {
+    display: none;
+  }
+
+  .app-content {
+    padding: 2rem;
+  }
+}
+
+/* Notification bell + popover */
+.mobile-topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 0.5rem; }
+.bell-wrap { position: relative; }
+.bell-wrap--desktop { display: none; }
+/* Placeholder until the deferred <app-notification-bell> loads (same look). */
+.bell-button { position: relative; color: var(--brand); }
+.bell-badge {
+  position: absolute; top: -0.25rem; right: -0.25rem; min-width: 1.05rem; height: 1.05rem;
+  padding: 0 0.25rem; border-radius: 999px; background: var(--status-critical-fg); color: var(--text-inverse);
+  font-size: 0.62rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
+}
+
+@media (min-width: 1024px) {
+  .bell-wrap--desktop { display: block; }
+}

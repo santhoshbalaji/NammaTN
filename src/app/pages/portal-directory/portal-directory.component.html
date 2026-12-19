@@ -1,0 +1,57 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [title]="i18n.t('Department Portal')"
+    [description]="i18n.t('Choose a department')" />
+
+  @if (error()) {
+    <ui-notice tone="warn" live>{{ error() }}</ui-notice>
+  }
+
+  <label class="pd-search">
+    <span class="sr-only">{{ i18n.t('Search departments') }}</span>
+    <svg lucideSearch class="pd-search-icon" aria-hidden="true"></svg>
+    <input hlmInput type="search" [placeholder]="i18n.t('Search departments…')" [value]="query()" (input)="setQuery($any($event.target).value)" />
+  </label>
+
+  @if (loading()) {
+    <ui-async state="loading" skeleton="cards" [skeletonRows]="4" />
+  } @else if (total() === 0) {
+    <ui-empty-state message="No departments match your search.">
+      <svg lucideBuilding2 aria-hidden="true"></svg>
+    </ui-empty-state>
+  } @else {
+    @if (specializedCards().length > 0) {
+      <ui-panel plain [title]="i18n.t('Specialized portals')" [count]="specializedCards().length" [level]="2">
+        <ul class="pd-cards">
+          @for (c of specializedCards(); track c.dept.id) {
+            <li>
+              <ui-list-card dense [title]="c.dept.name" [description]="subLine(c.dept)" [link]="c.route" [queryParams]="c.queryParams ?? null">
+                <span media class="pd-emblem" [style.--em-bg]="catStyle(c.dept.category).bg" [style.--em-fg]="catStyle(c.dept.category).color">
+                  <svg [lucideIcon]="catStyle(c.dept.category).icon" aria-hidden="true"></svg>
+                </span>
+                <ng-container badges><span hlmBadge variant="brand">{{ i18n.t('Dedicated portal') }}</span></ng-container>
+                <ng-container meta><span class="pd-open">{{ i18n.t('Open portal') }} <svg lucideArrowRight aria-hidden="true"></svg></span></ng-container>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+      </ui-panel>
+    }
+
+    @if (genericCards().length > 0) {
+      <ui-panel plain [title]="i18n.t('All departments')" [count]="genericCards().length" [level]="2">
+        <ul class="pd-cards">
+          @for (c of genericCards(); track c.dept.id) {
+            <li>
+              <ui-list-card dense [title]="c.dept.name" [description]="subLine(c.dept)" [link]="c.route" [queryParams]="c.queryParams ?? null">
+                <span media class="pd-emblem" [style.--em-bg]="catStyle(c.dept.category).bg" [style.--em-fg]="catStyle(c.dept.category).color">
+                  <svg [lucideIcon]="catStyle(c.dept.category).icon" aria-hidden="true"></svg>
+                </span>
+                <ng-container meta><span class="pd-open">{{ i18n.t('Open portal') }} <svg lucideArrowRight aria-hidden="true"></svg></span></ng-container>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+      </ui-panel>
+    }
+  }
+</ui-dashboard-page>

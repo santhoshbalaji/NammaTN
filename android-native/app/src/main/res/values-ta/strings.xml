@@ -1,0 +1,535 @@
+<resources>
+    <!-- Brand name stays Latin; tagline is already Tamil. -->
+    <string name="app_name">NammaTN</string>
+
+    <!-- ── Brand / common ─────────────────────────────────────────────── -->
+    <string name="brand_tagline">நம்ம தமிழ்நாடு</string>
+    <string name="action_retry">மீண்டும் முயற்சி</string>
+    <string name="action_update">புதுப்பி</string>
+    <string name="action_dismiss">மூடு</string>
+    <string name="action_try_again">மீண்டும் முயற்சி</string>
+    <string name="action_back">பின்</string>
+    <string name="error_generic_title">ஏதோ தவறு நடந்தது</string>
+    <string name="time_just_now">இப்போதே</string>
+
+    <!-- ── Activity / reputation screen ───────────────────────────────── -->
+    <string name="activity_points">புள்ளிகள்</string>
+    <string name="activity_points_to_next">%2$s அடைய %1$d புள்ளிகள்</string>
+    <string name="activity_top_level">உயர்ந்த நிலையை அடைந்தீர்கள்</string>
+    <string name="activity_current_streak">தற்போதைய தொடர்</string>
+    <string name="activity_longest_streak">நீண்ட தொடர்</string>
+    <string name="activity_stat_reports_filed">பதிவு செய்த புகார்கள்</string>
+    <string name="activity_stat_verified">சரிபார்க்கப்பட்டது</string>
+    <string name="activity_stat_resolved">தீர்க்கப்பட்டது</string>
+    <string name="activity_stat_votes_cast">அளித்த வாக்குகள்</string>
+    <string name="activity_stat_updates">புதுப்பிப்புகள்</string>
+    <string name="activity_badges">பதக்கங்கள்</string>
+    <string name="activity_badges_empty">நீங்கள் பெறும் பதக்கங்கள் இங்கே தோன்றும்.</string>
+    <string name="activity_leaderboard_optin">பொது தரவரிசையில் உங்கள் பெயரைச் சேர்க்கவும், மற்ற குடிமக்களுடன் உங்கள் தரத்தைப் பார்க்கவும் ஒப்புக்கொள்ளுங்கள்.</string>
+    <string name="activity_leaderboard_empty">இன்னும் தரவரிசையில் பங்களிப்பாளர்கள் இல்லை. தரவரிசையில் ஏற புகாரளித்துக்கொண்டே இருங்கள்.</string>
+    <string name="activity_anonymous_citizen">பெயரில்லா குடிமகன்</string>
+
+    <!-- ── Staff sign-in (extra copy) ─────────────────────────────────── -->
+    <string name="staff_subtitle">துறை அதிகாரிகள் மற்றும் நிர்வாகிகளுக்கு. குடிமக்கள் Google மூலம் தொடரவும்.</string>
+    <string name="staff_show_password">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="staff_hide_password">கடவுச்சொல்லை மறை</string>
+
+    <!-- ── Issue detail ───────────────────────────────────────────────── -->
+    <string name="detail_title">புகார்</string>
+    <string name="detail_follow">பின்தொடர்</string>
+    <string name="detail_unfollow">பின்தொடர்வதை நிறுத்து</string>
+    <string name="detail_load_error">இந்தப் புகாரை ஏற்ற முடியவில்லை.</string>
+    <string name="detail_following_count">%1$d பேர் பின்தொடர்கின்றனர்</string>
+    <string name="detail_sensitive_title">முக்கியப் புகார் — பெண்கள் &amp; குழந்தைகள் பாதுகாப்பு</string>
+    <string name="detail_sensitive_body">அவசரத்திற்கு 112-ஐ அழைக்கவும்.</string>
+    <string name="detail_report_accurate">இந்தப் புகார் சரியானதா?</string>
+    <string name="detail_vote_confirm">உறுதிப்படுத்து</string>
+    <string name="detail_vote_dispute">மறு</string>
+    <string name="detail_resolution_claimed">தீர்வு கூறப்பட்டது</string>
+    <string name="detail_has_been_fixed">இது சரிசெய்யப்பட்டதா?</string>
+    <string name="detail_elected_rep">தேர்ந்தெடுக்கப்பட்ட பிரதிநிதி</string>
+    <string name="detail_updates">புதுப்பிப்புகள்</string>
+    <string name="detail_no_updates">இன்னும் புதுப்பிப்புகள் இல்லை</string>
+
+    <!-- ── Issue detail: Right-to-Service + police status ─────────────── -->
+    <string name="detail_service_title">துறை சேவை</string>
+    <string name="detail_service_status_received">பெறப்பட்டது</string>
+    <string name="detail_service_status_acknowledged">ஏற்றுக்கொள்ளப்பட்டது</string>
+    <string name="detail_service_status_in_progress">நடைபெற்று வருகிறது</string>
+    <string name="detail_service_status_resolved">தீர்க்கப்பட்டது</string>
+    <string name="detail_service_status_rejected">முடிக்கப்பட்டது</string>
+    <string name="detail_sla_on_time">சரியான நேரத்தில்</string>
+    <string name="detail_sla_on_time_days">சரியான நேரத்தில் · %1$d நாட்கள் மீதம்</string>
+    <string name="detail_sla_due_soon">விரைவில் முடிவடையும்</string>
+    <string name="detail_sla_due_soon_days">%1$d நாட்களில் முடிவடையும்</string>
+    <string name="detail_sla_breached">காலக்கெடு மீறப்பட்டது</string>
+    <string name="detail_sla_breached_days">மீறப்பட்டது · %1$d நாட்கள் தாமதம்</string>
+    <string name="detail_sla_resolved">தீர்க்கப்பட்டது</string>
+    <string name="detail_sla_rejected">முடிக்கப்பட்டது</string>
+    <string name="detail_sla_open">ஏற்றுக்கொள்ளப்பட காத்திருக்கிறது</string>
+    <string name="detail_service_escalated">சேவை காலக்கெடு மீறப்பட்டதால் துறைத் தலைவருக்கு அனுப்பப்பட்டது.</string>
+    <string name="detail_rate_service">இந்த சேவையை மதிப்பிடவும்</string>
+    <string name="detail_rated_service">இந்த சேவைக்கு %1$d/5 மதிப்பீடு அளித்துள்ளீர்கள். நன்றி.</string>
+    <string name="detail_police_title">காவல்துறை நிலை</string>
+    <string name="detail_police_status_acknowledged">ஏற்றுக்கொள்ளப்பட்டது</string>
+    <string name="detail_police_status_in_progress">விசாரணையில் உள்ளது</string>
+    <string name="detail_police_status_action_taken">நடவடிக்கை பதிவு செய்யப்பட்டது</string>
+    <string name="detail_police_status_resolved">காவல்துறையால் தீர்க்கப்பட்டது</string>
+    <string name="detail_police_fir_ref">எஃப்.ஐ.ஆர்/சி.எஸ்.ஆர்</string>
+
+    <!-- ── Activity screen ────────────────────────────────────────────── -->
+    <string name="activity_title">உங்கள் செயல்பாடு</string>
+    <string name="activity_top_contributors">முன்னணி பங்களிப்பாளர்கள்</string>
+
+    <!-- ── Staff sign-in ──────────────────────────────────────────────── -->
+    <string name="staff_title">ஊழியர் உள்நுழைவு</string>
+    <string name="staff_email">மின்னஞ்சல்</string>
+    <string name="staff_password">கடவுச்சொல்</string>
+    <string name="staff_sign_in">உள்நுழை</string>
+
+    <!-- ── Issues map ─────────────────────────────────────────────────── -->
+    <string name="map_title">தமிழ்நாடு முழுவதும் புகார்கள்</string>
+    <string name="map_close">வரைபடத்தை மூடு</string>
+    <string name="map_view_details">விவரங்களைப் பார்</string>
+    <string name="map_error_title">வரைபடத்தை ஏற்ற முடியவில்லை</string>
+    <string name="map_untitled_issue">புகார்</string>
+    <string name="map_approx_suffix"> · தோராயம்</string>
+
+    <!-- ── Bottom navigation ──────────────────────────────────────────── -->
+    <string name="tab_feed">முகப்பு</string>
+    <string name="tab_alerts">அறிவிப்புகள்</string>
+    <string name="tab_activity">செயல்பாடு</string>
+    <string name="tab_profile">சுயவிவரம்</string>
+    <string name="report_an_issue">புகார் தெரிவி</string>
+
+    <!-- ── Issue status labels ────────────────────────────────────────── -->
+    <string name="status_reported">புகாரளிக்கப்பட்டது</string>
+    <string name="status_verified">சரிபார்க்கப்பட்டது</string>
+    <string name="status_disputed">மறுக்கப்பட்டது</string>
+    <string name="status_fix_pending">சரிசெய்தல் நிலுவையில்</string>
+    <string name="status_resolved">தீர்க்கப்பட்டது</string>
+    <string name="status_fix_disputed">சரிசெய்தல் மறுக்கப்பட்டது</string>
+
+    <!-- ── Feed scopes + screen ───────────────────────────────────────── -->
+    <string name="scope_all">அனைத்தும்</string>
+    <string name="scope_near">அருகில்</string>
+    <string name="scope_following">பின்தொடர்கிறீர்கள்</string>
+    <string name="feed_subtitle_near">%1$s அருகிலுள்ள குடிமை புகார்கள்</string>
+    <string name="feed_subtitle_all">தமிழ்நாடு முழுவதும் குடிமை புகார்கள்</string>
+    <string name="feed_stat_total">மொத்தப் புகார்கள்</string>
+    <string name="feed_stat_near">உங்கள் அருகில்</string>
+    <string name="feed_map">வரைபடம்</string>
+    <string name="feed_search_hint">புகார்களைத் தேடு…</string>
+    <string name="feed_empty_title">இன்னும் புகார்கள் இல்லை</string>
+    <string name="feed_empty_near">உங்கள் அருகில் இப்போது புகார்கள் இல்லை. முதலில் நீங்களே புகாரளியுங்கள்.</string>
+    <string name="feed_empty_following">நீங்கள் இன்னும் எந்தப் புகாரையும் பின்தொடரவில்லை.</string>
+    <string name="feed_empty_all">உங்கள் தேடலுக்குப் பொருந்தும் குடிமை புகார்கள் இல்லை.</string>
+    <string name="feed_error">பலகையை ஏற்ற முடியவில்லை.</string>
+    <string name="feed_offline_cached">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள் — கடைசியாகச் சேமிக்கப்பட்ட பலகை காட்டப்படுகிறது.</string>
+
+    <!-- ── முகப்புப் பிரிவுகள் (GET /home, web+iOS பகிரப்பட்ட ஒப்பந்தம்) ── -->
+    <string name="home_stat_statewide">மாநிலம் முழுவதும்</string>
+    <string name="home_stat_near">உங்கள் அருகில்</string>
+    <string name="home_stat_near_open">அருகில் நிலுவையில்</string>
+    <string name="home_report_intent_title">ஒன்றைப் புகாரளியுங்கள்</string>
+    <string name="home_my_reports_title">எனது நிலுவைப் புகார்கள்</string>
+    <string name="home_my_reports_count">%1$d நிலுவையில்</string>
+    <string name="home_my_reports_cta">அனைத்தையும் காண்க</string>
+    <string name="home_recent_title">சமீபத்திய புகார்கள்</string>
+    <string name="home_categories_title">முதன்மைப் புகார் வகைகள்</string>
+    <string name="home_leaderboard_title">முதன்மைப் பங்களிப்பாளர்கள்</string>
+    <string name="home_leaderboard_points">%1$d புள்ளிகள்</string>
+    <string name="home_representatives_title">உங்கள் பிரதிநிதிகள்</string>
+    <string name="home_modules_title">ஆராயுங்கள்</string>
+    <string name="home_view_all">அனைத்தையும் காண்க</string>
+
+    <!-- ── Report screen ──────────────────────────────────────────────── -->
+    <string name="report_title">புகார் தெரிவி</string>
+    <string name="report_close">மூடு</string>
+    <string name="report_section_photo">புகைப்படம்</string>
+    <string name="report_section_category">வகை</string>
+    <string name="report_section_title">தலைப்பு</string>
+    <string name="report_section_description">விளக்கம்</string>
+    <string name="report_section_location">இடம்</string>
+    <string name="report_title_hint">சுருக்கமாக, என்ன பிரச்சினை?</string>
+    <string name="report_description_hint">மற்றவர்கள் புரிந்துகொண்டு சரிபார்க்க உதவும் விவரங்களைச் சேர்க்கவும் (விருப்பம்).</string>
+    <string name="report_photo_required">ஒரு புகைப்படம் அவசியம்</string>
+    <string name="report_take_photo">படம் எடு</string>
+    <string name="report_gallery">கேலரி</string>
+    <string name="report_retake">மீண்டும் எடு</string>
+    <string name="report_remove_photo">படத்தை நீக்கு</string>
+    <string name="report_photo_read_error">அந்தப் படத்தைப் படிக்க முடியவில்லை. வேறொன்றை முயற்சிக்கவும்.</string>
+    <string name="report_sensitive_banner">முக்கியப் புகார் — அவசரத்திற்கு உடனே 112-ஐ அழைக்கவும்.</string>
+    <string name="report_locating">உங்கள் இடத்தைப் பெறுகிறது…</string>
+    <string name="report_resolving">உங்கள் பகுதியைக் கண்டறிகிறது…</string>
+    <string name="report_location_captured">இடம் குறிக்கப்பட்டது</string>
+    <string name="report_location_ac">தொகுதி: %1$s</string>
+    <string name="report_location_needed">புகாரை வகைப்படுத்தி வரைபடத்தில் காட்ட அதன் இடம் தேவை.</string>
+    <string name="report_use_location">என் இடத்தைப் பயன்படுத்து</string>
+    <string name="report_visibility_public">பகிரங்கப் புகார்</string>
+    <string name="report_visibility_anonymous">பெயரில்லாப் புகார்</string>
+    <string name="report_visibility_public_desc">மற்றவர்கள் உறுதிப்படுத்த சமூகத்திற்குத் தெரியும்.</string>
+    <string name="report_visibility_anonymous_desc">உங்கள் பெயர் மறைக்கப்படும்; பகிரங்கப் பலகையில் தோன்றாது.</string>
+    <string name="report_duplicates_title">அருகிலுள்ள சாத்தியமான நகல்கள்</string>
+    <string name="report_duplicates_desc">ஏற்கனவே புகாரளிக்கப்பட்டதா? அதற்குப் பதிலாக ஏற்கனவே உள்ள புகாரைத் தட்டி ஆதரியுங்கள்.</string>
+    <string name="report_submit">புகாரைச் சமர்ப்பி</string>
+    <string name="report_submitting">சமர்ப்பிக்கிறது…</string>
+    <string name="report_submit_error">உங்கள் புகாரைச் சமர்ப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="report_queued_offline">இணைப்பு இல்லை — உங்கள் புகார் சேமிக்கப்பட்டது; மீண்டும் இணையும்போது தானாக அனுப்பப்படும்.</string>
+
+    <!-- ── Notifications screen ───────────────────────────────────────── -->
+    <string name="notifications_title">அறிவிப்புகள்</string>
+    <string name="notifications_mark_all_read">அனைத்தையும் படித்ததாகக் குறி</string>
+    <string name="notifications_empty_title">அனைத்தையும் பார்த்துவிட்டீர்கள்</string>
+    <string name="notifications_empty_message">நீங்கள் புகாரளிக்கும், உறுதிப்படுத்தும் அல்லது பின்தொடரும் புகார்களின் புதுப்பிப்புகள் இங்கே தோன்றும்.</string>
+
+    <!-- ── Profile screen ─────────────────────────────────────────────── -->
+    <string name="profile_title">சுயவிவரம்</string>
+    <string name="profile_my_reports">என் புகார்கள்</string>
+    <string name="profile_no_reports_title">இன்னும் புகார்கள் இல்லை</string>
+    <string name="profile_no_reports_message">நீங்கள் தெரிவிக்கும் புகார்கள் இங்கே தோன்றும்.</string>
+    <string name="profile_about_legal">பற்றி &amp; சட்டம்</string>
+    <string name="profile_privacy">தனியுரிமைக் கொள்கை</string>
+    <string name="profile_terms">பயன்பாட்டு விதிமுறைகள்</string>
+    <string name="profile_disclaimer">பொறுப்புத் துறப்பு</string>
+    <string name="profile_sign_out">வெளியேறு</string>
+    <string name="profile_citizen">NammaTN குடிமகன்</string>
+    <string name="profile_role_admin">நிர்வாகி</string>
+    <string name="profile_role_official">அதிகாரி</string>
+    <string name="profile_role_representative">பிரதிநிதி</string>
+    <string name="profile_your_location">உங்கள் இடம்</string>
+    <string name="profile_no_location">இடம் அமைக்கப்படவில்லை</string>
+    <string name="profile_location_ac">தொகுதி: %1$s</string>
+    <string name="profile_location_saved">சேமிக்கப்பட்டது: %1$s</string>
+    <string name="profile_detect_location">என் இடத்தைக் கண்டறி</string>
+    <string name="profile_detecting">கண்டறிகிறது…</string>
+    <string name="profile_language">மொழி</string>
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ்</string>
+
+    <!-- ── Profile: your data & account (DPDP data-rights) ────────────── -->
+    <string name="profile_data_account">உங்கள் தரவு &amp; கணக்கு</string>
+    <string name="profile_download_data">என் தரவைப் பதிவிறக்கு</string>
+    <string name="profile_download_data_desc">உங்களைப் பற்றி நாங்கள் வைத்திருக்கும் அனைத்தையும் JSON கோப்பாகப் பெறுங்கள்.</string>
+    <string name="profile_downloading_data">உங்கள் தரவைத் தயாரிக்கிறது…</string>
+    <string name="profile_export_saved">பதிவிறக்கங்களில் சேமிக்கப்பட்டது: %1$s</string>
+    <string name="profile_export_share">பகிர்</string>
+    <string name="profile_export_failed">உங்கள் தரவைப் பதிவிறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="profile_delete_account">கணக்கை நீக்கு</string>
+    <string name="profile_delete_account_desc">உங்கள் கணக்கையும் புகார்களையும் நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
+    <string name="profile_delete_dialog_title">உங்கள் கணக்கை நீக்கவா?</string>
+    <string name="profile_delete_dialog_body">இது உங்கள் கணக்கையும் நீங்கள் தெரிவித்த புகார்களையும் நிரந்தரமாக நீக்கும். இந்தச் செயலை மீட்டெடுக்க முடியாது.</string>
+    <string name="profile_delete_confirm">கணக்கை நீக்கு</string>
+    <string name="profile_delete_cancel">ரத்து</string>
+    <string name="profile_delete_failed">உங்கள் கணக்கை நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="profile_blocked_accounts">தடுக்கப்பட்ட கணக்குகள்</string>
+    <string name="profile_blocked_accounts_desc">நீங்கள் தடுத்த கணக்குகளை நிர்வகிக்கவும். அவற்றின் உள்ளடக்கம் உங்களிடமிருந்து மறைக்கப்படும்.</string>
+
+    <!-- ── உள்ளடக்க மேலாண்மை: உள்ளடக்கத்தைப் புகார் + தடுக்கப்பட்ட கணக்குகள் ── -->
+    <string name="detail_more_actions">மேலும் செயல்கள்</string>
+    <string name="report_content_action">உள்ளடக்கத்தைப் புகார் தெரிவி</string>
+    <string name="report_content_title">இந்த உள்ளடக்கத்தைப் புகார் தெரிவி</string>
+    <string name="report_content_body">என்ன தவறு என்பதை எங்களிடம் தெரிவிக்கவும். எங்கள் குழு அதைப் பரிசீலிக்கும்.</string>
+    <string name="report_content_note_hint">விவரங்களைச் சேர்க்கவும் (விருப்பம்)</string>
+    <string name="report_content_submit">புகாரைச் சமர்ப்பி</string>
+    <string name="report_content_thanks">நன்றி — எங்கள் குழு இதைப் பரிசீலிக்கும்.</string>
+    <string name="report_reason_spam">ஸ்பேம்</string>
+    <string name="report_reason_harassment">தொந்தரவு அல்லது கொடுமைப்படுத்தல்</string>
+    <string name="report_reason_hate_or_abuse">வெறுப்புப் பேச்சு அல்லது துஷ்பிரயோகம்</string>
+    <string name="report_reason_misinformation">தவறான அல்லது தவறாக வழிநடத்தும் தகவல்</string>
+    <string name="report_reason_personal_info">தனிப்பட்ட தகவலைப் பகிர்கிறது</string>
+    <string name="report_reason_other">வேறு ஏதாவது</string>
+    <string name="blocked_accounts_title">தடுக்கப்பட்ட கணக்குகள்</string>
+    <string name="blocked_accounts_empty_title">தடுக்கப்பட்ட கணக்குகள் இல்லை</string>
+    <string name="blocked_accounts_empty_message">நீங்கள் யாரையும் தடுக்கவில்லை.</string>
+    <string name="blocked_accounts_blocked_user">தடுக்கப்பட்ட பயனர்</string>
+    <string name="blocked_accounts_unblock">தடையை நீக்கு</string>
+
+    <!-- ── Auth / login ───────────────────────────────────────────────── -->
+    <string name="login_subtitle">குடிமை புகார்களைத் தெரிவியுங்கள். தீர்வைக் கண்காணியுங்கள்.\nஉங்கள் அரசைப் பொறுப்பேற்கச் செய்யுங்கள்.</string>
+    <string name="login_continue_google">Google மூலம் தொடரவும்</string>
+    <string name="login_continue_guest">விருந்தினராகப் பார்த்துப் புகாரளிக்கவும்</string>
+    <string name="login_google_note">நீங்கள் புதியவராக இருந்தால் Google மூலம் தொடர்வது உங்கள் கணக்கை உருவாக்கும்.</string>
+    <string name="login_staff">ஊழியரா அல்லது நிர்வாகியா? மின்னஞ்சல் மூலம் உள்நுழைக</string>
+    <string name="login_error_generic">உள்நுழைவு தோல்வி.</string>
+    <string name="guest_gate_title">இந்த வசதியைப் பயன்படுத்த உள்நுழையவும்</string>
+    <string name="guest_gate_body">அறிவிப்புகள், செயல்பாடு, பின்தொடர்தல் மற்றும் சுயவிவரம் ஆகியவை கணக்குடன் இணைக்கப்பட்டவை. பொதுப் புகார்களையும் பெயரில்லா புகாரளிப்பையும் உள்நுழையாமல் பயன்படுத்தலாம்.</string>
+    <string name="guest_gate_action">உள்நுழையவும் அல்லது கணக்கை உருவாக்கவும்</string>
+    <string name="report_anonymous_notice">நீங்கள் கணக்கின்றிப் புகாரளிக்கிறீர்கள். முக்கிய பாதுகாப்புப் புகார்களைத் தவிர இது பொதுவில் தெரியும். புகைப்பட இணைப்பும் இணையமற்ற சேமிப்பும் கணக்கு இருந்தால் மட்டுமே கிடைக்கும்.</string>
+    <string name="report_submit_anonymous">பெயரில்லா புகாரைச் சமர்ப்பிக்கவும்</string>
+
+    <!-- ── Update-required gate ───────────────────────────────────────── -->
+    <string name="update_required_title">புதுப்பித்தல் அவசியம்</string>
+    <string name="update_required_body">NammaTN-இன் இந்தப் பதிப்பு இனி ஆதரிக்கப்படாது. தொடர சமீபத்திய பதிப்பிற்குப் புதுப்பிக்கவும்.</string>
+    <string name="update_required_cta">Play Store-இல் புதுப்பி</string>
+
+    <!-- ── Push notification channel ──────────────────────────────────── -->
+    <string name="notif_channel_issue_updates">புகார் புதுப்பிப்புகள்</string>
+    <string name="notif_channel_issue_updates_desc">நீங்கள் புகாரளிக்கும், உறுதிப்படுத்தும் அல்லது பின்தொடரும் புகார்களின் புதுப்பிப்புகள்.</string>
+
+    <!-- ── Sensitive push redaction (lock screen) ─────────────────────── -->
+    <string name="notif_sensitive_redacted_title">உங்கள் புகாரில் புதிய நடவடிக்கை</string>
+    <string name="notif_sensitive_redacted_body">விவரங்களைக் காண ஆப்ஸைத் திறக்கவும்.</string>
+
+    <!-- ── Notification actions (report-confirmation pushes) ──────────── -->
+    <string name="notif_action_confirm">உறுதிப்படுத்து</string>
+    <string name="notif_action_view">பார்</string>
+    <string name="notif_action_confirmed_toast">நன்றி — உங்கள் உறுதிப்படுத்தல் பதிவு செய்யப்பட்டது.</string>
+
+    <!-- ── Ward alerts (opt-in nearby-issue notifications) ────────────── -->
+    <string name="ward_alert_title">வட்டார அறிவிப்புகள்</string>
+    <string name="ward_alert_desc">உங்கள் சேமித்த மாவட்டத்தில் புதிய குடிமை புகார்கள் பதிவாகும்போது அறிவிப்பு பெறுங்கள். இயல்பாக அணைக்கப்பட்டுள்ளது — உங்கள் வட்டாரத்தைக் கவனிக்க இதை இயக்குங்கள்.</string>
+    <string name="ward_alert_rationale">உங்கள் சேமித்த இடத்திற்கு அருகில் புதிய புகார்களை NammaTN பின்னணியில் சரிபார்த்து உங்களுக்கு அறிவிக்கும். இதை எப்போது வேண்டுமானாலும் அணைக்கலாம்.</string>
+    <string name="ward_alert_needs_location">எந்த வட்டாரத்தைக் கவனிக்க வேண்டும் என்பதை அறிய முதலில் உங்கள் இடத்தை அமைக்கவும்.</string>
+    <string name="ward_alert_needs_notifications">வட்டார அறிவிப்புகளைப் பெற அறிவிப்புகளை அனுமதிக்கவும்.</string>
+    <string name="ward_alert_enabled_toast">வட்டார அறிவிப்புகள் இயக்கப்பட்டன — அருகிலுள்ள புதிய புகார்களை உங்களுக்குத் தெரிவிப்போம்.</string>
+    <string name="ward_alert_notif_title">உங்கள் வட்டாரத்தில் புதிய புகார்</string>
+    <string name="ward_alert_notif_body_fallback">உங்கள் அருகில் ஒரு புதிய குடிமை புகார் பதிவாகியுள்ளது.</string>
+
+    <!-- ── Home-screen widget ─────────────────────────────────────────── -->
+    <string name="widget_description">உங்கள் புகார்களும் அருகிலுள்ள குடிமை புகார்களும் ஒரே பார்வையில்.</string>
+    <string name="widget_my_reports">என் புகார்கள்</string>
+    <string name="widget_near_me">அருகில்</string>
+    <string name="widget_near_label">%1$s அருகில்</string>
+    <string name="widget_signed_out">உங்கள் புகார்களைக் கண்காணிக்க உள்நுழையுங்கள்</string>
+    <string name="widget_tap_to_report">புகார் தெரிவிக்க தட்டவும்</string>
+    <string name="widget_action_report">புகார் அளிக்க</string>
+
+    <!-- ── Launcher App Shortcuts ─────────────────────────────────────── -->
+    <string name="shortcut_report_short">புகார்</string>
+    <string name="shortcut_report_long">புகார் தெரிவி</string>
+    <string name="shortcut_my_reports_short">என் புகார்கள்</string>
+    <string name="shortcut_my_reports_long">என் புகார்கள்</string>
+    <string name="shortcut_women_safety_short">பெண்கள் பாதுகாப்பு</string>
+    <string name="shortcut_women_safety_long">பெண்கள் பாதுகாப்புப் புகார் தெரிவி</string>
+
+    <!-- ── புகார் விவரம்: புகார் தந்தவரின் செயல்கள் + சமூகப் புதுப்பிப்புகள் ── -->
+    <string name="action_cancel">ரத்து செய்</string>
+    <string name="detail_mark_fixed">சரிசெய்யப்பட்டது எனக் குறி</string>
+    <string name="detail_mark_fixed_title">சரிசெய்யப்பட்டது எனக் குறி</string>
+    <string name="detail_mark_fixed_body">தீர்வுக்கான குறிப்பையும் புகைப்படத்தையும் சேர்க்கவும். அதை உங்கள் அக்கம்பக்கத்தினர் சரிபார்ப்பர்.</string>
+    <string name="detail_mark_fixed_note_hint">என்ன செய்யப்பட்டது? (விருப்பம்)</string>
+    <string name="detail_mark_fixed_add_photo">சான்று புகைப்படம் சேர்க்கவும்</string>
+    <string name="detail_mark_fixed_remove_photo">புகைப்படத்தை நீக்கு</string>
+    <string name="detail_mark_fixed_submit">சமர்ப்பி</string>
+    <string name="detail_add_update">புதுப்பிப்பைச் சேர்</string>
+    <string name="detail_add_update_hint">புதுப்பிப்பு அல்லது கருத்தைப் பகிரவும்…</string>
+    <string name="detail_post_update">பதிவிடு</string>
+    <string name="detail_visibility_public">அனைவருக்கும் தெரியும்</string>
+    <string name="detail_visibility_public_desc">இந்தப் புகாரை யார் வேண்டுமானாலும் பார்த்துச் சரிபார்க்கலாம்.</string>
+    <string name="detail_visibility_private">பொதுவில் மறைக்கப்பட்டது</string>
+    <string name="detail_visibility_private_desc">உங்களுக்கும் அதிகாரிகளுக்கும் மட்டுமே இந்தப் புகார் தெரியும்.</string>
+
+    <!-- ── Release readiness (P0-1, F-1…F-10) ─────────────────────────── -->
+    <string name="place_tamil_nadu">தமிழ்நாடு</string>
+    <string name="platform_disclaimer">நம்ம TN ஓர் சுயாதீன குடிமைத் தளம்; இது அரசு குறைதீர்ப்பு இணையதளம் அல்ல. பொதுக் கண்காணிப்பிற்காக புகார்கள் வகைப்படுத்தப்படுகின்றன; அவை எந்தத் துறை, அமைச்சர், சட்டமன்ற உறுப்பினர் அல்லது அவர்களின் அலுவலகங்களுக்கும் அனுப்பப்படுவதோ ஏற்றுக்கொள்ளப்படுவதோ இல்லை.</string>
+
+    <!-- Issue detail: public classification (replaces "Routed to") -->
+    <string name="detail_public_classification">பொது வகைப்படுத்தல்</string>
+    <string name="detail_classification_disclosure">இது பொதுக் குறிப்பிற்கான நம்ம TN வகைப்படுத்தல். இந்தப் புகார் துறை, அமைச்சர், சட்டமன்ற உறுப்பினர் அல்லது அவர்களின் அலுவலகங்களுக்கு அனுப்பப்படவோ அவர்களால் ஏற்றுக்கொள்ளப்படவோ இல்லை.</string>
+    <string name="detail_classification_pending">வகைப்படுத்தல் நிலுவையில் உள்ளது.</string>
+    <string name="detail_relevant_department">தொடர்புடைய துறை</string>
+    <string name="detail_local_authority">உள்ளாட்சி அமைப்பு</string>
+    <string name="detail_ward">வார்டு</string>
+    <string name="detail_responsible_official">பொறுப்பு அதிகாரி</string>
+    <string name="detail_service_agency">சேவை நிறுவனம்</string>
+    <string name="detail_call_helpline">உதவி எண்ணை அழை · %1$s</string>
+    <string name="detail_service_deadline">சேவை காலக்கெடு</string>
+    <string name="detail_call_office">அலுவலகத்தை அழை</string>
+    <string name="local_body_corporation">மாநகராட்சி</string>
+    <string name="local_body_municipality">நகராட்சி</string>
+    <string name="local_body_town_panchayat">பேரூராட்சி</string>
+
+    <!-- Issue detail: public accountability links -->
+    <string name="detail_public_accountability">பொதுப் பொறுப்புக்கூறல்</string>
+    <string name="detail_related_public_records">தொடர்புடைய பொதுப் பதிவுகள்</string>
+    <string name="detail_record_assembly">சட்டமன்றத் தொகுதி</string>
+    <string name="detail_record_department">துறையின் பொதுப் பதிவு</string>
+    <string name="detail_record_minister">அமைச்சுப் பொறுப்பு</string>
+    <string name="detail_records_loading">தொடர்புடைய பொதுப் பதிவுகள் தேடப்படுகின்றன…</string>
+    <string name="detail_records_note">வகைப்படுத்தல் மட்டும். இந்த இணைப்புகள் இந்தப் புகாரின் இடம் மற்றும் துறையுடன் தொடர்புடைய பொதுப் பதிவுகளைக் காட்டுகின்றன. MLA, அமைச்சர் அல்லது துறை இந்தப் புகாரைப் பெற்றது, ஏற்றுக்கொண்டது அல்லது நடவடிக்கை எடுத்தது என்று இதன் பொருள் அல்ல.</string>
+    <string name="detail_open_record">பதிவைத் திற</string>
+    <string name="detail_share">பகிர்</string>
+
+    <!-- Community verification meter -->
+    <string name="verify_needs_verification">சரிபார்ப்பு தேவை</string>
+    <string name="verify_fix_reported">சரிசெய்ததாக அறிவிப்பு</string>
+    <string name="verify_confirmations_count">%1$d/%2$d உறுதிப்படுத்தல்கள்</string>
+    <string name="verify_help_verify">சரிபார்க்க உதவுங்கள்</string>
+    <string name="verify_confirm_fix">சரிசெய்தலை உறுதிப்படுத்து</string>
+    <string name="verify_help_verify_hint">நேரில் பார்த்தீர்களா? உங்களுக்குத் தெரிந்ததை உறுதிப்படுத்துங்கள் அல்லது மறுக்குங்கள்.</string>
+    <string name="verify_sign_in_hint">இந்தப் புகாரை உறுதிப்படுத்த அல்லது மறுக்க உள்நுழையவும்.</string>
+
+    <!-- Report form: resolved jurisdiction + links -->
+    <string name="report_location_local_body">உள்ளாட்சி: %1$s</string>
+    <string name="report_location_ward">வார்டு: %1$s</string>
+    <string name="report_mining_linked_private">ஒரு குவாரி அல்லது குத்தகையுடன் இணைக்கப்பட்டுள்ளது. சுரங்கப் புகார்கள் எப்போதும் தனிப்பட்டவை; பொது ஊட்டத்தில் காட்டப்படாது.</string>
+
+    <!-- Map: government facility layers -->
+    <string name="map_layer_facilities">அரசு வசதிகள்</string>
+    <string name="map_layer_hospitals">மருத்துவமனைகள்</string>
+    <string name="map_layer_police">காவல் நிலையங்கள்</string>
+    <string name="map_layer_offices">அரசு அலுவலகங்கள்</string>
+    <string name="map_layer_zoom_in">வசதிகளைக் காண பெரிதாக்கவும்.</string>
+    <string name="map_report_here">இங்கே புகார் தெரிவி</string>
+
+    <!-- Product feedback (private, to the NammaTN team) -->
+    <string name="feedback_entry">கருத்தைப் பகிரவும்</string>
+    <string name="feedback_title">கருத்து</string>
+    <string name="feedback_heading">எதை மேம்படுத்தலாம் என்று சொல்லுங்கள்.</string>
+    <string name="feedback_lede">பயன்பாட்டில் சிக்கல், தவறான தகவல் அல்லது நல்ல யோசனை உள்ளதா? நம்ம TN உருவாக்கும் குழுவுக்கு நேரடியாக அனுப்புங்கள்.</string>
+    <string name="feedback_trust_title">இது நம்ம TN குழுவிடம் மட்டுமே இருக்கும்</string>
+    <string name="feedback_trust_body">இது எந்த அரசுத் துறை, அமைச்சர், சட்டமன்ற உறுப்பினர் அல்லது அவர்களின் அலுவலகத்திற்கும் அனுப்பப்படாது.</string>
+    <string name="feedback_q_rating">இன்று நம்ம TN பயன்படுத்திய அனுபவம் எப்படி இருந்தது?</string>
+    <string name="feedback_rating_none">மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="feedback_rating_1">மிகவும் கடினம்</string>
+    <string name="feedback_rating_2">கடினம்</string>
+    <string name="feedback_rating_3">பரவாயில்லை</string>
+    <string name="feedback_rating_4">நன்று</string>
+    <string name="feedback_rating_5">மிகச் சிறப்பு</string>
+    <string name="feedback_q_category">இது எதைப் பற்றியது?</string>
+    <string name="feedback_cat_bug">ஏதோ வேலை செய்யவில்லை</string>
+    <string name="feedback_cat_bug_hint">ஒரு பக்கம் அல்லது செயல் இயங்கவில்லை</string>
+    <string name="feedback_cat_suggestion">ஒரு யோசனை</string>
+    <string name="feedback_cat_suggestion_hint">நம்ம TN இன்னும் சிறப்பாக இயங்க ஒரு வழி</string>
+    <string name="feedback_cat_content">தகவல் திருத்தம்</string>
+    <string name="feedback_cat_content_hint">தகவல் தவறாகவோ பழையதாகவோ தெரிகிறது</string>
+    <string name="feedback_cat_accessibility">அணுகல்தன்மை</string>
+    <string name="feedback_cat_accessibility_hint">எதையாவது பார்க்கவோ பயன்படுத்தவோ கடினமாக உள்ளது</string>
+    <string name="feedback_cat_other">வேறு ஏதேனும்</string>
+    <string name="feedback_cat_other_hint">மேலே உள்ளவற்றில் சேராதது</string>
+    <string name="feedback_q_message">நாங்கள் என்ன தெரிந்துகொள்ள வேண்டும்?</string>
+    <string name="feedback_message_privacy">கடவுச்சொற்கள், ஆதார் எண்கள், தொலைபேசி எண்கள் அல்லது பிற நுணுக்கமான தனிப்பட்ட தகவல்களைச் சேர்க்க வேண்டாம்.</string>
+    <string name="feedback_message_hint">என்ன நடந்தது, நீங்கள் என்ன எதிர்பார்த்தீர்கள் அல்லது எதை மாற்ற விரும்புகிறீர்கள் என்று சொல்லுங்கள்…</string>
+    <string name="feedback_allow_contact">இந்தக் கருத்து குறித்து நம்ம TN குழு என்னைத் தொடர்புகொள்ளலாம்</string>
+    <string name="feedback_allow_contact_desc">உங்கள் கணக்குடன் இணைக்கப்பட்ட மின்னஞ்சலை இந்தக் கருத்துக்காக மட்டும் பயன்படுத்துவோம்.</string>
+    <string name="feedback_anonymous_title">அடையாளமின்றி அனுப்பப்படுகிறது</string>
+    <string name="feedback_anonymous_body">கணக்கு அல்லது மின்னஞ்சல் இணைக்கப்படாது. நிலை புதுப்பிப்பும் பதிலும் வேண்டுமெனில் முதலில் உள்நுழையுங்கள்.</string>
+    <string name="feedback_err_rating">ஒரு மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="feedback_err_short">குறைந்தது சில சொற்களையாவது பகிரவும்.</string>
+    <string name="feedback_err_long">உங்கள் கருத்தை 4,000 எழுத்துகளுக்குள் வைத்திருக்கவும்.</string>
+    <string name="feedback_err_send">உங்கள் கருத்தை அனுப்ப முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="feedback_send">கருத்தை அனுப்பவும்</string>
+    <string name="feedback_sending">அனுப்பப்படுகிறது…</string>
+    <string name="feedback_received_title">மேம்படுத்த உதவியதற்கு நன்றி.</string>
+    <string name="feedback_reference_label">உங்கள் குறிப்பு எண்</string>
+    <string name="feedback_receipt_signed_in">குழு பதிலளிக்கும்போது உங்களுக்கு அறிவிப்போம்.</string>
+    <string name="feedback_receipt_anonymous">இந்த எண்ணைப் பதிவு செய்து வைத்துக்கொள்ளுங்கள். இந்த முதல் வெளியீட்டில் அடையாளமற்ற கருத்துக்கு பதில் பெற முடியாது.</string>
+    <string name="feedback_share_more">மேலும் கருத்தைப் பகிரவும்</string>
+
+    <!-- ── X accountability (docs/x-accountability-native-spec.md) ───────── -->
+    <string name="x_title">X தளத்தில் அதிகாரிகளைப் பொறுப்பேற்கச் செய்யுங்கள்</string>
+    <string name="x_subtitle">பொறுப்பான அதிகாரிகளைக் குறியிட்டு உங்கள் சொந்த X கணக்கிலிருந்து பதிவிடுங்கள். அந்தப் பதிவுத் தொடர் இங்கே கண்காணிக்கப்படும்; பிரச்சினை தீராவிட்டால் உயர்நிலைக்குக் கொண்டு செல்லப்படும்.</string>
+    <string name="x_escalation_steps">உயர்நிலைக்குக் கொண்டு செல்லும் படிகள்</string>
+    <string name="x_stage_initial">புகாரளிக்கப்பட்டது</string>
+    <string name="x_stage_followup">7-ஆம் நாள் நினைவூட்டல்</string>
+    <string name="x_stage_minister">அமைச்சர்</string>
+    <string name="x_stage_cm">முதலமைச்சர் அலுவலகம்</string>
+    <string name="x_stage_resolution">தீர்க்கப்பட்டது</string>
+    <string name="x_stage_supporter">ஆதரவாளர்</string>
+    <string name="x_stage_response">அதிகாரப்பூர்வ பதில்</string>
+    <string name="x_row_posted">பதிவிடப்பட்டது</string>
+    <string name="x_row_due">இப்போது செய்ய வேண்டியது</string>
+    <string name="x_row_skipped">தவிர்க்கப்பட்டது</string>
+    <string name="x_row_day0">நாள் 0</string>
+    <string name="x_ineligible_note">புகாரளிப்பவர்களைப் பாதுகாக்க, ரகசிய, தனிப்பட்ட அல்லது மறுக்கப்பட்ட புகார்கள் X-க்குத் தயாரிக்கப்படுவதில்லை.</string>
+    <string name="x_next">அடுத்து:</string>
+    <string name="x_next_remind">மீண்டும் பதிவிட வேண்டிய நேரத்தில் நினைவூட்டுவோம்.</string>
+    <string name="x_compose_supporter">உங்கள் குரலையும் சேர்க்கவும்: இது உங்களையும் பாதிக்கிறது எனப் பதிவிடுங்கள்</string>
+    <string name="x_compose_initial">இந்தப் புகாரை X-இல் பகிருங்கள்</string>
+    <string name="x_compose_resolution">நிறைவு செய்யுங்கள்: தீர்க்கப்பட்டதைப் பகிருங்கள்</string>
+    <string name="x_day">நாள்</string>
+    <string name="x_compose_escalate">இன்னும் தீர்க்கப்படவில்லை; உயர்நிலைக்குக் கொண்டு செல்லும் நேரம்</string>
+    <string name="x_tags_label">இந்தப் பதிவில் குறியிடப்பட்ட அதிகாரிகள்</string>
+    <string name="x_role_institution">பொறுப்பான அலுவலகம்</string>
+    <string name="x_role_district">மாவட்ட நிர்வாகம்</string>
+    <string name="x_role_mla">சட்டமன்ற உறுப்பினர்</string>
+    <string name="x_role_chief_minister">முதலமைச்சர்</string>
+    <string name="x_role_custom">நீங்கள் சேர்த்தது</string>
+    <string name="x_verified_source">இந்தக் கணக்கு எங்கே உறுதிப்படுத்தப்பட்டது</string>
+    <string name="x_report_wrong">தவறான கணக்கைத் தெரிவிக்கவும்:</string>
+    <string name="x_remove_tag_prefix">இந்தப் பதிவிலிருந்து நீக்கு:</string>
+    <string name="x_add_handle">அதிகாரியின் X கணக்கைச் சேர்க்கவும்</string>
+    <string name="x_add">சேர்</string>
+    <string name="x_is"></string>
+    <string name="x_an_officials_account">ஒரு அதிகாரியின் கணக்கா?</string>
+    <string name="x_tell_us_whose">யாருடையது எனத் தெரிவியுங்கள்; அனைவருக்கும் குறியிட உதவும்</string>
+    <string name="x_missing_intro">இவர்களுக்கு உறுதிப்படுத்தப்பட்ட X கணக்கு இன்னும் பதிவில் இல்லை:</string>
+    <string name="x_suggest_their_handle">அவர்களின் கணக்கைப் பரிந்துரைக்கவும்</string>
+    <string name="x_suggest_title">அதிகாரியின் X கணக்கைப் பரிந்துரைக்கவும்</string>
+    <string name="x_whose_account">இது யாருடைய கணக்கு?</string>
+    <string name="x_someone_else">வேறொருவர்</string>
+    <string name="x_office_or_official">அலுவலகம் அல்லது அதிகாரி</string>
+    <string name="x_office_placeholder">எ.கா. மண்டலம் 6 உதவிப் பொறியாளர், பெருநகர சென்னை மாநகராட்சி</string>
+    <string name="x_correct_handle">சரியான கணக்கு (தெரிந்தால்)</string>
+    <string name="x_handle">X கணக்கு</string>
+    <string name="x_source_link">இதை எங்கே பார்த்தீர்கள்? (இணைப்பு, விருப்பம்)</string>
+    <string name="x_note_optional">குறிப்பு (விருப்பம்)</string>
+    <string name="x_send_to_nammatn">NammaTN-க்கு அனுப்பு</string>
+    <string name="x_suggest_fine">யாரையும் தானாகக் குறியிடும் முன், ஒவ்வொரு பரிந்துரையையும் அதிகாரப்பூர்வ ஆதாரங்களுடன் எங்கள் குழு சரிபார்க்கிறது.</string>
+    <string name="x_post_text">பதிவின் உரை</string>
+    <string name="x_image_alt">இந்தப் பதிவுக்கான NammaTN படம்</string>
+    <string name="x_image_caption">X செயலியில் பகிரும்போது இந்தப் படம் இணைக்கப்படும்.</string>
+    <string name="x_post_with_image">படத்துடன் X-இல் பதிவிடு</string>
+    <string name="x_text_only">உரை மட்டும்</string>
+    <string name="x_post_on_x">X-இல் பதிவிடு</string>
+    <string name="x_copied">நகலெடுக்கப்பட்டது</string>
+    <string name="x_copy_text">உரையை நகலெடு</string>
+    <string name="x_fine_print">நீங்கள் உங்கள் சொந்தக் கணக்கிலிருந்து பதிவிடுகிறீர்கள்; நீங்கள் சொல்வதற்கு நீங்களே பொறுப்பு. உண்மைகளை மட்டும் குறிப்பிடுங்கள்; தனிப்பட்ட விவரங்களைத் தவிர்க்கவும். X பதிவு அதிகாரப்பூர்வப் புகாரோ ஒப்புகையோ அல்ல.</string>
+    <string name="x_link_after_open">பதிவிட்டீர்களா? இங்கே கண்காணிக்க உங்கள் பதிவின் இணைப்பை ஒட்டுங்கள்</string>
+    <string name="x_link_before_open">ஏற்கெனவே பதிவிட்டீர்களா? உங்கள் பதிவின் இணைப்பை ஒட்டுங்கள்</string>
+    <string name="x_save_link">இணைப்பைச் சேமி</string>
+    <string name="x_sign_in">உள்நுழை</string>
+    <string name="x_sign_in_suffix">இந்தப் பக்கத்தில் கண்காணிக்க உங்கள் பதிவை இணைக்க.</string>
+    <string name="x_on_x">X-இல்</string>
+    <string name="x_posts">பதிவுகள்</string>
+    <string name="x_official_responses">அதிகாரப்பூர்வ பதில்கள்</string>
+    <string name="x_reporter">கருத்தளித்தவர்</string>
+    <string name="x_view_on_x">X-இல் பார்க்க</string>
+    <string name="x_remove_link">இணைப்பை நீக்கு</string>
+    <string name="x_response_label">அதிகாரி X-இல் பதிலளித்தாரா? அவரது பதிலின் இணைப்பை ஒட்டுங்கள்</string>
+    <string name="x_record_reply">பதிலைப் பதிவு செய்</string>
+    <string name="x_ok_linked">உங்கள் பதிவு இணைக்கப்பட்டது. இதைப் பொதுக் கவனத்தில் வைத்திருப்பதற்கு நன்றி.</string>
+    <string name="x_ok_response">அதிகாரப்பூர்வ பதில் பதிவு செய்யப்பட்டது.</string>
+    <string name="x_ok_removed">இணைப்பு நீக்கப்பட்டது.</string>
+    <string name="x_ok_suggestion">நன்றி. எங்கள் குழு இதை அதிகாரப்பூர்வ ஆதாரங்களுடன் சரிபார்க்கும்.</string>
+    <string name="x_err_generic">அது வேலை செய்யவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="x_err_post_not_found">இந்த X பதிவு பொதுவில் இல்லை அல்லது இல்லவே இல்லை.</string>
+    <string name="x_err_bad_link">x.com-இல் உள்ள ஒரு பதிவின் இணைப்பை ஒட்டுங்கள் (x.com/handle/status/…).</string>
+    <string name="x_err_unavailable">X இப்போது இந்தப் பதிவை உறுதிப்படுத்த முடியவில்லை. சற்று நேரத்தில் மீண்டும் முயலுங்கள்.</string>
+    <string name="x_err_duplicate">இந்த X பதிவு ஏற்கெனவே ஒரு புகாருடன் இணைக்கப்பட்டுள்ளது.</string>
+    <string name="x_err_ineligible">நிலுவை மதிப்பாய்வோ மறுப்போ இல்லாத, ரகசியமற்ற பொதுப் புகார்களை மட்டுமே X-இல் பகிர முடியும்.</string>
+    <string name="x_err_forbidden">இதைச் சேர்த்தவர் அல்லது நிர்வாகி மட்டுமே நீக்க முடியும்.</string>
+    <string name="x_err_unrelated">இந்தப் பதிவில் இந்தப் புகாரின் இணைப்பு இல்லை. பிறர் பின்தொடர, புகார் இணைப்புடன் பதிவிடுங்கள்.</string>
+    <string name="x_err_not_official">அறியப்பட்ட அதிகாரப்பூர்வ X கணக்கின் பதில்களை மட்டுமே பதிலாகப் பதிவு செய்ய முடியும்.</string>
+    <string name="x_err_no_thread">முதலில் இந்தப் புகாரை X-இல் பதிவிடுங்கள்; அதிகாரப்பூர்வ பதில்கள் அதன் பதிவுகளுடன் இணைக்கப்படும்.</string>
+    <string name="x_err_wrong_author">இணைப்பிலுள்ள கணக்கு, பதிவின் ஆசிரியருடன் பொருந்தவில்லை.</string>
+    <string name="x_err_stage_unavailable">இந்தப் புகாருக்கு அந்தப் படி இன்னும் தொடங்கவில்லை.</string>
+    <string name="x_err_bad_handle">X கணக்கில் 1–15 எழுத்துகள், எண்கள் அல்லது அடிக்கோடுகள் இருக்க வேண்டும்.</string>
+    <string name="x_err_bad_suggestion">இது யாருடைய கணக்கு எனத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="x_err_unknown_tag">அந்தக் கணக்கு இந்தப் புகாருக்குப் பரிந்துரைக்கப்பட்டவற்றில் இல்லை.</string>
+    <string name="x_err_duplicate_report">இந்தப் பரிந்துரையை ஏற்கெனவே அனுப்பியுள்ளீர்கள்.</string>
+    <string name="x_err_too_many_reports">இன்று பல பரிந்துரைகளை அனுப்பியுள்ளீர்கள். நாளை மீண்டும் முயலுங்கள்.</string>
+    <string name="x_card_headline_initial">புகாரளிக்கப்பட்டது · பொறுப்பான அதிகாரிகள் குறியிடப்பட்டனர்</string>
+    <string name="x_card_still_unresolved">இன்னும் தீர்க்கப்படவில்லை</string>
+    <string name="x_card_escalated_minister">அமைச்சருக்கு உயர்த்தப்பட்டது</string>
+    <string name="x_card_escalated_cm">முதல்வர் அலுவலகத்துக்கு உயர்த்தப்பட்டது</string>
+    <string name="x_card_public_record">பொது புகார் பதிவு</string>
+    <string name="x_card_citizen_report">குடிமக்கள் புகார் · சமூகக் கண்காணிப்பு</string>
+    <string name="x_card_civic_issue">குடிமைப் பிரச்சினை</string>
+    <string name="x_card_accountability">X தளத்தில் பொதுப் பொறுப்புணர்வு</string>
+    <string name="x_card_tagged_on_x">X-இல் குறியிடப்பட்டோர்</string>
+    <string name="x_card_posted_by_citizen">குடிமகனால் X-இல் பதிவிடப்பட்டது</string>
+    <string name="x_card_disclosure">அதிகாரிகள் ஒரு குடிமகனால் பொதுவில் குறியிடப்படுகின்றனர். X பதிவு அதிகாரப்பூர்வப் புகார் அல்ல; முன்னேற்றத்தை NammaTN-இல் சமூகம் சரிபார்க்கிறது.</string>
+    <string name="x_card_open_to_verify">சரிபார்க்க அல்லது பின்தொடரத் திறக்கவும்</string>
+    <string name="x_card_community_tracked">சமூகம் கண்காணிக்கிறது</string>
+    <string name="x_invite_title">அதிகாரிகளின் கவனத்துக்குக் கொண்டு செல்லுங்கள்</string>
+    <string name="x_invite_body">பொறுப்பான அதிகாரிகளைக் குறியிட்டு உங்கள் சொந்தக் கணக்கிலிருந்து X-இல் பதிவிடுங்கள். NammaTN அந்தப் பதிவுத் தொடரைக் கண்காணித்து, தீர்வு கிடைக்காவிட்டால் உயர்நிலைக்குக் கொண்டு செல்ல நினைவூட்டும்.</string>
+    <string name="x_invite_action">அதிகாரிகளைக் குறியிட X-இல் பகிருங்கள்</string>
+    <!-- Verified X handles on the classification card (web PR #173). -->
+    <string name="detail_district_administration">மாவட்ட நிர்வாகம்</string>
+    <string name="detail_x_minister">அமைச்சர்</string>
+    <string name="detail_x_on_x">X-இல்</string>
+    <string name="detail_x_verified_note">காட்டப்படும் X கணக்குகள் அதிகாரப்பூர்வ ஆதாரங்களிலிருந்து சரிபார்க்கப்பட்டவை.</string>
+    <string name="detail_x_tag_them">அவர்களை X-இல் குறிப்பிடுக</string>
+</resources>

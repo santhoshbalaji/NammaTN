@@ -1,0 +1,316 @@
+<!-- The shared map-page layout (ui-map-page) in page-scroll mode — this tab
+     sits under the Tamil Nadu hub's own header, so the rail is sticky instead
+     of the page being locked to one screen. Companion panels: "Officials in
+     charge" reads best in the list column (it is rich, wide content), the
+     ranked children of the current level sit under the map (the Hotspots
+     pattern) and drill in on press. -->
+<ui-map-page [viewport]="false" [listLabel]="i18n.t('Officials, offices and areas')" [mapLabel]="i18n.t('Revenue map')">
+  <ui-page-header class="mp-head" [level]="2" [bordered]="false"
+    [title]="i18n.t('Revenue map')"
+    [description]="selectedDistrict() ? '' : i18n.t('Tap a district to drill into its divisions, taluks and villages — with the offices and officials in charge.')">
+    <nav meta hlmBreadcrumb class="crumbs" [attr.aria-label]="i18n.t('Selection path')">
+      <ol hlmBreadcrumbList>
+        <li hlmBreadcrumbItem>
+          @if (selectedDistrict()) {
+            <button hlmBreadcrumbButton (click)="resetSelection()">{{ i18n.t('Tamil Nadu') }}</button>
+          } @else {
+            <span hlmBreadcrumbPage>{{ i18n.t('Tamil Nadu') }}</span>
+          }
+        </li>
+        @if (selectedDistrict(); as d) {
+          <li hlmBreadcrumbSeparator></li>
+          <li hlmBreadcrumbItem>
+            @if (selectedDivision() || selectedTaluk()) {
+              <button hlmBreadcrumbButton (click)="backToDistrict()">{{ d.name }}</button>
+            } @else {
+              <span hlmBreadcrumbPage>{{ d.name }}</span>
+            }
+          </li>
+        }
+        @if (selectedDivision(); as dv) {
+          <li hlmBreadcrumbSeparator></li>
+          <li hlmBreadcrumbItem>
+            @if (selectedTaluk()) {
+              <button hlmBreadcrumbButton (click)="backToDivision()">{{ dv.name }}</button>
+            } @else {
+              <span hlmBreadcrumbPage>{{ dv.name }}</span>
+            }
+          </li>
+        }
+        @if (selectedTaluk(); as t) {
+          <li hlmBreadcrumbSeparator></li>
+          <li hlmBreadcrumbItem><span hlmBreadcrumbPage>{{ t.name }}</span></li>
+        }
+      </ol>
+    </nav>
+    @if (selectedDistrict()) {
+      <button actions hlmBtn variant="outline" size="sm" type="button" (click)="resetSelection()">
+        <svg lucideX aria-hidden="true"></svg>{{ i18n.t('Reset') }}
+      </button>
+    }
+  </ui-page-header>
+
+
+  @if (error()) {
+    <ui-notice class="mp-notice" tone="warn" [icon]="'info'">{{ error() }}</ui-notice>
+  }
+
+  <!-- Contextual KPI tiles for the current level -->
+  <div class="mp-kpis" role="list" [attr.aria-label]="i18n.t('Area totals')">
+    @if (selectedTaluk(); as t) {
+      <ui-stat-tile role="listitem" [value]="t.villages | number" [label]="i18n.t('Villages')" />
+      <ui-stat-tile role="listitem" value="VAO" [label]="i18n.t('per village')" tone="brand" />
+    } @else if (selectedDivision(); as d) {
+      <ui-stat-tile role="listitem" [value]="d.taluks" [label]="i18n.t('Taluks')" />
+      <ui-stat-tile role="listitem" [value]="d.villages | number" [label]="i18n.t('Villages')" />
+    } @else if (selectedDistrict(); as d) {
+      <ui-stat-tile role="listitem" [value]="d.revenueDivisions" [label]="i18n.t('Divisions')" />
+      <ui-stat-tile role="listitem" [value]="d.taluks" [label]="i18n.t('Taluks')" />
+      <ui-stat-tile role="listitem" [value]="d.villages | number" [label]="i18n.t('Villages')" />
+      <ui-stat-tile role="listitem" [value]="officeTotal()" [label]="i18n.t('Offices')" tone="brand" />
+    } @else if (summary(); as s) {
+      <ui-stat-tile role="listitem" [value]="s.districts" [label]="i18n.t('Districts')" tone="brand" />
+      <ui-stat-tile role="listitem" [value]="s.revenueDivisions" [label]="i18n.t('Divisions')" />
+      <ui-stat-tile role="listitem" [value]="s.taluks" [label]="i18n.t('Taluks')" />
+      <ui-stat-tile role="listitem" [value]="s.villages | number" [label]="i18n.t('Villages')" />
+    } @else {
+      @for (i of [0, 1, 2, 3]; track i) { <ui-stat-tile loading aria-hidden="true" /> }
+    }
+  </div>
+
+  <!-- Officials in charge (once a district is open) -->
+  @if (selectedDistrict()) {
+    <section class="officials" aria-labelledby="dash-officials">
+      <h3 id="dash-officials" class="sec-title"><svg lucideShield aria-hidden="true"></svg>{{ i18n.t('Officials in charge') }}</h3>
+            @if (officialsChain().length) {
+              <ol class="officer-chain">
+                @for (officer of officialsChain(); track officer.designation) {
+                  <li class="officer" [class.is-current]="$last">
+                    <span class="officer-avatar" [class.is-known]="officer.name" aria-hidden="true"><svg [lucideIcon]="officer.icon"></svg></span>
+                    <div class="officer-body">
+                      <div class="officer-level">{{ i18n.t(officer.level) }} · {{ officer.jurisdiction }}</div>
+                      <div class="officer-designation">{{ i18n.t(officer.designation) }}</div>
+                      @if (officer.name) {
+                        <div class="officer-name">
+                          {{ officer.name }}
+                          @if (officer.mapped && officer.service) {
+                            <span hlmBadge variant="secondary">{{ officer.service }}</span>
+                          }
+                        </div>
+                        @if (officer.live) {
+                          <div class="officer-phone"><app-live-contact [set]="officer.live" [name]="officer.name" [designation]="officer.designation" /></div>
+                          <app-live-source [set]="officer.live" />
+                        } @else if (officer.contactUrl) {
+                          <app-live-source [href]="officer.contactUrl" />
+                        }
+                        @if (officer.officerId && !officer.mapped) {
+                          <span hlmBadge variant="brand" class="ais-badge"><svg lucideIdCard aria-hidden="true"></svg>{{ i18n.t('AIS roster linked') }}</span>
+                        }
+                      } @else {
+                        <div class="officer-unknown">{{ i18n.t('Name not published') }}</div>
+                      }
+                      @if (officer.office; as office) {
+                        <div class="officer-office">
+                          <div class="office-where">
+                            <svg lucideMapPin aria-hidden="true"></svg>
+                            <span>{{ office.address || office.name }}@if (office.pincode) {<span> - {{ office.pincode }}</span>}</span>
+                          </div>
+                          <div class="office-links">
+                            @if (officialPage(office); as page) {
+                              <a hlmBtn variant="outline" size="xs" [href]="page" target="_blank" rel="noopener noreferrer"><svg lucideGlobe aria-hidden="true"></svg>{{ i18n.t('Contact details on the official site') }}</a>
+                            }
+                            <a hlmBtn variant="outline" size="xs" [href]="directionsUrl(office)" target="_blank" rel="noopener"><svg lucideNavigation aria-hidden="true"></svg>{{ i18n.t('Directions') }}</a>
+                          </div>
+                        </div>
+                      }
+                      @if (officer.assignType && isAdmin()) {
+                        <button hlmBtn variant="outline" size="xs" type="button" class="map-action"
+                          (click)="openPickerFor(officer)" [title]="i18n.t('Map an AIS officer to this post')">
+                          @if (!officer.mapped) { <svg lucideUserPlus aria-hidden="true"></svg> } @else { <svg lucidePencil aria-hidden="true"></svg> }
+                          {{ officer.mapped ? i18n.t('Change AIS officer') : i18n.t('Map AIS officer') }}
+                        </button>
+                      }
+                    </div>
+                  </li>
+                }
+              </ol>
+            }
+    </section>
+  }
+
+  <!-- Search + view switch (the /issues sticky filter bar) -->
+  <div class="mp-filters">
+    <div class="mp-search">
+      <svg lucideSearch class="mp-search-ico" aria-hidden="true"></svg>
+      <input hlmInput type="search" [placeholder]="searchPlaceholder()" [attr.aria-label]="searchPlaceholder()"
+        [value]="districtQuery()" (input)="setDistrictQuery($any($event.target).value)" />
+    </div>
+    @if (selectedDistrict()) {
+      <div hlmToggleGroup variant="segment" [spacing]="0" type="single" [nullable]="false" class="segment"
+        [value]="officesView()" (valueChange)="setOfficesView($any($event))" [attr.aria-label]="i18n.t('Show')">
+        <button hlmToggleGroupItem type="button" value="areas" class="segment-item"><svg lucideNetwork aria-hidden="true"></svg>{{ i18n.t('Areas') }}</button>
+        <button hlmToggleGroupItem type="button" value="offices" class="segment-item"><svg lucideBuilding aria-hidden="true"></svg>{{ i18n.t('Offices') }}</button>
+      </div>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="skels" aria-busy="true">
+      @for (n of [1, 2, 3, 4]; track n) { <span hlmSkeleton class="skel-row"></span> }
+    </div>
+  } @else if (selectedDistrict() && officesView() === 'offices') {
+    <!-- Offices in the selected district -->
+    <p class="mp-count"><span>{{ i18n.t('Offices in') }} <strong>{{ selectedDistrict()!.name }}</strong> · <strong>{{ officeTotal() }}</strong></span></p>
+    @if (officesLoading()) {
+      <div class="skels" aria-busy="true">
+        @for (n of [1, 2, 3]; track n) { <span hlmSkeleton class="skel-row"></span> }
+      </div>
+    } @else {
+              <div class="office-list">
+                @if (collectorateOffice(); as office) {
+                  <div hlmCard class="office office--lead">
+                    <div class="office-head">
+                      <span class="office-badge" aria-hidden="true"><svg lucideIdCard></svg></span>
+                      <div>
+                        <div class="office-name">{{ office.name }}</div>
+                        <div class="office-desig">{{ office.designation }}</div>
+                      </div>
+                    </div>
+                    <div class="office-addr">{{ office.address }}@if (office.city) {<span>, {{ office.city }}</span>}@if (office.pincode) {<span> - {{ office.pincode }}</span>}</div>
+                    <div class="office-links">
+                      @if (officialPage(office); as page) {
+                        <a hlmBtn variant="outline" size="xs" [href]="page" target="_blank" rel="noopener noreferrer"><svg lucideGlobe aria-hidden="true"></svg>{{ i18n.t('Contact details on the official site') }}</a>
+                      }
+                      <a hlmBtn variant="outline" size="xs" [href]="directionsUrl(office)" target="_blank" rel="noopener"><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('Directions') }}</a>
+                      @if (office.website) {
+                        <a hlmBtn variant="outline" size="xs" [href]="office.website" target="_blank" rel="noopener"><svg lucideGlobe aria-hidden="true"></svg>{{ i18n.t('Website') }}</a>
+                      }
+                    </div>
+                  </div>
+                }
+
+                @if (departmentOffices().length) {
+                  <h4 class="office-group">{{ i18n.t('State department headquarters') }} · {{ departmentOffices().length }}</h4>
+                  @for (office of departmentOffices(); track office.id) {
+                    <div hlmCard class="office">
+                      <div class="office-name sm">{{ office.name }}</div>
+                      <div class="office-addr">{{ office.address }}@if (office.pincode) {<span> - {{ office.pincode }}</span>}</div>
+                      <div class="office-links">
+                        @if (officialPage(office); as page) {
+                          <a hlmBtn variant="outline" size="xs" [href]="page" target="_blank" rel="noopener noreferrer"><svg lucideGlobe aria-hidden="true"></svg>{{ i18n.t('Contact details on the official site') }}</a>
+                        }
+                        <a hlmBtn variant="outline" size="xs" [href]="directionsUrl(office)" target="_blank" rel="noopener"><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('Directions') }}</a>
+                      </div>
+                    </div>
+                  }
+                }
+
+                @if (rdoOfficesList().length) {
+                  <h4 class="office-group">{{ i18n.t('Revenue Divisional Offices') }} · {{ rdoOfficesList().length }}</h4>
+                  @for (office of rdoOfficesList(); track office.id) {
+                    <div hlmCard class="office">
+                      <div class="office-name sm">{{ office.name }}</div>
+                      @if (office.city) {
+                        <div class="office-addr">{{ office.city }}</div>
+                      }
+                      <div class="office-links">
+                        <a hlmBtn variant="outline" size="xs" [href]="directionsUrl(office)" target="_blank" rel="noopener"><svg lucideMapPin aria-hidden="true"></svg>{{ i18n.t('Directions') }}</a>
+                      </div>
+                    </div>
+                  }
+                }
+
+                @if (talukOfficesList().length) {
+                  <h4 class="office-group">{{ i18n.t('Tahsildar (Taluk) offices') }} · {{ talukOfficesList().length }}</h4>
+                  @for (office of talukOfficesList(); track office.id) {
+                    <button hlmBtn variant="outline" type="button" class="row-btn office-btn" (click)="openTalukOffice(office)">
+                      <span class="row-main">{{ office.name }}</span>
+                      <span class="row-meta">{{ office.address }}</span>
+                    </button>
+                  }
+                }
+
+                <h4 class="office-group">{{ i18n.t('Village Administrative Officer (VAO) offices') }}</h4>
+                <ui-notice tone="muted" [icon]="'house'" class="vao-note">
+                  <strong>{{ vaoOfficeCount() | number }}</strong> {{ i18n.t('VAO offices — one per revenue village. Open a taluk to list its villages; each is served by a VAO office located in the village.') }}
+                </ui-notice>
+              </div>
+    }
+  } @else {
+    <!-- The current level's children: districts → divisions → taluks → villages -->
+    <p class="mp-count">
+      <span>{{ areaHeading() }} · <strong>{{ areaView().total | number }}</strong></span>
+      @if (selectedTaluk() && villages().length >= 200) { <span>{{ i18n.t('Showing the first 200 villages.') }}</span> }
+    </p>
+    @if (selectedTaluk() && villagesLoading()) {
+      <div class="skels" aria-busy="true">
+        @for (n of [1, 2, 3, 4]; track n) { <span hlmSkeleton class="skel-row"></span> }
+      </div>
+    } @else if (!areaView().total) {
+      <p class="empty-copy">{{ districtQuery() ? i18n.t('No matches for') + ' “' + districtQuery() + '”.' : areaEmptyText() }}</p>
+    } @else {
+      <ul class="mp-cards">
+        @for (r of areaView().items; track r.kind + r.id) {
+          <li>
+            <ui-list-card dense [pressable]="r.kind !== 'village'" [pressed]="r.selected" [highlight]="r.selected"
+              [title]="r.title" [level]="3" (press)="pressArea(r)">
+              @if (r.badge) {
+                <ng-container badges><span hlmBadge variant="outline" class="vao-badge"><svg lucideMapPin aria-hidden="true"></svg>{{ r.badge }}</span></ng-container>
+              }
+              <ng-container meta>
+                @if (r.meta) { <span>{{ r.meta }}</span> }
+                @if (r.officer) { <span><svg lucideUser aria-hidden="true"></svg>{{ r.officer }}</span> }
+              </ng-container>
+            </ui-list-card>
+          </li>
+        }
+      </ul>
+      @if (areaView().pageCount > 1) {
+        <ui-pager class="mp-pager" [page]="areaView().page" [hasMore]="areaView().page < areaView().pageCount" [lastPage]="areaView().pageCount"
+          [pageSize]="areaPageSize" [pageSizes]="[areaPageSize]"
+          (first)="areaPage.set(1)" (prev)="areaPage.set(areaView().page - 1)" (next)="areaPage.set(areaView().page + 1)" (last)="areaPage.set(areaView().pageCount)" />
+      }
+    }
+  }
+
+  <ng-container mpMap>
+    @if (!loading()) {
+      <!-- Deferred so Leaflet + the map frame load in their own chunk. -->
+      @defer (on immediate) {
+      <app-jurisdiction-map
+        [districts]="districts()"
+        [divisions]="divisions()"
+        [taluks]="taluks()"
+        [offices]="mapOffices()"
+        [villageBoundaries]="villageBoundaries()"
+        [selectedId]="selectedDistrictId()"
+        [selectedDivisionId]="selectedDivisionId()"
+        [selectedTalukId]="selectedTalukId()"
+        [maxVillages]="maxVillages()"
+        (districtSelect)="selectDistrict($event)"
+        (divisionSelect)="selectDivision($event)"
+        (talukSelect)="selectTaluk($event)"
+      />
+      } @placeholder {
+        <div class="mp-map-defer" aria-hidden="true"></div>
+      }
+    } @else {
+      <div class="mp-map-defer" aria-hidden="true"></div>
+    }
+  </ng-container>
+  <ui-rank-panel mpRail [title]="rankTitle()" [subtitle]="i18n.t('By number of villages')" [icon]="icons.network"
+    [rows]="rankRows()" [selected]="rankSelected()" [loading]="loading()" [emptyText]="i18n.t('No areas listed.')"
+    (picked)="pickRank($event)" />
+</ui-map-page>
+
+<!-- Officer mapping picker -->
+<app-officer-picker
+  [open]="!!pickerTarget()"
+  [officers]="officers()"
+  [targetLabel]="pickerTarget()?.label || ''"
+  [currentOfficerId]="pickerCurrentId()"
+  [defaultService]="'IAS'"
+  (picked)="onPick($event)"
+  (cleared)="onClear()"
+  (closed)="closePicker()"
+/>

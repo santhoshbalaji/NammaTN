@@ -1,0 +1,1985 @@
+{
+ "title": "Finance Accounts 2024-25, Government of Tamil Nadu, Volume II, Appendix VI",
+ "url": "https://d1jmc0u14z2tmp.cloudfront.net/uploads/state_accounts_report/account-report-Finnace-Accounts-VOL-II-2024-25-069985791c52995-23338048.pdf",
+ "year": "2024-25",
+ "prevYear": "2023-24",
+ "unit": "INR lakh",
+ "firstPage": 546,
+ "heading": "(funds routed outside State Budget) (Unaudited Figures)",
+ "closingNote": "Schemewise details in the descending order of releases for the current year are given.\nThe releases for the year 2024-25 are as per the information available in the Controller General of Accounts, Government of India website (downloaded on 24/06/2025).",
+ "closingPage": 556,
+ "exactTotalNote": "* Actual figure is ₹ 2,80,74,57,10,014/-",
+ "centralSectorLakh": [
+  2081434.12,
+  1624555.82
+ ],
+ "cssLakh": [
+  726022.97,
+  1383996.71
+ ],
+ "totalLakh": [
+  2807457.09,
+  3008552.53
+ ],
+ "rows": [
+  {
+   "section": "centralSector",
+   "sl": 1,
+   "scheme": "Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY)",
+   "agency": "Tamil Nadu Civil Supplies Corporation Limited",
+   "amountLakh": 603390.0,
+   "amountPrevLakh": null,
+   "pdfPage": 546,
+   "departmentSlugs": [
+    "cooperation-food"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Civil Supplies Corporation, the public distribution agency of the Co-operation, Food and Consumer Protection Department (Demands 12 and 13)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 2,
+   "scheme": "Metro Projects",
+   "agency": "Chennai Unified Metropolitan Transport Authority and Equity Capital in respect of Chennai Metro",
+   "amountLakh": 555561.36,
+   "amountPrevLakh": 55.13,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 3,
+   "scheme": "Payment for Indegenous Urea",
+   "agency": "MFL, SPIC",
+   "amountLakh": 427889.37,
+   "amountPrevLakh": 441380.02,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 4,
+   "scheme": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+   "agency": "Dept. of Agriculture",
+   "amountLakh": 143184.9,
+   "amountPrevLakh": 144131.98,
+   "pdfPage": 546,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Department of Agriculture."
+  },
+  {
+   "section": "centralSector",
+   "sl": 5,
+   "scheme": "Payment for Indegenous P and K Fertilizers",
+   "agency": "Various Fertilizer companies",
+   "amountLakh": 139066.79,
+   "amountPrevLakh": 133289.26,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 6,
+   "scheme": "Deep Ocean Mission",
+   "agency": "National Institute of Ocean Technology",
+   "amountLakh": 49140.0,
+   "amountPrevLakh": 26568.18,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 7,
+   "scheme": "Payment for Imported P And K Fertilizers",
+   "agency": "Various Fertilizer companies",
+   "amountLakh": 26090.86,
+   "amountPrevLakh": 10294.78,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 8,
+   "scheme": "PM Research Fellowship",
+   "agency": "Indian Institute of Technology Chennai",
+   "amountLakh": 20500.0,
+   "amountPrevLakh": 30009.26,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 9,
+   "scheme": "National Apprenticeship Training Scheme (NATS)",
+   "agency": "Board of Apprenticeship Training (Southern Region)",
+   "amountLakh": 17833.0,
+   "amountPrevLakh": 13750.0,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 10,
+   "scheme": "Pradhan Mantri Swasthya Suraksha Yojana",
+   "agency": "All India Institute of Medical Sciences, Madurai",
+   "amountLakh": 17060.87,
+   "amountPrevLakh": 6791.72,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 11,
+   "scheme": "National AIDS and STD Control Programme",
+   "agency": "Tamil Nadu State AIDS Control Society",
+   "amountLakh": 12940.39,
+   "amountPrevLakh": 11457.89,
+   "pdfPage": 546,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu State AIDS Control Society, a society of the Health and Family Welfare Department (Demand 19)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 12,
+   "scheme": "e-Courts Phase III",
+   "agency": "Registrar General, High Court of Madras",
+   "amountLakh": 9174.67,
+   "amountPrevLakh": 9069.4,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 13,
+   "scheme": "Works under Roads Wing",
+   "agency": "CALA, Krishnagiri, Madurai, Theni, Tenkasi, Vellore and SDRO Krishnagiri and Vellore",
+   "amountLakh": 7023.6,
+   "amountPrevLakh": 4924.47,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 14,
+   "scheme": "Sugar Subsidy Payable under PDS",
+   "agency": "Tamil Nadu Civil Supplies Corporation Limited",
+   "amountLakh": 6105.63,
+   "amountPrevLakh": 3104.56,
+   "pdfPage": 546,
+   "departmentSlugs": [
+    "cooperation-food"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Civil Supplies Corporation; the subsidy is paid under the public distribution system."
+  },
+  {
+   "section": "centralSector",
+   "sl": 15,
+   "scheme": "National Highway Authority of India",
+   "agency": "Shriram EPC Ltd",
+   "amountLakh": 4358.8,
+   "amountPrevLakh": 3680.2,
+   "pdfPage": 546
+  },
+  {
+   "section": "centralSector",
+   "sl": 16,
+   "scheme": "Duty Drawback Scheme",
+   "agency": "Various Agencies",
+   "amountLakh": 4099.23,
+   "amountPrevLakh": 1649.5,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 17,
+   "scheme": "Amended Technology Upgradation Fund Scheme (ATUFS)",
+   "agency": "Various Banks and Agencies",
+   "amountLakh": 3951.29,
+   "amountPrevLakh": 5635.91,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 18,
+   "scheme": "Footwear Leather and Accessories Development Programme (FLADP)",
+   "agency": "Various Agencies",
+   "amountLakh": 3624.92,
+   "amountPrevLakh": 2816.31,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 19,
+   "scheme": "Gems and Jewellery Sector",
+   "agency": "Indian Institute of Technology, Chennai",
+   "amountLakh": 3568.25,
+   "amountPrevLakh": null,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 20,
+   "scheme": "Dairy Development (CS)",
+   "agency": "TN Co-operative Milk Producers Federation Ltd",
+   "amountLakh": 3275.16,
+   "amountPrevLakh": null,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "animal-husbandry"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Dairy development is Demand 8, which the department registry places with Animal Husbandry, Dairying, Fisheries (slug animal-husbandry)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 21,
+   "scheme": "Incentive scheme for promotion of low-value BHIM-UPI transactions (Person-to-Merchant)",
+   "agency": "Various Banks",
+   "amountLakh": 3010.63,
+   "amountPrevLakh": null,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 22,
+   "scheme": "Promotion of Medical Device Park",
+   "agency": "State Industries Promotion Corporation of Tamil Nadu Limited",
+   "amountLakh": 3000.0,
+   "amountPrevLakh": null,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "industries"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is SIPCOT, the State Industries Promotion Corporation, a body of the Industries, Investment Promotion and Commerce Department (Demand 27)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 23,
+   "scheme": "Trade Infrastructure for Export Schemes (TIES)",
+   "agency": "Tamil Nadu Industrial Development Corporation Ltd.",
+   "amountLakh": 1882.0,
+   "amountPrevLakh": null,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "industries"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is TIDCO, an Industries, Investment Promotion and Commerce Department corporation (Demand 27)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 24,
+   "scheme": "Grants to other Institutions",
+   "agency": "Various Educational Institutions",
+   "amountLakh": 1610.62,
+   "amountPrevLakh": 1743.11,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 25,
+   "scheme": "Micro and Small Enterprise Cluster Development Programme (MSE-CDP)",
+   "agency": "TamilNadu Small Industries Development Corporation Ltd.",
+   "amountLakh": 1531.69,
+   "amountPrevLakh": 2777.19,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "msme"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is TANSIDCO, the Tamil Nadu Small Industries Development Corporation, a body of the Micro, Small and Medium Enterprises Department (Demand 44)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 26,
+   "scheme": "National Service Scheme",
+   "agency": "Tamil Nadu NSS Cell",
+   "amountLakh": 1525.13,
+   "amountPrevLakh": 769.96,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 27,
+   "scheme": "Promotion of Electronics and IT HW Manufacturing (MSIPS, EDF and Manufacturing Clusters)",
+   "agency": "State Industries Promotion Corporation of Tamil Nadu Limited",
+   "amountLakh": 1499.97,
+   "amountPrevLakh": null,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "industries"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is SIPCOT, the State Industries Promotion Corporation (Demand 27)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 28,
+   "scheme": "Blood Transfusion Services",
+   "agency": "Tamil Nadu State AIDS Control Society",
+   "amountLakh": 1276.47,
+   "amountPrevLakh": 1188.48,
+   "pdfPage": 547,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu State AIDS Control Society (Health and Family Welfare Department, Demand 19)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 29,
+   "scheme": "Startup India Seed Fund Scheme (SISFS)",
+   "agency": "Various Agencies",
+   "amountLakh": 1186.3,
+   "amountPrevLakh": 2145.77,
+   "pdfPage": 547
+  },
+  {
+   "section": "centralSector",
+   "sl": 30,
+   "scheme": "National Hydrology Project",
+   "agency": "PWD, Tamil Nadu",
+   "amountLakh": 1168.44,
+   "amountPrevLakh": 341.2,
+   "pdfPage": 548,
+   "departmentSlugs": [
+    "water-resources"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Demand 40 (Water Resources Department) book 2026-27, PDF p. 141, provides for operating and maintaining equipment bought under the National Hydrology Project. The agency is printed as PWD, which the Water Resources Department was separated from."
+  },
+  {
+   "section": "centralSector",
+   "sl": 31,
+   "scheme": "Production Linked Incentive Scheme for Food Processsing Industries",
+   "agency": "Choice Trading Corporation Private Limited",
+   "amountLakh": 1037.0,
+   "amountPrevLakh": 1537.8,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 32,
+   "scheme": "Livestock Health and Disease Control Central Sector",
+   "agency": "The Director, Animal Husbandry and Veterinary Services Department",
+   "amountLakh": 1000.0,
+   "amountPrevLakh": null,
+   "pdfPage": 548,
+   "departmentSlugs": [
+    "animal-husbandry"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Director, Animal Husbandry and Veterinary Services Department."
+  },
+  {
+   "section": "centralSector",
+   "sl": 33,
+   "scheme": "Centenaries and Anniversaries, Celebrations and Schemes",
+   "agency": "South Zone Cultural Centre, Kalarpana Trust and Vivekananda Kendra",
+   "amountLakh": 966.11,
+   "amountPrevLakh": 1317.88,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 34,
+   "scheme": "Scheme on Women Safety - RTH",
+   "agency": "Transport Commissionerate",
+   "amountLakh": 579.2,
+   "amountPrevLakh": null,
+   "pdfPage": 548,
+   "departmentSlugs": [
+    "transport"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Transport Commissionerate (Transport Department, Demand 48)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 35,
+   "scheme": "Scheme of Residential Education for Students in High School in Targeted Area (SRESHTA) for SCs",
+   "agency": "Various Schools",
+   "amountLakh": 375.49,
+   "amountPrevLakh": 348.65,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 36,
+   "scheme": "Procurement and Marketing Support Scheme",
+   "agency": "Various Agencies",
+   "amountLakh": 349.52,
+   "amountPrevLakh": 291.88,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 37,
+   "scheme": "Universal Services Obligation Fund (USOF)-Compensation to Service Providers for creation and augmentation of telecom infrastructure",
+   "agency": "BSNL, STP",
+   "amountLakh": 274.61,
+   "amountPrevLakh": 48753.06,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 38,
+   "scheme": "National Fellowship and Scholarship for higher education of ST Students",
+   "agency": "Various Institutions",
+   "amountLakh": 261.79,
+   "amountPrevLakh": 132.34,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 39,
+   "scheme": "National Digital Health Mission",
+   "agency": "Tamil Nadu Health Systems Project",
+   "amountLakh": 230.47,
+   "amountPrevLakh": 104.27,
+   "pdfPage": 548,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Health Systems Project of the Health and Family Welfare Department (Demand 19)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 40,
+   "scheme": "Industrial Infrastructure Upgradation Scheme (IIUS)",
+   "agency": "Tiruchirappalli Engineering And Technology Cluster",
+   "amountLakh": 209.0,
+   "amountPrevLakh": 200.0,
+   "pdfPage": 548
+  },
+  {
+   "section": "centralSector",
+   "sl": 41,
+   "scheme": "Scheme for Protection of the Handlooms and Implementation of Handlooms (Reservation of Articles for Production) Act 1985",
+   "agency": "Director of Handlooms & Textiles (Enforcement)",
+   "amountLakh": 168.79,
+   "amountPrevLakh": 216.57,
+   "pdfPage": 548,
+   "departmentSlugs": [
+    "handlooms"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Director of Handlooms and Textiles (Enforcement)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 42,
+   "scheme": "Capacity Building for Service Providers",
+   "agency": "Various Institutions and Trusts",
+   "amountLakh": 152.64,
+   "amountPrevLakh": 100.43,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 43,
+   "scheme": "Studies Publicity and International Cooperation (SPIC)",
+   "agency": "Handloom Export Promotion Council and Council for leather Exports",
+   "amountLakh": 121.61,
+   "amountPrevLakh": 41.92,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 44,
+   "scheme": "Kala Sanskriti Vikas Yojana",
+   "agency": "South Zone Cultural Centre",
+   "amountLakh": 103.66,
+   "amountPrevLakh": 824.42,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 45,
+   "scheme": "R and D Textiles",
+   "agency": "The South India Textile Research Association, Kumaraguru, PSG College of Technology",
+   "amountLakh": 39.49,
+   "amountPrevLakh": 50.91,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 46,
+   "scheme": "Supporting Community Radio Movement in India",
+   "agency": "Various Institutions",
+   "amountLakh": 20.0,
+   "amountPrevLakh": null,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 47,
+   "scheme": "Policy for Promotion of Organic Fertilizers (Subsidy Component)",
+   "agency": "Madras Fertilizers Limited and SLR Energy",
+   "amountLakh": 7.07,
+   "amountPrevLakh": null,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 48,
+   "scheme": "PM VIKAS Committed Liabilities (VIRASAT KA SAMVARDHAN))",
+   "agency": "Fedcrot",
+   "amountLakh": 2.78,
+   "amountPrevLakh": 673.08,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 49,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Human Resource and Institutions",
+   "agency": "National Institute of Food Technology Enterpreneurship and Management, Thanjavur Tamil Nadu",
+   "amountLakh": 2.29,
+   "amountPrevLakh": null,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 50,
+   "scheme": "Pensioners Portal",
+   "agency": "All India Federation of Pensioners Associations and Tamil Nadu Ex-service League",
+   "amountLakh": 1.78,
+   "amountPrevLakh": 2.39,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 51,
+   "scheme": "Research and Development Projects (DAE)",
+   "agency": "Various individuals",
+   "amountLakh": 0.48,
+   "amountPrevLakh": null,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 52,
+   "scheme": "Food Subsidy for Decentralized Procurement of Foodgrains under NFSA",
+   "agency": "Tamil Nadu Civil Supplies Corporation Limited",
+   "amountLakh": null,
+   "amountPrevLakh": 707253.0,
+   "pdfPage": 549,
+   "departmentSlugs": [
+    "cooperation-food"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Civil Supplies Corporation; the scheme is the National Food Security Act foodgrain subsidy, which Publication No. 60 books under Demand 12."
+  },
+  {
+   "section": "centralSector",
+   "sl": 53,
+   "scheme": "Incentive scheme for promotion of RuPay Debit Cards and low-value BHIM-UPI transactions (person-to-merchant)",
+   "agency": "Various Banks",
+   "amountLakh": null,
+   "amountPrevLakh": 3424.19,
+   "pdfPage": 549
+  },
+  {
+   "section": "centralSector",
+   "sl": 54,
+   "scheme": "KHELO INDIA",
+   "agency": "Sports Development Authority of TN & TN Physical Edn Sports University",
+   "amountLakh": null,
+   "amountPrevLakh": 740.0,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "youth-sports"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Sports Development Authority of Tamil Nadu (Youth Welfare and Sports Development Department, Demand 49)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 55,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Mega Food Parks",
+   "agency": "Tamil Nadu State Agricultural Marketing Board",
+   "amountLakh": null,
+   "amountPrevLakh": 288.0,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu State Agricultural Marketing Board, part of the Agriculture and Farmers Welfare Department (Demand 5)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 56,
+   "scheme": "National Tele Mental Health Programme",
+   "agency": "State Health Society Tamil Nadu",
+   "amountLakh": null,
+   "amountPrevLakh": 229.72,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the State Health Society, Tamil Nadu (Health and Family Welfare Department, Demand 19)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 57,
+   "scheme": "Global Engagement and International Cooperation",
+   "agency": "South Zone Cultural Centre",
+   "amountLakh": null,
+   "amountPrevLakh": 228.54,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 58,
+   "scheme": "New Schemes of Petrochemicals",
+   "agency": "Central Institute of Petrochemicals Engineering and Technology",
+   "amountLakh": null,
+   "amountPrevLakh": 100.0,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 59,
+   "scheme": "Free Coaching for SC and OBC Students",
+   "agency": "Shankar IAS Academy",
+   "amountLakh": null,
+   "amountPrevLakh": 54.58,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 60,
+   "scheme": "Research Training and Studies and Other Road Safety Schemes",
+   "agency": "IIT Chennai and Transport Commissioner, Chennai",
+   "amountLakh": null,
+   "amountPrevLakh": 32.0,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 61,
+   "scheme": "Space Science Promotion",
+   "agency": "Various Institutions",
+   "amountLakh": null,
+   "amountPrevLakh": 23.91,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 62,
+   "scheme": "Development, Planning, Quality Assurance, Research and Training - Schemes financed from CRIF",
+   "agency": "Indian Institute of Technology, Chennai",
+   "amountLakh": null,
+   "amountPrevLakh": 9.0,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 63,
+   "scheme": "Schemes for differently Abled persons",
+   "agency": "State Commissionerate for Welfare of Differently Abled",
+   "amountLakh": null,
+   "amountPrevLakh": 3.0,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "differently-abled"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the State Commissionerate for Welfare of the Differently Abled."
+  },
+  {
+   "section": "centralSector",
+   "sl": 64,
+   "scheme": "Member of Parliament Local Area Development Scheme (MPLAD)",
+   "agency": "District Collectors of various districts, Tamil Nadu",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "rural-development"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "The Rural Development and Panchayat Raj Department's 2026-27 Policy Note (section 5.9.2, PDF p. 144) lists MPLADS among its constituency development schemes."
+  },
+  {
+   "section": "centralSector",
+   "sl": 65,
+   "scheme": "Indian Maritime University (Shipping) NP",
+   "agency": "Indian Maritime University",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 550
+  },
+  {
+   "section": "centralSector",
+   "sl": 66,
+   "scheme": "Infrastructure Developoment and Capacity Building",
+   "agency": "TamilNadu Small Industries Development Corporation Ltd.",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 550,
+   "departmentSlugs": [
+    "msme"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is TANSIDCO, the Tamil Nadu Small Industries Development Corporation (Demand 44)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 67,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Integrated Cold Chain & Value Addition Infrastructure",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 68,
+   "scheme": "Land Records Modernisation Programme",
+   "agency": "NLRMP Implementation Society of Tamil Nadu",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551,
+   "departmentSlugs": [
+    "revenue-disaster-management"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "The Revenue and Disaster Management Department's 2026-27 Policy Note (section 7.6, PDF p. 205) names its Director of Survey and Settlement as State Nodal Officer for the Digital India Land Records Modernisation Programme."
+  },
+  {
+   "section": "centralSector",
+   "sl": 69,
+   "scheme": "Atal Innovation Mission(AIM) including Self Employment and Talent Utilization (SETU)",
+   "agency": "Various Schools and Institutions",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 70,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Creation/Expansion of Food Processing & Preservation Capacities",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 71,
+   "scheme": "Development of Pharmaceutical Industry",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 72,
+   "scheme": "Grants Tointer States and Economically Important Roads-Schemes Financed from CRIF",
+   "agency": "Sri Pathy Associates - P&C Project Pvt Ltd & Selliamman Constructions (P) Ltd",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551,
+   "departmentSlugs": [
+    "highways"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Scheme is financed from the Central Road and Infrastructure Fund, which CAG Appendix V(A) maps to Highways and Minor Ports."
+  },
+  {
+   "section": "centralSector",
+   "sl": 73,
+   "scheme": "Agriculture Infrastructure Fund",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 74,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Creation of Infrastructure for Agro Processing Clusters",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 75,
+   "scheme": "Science and Technology Institutional and Human Capacity Building",
+   "agency": "Various Institutions, Universities etc",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 76,
+   "scheme": "Pradhan Mantri Kisan Sampada Yojana-Food Safety & Quality Assurance Infrastructure",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 77,
+   "scheme": "Deendayal Disabled Rehabilitation Scheme",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 551
+  },
+  {
+   "section": "centralSector",
+   "sl": 78,
+   "scheme": "Ocean Services Modelling Application Resources and Technology (O Smart)",
+   "agency": "Various Universities and Institutes",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 79,
+   "scheme": "Technology Centre Systems Programme (TCSP) EAP",
+   "agency": "MSME-Technology Development Centre (CFTI)",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 80,
+   "scheme": "Pradahan Mantri Kisan Sampada Yojana-Creation of Backward & Forward Linkages",
+   "agency": "Various Agencies/individuals",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 81,
+   "scheme": "Integrated Management of Public Distribution System",
+   "agency": "Commissioner of Civil Supplies and Consumer Protection Department",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552,
+   "departmentSlugs": [
+    "cooperation-food"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Commissioner of Civil Supplies and Consumer Protection."
+  },
+  {
+   "section": "centralSector",
+   "sl": 82,
+   "scheme": "Bio Power (Off Grid) (Bio Energy Program)",
+   "agency": "G V G Paper Mill Pvt Ltd.",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 83,
+   "scheme": "Training Schemes-PPG&P",
+   "agency": "Anna Institute of Management, Tamil Nadu",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 84,
+   "scheme": "Family Welfare Schemes",
+   "agency": "The Gandhigram Institute of Rural Health and Family Welfare Trust",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 85,
+   "scheme": "National Child Labour Project including Grants in aid to voluntary agencies and reimbursement of assistance to bonded labour",
+   "agency": "Various Agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 86,
+   "scheme": "Innovation, Technology Development and Deployment",
+   "agency": "Various Institutions",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 87,
+   "scheme": "Industrial Research and Development",
+   "agency": "Individuals and various agencies",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 88,
+   "scheme": "Top Class Education for SCs",
+   "agency": "Institute of Hotel Management, Catering Technology & Applied Nutrition - Chennai",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 89,
+   "scheme": "Scheme for providing assistance to Sugar Mills for expenses on marketing costs including handing, upgrading and other processing costs and costs of international and internal transport and freight charges on export of sugar",
+   "agency": "Dalmia Bharat Sugar and Industries Ltd., Bannari Amman Sugars, EID Parry India Ltd",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 552
+  },
+  {
+   "section": "centralSector",
+   "sl": 90,
+   "scheme": "Scheme for Creation and Maintenance of Buffer Stock of 40 LMT of Sugar",
+   "agency": "The Kallakurichi-1 Coop. Sugar Mills Ltd.,",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Kallakurichi-I Co-operative Sugar Mill; the Agriculture and Farmers Welfare Department's 2026-27 Policy Note covers it under its Department of Sugar (section 2.15, PDF p. 101)."
+  },
+  {
+   "section": "centralSector",
+   "sl": 91,
+   "scheme": "National handicrafts Development Programme (NHDP)",
+   "agency": "FEDCROT",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553
+  },
+  {
+   "section": "centralSector",
+   "sl": 92,
+   "scheme": "Conservation, Development And Sustainable Management of Medicinal Plants",
+   "agency": "Govt. Siddha Medical College, Chennai",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is a Government Siddha Medical College; the Health and Family Welfare Department's 2026-27 Policy Note (section 8.4, PDF p. 431) places the government AYUSH medical colleges under its Directorate of Indian Medicine and Homoeopathy."
+  },
+  {
+   "section": "centralSector",
+   "sl": 93,
+   "scheme": "Research and Development (DST)",
+   "agency": "Various Educational Institutions",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553
+  },
+  {
+   "section": "centralSector",
+   "sl": 94,
+   "scheme": "Designing Innovative Solutions for Holistic Access to Justice in India (DISHA)",
+   "agency": "Various Institutions",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553
+  },
+  {
+   "section": "centralSector",
+   "sl": 95,
+   "scheme": "Relief and Rehabilitation for migrants and repatriates",
+   "agency": "Tamil Nadu State",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "public"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) III-4, Relief and Rehabilitation for Migrants and Repatriates, which CAG maps to the Public Department; Publication No. 60 books it under Demand 38."
+  },
+  {
+   "section": "centralSector",
+   "sl": 96,
+   "scheme": "Scheme of Human Resource Development in Sports",
+   "agency": "The Squash Rackets Federation of India",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 553
+  },
+  {
+   "section": "css",
+   "sl": 1,
+   "scheme": "Mahatma Gandhi National Rural Guarantee Program",
+   "agency": "State Employment Guarantee Fund, Tamil Nadu",
+   "amountLakh": 601881.7,
+   "amountPrevLakh": 1025443.63,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "rural-development"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as MGNREGS in Publication No. 60 (Demand 42) and CAG Appendix V(A) I(a)-41."
+  },
+  {
+   "section": "css",
+   "sl": 2,
+   "scheme": "Jal Jeevan Mission(JJM)/National Rural Drinking Water Mission",
+   "agency": "Tamil Nadu State Water and Sanitation Mission and Gramalaya Trust",
+   "amountLakh": 73171.41,
+   "amountPrevLakh": 261709.5,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "municipal-admin"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "The source names the National Rural Drinking Water Mission; Publication No. 60 books the National Rural Drinking Water Programme under Demand 34."
+  },
+  {
+   "section": "css",
+   "sl": 3,
+   "scheme": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PMJAY)",
+   "agency": "Tamil Nadu Health Systems Project",
+   "amountLakh": 44056.72,
+   "amountPrevLakh": 69127.72,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Health Systems Project of the Health and Family Welfare Department (Demand 19)."
+  },
+  {
+   "section": "css",
+   "sl": 4,
+   "scheme": "Flexible Pool for RCH & Health System Strengthening, National Health Programme and National Urban Health Mission",
+   "agency": "Madras School of Social Work, Chennai and National Institute for Research in Tuberculosis",
+   "amountLakh": 2802.6,
+   "amountPrevLakh": 1001.31,
+   "pdfPage": 553,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as the Flexible Pool for RCH and Health System Strengthening, mapped to Health in CAG Appendix V(A) I(a)-26."
+  },
+  {
+   "section": "css",
+   "sl": 5,
+   "scheme": "Atal Vayo Abhyuday Yojana (AVYAY)",
+   "agency": "Various Associations, Trusts, Societies etc",
+   "amountLakh": 1669.95,
+   "amountPrevLakh": 1598.31,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "revenue-disaster-management"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Publication No. 60 books Atal Vayo Abhyuday Yojana under Demand 41."
+  },
+  {
+   "section": "css",
+   "sl": 6,
+   "scheme": "National Action Plan for Drug Demand Reduction (SJE)",
+   "agency": "Various Agencies",
+   "amountLakh": 1289.55,
+   "amountPrevLakh": 1008.28,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "social-welfare"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-16, which CAG maps to Social Welfare and Women Empowerment."
+  },
+  {
+   "section": "css",
+   "sl": 7,
+   "scheme": "PM Formalization of Micro Food Processing Enterprises PM-FME",
+   "agency": "National Institute of Food Technology Enterpreneurship and Management,Thanjavur",
+   "amountLakh": 353.06,
+   "amountPrevLakh": 625.18,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-17 (PM FME), which CAG maps to Agriculture."
+  },
+  {
+   "section": "css",
+   "sl": 8,
+   "scheme": "Skill Acquisition and Knowledge Awareness for Livelihood Promotion",
+   "agency": "National Instructional Media Institute - NIMI and Logistics Sector Skill council",
+   "amountLakh": 253.38,
+   "amountPrevLakh": 2016.55,
+   "pdfPage": 554
+  },
+  {
+   "section": "css",
+   "sl": 9,
+   "scheme": "Rashtriya Gram Swaraj Abhiyan (RGSA)",
+   "agency": "School of Architecture and Planning, Anna University, Keeranatham, SS Kulam Coimbatore, National Institute of Technology and Varaganoor-Kuruvikulam-Tirunelveli",
+   "amountLakh": 165.42,
+   "amountPrevLakh": 104.77,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "rural-development"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-12; Publication No. 60 books it under Demand 42."
+  },
+  {
+   "section": "css",
+   "sl": 10,
+   "scheme": "Tertiary Care Programs",
+   "agency": "National Institute of Epidemiology",
+   "amountLakh": 165.31,
+   "amountPrevLakh": null,
+   "pdfPage": 554
+  },
+  {
+   "section": "css",
+   "sl": 11,
+   "scheme": "National River Conservation Plan - Other basins",
+   "agency": "National Institute of Technology, Tiruchirapalli",
+   "amountLakh": 134.0,
+   "amountPrevLakh": 75.0,
+   "pdfPage": 554
+  },
+  {
+   "section": "css",
+   "sl": 12,
+   "scheme": "Conservation of Aquatic Eco Systems",
+   "agency": "National Centre For Sustainable Coastal Management",
+   "amountLakh": 40.0,
+   "amountPrevLakh": null,
+   "pdfPage": 554
+  },
+  {
+   "section": "css",
+   "sl": 13,
+   "scheme": "Pradhan Mantri Awas Yojana (PMAY)- Rural",
+   "agency": "Directorate of Rural Development and Panchayat Raj, Tamil Nadu",
+   "amountLakh": 39.87,
+   "amountPrevLakh": null,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "rural-development"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Directorate of Rural Development and Panchayat Raj; Publication No. 60 books PMAY (Rural) under Demand 42."
+  },
+  {
+   "section": "css",
+   "sl": 14,
+   "scheme": "Rashtriya Gokul Mission",
+   "agency": "Tamil Nadu Livestock Development Agency",
+   "amountLakh": null,
+   "amountPrevLakh": 10996.05,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "animal-husbandry"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Tamil Nadu Livestock Development Agency of the Animal Husbandry Department (Demand 6)."
+  },
+  {
+   "section": "css",
+   "sl": 15,
+   "scheme": "Skill Strengthening for Industrial Value Enhancements",
+   "agency": "National Instructional Media Institute - NIMI",
+   "amountLakh": null,
+   "amountPrevLakh": 4989.33,
+   "pdfPage": 554
+  },
+  {
+   "section": "css",
+   "sl": 16,
+   "scheme": "National Programme for Dairy Development",
+   "agency": "Tamil Nadu Coperative Milk Producers Federation Ltd",
+   "amountLakh": null,
+   "amountPrevLakh": 3853.44,
+   "pdfPage": 554,
+   "departmentSlugs": [
+    "animal-husbandry"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Dairy development is Demand 8, which the department registry places with Animal Husbandry, Dairying, Fisheries."
+  },
+  {
+   "section": "css",
+   "sl": 17,
+   "scheme": "Pradhan Mantri Matsya Sampada Yojana (PMMSY)",
+   "agency": "Various Institutes",
+   "amountLakh": null,
+   "amountPrevLakh": 430.66,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "fisheries"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-18, which CAG maps to Fisheries."
+  },
+  {
+   "section": "css",
+   "sl": 18,
+   "scheme": "Other Items of Center Components-PMAY Urban",
+   "agency": "Indian Institute of Technology Chennai",
+   "amountLakh": null,
+   "amountPrevLakh": 383.2,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "housing-urban"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-2 (PMAY Urban); Publication No. 60 books it under Demand 26."
+  },
+  {
+   "section": "css",
+   "sl": 19,
+   "scheme": "Rashtriya Krishi Vikas Yojna",
+   "agency": "Agribusiness Incubation Society",
+   "amountLakh": null,
+   "amountPrevLakh": 333.2,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-50, which CAG maps to Agriculture."
+  },
+  {
+   "section": "css",
+   "sl": 20,
+   "scheme": "Krishionnati Yojna",
+   "agency": "DHPC (Director of Horticulture and Plantation Crops), Sugarcane Breeding Institute, Coimbatore, Department of Agricultural marketing and Business, Dept of Seed and organic certification Tamil Nadu",
+   "amountLakh": null,
+   "amountPrevLakh": 240.22,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Director of Horticulture and Plantation Crops; Krishonnati Yojana is mapped to Agriculture in CAG Appendix V(A) I(a)-28."
+  },
+  {
+   "section": "css",
+   "sl": 21,
+   "scheme": "National Livestock Mission",
+   "agency": "Tamil Nadu Veterinary and Animal Sciences University",
+   "amountLakh": null,
+   "amountPrevLakh": 52.21,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "animal-husbandry"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-31, which CAG maps to Animal Husbandry."
+  },
+  {
+   "section": "css",
+   "sl": 22,
+   "scheme": "SAMARTHYA (Shakti Sadan, (Swadhar Ujjawala Widow Home), Shakhi Niwas Palna, PMMVY, Naional Hub for Women Empowerment, Gender Budgeting Research, Skilling, Training, Media etc)",
+   "agency": "Various Institutes (Commissionerate of Social Welfare for 2023-24)",
+   "amountLakh": null,
+   "amountPrevLakh": 8.15,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "social-welfare"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the Commissionerate of Social Welfare; Samarthya is mapped to Social Welfare in CAG Appendix V(A) I(a)-23."
+  },
+  {
+   "section": "css",
+   "sl": 23,
+   "scheme": "Agriculture Marketing",
+   "agency": "Department of Agricultural Marketing and Businesss",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency named is the Department of Agricultural Marketing and Business, part of the Agriculture and Farmers Welfare Department (Demand 5)."
+  },
+  {
+   "section": "css",
+   "sl": 24,
+   "scheme": "Agriculture Census and Statistics",
+   "agency": "Various Institutes",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 555
+  },
+  {
+   "section": "css",
+   "sl": 25,
+   "scheme": "National Apprenticeship Promotion Scheme (PMKVY)",
+   "agency": "Various Factories, Institutes, Agencies etc.",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 555
+  },
+  {
+   "section": "css",
+   "sl": 26,
+   "scheme": "Development of Skills",
+   "agency": "Jan Shikshan Sansthan at various districts",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 555
+  },
+  {
+   "section": "css",
+   "sl": 27,
+   "scheme": "Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (PM-ABHIM)",
+   "agency": "ABHIM TN Chennai TN",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 555,
+   "departmentSlugs": [
+    "health"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is ABHIM Tamil Nadu; CAG Appendix V(A) I(a)-24 maps PM-ABHIM to Health."
+  },
+  {
+   "section": "css",
+   "sl": 28,
+   "scheme": "Incentivization of Panchayat",
+   "agency": "Various Panchayats",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 556,
+   "departmentSlugs": [
+    "rural-development"
+   ],
+   "mappedBy": "agency",
+   "basis": "Agency is the village panchayats, which the Rural Development and Panchayat Raj Department administers (Demand 42)."
+  },
+  {
+   "section": "css",
+   "sl": 29,
+   "scheme": "SAMBAL (Beti Bachao Beti Padhao, One Stop Centre, Mahila Police Volunteer, Women helpline, Nari Adalat etc)",
+   "agency": "Various One Stop Centres",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 556,
+   "departmentSlugs": [
+    "social-welfare"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-22 (SAMBAL), which CAG maps to Social Welfare."
+  },
+  {
+   "section": "css",
+   "sl": 30,
+   "scheme": "Integrated Development NOF Wildlife Habitats",
+   "agency": "Institute of Forest Genetics and Tree Breeding (under ICAR)",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 556,
+   "departmentSlugs": [
+    "environment-forests"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Same scheme as CAG Appendix V(A) I(a)-40, which CAG maps to Environment and Forests; Publication No. 60 books it under Demand 54."
+  },
+  {
+   "section": "css",
+   "sl": 31,
+   "scheme": "Food and Nutrition Security (Krishionnati Yojana)",
+   "agency": "Sugarcane Breeding Institute, Coimbatore, (ICAR), Regional Station, CICR, Coimbatore and Tamil Nadu State Seed Development Agency (TANSEDA)",
+   "amountLakh": null,
+   "amountPrevLakh": null,
+   "pdfPage": 556,
+   "departmentSlugs": [
+    "agriculture"
+   ],
+   "mappedBy": "schemeName",
+   "basis": "Krishonnati Yojana is mapped to Agriculture in CAG Appendix V(A) I(a)-28."
+  }
+ ],
+ "mapping": {
+  "key": "Hand-checked in scripts/central-funds/direct_map.json: by the agency the source names, or by the scheme when Publication No. 60, CAG Appendix V(A), or a department's demand book or Policy Note places the same scheme in a department.",
+  "mappedRows": 51,
+  "unmappedRows": 76,
+  "byMethod": {
+   "agency": {
+    "rows": 30,
+    "amountLakh": 820886.1
+   },
+   "schemeName": {
+    "rows": 21,
+    "amountLakh": 685777.29
+   }
+  },
+  "mappedLakh": [
+   1506663.39,
+   2248751.69
+  ],
+  "unmappedLakh": [
+   1300793.7,
+   759800.84
+  ],
+  "totalLakh": [
+   2807457.09,
+   3008552.53
+  ],
+  "unmapped": [
+   {
+    "section": "centralSector",
+    "sl": 2,
+    "scheme": "Metro Projects",
+    "agency": "Chennai Unified Metropolitan Transport Authority and Equity Capital in respect of Chennai Metro",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 3,
+    "scheme": "Payment for Indegenous Urea",
+    "agency": "MFL, SPIC",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 5,
+    "scheme": "Payment for Indegenous P and K Fertilizers",
+    "agency": "Various Fertilizer companies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 6,
+    "scheme": "Deep Ocean Mission",
+    "agency": "National Institute of Ocean Technology",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 7,
+    "scheme": "Payment for Imported P And K Fertilizers",
+    "agency": "Various Fertilizer companies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 8,
+    "scheme": "PM Research Fellowship",
+    "agency": "Indian Institute of Technology Chennai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 9,
+    "scheme": "National Apprenticeship Training Scheme (NATS)",
+    "agency": "Board of Apprenticeship Training (Southern Region)",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 10,
+    "scheme": "Pradhan Mantri Swasthya Suraksha Yojana",
+    "agency": "All India Institute of Medical Sciences, Madurai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 12,
+    "scheme": "e-Courts Phase III",
+    "agency": "Registrar General, High Court of Madras",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 13,
+    "scheme": "Works under Roads Wing",
+    "agency": "CALA, Krishnagiri, Madurai, Theni, Tenkasi, Vellore and SDRO Krishnagiri and Vellore",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 15,
+    "scheme": "National Highway Authority of India",
+    "agency": "Shriram EPC Ltd",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 16,
+    "scheme": "Duty Drawback Scheme",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 17,
+    "scheme": "Amended Technology Upgradation Fund Scheme (ATUFS)",
+    "agency": "Various Banks and Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 18,
+    "scheme": "Footwear Leather and Accessories Development Programme (FLADP)",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 19,
+    "scheme": "Gems and Jewellery Sector",
+    "agency": "Indian Institute of Technology, Chennai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 21,
+    "scheme": "Incentive scheme for promotion of low-value BHIM-UPI transactions (Person-to-Merchant)",
+    "agency": "Various Banks",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 24,
+    "scheme": "Grants to other Institutions",
+    "agency": "Various Educational Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 26,
+    "scheme": "National Service Scheme",
+    "agency": "Tamil Nadu NSS Cell",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 29,
+    "scheme": "Startup India Seed Fund Scheme (SISFS)",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 31,
+    "scheme": "Production Linked Incentive Scheme for Food Processsing Industries",
+    "agency": "Choice Trading Corporation Private Limited",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 33,
+    "scheme": "Centenaries and Anniversaries, Celebrations and Schemes",
+    "agency": "South Zone Cultural Centre, Kalarpana Trust and Vivekananda Kendra",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 35,
+    "scheme": "Scheme of Residential Education for Students in High School in Targeted Area (SRESHTA) for SCs",
+    "agency": "Various Schools",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 36,
+    "scheme": "Procurement and Marketing Support Scheme",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 37,
+    "scheme": "Universal Services Obligation Fund (USOF)-Compensation to Service Providers for creation and augmentation of telecom infrastructure",
+    "agency": "BSNL, STP",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 38,
+    "scheme": "National Fellowship and Scholarship for higher education of ST Students",
+    "agency": "Various Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 40,
+    "scheme": "Industrial Infrastructure Upgradation Scheme (IIUS)",
+    "agency": "Tiruchirappalli Engineering And Technology Cluster",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 42,
+    "scheme": "Capacity Building for Service Providers",
+    "agency": "Various Institutions and Trusts",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 43,
+    "scheme": "Studies Publicity and International Cooperation (SPIC)",
+    "agency": "Handloom Export Promotion Council and Council for leather Exports",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 44,
+    "scheme": "Kala Sanskriti Vikas Yojana",
+    "agency": "South Zone Cultural Centre",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 45,
+    "scheme": "R and D Textiles",
+    "agency": "The South India Textile Research Association, Kumaraguru, PSG College of Technology",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 46,
+    "scheme": "Supporting Community Radio Movement in India",
+    "agency": "Various Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 47,
+    "scheme": "Policy for Promotion of Organic Fertilizers (Subsidy Component)",
+    "agency": "Madras Fertilizers Limited and SLR Energy",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 48,
+    "scheme": "PM VIKAS Committed Liabilities (VIRASAT KA SAMVARDHAN))",
+    "agency": "Fedcrot",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 49,
+    "scheme": "Pradhan Mantri Kisan Sampada Yojana-Human Resource and Institutions",
+    "agency": "National Institute of Food Technology Enterpreneurship and Management, Thanjavur Tamil Nadu",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 50,
+    "scheme": "Pensioners Portal",
+    "agency": "All India Federation of Pensioners Associations and Tamil Nadu Ex-service League",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 51,
+    "scheme": "Research and Development Projects (DAE)",
+    "agency": "Various individuals",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 53,
+    "scheme": "Incentive scheme for promotion of RuPay Debit Cards and low-value BHIM-UPI transactions (person-to-merchant)",
+    "agency": "Various Banks",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 57,
+    "scheme": "Global Engagement and International Cooperation",
+    "agency": "South Zone Cultural Centre",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 58,
+    "scheme": "New Schemes of Petrochemicals",
+    "agency": "Central Institute of Petrochemicals Engineering and Technology",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 59,
+    "scheme": "Free Coaching for SC and OBC Students",
+    "agency": "Shankar IAS Academy",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 60,
+    "scheme": "Research Training and Studies and Other Road Safety Schemes",
+    "agency": "IIT Chennai and Transport Commissioner, Chennai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 61,
+    "scheme": "Space Science Promotion",
+    "agency": "Various Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 62,
+    "scheme": "Development, Planning, Quality Assurance, Research and Training - Schemes financed from CRIF",
+    "agency": "Indian Institute of Technology, Chennai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 65,
+    "scheme": "Indian Maritime University (Shipping) NP",
+    "agency": "Indian Maritime University",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 67,
+    "scheme": "Pradhan Mantri Kisan Sampada Yojana-Integrated Cold Chain & Value Addition Infrastructure",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 69,
+    "scheme": "Atal Innovation Mission(AIM) including Self Employment and Talent Utilization (SETU)",
+    "agency": "Various Schools and Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 70,
+    "scheme": "Pradhan Mantri Kisan Sampada Yojana-Creation/Expansion of Food Processing & Preservation Capacities",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 71,
+    "scheme": "Development of Pharmaceutical Industry",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 73,
+    "scheme": "Agriculture Infrastructure Fund",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 74,
+    "scheme": "Pradhan Mantri Kisan Sampada Yojana-Creation of Infrastructure for Agro Processing Clusters",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 75,
+    "scheme": "Science and Technology Institutional and Human Capacity Building",
+    "agency": "Various Institutions, Universities etc",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 76,
+    "scheme": "Pradhan Mantri Kisan Sampada Yojana-Food Safety & Quality Assurance Infrastructure",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 77,
+    "scheme": "Deendayal Disabled Rehabilitation Scheme",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 78,
+    "scheme": "Ocean Services Modelling Application Resources and Technology (O Smart)",
+    "agency": "Various Universities and Institutes",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 79,
+    "scheme": "Technology Centre Systems Programme (TCSP) EAP",
+    "agency": "MSME-Technology Development Centre (CFTI)",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 80,
+    "scheme": "Pradahan Mantri Kisan Sampada Yojana-Creation of Backward & Forward Linkages",
+    "agency": "Various Agencies/individuals",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 82,
+    "scheme": "Bio Power (Off Grid) (Bio Energy Program)",
+    "agency": "G V G Paper Mill Pvt Ltd.",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 83,
+    "scheme": "Training Schemes-PPG&P",
+    "agency": "Anna Institute of Management, Tamil Nadu",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 84,
+    "scheme": "Family Welfare Schemes",
+    "agency": "The Gandhigram Institute of Rural Health and Family Welfare Trust",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 85,
+    "scheme": "National Child Labour Project including Grants in aid to voluntary agencies and reimbursement of assistance to bonded labour",
+    "agency": "Various Agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 86,
+    "scheme": "Innovation, Technology Development and Deployment",
+    "agency": "Various Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 87,
+    "scheme": "Industrial Research and Development",
+    "agency": "Individuals and various agencies",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 88,
+    "scheme": "Top Class Education for SCs",
+    "agency": "Institute of Hotel Management, Catering Technology & Applied Nutrition - Chennai",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 89,
+    "scheme": "Scheme for providing assistance to Sugar Mills for expenses on marketing costs including handing, upgrading and other processing costs and costs of international and internal transport and freight charges on export of sugar",
+    "agency": "Dalmia Bharat Sugar and Industries Ltd., Bannari Amman Sugars, EID Parry India Ltd",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 91,
+    "scheme": "National handicrafts Development Programme (NHDP)",
+    "agency": "FEDCROT",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 93,
+    "scheme": "Research and Development (DST)",
+    "agency": "Various Educational Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 94,
+    "scheme": "Designing Innovative Solutions for Holistic Access to Justice in India (DISHA)",
+    "agency": "Various Institutions",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "centralSector",
+    "sl": 96,
+    "scheme": "Scheme of Human Resource Development in Sports",
+    "agency": "The Squash Rackets Federation of India",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 8,
+    "scheme": "Skill Acquisition and Knowledge Awareness for Livelihood Promotion",
+    "agency": "National Instructional Media Institute - NIMI and Logistics Sector Skill council",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 10,
+    "scheme": "Tertiary Care Programs",
+    "agency": "National Institute of Epidemiology",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 11,
+    "scheme": "National River Conservation Plan - Other basins",
+    "agency": "National Institute of Technology, Tiruchirapalli",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 12,
+    "scheme": "Conservation of Aquatic Eco Systems",
+    "agency": "National Centre For Sustainable Coastal Management",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 15,
+    "scheme": "Skill Strengthening for Industrial Value Enhancements",
+    "agency": "National Instructional Media Institute - NIMI",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 24,
+    "scheme": "Agriculture Census and Statistics",
+    "agency": "Various Institutes",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 25,
+    "scheme": "National Apprenticeship Promotion Scheme (PMKVY)",
+    "agency": "Various Factories, Institutes, Agencies etc.",
+    "reason": "the scheme and the agency named do not identify one department"
+   },
+   {
+    "section": "css",
+    "sl": 26,
+    "scheme": "Development of Skills",
+    "agency": "Jan Shikshan Sansthan at various districts",
+    "reason": "the scheme and the agency named do not identify one department"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1963 @@
+{
+  "asOf": "2026-11-29",
+  "note": "Official document registry per department: Policy Notes (tn.gov.in), RBE 2026-27 demand books (Finance Department), CAG Appropriation Accounts and CAG audit reports tabled since 2020. Links only; no figures are extracted from these documents.",
+  "departments": [
+    {
+      "slug": "revenue-disaster-management",
+      "demandNumbers": [
+        41,
+        51
+      ],
+      "demandBooks": [
+        {
+          "number": 41,
+          "name": "REVENUE AND DISASTER MANAGEMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_41-3.pdf"
+        },
+        {
+          "number": 51,
+          "name": "RELIEF ON ACCOUNT OF NATURAL CALAMITIES",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_51-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        41,
+        51
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/revenue_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 232
+        }
+      ]
+    },
+    {
+      "slug": "public",
+      "demandNumbers": [
+        2,
+        38
+      ],
+      "demandBooks": [
+        {
+          "number": 2,
+          "name": "GOVERNOR AND COUNCIL OF MINISTERS",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_2.pdf"
+        },
+        {
+          "number": 38,
+          "name": "PUBLIC DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_38-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        2,
+        38
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 93
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_rehab_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 59
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_elections_e_pn_2025_26.pdf",
+          "year": "2025-26",
+          "pageCount": 35
+        }
+      ]
+    },
+    {
+      "slug": "rural-development",
+      "demandNumbers": [
+        42
+      ],
+      "demandBooks": [
+        {
+          "number": 42,
+          "name": "RURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_42-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        42
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/rd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 240
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/papri_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 172
+        }
+      ]
+    },
+    {
+      "slug": "municipal-admin",
+      "demandNumbers": [
+        34
+      ],
+      "demandBooks": [
+        {
+          "number": 34,
+          "name": "MUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_34-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        34
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/maws_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 352
+        }
+      ]
+    },
+    {
+      "slug": "finance",
+      "demandNumbers": [
+        16,
+        50,
+        56,
+        57
+      ],
+      "demandBooks": [
+        {
+          "number": 16,
+          "name": "FINANCE DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_16-3.pdf"
+        },
+        {
+          "number": 50,
+          "name": "PENSION AND OTHER RETIREMENT BENEFITS",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_50-3.pdf"
+        },
+        {
+          "number": 56,
+          "name": "DEBT CHARGES",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_56-3.pdf"
+        },
+        {
+          "number": 57,
+          "name": "PUBLIC DEBT-REPAYMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/Publication_No_57-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        16,
+        50
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/finance_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 155
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/pension_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 44
+        }
+      ]
+    },
+    {
+      "slug": "commercial-taxes",
+      "demandNumbers": [
+        10,
+        11
+      ],
+      "demandBooks": [
+        {
+          "number": 10,
+          "name": "COMMERCIAL TAXES (Commercial Taxes, Registration and Religious Endowments",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_10-3.pdf"
+        },
+        {
+          "number": 11,
+          "name": "STAMPS AND REGISTRATION  (Commercial Taxes, Registration and Religious",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_11-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        10,
+        11
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ctax_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 100
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/stamps_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 104
+        }
+      ]
+    },
+    {
+      "slug": "planning",
+      "demandNumbers": [
+        36
+      ],
+      "demandBooks": [
+        {
+          "number": 36,
+          "name": "PLANNING AND DEVELOPMENT  DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_36-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        36
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/pd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 175
+        }
+      ]
+    },
+    {
+      "slug": "cooperation-food",
+      "demandNumbers": [
+        12,
+        13
+      ],
+      "demandBooks": [
+        {
+          "number": 12,
+          "name": "CO-OPERATION (Co-operation, Food and  Consumer Protection  Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_12-3.pdf"
+        },
+        {
+          "number": 13,
+          "name": "FOOD AND CONSUMER PROTECTION (Co-operation, Food and  Consumer",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_13-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        12,
+        13
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/coop_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 154
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/foodcp_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 196
+        }
+      ]
+    },
+    {
+      "slug": "home",
+      "demandNumbers": [
+        22,
+        23,
+        24,
+        25,
+        37
+      ],
+      "demandBooks": [
+        {
+          "number": 22,
+          "name": "POLICE (Home, Prohibition and Excise Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_22-3.pdf"
+        },
+        {
+          "number": 23,
+          "name": "FIRE AND RESCUE SERVICES (Home, Prohibition and Excise Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_23-3.pdf"
+        },
+        {
+          "number": 24,
+          "name": "PRISONS AND CORRECTIONAL SERVICES (Home, Prohibition and Excise",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_24-3.pdf"
+        },
+        {
+          "number": 25,
+          "name": "MOTOR VEHICLES ACTS-ADMINISTRATION (Home, Prohibition and Excise",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_25-3.pdf"
+        },
+        {
+          "number": 37,
+          "name": "PROHIBITION AND EXCISE (Home, Prohibition and Excise Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_37-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        22,
+        23,
+        24,
+        25,
+        37
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/police_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 242
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/fire_rescue_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 122
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/prisons_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 89
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/mvaa_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 87
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/prohexc_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 62
+        }
+      ]
+    },
+    {
+      "slug": "law",
+      "demandNumbers": [
+        3,
+        33
+      ],
+      "demandBooks": [
+        {
+          "number": 3,
+          "name": "ADMINISTRATION OF JUSTICE",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_3.pdf"
+        },
+        {
+          "number": 33,
+          "name": "LAW DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_33-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        3,
+        33
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/law_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 48
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/home_court_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 151
+        }
+      ]
+    },
+    {
+      "slug": "school-education",
+      "demandNumbers": [
+        43
+      ],
+      "demandBooks": [
+        {
+          "number": 43,
+          "name": "SCHOOL EDUCATION DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_43-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        43
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/sedu_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 156
+        }
+      ]
+    },
+    {
+      "slug": "higher-education",
+      "demandNumbers": [
+        20
+      ],
+      "demandBooks": [
+        {
+          "number": 20,
+          "name": "HIGHER EDUCATION DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_20-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        20
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hedu_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 166
+        }
+      ]
+    },
+    {
+      "slug": "tamil-development",
+      "demandNumbers": [
+        28,
+        30,
+        46
+      ],
+      "demandBooks": [
+        {
+          "number": 28,
+          "name": "INFORMATION AND PUBLICITY (Tamil Development and Information",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_28-3.pdf"
+        },
+        {
+          "number": 30,
+          "name": "STATIONERY AND PRINTING (Tamil Development and Information Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_30-3.pdf"
+        },
+        {
+          "number": 46,
+          "name": "TAMIL DEVELOPMENT (Tamil Development and Information Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_46-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        28,
+        30,
+        46
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tamildev_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 123
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ip_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 136
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/sp_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 53
+        }
+      ]
+    },
+    {
+      "slug": "health",
+      "demandNumbers": [
+        19
+      ],
+      "demandBooks": [
+        {
+          "number": 19,
+          "name": "HEALTH AND FAMILY WELFARE DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_19-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        19
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hfw_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 640
+        }
+      ]
+    },
+    {
+      "slug": "differently-abled",
+      "demandNumbers": [
+        52
+      ],
+      "demandBooks": [
+        {
+          "number": 52,
+          "name": "DEPARTMENT FOR THE WELFARE OF DIFFERENTLY ABLED PERSONS",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_52-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        52
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/wdap_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 107
+        }
+      ]
+    },
+    {
+      "slug": "social-welfare",
+      "demandNumbers": [
+        45
+      ],
+      "demandBooks": [
+        {
+          "number": 45,
+          "name": "SOCIAL WELFARE AND WOMEN EMPOWERMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_45-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        45
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 163
+        }
+      ]
+    },
+    {
+      "slug": "adi-dravidar",
+      "demandNumbers": [],
+      "demandBooks": [],
+      "demandMappingNote": "Demand 4 is now administered by the Social Justice Department, following the 6 July 2026 rename, and keeps its number.",
+      "cagGrantNumbers2024_25": [
+        4
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/sj_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 167
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/adtw_e_pn_2025_26.pdf",
+          "year": "2025-26",
+          "pageCount": 181
+        }
+      ]
+    },
+    {
+      "slug": "bc-mbc",
+      "demandNumbers": [
+        9
+      ],
+      "demandBooks": [
+        {
+          "number": 9,
+          "name": "BACKWARD CLASSES, MOST BACKWARD CLASSES AND MINORITIES",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_9.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        9
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/bcmbc_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 70
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/mw_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 81
+        }
+      ]
+    },
+    {
+      "slug": "labour",
+      "demandNumbers": [
+        32
+      ],
+      "demandBooks": [
+        {
+          "number": 32,
+          "name": "LABOUR WELFARE AND SKILL DEVELOPMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_32-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        32
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/lwsd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 217
+        }
+      ]
+    },
+    {
+      "slug": "public-works",
+      "demandNumbers": [
+        39
+      ],
+      "demandBooks": [
+        {
+          "number": 39,
+          "name": "BUILDINGS (Public Works Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_39-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        39
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/pwd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 40
+        }
+      ]
+    },
+    {
+      "slug": "highways",
+      "demandNumbers": [
+        21
+      ],
+      "demandBooks": [
+        {
+          "number": 21,
+          "name": "HIGHWAYS AND MINOR PORTS  DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_21-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        21
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hw_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 99
+        }
+      ]
+    },
+    {
+      "slug": "energy",
+      "demandNumbers": [
+        14
+      ],
+      "demandBooks": [
+        {
+          "number": 14,
+          "name": "ENERGY DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_14-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        14
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/energy_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 181
+        }
+      ]
+    },
+    {
+      "slug": "housing-urban",
+      "demandNumbers": [
+        26
+      ],
+      "demandBooks": [
+        {
+          "number": 26,
+          "name": "HOUSING AND URBAN DEVELOPMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_26-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        26
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hud_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 183
+        }
+      ]
+    },
+    {
+      "slug": "transport",
+      "demandNumbers": [
+        48
+      ],
+      "demandBooks": [
+        {
+          "number": 48,
+          "name": "TRANSPORT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_48-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        48
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/transport_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 186
+        }
+      ]
+    },
+    {
+      "slug": "agriculture",
+      "demandNumbers": [
+        5
+      ],
+      "demandBooks": [
+        {
+          "number": 5,
+          "name": "AGRICULTURE AND FARMER'S WELFARE DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_5.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        5
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/agri_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 321
+        }
+      ]
+    },
+    {
+      "slug": "animal-husbandry",
+      "demandNumbers": [
+        6,
+        8
+      ],
+      "demandBooks": [
+        {
+          "number": 6,
+          "name": "ANIMAL HUSBANDRY (Animal Husbandry, Dairying, Fisheries and Fishermen",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_6.pdf"
+        },
+        {
+          "number": 8,
+          "name": "DAIRY DEVELOPMENT (Animal Husbandry, Dairying, Fisheries and Fishermen",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_8.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        6,
+        8
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ah_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 163
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/dairy_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 132
+        }
+      ]
+    },
+    {
+      "slug": "environment-forests",
+      "demandNumbers": [
+        15,
+        54
+      ],
+      "demandBooks": [
+        {
+          "number": 15,
+          "name": "ENVIRONMENT AND CLIMATE CHANGE (Environment, Climate Change and",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_15-3.pdf"
+        },
+        {
+          "number": 54,
+          "name": "FORESTS (Environment, Climate Change and Forests Department)",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_54-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        15,
+        54
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ecc_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 150
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/forests_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 104
+        }
+      ]
+    },
+    {
+      "slug": "industries",
+      "demandNumbers": [
+        27
+      ],
+      "demandBooks": [
+        {
+          "number": 27,
+          "name": "INDUSTRIES, INVESTMENT PROMOTION AND COMMERCE DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_27-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        27
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ind_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 214
+        }
+      ]
+    },
+    {
+      "slug": "msme",
+      "demandNumbers": [
+        44
+      ],
+      "demandBooks": [
+        {
+          "number": 44,
+          "name": "MICRO, SMALL AND MEDIUM ENTERPRISES DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_44-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        44
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/msme_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 206
+        }
+      ]
+    },
+    {
+      "slug": "it",
+      "demandNumbers": [
+        31
+      ],
+      "demandBooks": [
+        {
+          "number": 31,
+          "name": "INFORMATION TECHNOLOGY AND DIGITAL SERVICES DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_31-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        31
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/it_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 274
+        }
+      ]
+    },
+    {
+      "slug": "handlooms",
+      "demandNumbers": [
+        17,
+        18
+      ],
+      "demandBooks": [
+        {
+          "number": 17,
+          "name": "HANDLOOMS  AND TEXTILES (Handlooms, Handicrafts,  Textiles and Khadi",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_17-3.pdf"
+        },
+        {
+          "number": 18,
+          "name": "KHADI, VILLAGE INDUSTRIES AND HANDICRAFTS  (Handlooms, Handicrafts,",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_18-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        17,
+        18
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hhtk_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 212
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/kvi_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 54
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/sericulture_hc_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 90
+        }
+      ]
+    },
+    {
+      "slug": "tourism-culture",
+      "demandNumbers": [
+        29
+      ],
+      "demandBooks": [
+        {
+          "number": 29,
+          "name": "TOURISM - ART AND CULTURE (Tourism, Culture and Special Initiatives",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_29-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        29
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/tourism_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 107
+        },
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/artculture_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 176
+        }
+      ]
+    },
+    {
+      "slug": "hr-ce",
+      "demandNumbers": [
+        47
+      ],
+      "demandBooks": [
+        {
+          "number": 47,
+          "name": "HINDU RELIGIOUS AND CHARITABLE ENDOWMENTS (Commercial Taxes,",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_47-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        47
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hrce_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 204
+        }
+      ]
+    },
+    {
+      "slug": "youth-sports",
+      "demandNumbers": [
+        49
+      ],
+      "demandBooks": [
+        {
+          "number": 49,
+          "name": "YOUTH WELFARE AND SPORTS DEVELOPMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_49-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        49
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/ywsd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 280
+        }
+      ]
+    },
+    {
+      "slug": "water-resources",
+      "demandNumbers": [
+        40
+      ],
+      "demandBooks": [
+        {
+          "number": 40,
+          "name": "WATER RESOURCES DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_40-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        40
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/wrd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 235
+        }
+      ]
+    },
+    {
+      "slug": "fisheries",
+      "demandNumbers": [
+        7
+      ],
+      "demandBooks": [
+        {
+          "number": 7,
+          "name": "FISHERIES AND FISHERMEN WELFARE (Animal Husbandry, Dairying, Fisheries",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_7.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        7
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/fisheries_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 173
+        }
+      ]
+    },
+    {
+      "slug": "hr-management",
+      "demandNumbers": [
+        35
+      ],
+      "demandBooks": [
+        {
+          "number": 35,
+          "name": "HUMAN RESOURCES MANAGEMENT DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_35-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        35
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/hrm_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 98
+        }
+      ]
+    },
+    {
+      "slug": "special-programme",
+      "demandNumbers": [
+        53
+      ],
+      "demandBooks": [
+        {
+          "number": 53,
+          "name": "DEPARTMENT OF SPECIAL PROGRAMME IMPLEMENTATION",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_53-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        53
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/spi_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 56
+        }
+      ]
+    },
+    {
+      "slug": "natural-resources",
+      "demandNumbers": [
+        55
+      ],
+      "demandBooks": [
+        {
+          "number": 55,
+          "name": "NATURAL RESOURCES DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_55-3.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        55
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/nrd_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 43
+        }
+      ]
+    },
+    {
+      "slug": "social-justice",
+      "demandNumbers": [
+        4
+      ],
+      "demandBooks": [
+        {
+          "number": 4,
+          "name": "SOCIAL JUSTICE DEPARTMENT",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_4.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        4
+      ],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/sj_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 167
+        }
+      ]
+    },
+    {
+      "slug": "social-reforms",
+      "demandNumbers": [],
+      "demandBooks": [],
+      "demandMappingNote": "No standalone demand. Its expenditure is recorded under Social Welfare and Women Empowerment, Demand 45.",
+      "cagGrantNumbers2024_25": [],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/swwe_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 163
+        }
+      ]
+    },
+    {
+      "slug": "mudhalvarin-mugavari",
+      "demandNumbers": [],
+      "demandBooks": [],
+      "demandMappingNote": "No standalone demand. Its helpline expenditure is recorded under Public Department, Demand 38.",
+      "cagGrantNumbers2024_25": [],
+      "policyNotes": [
+        {
+          "url": "https://cms.tn.gov.in/cms_migrated/document/docfiles/public_e_pn_2026_27.pdf",
+          "year": "2026-27",
+          "pageCount": 93
+        }
+      ]
+    },
+    {
+      "slug": "legislative-assembly",
+      "demandNumbers": [
+        1
+      ],
+      "demandBooks": [
+        {
+          "number": 1,
+          "name": "STATE LEGISLATURE",
+          "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/DemandBook_1.pdf"
+        }
+      ],
+      "cagGrantNumbers2024_25": [
+        1
+      ],
+      "policyNotes": []
+    }
+  ],
+  "appropriationAccounts": {
+    "indexUrl": "https://cag.gov.in/ae/tamil-nadu/en/state-accounts-report?defuat_account_report_type=358",
+    "archiveUrl": "https://cag.gov.in/ae/tamil-nadu/en/state-accounts-report?arch=1&defuat_account_report_type=358",
+    "editions": [
+      {
+        "year": "2024-25",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-Appropriation-Accounts-2024-25-0699856fc64fc22-37231673.pdf"
+      },
+      {
+        "year": "2023-24",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-APPROPRIATION-ACCOUNTS-2023-24-067583074145869-65113022.pdf"
+      },
+      {
+        "year": "2022-23",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-Appropriation-22-23-065d88671af95a3-67527008.pdf"
+      },
+      {
+        "year": "2021-22",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-Appropriation-Accounts-2021-22-063ce7b35265641-83273465.pdf"
+      },
+      {
+        "year": "2020-21",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-Appropriation-2020-21-0628b2febd65a89-63122300.pdf"
+      },
+      {
+        "year": "2019-20",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-Appropriation-Account-2019-20-0619bc5701e8bd5-81361262.pdf"
+      },
+      {
+        "year": "2018-19",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/account-report-APPROPRIATION-ACCOUNTS-2018-19-060016d4074abe9-40622772.pdf"
+      },
+      {
+        "year": "2017-18",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/Appropriation_Accounts_2017_18.pdf"
+      },
+      {
+        "year": "2016-17",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2016_17.pdf"
+      },
+      {
+        "year": "2015-16",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2015_16.pdf"
+      },
+      {
+        "year": "2014-15",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2014_15.pdf"
+      },
+      {
+        "year": "2013-14",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2013_14.pdf"
+      },
+      {
+        "year": "2012-13",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2012_13.pdf"
+      },
+      {
+        "year": "2011-12",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2011_12.pdf"
+      },
+      {
+        "year": "2010-11",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2010_11.pdf"
+      },
+      {
+        "year": "2009-10",
+        "url": "https://cag.gov.in/uploads/state_accounts_report/TN_Appropriation_Accounts_2009_10.pdf"
+      }
+    ]
+  },
+  "auditReports": [
+    {
+      "id": "sep-sfar",
+      "reportNumber": "2/2026",
+      "reportYear": 2026,
+      "type": "State Finances",
+      "title": "State Finances Audit Report, FY 2024–25",
+      "tabledDate": "2026-09-08",
+      "url": "https://www.digitalreports.cag.gov.in/sfar/tamilnadu/overview",
+      "pdfUrl": "https://www.digitalreports.cag.gov.in/states/tamilnadu/Tamilnadu.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "sep-revenues",
+      "reportNumber": "1/2026",
+      "reportYear": 2026,
+      "type": "Compliance, revenue",
+      "title": "State revenues, period ended March 2024",
+      "tabledDate": "2026-09-08",
+      "departmentSlugs": []
+    },
+    {
+      "id": "126455",
+      "reportNumber": "5/2025",
+      "reportYear": 2025,
+      "type": "Compliance, SPSEs",
+      "title": "State public sector enterprises, period ended March 2023",
+      "tabledDate": "2026-09-08",
+      "url": "https://cag.gov.in/ag2/tamil-nadu/en/audit-report/details/126455",
+      "departmentSlugs": []
+    },
+    {
+      "id": "126454",
+      "reportNumber": "4/2025",
+      "reportYear": 2025,
+      "type": "Performance, PSU",
+      "title": "Power generation activities of TANGEDCO",
+      "tabledDate": "2026-09-08",
+      "url": "https://cag.gov.in/mab/tamil-nadu/en/audit-report/details/126454",
+      "departmentSlugs": [
+        "energy"
+      ]
+    },
+    {
+      "id": "126410",
+      "reportNumber": "10/2025",
+      "reportYear": 2025,
+      "type": "Performance",
+      "title": "Jal Jeevan Mission",
+      "tabledDate": "2026-09-08",
+      "url": "https://cag.gov.in/ag1/tamil-nadu/en/audit-report/details/126410",
+      "departmentSlugs": [
+        "rural-development",
+        "municipal-admin"
+      ]
+    },
+    {
+      "id": "126399",
+      "reportNumber": "11/2025",
+      "reportYear": 2025,
+      "type": "Performance",
+      "title": "Implementation of Smart City Mission",
+      "tabledDate": "2026-09-08",
+      "url": "https://cag.gov.in/ag1/tamil-nadu/en/audit-report/details/126399",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2025/Table-of-Contents-06981df9de23441.81236565.pdf",
+      "departmentSlugs": [
+        "municipal-admin"
+      ]
+    },
+    {
+      "id": "126360",
+      "reportNumber": "3/2025",
+      "reportYear": 2025,
+      "type": "Performance",
+      "title": "Educational scholarship schemes for SC/ST/SCC students",
+      "tabledDate": "2026-09-08",
+      "url": "https://cag.gov.in/ag1/tamil-nadu/en/audit-report/details/126360",
+      "departmentSlugs": [
+        "adi-dravidar"
+      ]
+    },
+    {
+      "id": "123411",
+      "reportNumber": "7/2025",
+      "reportYear": 2025,
+      "type": "Compliance, revenue",
+      "title": "Report of the Comptroller and Auditor General of India on State Revenues for the period ended March 2023",
+      "tabledDate": "2026-02-20",
+      "url": "https://www.cag.gov.in/en/audit-report/details/123411",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2025/Report-7-of-2025-Bond-copy-of-CA-Report-2022-23-English-069984b84e27418.73235828.pdf",
+      "departmentSlugs": [
+        "commercial-taxes"
+      ]
+    },
+    {
+      "id": "122036",
+      "reportNumber": "2/2025",
+      "reportYear": 2025,
+      "type": "State Finances",
+      "title": "Report No. 2 of the Year 2025 - Report of the Comptroller and Auditor General of India on State Finances for the year 2023-24",
+      "tabledDate": "2025-10-17",
+      "url": "https://www.cag.gov.in/en/audit-report/details/122036",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2025/English-SFAR-2023-24-068f705991fcd54.32361460.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "121536",
+      "reportNumber": "1/2025",
+      "reportYear": 2025,
+      "type": "Compliance, civil",
+      "title": "Report No 1 of 2025 - Compliance Audit (Civil) Report for the year ended March 2023",
+      "tabledDate": "2025-04-29",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121536",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2025/CAG%27s-Report-Compliance-Audit-1-of-2025-English-06810bb45d162d4.01775677.pdf",
+      "departmentSlugs": [
+        "health",
+        "social-welfare",
+        "higher-education",
+        "youth-sports",
+        "finance"
+      ]
+    },
+    {
+      "id": "121067",
+      "reportNumber": "5/2024",
+      "reportYear": 2024,
+      "type": "Performance",
+      "title": "Report of the Comptroller and Auditor General of India - Performance Audit on Public Health Infrastructure and Management of Health Services - Report No. 05 of 2024",
+      "tabledDate": "2024-12-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121067",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-No.-5-of-2024-069d631d023d5f4.89539046.pdf",
+      "departmentSlugs": [
+        "health"
+      ]
+    },
+    {
+      "id": "121041",
+      "reportNumber": "2/2024",
+      "reportYear": 2024,
+      "type": "State Finances",
+      "title": "State Finances Audit Report of the Comptroller and Auditor General of India for the year ended March 2023 - Report No. 02 of 2024",
+      "tabledDate": "2024-12-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121041",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2023/Report-No-2-of-2024-SFAR-English-0675955f21ba460.87039330.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "121017",
+      "reportNumber": "1/2024",
+      "reportYear": 2024,
+      "type": "Compliance, local government",
+      "title": "Report of the Comptroller and Auditor General of India Compliance Audit (Local Government) for the year ended March 2022 - Report No. 01 of 2024",
+      "tabledDate": "2024-12-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121017",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2024/Report-No-1-of-2024-LG-English-067595323450879.78224641.pdf",
+      "departmentSlugs": [
+        "rural-development",
+        "municipal-admin"
+      ]
+    },
+    {
+      "id": "121016",
+      "reportNumber": "6/2024",
+      "reportYear": 2024,
+      "type": "General purpose financial, PSUs",
+      "title": "Report of Comptroller and Auditor General of India - General Purpose Financial Report for the year ended 31 March 2022(Public Sector Undertakings) - Report No. 6 of 2024",
+      "tabledDate": "2024-12-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121016",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-of-Comptroller-and-Auditor-General-of-India---General-Purpose-Financial-Report-for-the-year-ended-31-March-2022(Public-Sector-Undertakings)---Report-No.-6-of-2024-0675854c5321468.20779840.pdf",
+      "departmentSlugs": [
+        "finance",
+        "energy"
+      ]
+    },
+    {
+      "id": "121015",
+      "reportNumber": "7/2024",
+      "reportYear": 2024,
+      "type": "Compliance, civil/commercial",
+      "title": "Report of Comptroller and Auditor General of India - Compliance Audit for the period ended March 2022 - Report No. 7 of 2024(Compliance Audit - Civil & Commercial)",
+      "tabledDate": "2024-12-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/121015",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-of-Comptroller-and-Auditor-General-of-India---Compliance-Audit-for-the-period-ended-March-2022---Report-No.-7-of-2024(Compliance-Audit---Civil-%26-Commercial)-067585345919745.32497038.pdf",
+      "departmentSlugs": [
+        "energy",
+        "industries",
+        "home",
+        "environment-forests",
+        "hr-ce",
+        "tourism-culture"
+      ]
+    },
+    {
+      "id": "119757",
+      "reportNumber": "3/2024",
+      "reportYear": 2024,
+      "type": "Performance",
+      "title": "Report of the Comptroller and Auditor General of India - Performance Audit on Welfare of Building and Other Construction Workers - Report No.3 of the year 2024",
+      "tabledDate": "2024-06-29",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119757",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2024/Report-No-3-of-2024-Labour-Cess-English-066826f742ed780.59836690.pdf",
+      "departmentSlugs": [
+        "labour"
+      ]
+    },
+    {
+      "id": "119744",
+      "reportNumber": "4/2023",
+      "reportYear": 2023,
+      "type": "Performance, cross-government",
+      "title": "Report of the Comptroller and Auditor General of India - Performance Audit on Implementation of eProcurement system in Tamil Nadu - Report No. 4 of the year 2023",
+      "tabledDate": "2024-06-29",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119744",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2023/Report-No-4-of-2023-eProcurement-English-0668269bb4dda56.82968764.pdf",
+      "departmentSlugs": [
+        "finance",
+        "it"
+      ]
+    },
+    {
+      "id": "119773",
+      "reportNumber": "4/2024",
+      "reportYear": 2024,
+      "type": "Compliance, revenue",
+      "title": "Report of the Comptroller and Auditor General of India - Compliance Audit (Revenue) - Report No. 4 of 2024",
+      "tabledDate": "2024-06-28",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119773",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2024/Revenue-report-4-2024-06683d9af5f16a2.59212214.pdf",
+      "departmentSlugs": [
+        "commercial-taxes",
+        "home"
+      ]
+    },
+    {
+      "id": "119491",
+      "reportNumber": "5/2023",
+      "reportYear": 2023,
+      "type": "Compliance, expenditure",
+      "title": "Compliance Audit Report (Expenditure) - Government of Tamil Nadu Report No. 5 of 2023 (English)",
+      "tabledDate": "2023-10-11",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119491",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-No.-5-of-2023-Compliance-Audit-2021-22-English-06527860590ae46.74723095.pdf",
+      "departmentSlugs": [
+        "adi-dravidar",
+        "animal-husbandry",
+        "fisheries",
+        "health",
+        "higher-education",
+        "home",
+        "revenue-disaster-management",
+        "school-education",
+        "social-welfare",
+        "water-resources",
+        "differently-abled",
+        "handlooms"
+      ]
+    },
+    {
+      "id": "119489",
+      "reportNumber": "3/2023",
+      "reportYear": 2023,
+      "type": "Performance",
+      "title": "Performance Audit Report on Integrated Financial and Human Resource Management System - Report No.3 of 2023 (English)",
+      "tabledDate": "2023-10-11",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119489",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-No.-3-of-2023-Performance-Audit-on-IFHRMS-English-065278487b58286.08147117.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "119486",
+      "reportNumber": "2/2023",
+      "reportYear": 2023,
+      "type": "Performance",
+      "title": "Report No.2 of the year 2023 - Performance Audit on Housing for Urban Poor, Government of Tamil Nadu",
+      "tabledDate": "2023-10-11",
+      "url": "https://www.cag.gov.in/en/audit-report/details/119486",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/Government-of-Tamil-Nadu-Report-No.2-of-the-year-2023---Performance-Audit-on-Housing-for-Urban-Poor-(English)-065268212d8ea65.98788120.pdf",
+      "departmentSlugs": [
+        "housing-urban"
+      ]
+    },
+    {
+      "id": "118801",
+      "reportNumber": "4/2022",
+      "reportYear": 2022,
+      "type": "IT audit, performance",
+      "title": "Government of Tamil Nadu Report No. 4 of 2022- IT Audit of STAR 2.0 Application in the Registration Department, Tamil Nadu",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118801",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/IT-AUDIT-OF-STAR-Report-No.4_English_V.15-064428123030c20.94458294.pdf",
+      "departmentSlugs": [
+        "commercial-taxes"
+      ]
+    },
+    {
+      "id": "118800",
+      "reportNumber": "11/2022",
+      "reportYear": 2022,
+      "type": "Performance",
+      "title": "Report No. 11 of 2022- Performance Audit on Construction and Maintenance of Roads by State Highways Dept, Government of Tamil Nadu",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118800",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/Highways_English-Report-064427efeddab21.39484746.pdf",
+      "departmentSlugs": [
+        "highways"
+      ]
+    },
+    {
+      "id": "118799",
+      "reportNumber": "8/2022",
+      "reportYear": 2022,
+      "type": "Compliance, revenue",
+      "title": "Report No.8 of 2022- Report of the Comptroller and Auditor General of India Compliance Audit (Revenue) for the year ended 31 March 2021",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118799",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/Report-No-8-of-2022-Revenue-Report-2020-21-English-064427ebc509ff9.87362512.pdf",
+      "departmentSlugs": [
+        "commercial-taxes",
+        "home",
+        "transport"
+      ]
+    },
+    {
+      "id": "118798",
+      "reportNumber": "12/2022",
+      "reportYear": 2022,
+      "type": "Performance, PSU",
+      "title": "Report No. 12 of 2022- Performance Audit on Tamil Nadu Cements Corporation Limited 2021,Government of Tamil Nadu",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118798",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/TANCEM-MERGED-064427df294b896.65116142.pdf",
+      "departmentSlugs": [
+        "industries"
+      ]
+    },
+    {
+      "id": "118797",
+      "reportNumber": "6/2022",
+      "reportYear": 2022,
+      "type": "Performance",
+      "title": "Report No.6 of 2022- Report of the Comptroller and Auditor General of India Performance Audit on implementation of Pradhan Mantri Awaas Yojana-Gramin",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118797",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/Report-No-6-of-2022-PMAY-G-2020-21-English-064427d5a33aa49.69300243.pdf",
+      "departmentSlugs": [
+        "rural-development"
+      ]
+    },
+    {
+      "id": "118796",
+      "reportNumber": "9/2022",
+      "reportYear": 2022,
+      "type": "Compliance, civil/commercial",
+      "title": "Report No. 9 of 2022- Compliance Audit for the year ended March 2021, Government of Tamil Nadu",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118796",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/English-Compliance-Audit-Report-No-9_Final_V.15-064427cd49c7f50.40120115.pdf",
+      "departmentSlugs": [
+        "energy",
+        "industries",
+        "environment-forests",
+        "highways",
+        "home",
+        "it"
+      ]
+    },
+    {
+      "id": "118795",
+      "reportNumber": "10/2022",
+      "reportYear": 2022,
+      "type": "Performance",
+      "title": "Report No. 10 of 2022- Report of the Comptroller and Auditor General of India- Performance Audit on Functioning of Government Secondary and Higher Secondary Educational Institutions",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118795",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-No-10-of-2022-School-Education-2020-21-English-064427c54a43990.22472310.pdf",
+      "departmentSlugs": [
+        "school-education"
+      ]
+    },
+    {
+      "id": "118794",
+      "reportNumber": "1/2023",
+      "reportYear": 2023,
+      "type": "State Finances",
+      "title": "Report No.1 of 2023- State Finances Audit Report of the Comptroller and Auditor General of India for the year ended March 2022",
+      "tabledDate": "2023-04-21",
+      "url": "https://www.cag.gov.in/en/audit-report/details/118794",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2022/Report-No-1-of-2023-SFAR-2021-22-English-064427b15354d25.22521160.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "117921",
+      "reportNumber": "3/2022",
+      "reportYear": 2022,
+      "type": "Performance",
+      "title": "Report No. 3 of 2022 - Performance Audit on Land Records Management in Tamil Nadu, Government of Tamil Nadu.",
+      "tabledDate": "2023-01-13",
+      "url": "https://www.cag.gov.in/en/audit-report/details/117921",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/CAG%27s-Report--PA-on-Land-Records-Management-063c51a696eecd1.76924482.pdf",
+      "departmentSlugs": [
+        "revenue-disaster-management"
+      ]
+    },
+    {
+      "id": "117579",
+      "reportNumber": "1/2022",
+      "reportYear": 2022,
+      "type": "State Finances",
+      "title": "Report No. 1 of 2022- State Finance Audit Report of the Comptroller and Auditor General of India",
+      "tabledDate": "2022-10-19",
+      "url": "https://www.cag.gov.in/en/audit-report/details/117579",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/State-Finances-English-Report_webhosting-0635289b1e818a4.30600857.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "117578",
+      "reportNumber": "2/2022",
+      "reportYear": 2022,
+      "type": "Compliance, revenue",
+      "title": "Report No. 2 of 2022- Compliance Audit (Revenue) for the year ended 31 March 2020",
+      "tabledDate": "2022-10-19",
+      "url": "https://www.cag.gov.in/en/audit-report/details/117578",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/Compliance-Audit-(Revenue)-English-Report_webhosting-0635288d7732559.35906678.pdf",
+      "departmentSlugs": [
+        "commercial-taxes"
+      ]
+    },
+    {
+      "id": "117577",
+      "reportNumber": "7/2022",
+      "reportYear": 2022,
+      "type": "Compliance, expenditure",
+      "title": "Report No. 7 of 2022- Compliance Audit for the year ended March 2021",
+      "tabledDate": "2022-10-19",
+      "url": "https://www.cag.gov.in/en/audit-report/details/117577",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/Compliance-Audit-(Expenditure)-English-Report_web-hosting-063528718e32177.36688292.pdf",
+      "departmentSlugs": [
+        "agriculture",
+        "animal-husbandry",
+        "fisheries",
+        "cooperation-food",
+        "health",
+        "higher-education",
+        "labour",
+        "school-education",
+        "youth-sports",
+        "water-resources"
+      ]
+    },
+    {
+      "id": "117576",
+      "reportNumber": "5/2022",
+      "reportYear": 2022,
+      "type": "Performance",
+      "title": "Report No. 5 of the Year 2022 - Performance Audit on Outcomes in Surface Irrigation in Tamil Nadu for the year ended March 2020, Government of Tamil Nadu",
+      "tabledDate": "2022-10-19",
+      "url": "https://www.cag.gov.in/en/audit-report/details/117576",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/Report-No.-5-of-the-year-2022-Performance-Audit-on-Outcomes-in-Surface-Irrigation-in-Tamil-Nadu-for-the-year-ended-March-2022,-Government-of-Tamil-Nadu-06378b8b28f50e3.68129531.pdf",
+      "departmentSlugs": [
+        "water-resources"
+      ]
+    },
+    {
+      "id": "116198",
+      "reportNumber": "5/2021",
+      "reportYear": 2021,
+      "type": "General purpose financial, PSUs",
+      "title": "Report No.5 of 2021 - General Purpose Financial Report (PSUs), Government of Tamil Nadu",
+      "tabledDate": "2022-05-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/116198",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/PSU%20AR%20GPFR%20English%202020-0627a859a7f9018.24796051.pdf",
+      "departmentSlugs": [
+        "finance",
+        "energy"
+      ]
+    },
+    {
+      "id": "116197",
+      "reportNumber": "7/2021",
+      "reportYear": 2021,
+      "type": "Performance",
+      "title": "Report No. 7 of 2021-Performance of Tamil Nadu Generation and Distribution Corporation Limited during pre and post Ujwal DISCOM Assurance Yojana",
+      "tabledDate": "2022-05-10",
+      "url": "https://www.cag.gov.in/en/audit-report/details/116197",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/PSU%20AR%20UDAY%202020%20English-0627a84b76c1df0.06084143.pdf",
+      "departmentSlugs": [
+        "energy"
+      ]
+    },
+    {
+      "id": "115657",
+      "reportNumber": "8/2021",
+      "reportYear": 2021,
+      "type": "Performance",
+      "title": "Government of Tamil Nadu- Report No.8 of 2021 - Performance Audit on the Implementation of 74th Constitutional Amendement- Report for the year ended March 2020",
+      "tabledDate": "2022-03-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/115657",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/Performance%20Audit%20Report%2074th%20CAA%202019-20%20-%20English-0623c5bd2db8d77.63120388.pdf",
+      "departmentSlugs": [
+        "municipal-admin"
+      ]
+    },
+    {
+      "id": "115656",
+      "reportNumber": "6/2021",
+      "reportYear": 2021,
+      "type": "Compliance, civil/local bodies/PSUs",
+      "title": "Government of Tamil Nadu- Report No.6 of 2021 - Compliance Audit Report for the year ended March 2020",
+      "tabledDate": "2022-03-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/115656",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/Compliance-Audit-Report-2019-20-English-0623c51bb3eeb55.00602218.pdf",
+      "departmentSlugs": [
+        "highways",
+        "law",
+        "public-works",
+        "tourism-culture",
+        "municipal-admin",
+        "energy",
+        "industries",
+        "msme"
+      ]
+    },
+    {
+      "id": "115403",
+      "reportNumber": "4/2021",
+      "reportYear": 2021,
+      "type": "State Finances",
+      "title": "Report No. 4 of 2021- State Finances Government of Tamil Nadu",
+      "tabledDate": "2022-01-07",
+      "url": "https://www.cag.gov.in/en/audit-report/details/115403",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2021/SFAR%20-%202019-20-061dbff08d26f09.85133312.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "114346",
+      "reportNumber": "3/2021",
+      "reportYear": 2021,
+      "type": "Compliance, civil",
+      "title": "Government of Tamil Nadu Report No. 3 of the year 2021 - Compliance Audit Report of the Comptroller and Auditor General of India for the year ended March 2020",
+      "tabledDate": "2021-09-13",
+      "url": "https://www.cag.gov.in/en/audit-report/details/114346",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2020/English%20version%20of%20Audit%20Report%202019-20%20Compliance%20Audit%20-%20Tamil%20Nadu-0614035946a4512.47613892.pdf",
+      "departmentSlugs": [
+        "higher-education",
+        "health",
+        "rural-development",
+        "agriculture",
+        "revenue-disaster-management",
+        "adi-dravidar",
+        "school-education",
+        "social-welfare"
+      ]
+    },
+    {
+      "id": "114335",
+      "reportNumber": "1/2021",
+      "reportYear": 2021,
+      "type": "Performance and compliance, revenue and economic sectors",
+      "title": "Government of Tamil Nadu Report No. 1 of 2021- Revenue and Economic Sector Report of the Comptroller and Auditor General of India on General for the year ended 31 March 2019",
+      "tabledDate": "2021-09-13",
+      "url": "https://www.cag.gov.in/en/audit-report/details/114335",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2019/TN_Revenue_Economic_12021-0614026dc4201f8.71897133.pdf",
+      "departmentSlugs": [
+        "commercial-taxes",
+        "home",
+        "agriculture",
+        "fisheries",
+        "public-works",
+        "highways",
+        "animal-husbandry"
+      ]
+    },
+    {
+      "id": "113967",
+      "reportNumber": "3/2020",
+      "reportYear": 2020,
+      "type": "State Finances",
+      "title": "Report No. 3 of 2020 State Finance Audit Report for the year ended March 2019",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113967",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2019/SFAR_English_2018-19-060d5bc9189f663.13922197.pdf",
+      "departmentSlugs": [
+        "finance"
+      ]
+    },
+    {
+      "id": "113965",
+      "reportNumber": "1/2020",
+      "reportYear": 2020,
+      "type": "Performance and compliance",
+      "title": "Report No. 1 of 2020 - General and Social Sector Audit Report for the year ended 31 March 2018",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113965",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2018/AR%202017-18%20GSSA%20Full%20report-060d9b7516a4034.01322849.pdf",
+      "departmentSlugs": [
+        "home",
+        "municipal-admin",
+        "health",
+        "higher-education",
+        "social-welfare",
+        "school-education",
+        "special-programme",
+        "revenue-disaster-management",
+        "labour",
+        "public-works",
+        "highways",
+        "housing-urban"
+      ]
+    },
+    {
+      "id": "113964",
+      "reportNumber": "2/2021",
+      "reportYear": 2021,
+      "type": "Performance and compliance, PSUs",
+      "title": "Government of Tamil Nadu Report No. 2 of the year 2021 – Public Sector Undertakings Audit Report of the Comptroller and Auditor General of India for the year ended 31 March 2019",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113964",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2019/Report-No2-2021-PSUTN-060d47ae0563717.75179999.pdf",
+      "departmentSlugs": [
+        "energy",
+        "industries",
+        "it",
+        "cooperation-food",
+        "home"
+      ]
+    },
+    {
+      "id": "113963",
+      "reportNumber": "4/2020",
+      "reportYear": 2020,
+      "type": "Performance and compliance",
+      "title": "Report No. 4 of 2020- General and Social Sector Government of Tamil Nadu for the year ended March 2019",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113963",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2019/AR-GSSA-2018-19%20English-FULL-060d9b8b037c776.24588949.pdf",
+      "departmentSlugs": [
+        "municipal-admin",
+        "health",
+        "home",
+        "revenue-disaster-management",
+        "school-education",
+        "social-welfare"
+      ]
+    },
+    {
+      "id": "113962",
+      "reportNumber": "2/2020",
+      "reportYear": 2020,
+      "type": "Performance and compliance, PSUs",
+      "title": "Public Sector Undertakings Audit Report for the year ended 31 March 2018",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113962",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2018/Report-No2-2020-PSUTN-060d47a09401235.98691622.pdf",
+      "departmentSlugs": [
+        "energy",
+        "industries",
+        "it",
+        "home",
+        "natural-resources",
+        "cooperation-food"
+      ]
+    },
+    {
+      "id": "113961",
+      "reportNumber": "3/2019",
+      "reportYear": 2019,
+      "type": "Performance and compliance, economic sector",
+      "title": "Economic Sector Audit Report for the year ended 31 March 2018",
+      "tabledDate": "2021-06-24",
+      "url": "https://www.cag.gov.in/en/audit-report/details/113961",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2018/Report-No3-%202019-ESTN-060d473de147342.19944503.pdf",
+      "departmentSlugs": [
+        "agriculture",
+        "fisheries",
+        "public-works",
+        "tourism-culture",
+        "highways",
+        "environment-forests",
+        "animal-husbandry"
+      ]
+    },
+    {
+      "id": "112857",
+      "reportNumber": "2/2019",
+      "reportYear": 2019,
+      "type": "Compliance, revenue",
+      "title": "Report No.2 of 2019 - Revenue Sector, Government of Tamil Nadu",
+      "tabledDate": "2020-09-16",
+      "url": "https://www.cag.gov.in/en/audit-report/details/112857",
+      "pdfUrl": "https://cag.gov.in/uploads/download_audit_report/2019/revenue_sector_english-05f7aed95c4b6b1.42706092.pdf",
+      "departmentSlugs": [
+        "commercial-taxes",
+        "home",
+        "transport",
+        "natural-resources"
+      ]
+    }
+  ]
+}

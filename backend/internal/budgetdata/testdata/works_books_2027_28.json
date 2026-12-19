@@ -1,0 +1,160 @@
+{
+ "fiscalYear": "2027-28",
+ "unit": "thousand",
+ "note": "TEST FIXTURE: invented numbers for tests only, not official data.",
+ "columns": [
+  {
+   "key": "estimate",
+   "fiscalYear": "",
+   "stage": "estimate",
+   "label": "Estimate"
+  },
+  {
+   "key": "spent_to_2025_26",
+   "fiscalYear": "2025-26",
+   "stage": "spentToDate",
+   "label": "Spent to end of 2025-26"
+  },
+  {
+   "key": "be_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "be",
+   "label": "BE 2026-27"
+  },
+  {
+   "key": "re_2026_27",
+   "fiscalYear": "2026-27",
+   "stage": "re",
+   "label": "RE 2026-27"
+  },
+  {
+   "key": "be_2027_28",
+   "fiscalYear": "2027-28",
+   "stage": "be",
+   "label": "BE 2027-28"
+  }
+ ],
+ "publications": [
+  {
+   "publication": "59",
+   "department": "highways",
+   "title": "Highways and Minor Ports Department (test fixture)",
+   "url": "https://example.invalid/test-fixture/Publication_No_59.pdf"
+  }
+ ],
+ "heads": [
+  {
+   "key": "P59-H001",
+   "publication": "59",
+   "head": "5054 03 337 JA",
+   "title": "TEST FIXTURE head",
+   "lastPage": 5,
+   "printedTotal": [
+    131000,
+    20500,
+    15000,
+    16000,
+    45250
+   ],
+   "linesTotal": [
+    131000,
+    20500,
+    15000,
+    16000,
+    45250
+   ],
+   "reconciles": true,
+   "difference": {}
+  }
+ ],
+ "works": [
+  {
+   "id": "P59-00001",
+   "publication": "59",
+   "departmentSlug": "highways",
+   "demand": 20,
+   "head": "5054 03 337 JA",
+   "headKey": "P59-H001",
+   "subHead": "",
+   "serial": 1,
+   "code": "",
+   "title": "TEST FIXTURE: widening of a road in Vellore",
+   "titleFromHead": false,
+   "group": "",
+   "division": "Highways Division, Vellore",
+   "districts": [
+    "vellore"
+   ],
+   "districtBasis": "division",
+   "sanction": "",
+   "asAmount": 50000,
+   "kind": "",
+   "page": 4,
+   "values": {
+    "estimate": 50000,
+    "spent_to_2025_26": 20000,
+    "be_2026_27": 10000,
+    "re_2026_27": 12000,
+    "be_2027_28": 15000
+   }
+  },
+  {
+   "id": "P59-00002",
+   "publication": "59",
+   "departmentSlug": "highways",
+   "demand": 20,
+   "head": "5054 03 337 JA",
+   "headKey": "P59-H001",
+   "subHead": "",
+   "serial": 2,
+   "code": "",
+   "title": "TEST FIXTURE: bridge in Chennai",
+   "titleFromHead": false,
+   "group": "",
+   "division": "Highways Division, Chennai",
+   "districts": [
+    "chennai"
+   ],
+   "districtBasis": "named",
+   "sanction": "",
+   "asAmount": 80000,
+   "kind": "",
+   "page": 4,
+   "values": {
+    "estimate": 80000,
+    "spent_to_2025_26": null,
+    "be_2026_27": 5000,
+    "re_2026_27": 4000,
+    "be_2027_28": 30000
+   }
+  },
+  {
+   "id": "P59-00003",
+   "publication": "59",
+   "departmentSlug": "highways",
+   "demand": 20,
+   "head": "5054 03 337 JA",
+   "headKey": "P59-H001",
+   "subHead": "",
+   "serial": 3,
+   "code": "",
+   "title": "TEST FIXTURE: culvert",
+   "titleFromHead": false,
+   "group": "",
+   "division": "",
+   "districts": [],
+   "districtBasis": "",
+   "sanction": "",
+   "asAmount": null,
+   "kind": "",
+   "page": 5,
+   "values": {
+    "estimate": 1000,
+    "spent_to_2025_26": 500,
+    "be_2026_27": null,
+    "re_2026_27": null,
+    "be_2027_28": 250
+   }
+  }
+ ]
+}

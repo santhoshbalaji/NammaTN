@@ -1,0 +1,47 @@
+name: 💡 Feature request / data correction
+description: Suggest an improvement, a new feature, or a data fix
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve NammaTN! For data corrections, please cite an official source.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What civic problem or gap does this address?
+      description: Describe the need, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like to see happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - New feature
+        - Improvement to existing feature
+        - Data correction (officers / districts / jurisdiction / map)
+        - Translation / i18n
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Authoritative source (for data corrections)
+      description: Link to tn.gov.in / department site / LGD / Wikipedia, etc.
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false

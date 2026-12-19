@@ -1,0 +1,166 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [level]="2"
+    [title]="i18n.t('Crime & Safety Insights')"
+    [description]="i18n.t('Aggregate-only patterns across the confidential categories. No individual report is ever shown.')" />
+
+  <!-- ── Privacy guarantee ── -->
+  <ui-notice [icon]="icons.shield" [title]="i18n.t('Aggregate data only.')">
+    {{ i18n.t("This dashboard counts and groups reports — it never surfaces an individual report's title, description, reporter identity, photograph, or precise location. Women-safety data shows incident-type tallies only.") }}
+  </ui-notice>
+
+  <ui-async [state]="loading() ? 'loading' : error() ? 'error' : 'ready'" skeleton="cards" [skeletonRows]="3" [errorText]="error()" (retry)="load()">
+    @if (data(); as d) {
+      <div class="ui-tab-panels">
+        <ui-tab-nav class="db-tabs" [tabs]="tabNav()" [active]="activeTab()" queryParamsHandling="merge" [ariaLabel]="i18n.t('Crime & Safety Insights')" />
+
+        <!-- ══ Overview ══ -->
+        @if (activeTab() === 'overview') {
+          <div class="ci-panel">
+          @if (activeTab() === 'overview') {
+            <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('Overview')">
+              @for (cat of d.categories; track cat.label) {
+                <ui-stat-tile role="listitem" wrap [value]="cat.count" [label]="cat.label" />
+              }
+              <ui-stat-tile role="listitem" wrap [value]="(d.resolutionRate | number: '1.1-1') + '%'" [label]="i18n.t('Resolution rate')" />
+              <ui-stat-tile role="listitem" wrap [value]="d.totalReports" [label]="i18n.t('Total reports')" />
+            </div>
+            <ui-panel [title]="i18n.t('Reports by month (last 12 months)')">
+              @if (d.trend.length === 0) {
+                <p class="ci-empty">{{ i18n.t('No reports in the last 12 months.') }}</p>
+              } @else {
+                <app-month-trend [series]="trendSeries()" />
+              }
+            </ui-panel>
+            <div class="ci-grid">
+              <ui-panel [title]="i18n.t('Hotspot districts')">
+                @if (d.hotspots.length === 0) {
+                  <p class="ci-empty">{{ i18n.t('No district data available.') }}</p>
+                } @else {
+                  <app-bar-list [rows]="d.hotspots" colorVar="--status-critical-fg" />
+                }
+              </ui-panel>
+              <!-- Most-reported police stations (crime/safety reports routed to or about a station) -->
+              @if (d.topStations.length) {
+                <ui-panel [title]="i18n.t('Most-reported police stations')">
+                  <app-bar-list [rows]="d.topStations" colorVar="--status-critical-fg" />
+                </ui-panel>
+              }
+            </div>
+          }
+        </div>
+        }
+
+        <!-- ══ Corruption ══ -->
+        @if (activeTab() === 'corruption') {
+          <div class="ci-panel">
+          @if (activeTab() === 'corruption') {
+            <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('Corruption')">
+              <ui-stat-tile role="listitem" wrap [value]="d.corruption.total" [label]="i18n.t('Total bribery reports')" />
+              <ui-stat-tile role="listitem" wrap [value]="'₹ ' + formatInr(d.corruption.totalDemanded)" [label]="i18n.t('Total demanded')" />
+              <ui-stat-tile role="listitem" wrap [value]="'₹ ' + formatInr(d.corruption.totalPaid)" [label]="i18n.t('Total paid')" />
+            </div>
+            <div class="ci-grid">
+              <ui-panel [title]="i18n.t('By department')">
+                @if (d.corruption.byDepartment.length === 0) {
+                  <p class="ci-empty">{{ i18n.t('No department data available.') }}</p>
+                } @else {
+                  <app-bar-list [rows]="d.corruption.byDepartment" colorVar="--status-pending-fg" />
+                }
+              </ui-panel>
+              <ui-panel [title]="i18n.t('By payment method')">
+                @if (d.corruption.byMethod.length === 0) {
+                  <p class="ci-empty">{{ i18n.t('No payment method data available.') }}</p>
+                } @else {
+                  <app-bar-list [rows]="d.corruption.byMethod" colorVar="--status-pending-fg" />
+                }
+              </ui-panel>
+            </div>
+          }
+        </div>
+        }
+
+        <!-- ══ Crime reports ══ -->
+        @if (activeTab() === 'crime') {
+          <div class="ci-panel">
+          @if (activeTab() === 'crime') {
+            <ui-panel [title]="i18n.t('Crime types reported')">
+              @if (d.crimeTypes.length === 0) {
+                <p class="ci-empty">{{ i18n.t('No crime-type data available.') }}</p>
+              } @else {
+                <app-bar-list [rows]="d.crimeTypes" colorVar="--brand" />
+              }
+            </ui-panel>
+          }
+        </div>
+        }
+
+        <!-- ══ Women safety ══ -->
+        @if (activeTab() === 'women') {
+          <div class="ci-panel">
+          @if (activeTab() === 'women') {
+            <!-- Stronger privacy note for this sensitive category -->
+            <ui-notice tone="warn" [icon]="icons.shield" [title]="i18n.t('Enhanced privacy — women-safety category.')">
+              {{ i18n.t('Only aggregate incident-type counts are shown here. No district breakdown, no pins, no reporter details, no individual report data of any kind.') }}
+            </ui-notice>
+            <ui-panel [title]="i18n.t('Incident types (aggregate counts only)')">
+              @if (d.incidentTypes.length === 0) {
+                <p class="ci-empty">{{ i18n.t('No incident-type data available.') }}</p>
+              } @else {
+                <app-bar-list [rows]="d.incidentTypes" colorVar="--status-reported-fg" />
+              }
+            </ui-panel>
+          }
+        </div>
+        }
+
+        <!-- ══ Public safety ══ -->
+        @if (activeTab() === 'public') {
+          <div class="ci-panel">
+          @if (activeTab() === 'public') {
+            <ui-panel [title]="i18n.t('Hazard types reported')">
+              @if (d.hazardTypes.length === 0) {
+                <p class="ci-empty">{{ i18n.t('No hazard-type data available.') }}</p>
+              } @else {
+                <app-bar-list [rows]="d.hazardTypes" colorVar="--status-critical-fg" />
+              }
+            </ui-panel>
+          }
+        </div>
+        }
+
+        <!-- ══ Police responsiveness ══ -->
+        @if (activeTab() === 'responsiveness') {
+          <div class="ci-panel">
+          @if (activeTab() === 'responsiveness') {
+            <ui-async [state]="respLoading() ? 'loading' : respData() ? 'ready' : 'empty'" skeleton="cards" [skeletonRows]="2"
+              [emptyText]="i18n.t('Responsiveness data is not available.')">
+              @if (respData(); as resp) {
+                <div class="ci-stack">
+                  <div class="db-kpis" role="list" [attr.aria-label]="i18n.t('Statewide responsiveness')">
+                    <ui-stat-tile role="listitem" wrap [value]="resp.statewide.total" [label]="i18n.t('Total routed')" />
+                    <ui-stat-tile role="listitem" wrap [value]="resp.statewide.resolved" [label]="i18n.t('Resolved')" />
+                    <ui-stat-tile role="listitem" wrap [value]="(resp.statewide.resolvedRate | number: '1.1-1') + '%'" [label]="i18n.t('Resolution rate')" />
+                    <ui-stat-tile role="listitem" wrap [value]="fmtMinutes(resp.statewide.avgResponseMinutes)" [label]="i18n.t('Avg response')" />
+                  </div>
+                  <ui-panel plain [title]="i18n.t('Responsiveness by district')">
+                    <ui-data-table [columns]="respColumns()" [rows]="resp.districts" [rowKey]="respKey" [pageSize]="10" [pageSizes]="[10, 25, 50]"
+                      [caption]="i18n.t('District responsiveness scorecard')" [emptyText]="i18n.t('No district data available yet.')"
+                      [sort]="{ key: 'total', dir: 'desc' }">
+                      <ng-template uiCell="districtName" let-r><span class="ci-strong">{{ r.districtName }}</span></ng-template>
+                      <ng-template uiCell="resolvedRate" let-r>
+                        <span class="ci-rate"><strong>{{ r.resolvedRate | number: '1.1-1' }}%</strong>
+                          <span class="ci-track" aria-hidden="true"><span class="ci-fill" [style.width.%]="ratePct(r.resolvedRate)"></span></span></span>
+                      </ng-template>
+                      <ng-template uiCell="avg" let-r>{{ fmtMinutes(r.avgResponseMinutes) }}</ng-template>
+                    </ui-data-table>
+                  </ui-panel>
+                </div>
+              }
+            </ui-async>
+          }
+        </div>
+        }
+      </div>
+    }
+  </ui-async>
+</ui-dashboard-page>

@@ -1,0 +1,2956 @@
+{
+ "edition": "2025-26",
+ "title": "State Finances: A Study of Budgets of 2025-26",
+ "publisher": "Reserve Bank of India",
+ "released": "2026-01-23",
+ "indexUrl": "https://www.rbi.org.in/Scripts/AnnualPublications.aspx?head=State+Finances+%3a+A+Study+of+Budgets",
+ "years": [
+  {
+   "key": "2023-24",
+   "stage": "accounts",
+   "label": "2023-24 (Accounts)"
+  },
+  {
+   "key": "2024-25",
+   "stage": "revised",
+   "label": "2024-25 (Revised Estimates)"
+  },
+  {
+   "key": "2025-26",
+   "stage": "budget",
+   "label": "2025-26 (Budget Estimates)"
+  }
+ ],
+ "indicators": [
+  {
+   "key": "gfdGsdp",
+   "label": "Gross fiscal deficit, per cent of GSDP",
+   "unit": "pct_gsdp",
+   "derived": true,
+   "sources": [
+    {
+     "statement": "3",
+     "title": "Statement 3: Gross Fiscal Deficit/Surplus",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23712"
+    },
+    {
+     "statement": "19",
+     "title": "Statement 19: Total Outstanding Liabilities of State Governments",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23728"
+    },
+    {
+     "statement": "20",
+     "title": "Statement 20: Total Outstanding Liabilities - As per cent of GSDP",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23729"
+    },
+    {
+     "statement": "2",
+     "title": "Statement 2: Revenue Deficit/Surplus",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23711"
+    },
+    {
+     "statement": "33",
+     "title": "Statement 33: Revenue Receipts of State Governments and Uts",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23742"
+    }
+   ]
+  },
+  {
+   "key": "rdGsdp",
+   "label": "Revenue deficit (+) or surplus (-), per cent of GSDP",
+   "unit": "pct_gsdp",
+   "derived": true,
+   "sources": [
+    {
+     "statement": "2",
+     "title": "Statement 2: Revenue Deficit/Surplus",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23711"
+    },
+    {
+     "statement": "19",
+     "title": "Statement 19: Total Outstanding Liabilities of State Governments",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23728"
+    },
+    {
+     "statement": "20",
+     "title": "Statement 20: Total Outstanding Liabilities - As per cent of GSDP",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23729"
+    },
+    {
+     "statement": "33",
+     "title": "Statement 33: Revenue Receipts of State Governments and Uts",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23742"
+    }
+   ]
+  },
+  {
+   "key": "liabGsdp",
+   "label": "Outstanding liabilities, per cent of GSDP",
+   "unit": "pct_gsdp",
+   "derived": false,
+   "sources": [
+    {
+     "statement": "20",
+     "title": "Statement 20: Total Outstanding Liabilities - As per cent of GSDP",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23729"
+    }
+   ]
+  },
+  {
+   "key": "interestRr",
+   "label": "Interest payments, per cent of revenue receipts",
+   "unit": "pct_revenue_receipts",
+   "derived": false,
+   "sources": [
+    {
+     "statement": "1",
+     "title": "Statement 1: Major Fiscal Indicators",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23710"
+    }
+   ]
+  },
+  {
+   "key": "committedRe",
+   "label": "Committed expenditure, per cent of revenue expenditure",
+   "unit": "pct_revenue_expenditure",
+   "derived": false,
+   "sources": [
+    {
+     "statement": "1",
+     "title": "Statement 1: Major Fiscal Indicators",
+     "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23710"
+    }
+   ]
+  }
+ ],
+ "states": [
+  {
+   "code": "AP",
+   "name": "Andhra Pradesh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     173767.0,
+     176031.2,
+     217976.5
+    ],
+    "revenueExpenditure": [
+     212449.6,
+     224342.6,
+     251162.5
+    ],
+    "revenueDeficit": [
+     38682.5,
+     48311.5,
+     33186.0
+    ],
+    "grossFiscalDeficit": [
+     62719.6,
+     73362.4,
+     79926.9
+    ],
+    "interestPayments": [
+     29481.2,
+     30944.4,
+     34998.1
+    ],
+    "outstandingLiabilities": [
+     492568.3,
+     565534.2,
+     645461.1
+    ],
+    "impliedGsdp": [
+     1423611,
+     1594172,
+     1824993
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.41,
+     4.6,
+     4.38
+    ],
+    "rdGsdp": [
+     2.72,
+     3.03,
+     1.82
+    ],
+    "liabGsdp": [
+     34.6,
+     35.5,
+     35.4
+    ],
+    "interestRr": [
+     17.0,
+     17.6,
+     16.1
+    ],
+    "committedRe": [
+     30.9,
+     29.4,
+     28.7
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "AR",
+   "name": "Arunachal Pradesh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     27441.0,
+     33546.3,
+     34544.1
+    ],
+    "revenueExpenditure": [
+     20564.4,
+     26336.6,
+     29963.3
+    ],
+    "revenueDeficit": [
+     -6876.6,
+     -7209.7,
+     -4580.7
+    ],
+    "grossFiscalDeficit": [
+     1588.9,
+     3333.1,
+     4254.6
+    ],
+    "interestPayments": [
+     858.0,
+     947.6,
+     994.3
+    ],
+    "outstandingLiabilities": [
+     21574.3,
+     25614.0,
+     30881.2
+    ],
+    "impliedGsdp": [
+     39027,
+     46216,
+     51679
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.07,
+     7.21,
+     8.23
+    ],
+    "rdGsdp": [
+     -17.62,
+     -15.6,
+     -8.86
+    ],
+    "liabGsdp": [
+     55.3,
+     55.4,
+     59.8
+    ],
+    "interestRr": [
+     3.1,
+     2.8,
+     2.9
+    ],
+    "committedRe": [
+     26.3,
+     24.3,
+     31.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "AS",
+   "name": "Assam",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     91534.5,
+     112205.3,
+     117226.0
+    ],
+    "revenueExpenditure": [
+     94162.9,
+     117572.9,
+     117226.0
+    ],
+    "revenueDeficit": [
+     2628.4,
+     5367.6,
+     0.0
+    ],
+    "grossFiscalDeficit": [
+     20854.7,
+     37004.9,
+     27398.3
+    ],
+    "interestPayments": [
+     8139.2,
+     9687.4,
+     10987.1
+    ],
+    "outstandingLiabilities": [
+     150901.8,
+     178058.9,
+     206608.3
+    ],
+    "impliedGsdp": [
+     571600,
+     643492,
+     740729
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.65,
+     5.75,
+     3.7
+    ],
+    "rdGsdp": [
+     0.46,
+     0.83,
+     0.0
+    ],
+    "liabGsdp": [
+     26.4,
+     27.7,
+     27.9
+    ],
+    "interestRr": [
+     8.9,
+     8.6,
+     9.4
+    ],
+    "committedRe": [
+     35.4,
+     32.0,
+     34.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     true,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "BR",
+   "name": "Bihar",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     193347.2,
+     244442.8,
+     260831.4
+    ],
+    "revenueExpenditure": [
+     190514.2,
+     281230.4,
+     252000.3
+    ],
+    "revenueDeficit": [
+     -2833.1,
+     36787.6,
+     -8831.2
+    ],
+    "grossFiscalDeficit": [
+     35659.9,
+     82477.8,
+     32718.3
+    ],
+    "interestPayments": [
+     17605.8,
+     20526.2,
+     23013.9
+    ],
+    "outstandingLiabilities": [
+     329907.9,
+     370948.8,
+     403866.8
+    ],
+    "impliedGsdp": [
+     852477,
+     976643,
+     1097106
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.18,
+     8.45,
+     2.98
+    ],
+    "rdGsdp": [
+     -0.33,
+     3.77,
+     -0.8
+    ],
+    "liabGsdp": [
+     38.7,
+     38.0,
+     36.8
+    ],
+    "interestRr": [
+     9.1,
+     8.4,
+     8.8
+    ],
+    "committedRe": [
+     29.9,
+     25.7,
+     30.5
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     true,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "CG",
+   "name": "Chhattisgarh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     103508.2,
+     121200.0,
+     141000.0
+    ],
+    "revenueExpenditure": [
+     114741.0,
+     128406.0,
+     138196.0
+    ],
+    "revenueDeficit": [
+     11232.8,
+     7206.0,
+     -2804.0
+    ],
+    "grossFiscalDeficit": [
+     26933.2,
+     30349.5,
+     23899.9
+    ],
+    "interestPayments": [
+     6798.3,
+     9015.2,
+     9515.1
+    ],
+    "outstandingLiabilities": [
+     139654.3,
+     165916.9,
+     189416.9
+    ],
+    "impliedGsdp": [
+     511822,
+     568432,
+     635566
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     5.26,
+     5.34,
+     3.76
+    ],
+    "rdGsdp": [
+     2.19,
+     1.27,
+     -0.44
+    ],
+    "liabGsdp": [
+     27.3,
+     29.2,
+     29.8
+    ],
+    "interestRr": [
+     6.6,
+     7.4,
+     6.7
+    ],
+    "committedRe": [
+     20.1,
+     19.3,
+     21.3
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "GA",
+   "name": "Goa",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     18285.7,
+     21281.5,
+     22703.3
+    ],
+    "revenueExpenditure": [
+     16855.1,
+     20060.7,
+     20212.5
+    ],
+    "revenueDeficit": [
+     -1430.7,
+     -1220.8,
+     -2490.8
+    ],
+    "grossFiscalDeficit": [
+     2135.6,
+     4088.2,
+     2845.1
+    ],
+    "interestPayments": [
+     1889.3,
+     2050.4,
+     2297.6
+    ],
+    "outstandingLiabilities": [
+     32367.8,
+     34788.7,
+     35608.5
+    ],
+    "impliedGsdp": [
+     106460,
+     119549,
+     138555
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     2.01,
+     3.42,
+     2.05
+    ],
+    "rdGsdp": [
+     -1.34,
+     -1.02,
+     -1.8
+    ],
+    "liabGsdp": [
+     30.4,
+     29.1,
+     25.7
+    ],
+    "interestRr": [
+     10.3,
+     9.6,
+     10.1
+    ],
+    "committedRe": [
+     32.2,
+     33.2,
+     33.5
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     true
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "GJ",
+   "name": "Gujarat",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     222762.7,
+     231531.5,
+     251553.1
+    ],
+    "revenueExpenditure": [
+     189285.7,
+     210181.2,
+     231857.9
+    ],
+    "revenueDeficit": [
+     -33477.0,
+     -21350.2,
+     -19695.2
+    ],
+    "grossFiscalDeficit": [
+     23493.3,
+     50570.4,
+     58397.4
+    ],
+    "interestPayments": [
+     27175.6,
+     28707.0,
+     31200.7
+    ],
+    "outstandingLiabilities": [
+     443793.7,
+     475404.3,
+     534339.1
+    ],
+    "impliedGsdp": [
+     2425120,
+     2669997,
+     2985228
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     0.97,
+     1.89,
+     1.96
+    ],
+    "rdGsdp": [
+     -1.38,
+     -0.8,
+     -0.66
+    ],
+    "liabGsdp": [
+     18.3,
+     17.8,
+     17.9
+    ],
+    "interestRr": [
+     12.2,
+     12.4,
+     12.4
+    ],
+    "committedRe": [
+     32.5,
+     31.8,
+     31.4
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "HR",
+   "name": "Haryana",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     101314.8,
+     112624.4,
+     127816.8
+    ],
+    "revenueExpenditure": [
+     113195.7,
+     130472.1,
+     148416.6
+    ],
+    "revenueDeficit": [
+     11880.9,
+     17847.7,
+     20599.8
+    ],
+    "grossFiscalDeficit": [
+     31441.0,
+     32556.0,
+     35994.7
+    ],
+    "interestPayments": [
+     21605.0,
+     24692.6,
+     26231.1
+    ],
+    "outstandingLiabilities": [
+     339360.6,
+     367115.5,
+     402820.0
+    ],
+    "impliedGsdp": [
+     1084767,
+     1215583,
+     1347228
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     2.9,
+     2.68,
+     2.67
+    ],
+    "rdGsdp": [
+     1.1,
+     1.47,
+     1.53
+    ],
+    "liabGsdp": [
+     31.3,
+     30.2,
+     29.9
+    ],
+    "interestRr": [
+     21.3,
+     21.9,
+     20.5
+    ],
+    "committedRe": [
+     37.7,
+     37.1,
+     35.4
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "HP",
+   "name": "Himachal Pradesh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     39173.0,
+     43704.0,
+     42343.0
+    ],
+    "revenueExpenditure": [
+     44731.6,
+     50200.2,
+     48733.0
+    ],
+    "revenueDeficit": [
+     5558.6,
+     6496.2,
+     6390.1
+    ],
+    "grossFiscalDeficit": [
+     11265.7,
+     15925.3,
+     10338.0
+    ],
+    "interestPayments": [
+     5648.4,
+     6265.1,
+     6738.9
+    ],
+    "outstandingLiabilities": [
+     94391.2,
+     101240.7,
+     110009.7
+    ],
+    "impliedGsdp": [
+     210695,
+     232204,
+     257032
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     5.35,
+     6.86,
+     4.02
+    ],
+    "rdGsdp": [
+     2.64,
+     2.8,
+     2.49
+    ],
+    "liabGsdp": [
+     44.8,
+     43.6,
+     42.8
+    ],
+    "interestRr": [
+     14.4,
+     14.3,
+     15.9
+    ],
+    "committedRe": [
+     41.0,
+     39.1,
+     43.1
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "JH",
+   "name": "Jharkhand",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     87928.5,
+     110337.7,
+     125153.4
+    ],
+    "revenueExpenditure": [
+     76676.4,
+     98474.2,
+     110636.7
+    ],
+    "revenueDeficit": [
+     -11252.1,
+     -11863.5,
+     -14516.7
+    ],
+    "grossFiscalDeficit": [
+     6332.0,
+     11482.7,
+     11253.4
+    ],
+    "interestPayments": [
+     6839.0,
+     7152.4,
+     6354.7
+    ],
+    "outstandingLiabilities": [
+     125485.2,
+     128947.6,
+     141301.1
+    ],
+    "impliedGsdp": [
+     461032,
+     505824,
+     556306
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     1.37,
+     2.27,
+     2.02
+    ],
+    "rdGsdp": [
+     -2.44,
+     -2.35,
+     -2.61
+    ],
+    "liabGsdp": [
+     27.2,
+     25.5,
+     25.4
+    ],
+    "interestRr": [
+     7.8,
+     6.5,
+     5.1
+    ],
+    "committedRe": [
+     30.4,
+     25.5,
+     22.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "KA",
+   "name": "Karnataka",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     233342.9,
+     257800.7,
+     292476.5
+    ],
+    "revenueExpenditure": [
+     242614.4,
+     283927.8,
+     311738.7
+    ],
+    "revenueDeficit": [
+     9271.6,
+     26127.0,
+     19262.2
+    ],
+    "grossFiscalDeficit": [
+     65522.4,
+     82940.1,
+     90428.2
+    ],
+    "interestPayments": [
+     30826.3,
+     36633.5,
+     45600.2
+    ],
+    "outstandingLiabilities": [
+     647144.7,
+     731967.8,
+     814277.7
+    ],
+    "impliedGsdp": [
+     2557894,
+     2883951,
+     3072757
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     2.56,
+     2.88,
+     2.94
+    ],
+    "rdGsdp": [
+     0.36,
+     0.91,
+     0.63
+    ],
+    "liabGsdp": [
+     25.3,
+     25.4,
+     26.5
+    ],
+    "interestRr": [
+     13.2,
+     14.2,
+     15.6
+    ],
+    "committedRe": [
+     27.8,
+     28.7,
+     31.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "KL",
+   "name": "Kerala",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     124486.1,
+     132929.8,
+     152351.7
+    ],
+    "revenueExpenditure": [
+     142626.3,
+     162125.7,
+     179476.2
+    ],
+    "revenueDeficit": [
+     18140.2,
+     29195.9,
+     27124.5
+    ],
+    "grossFiscalDeficit": [
+     34258.1,
+     44747.0,
+     45038.5
+    ],
+    "interestPayments": [
+     26986.2,
+     29739.3,
+     31823.7
+    ],
+    "outstandingLiabilities": [
+     414166.0,
+     462036.7,
+     506686.9
+    ],
+    "impliedGsdp": [
+     1140955,
+     1276347,
+     1427290
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.0,
+     3.51,
+     3.16
+    ],
+    "rdGsdp": [
+     1.59,
+     2.29,
+     1.9
+    ],
+    "liabGsdp": [
+     36.3,
+     36.2,
+     35.5
+    ],
+    "interestRr": [
+     21.7,
+     22.4,
+     20.9
+    ],
+    "committedRe": [
+     41.7,
+     39.9,
+     38.6
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "MP",
+   "name": "Madhya Pradesh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     234026.0,
+     262009.0,
+     290879.0
+    ],
+    "revenueExpenditure": [
+     221538.3,
+     260983.1,
+     290261.1
+    ],
+    "revenueDeficit": [
+     -12487.8,
+     -1025.9,
+     -618.0
+    ],
+    "grossFiscalDeficit": [
+     44484.8,
+     62434.8,
+     78901.6
+    ],
+    "interestPayments": [
+     23098.4,
+     26877.0,
+     28636.3
+    ],
+    "outstandingLiabilities": [
+     407563.7,
+     462845.5,
+     531012.8
+    ],
+    "impliedGsdp": [
+     1354036,
+     1503336,
+     1694954
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.29,
+     4.15,
+     4.66
+    ],
+    "rdGsdp": [
+     -0.92,
+     -0.07,
+     -0.04
+    ],
+    "liabGsdp": [
+     30.1,
+     30.8,
+     31.3
+    ],
+    "interestRr": [
+     9.9,
+     10.3,
+     9.8
+    ],
+    "committedRe": [
+     25.2,
+     25.2,
+     25.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     true,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "MH",
+   "name": "Maharashtra",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     430596.5,
+     536463.3,
+     560963.8
+    ],
+    "revenueExpenditure": [
+     444350.5,
+     562998.5,
+     606854.7
+    ],
+    "revenueDeficit": [
+     13754.0,
+     26535.3,
+     45890.9
+    ],
+    "grossFiscalDeficit": [
+     90559.3,
+     132873.3,
+     136234.6
+    ],
+    "interestPayments": [
+     45651.9,
+     54687.4,
+     64658.7
+    ],
+    "outstandingLiabilities": [
+     750413.3,
+     844994.7,
+     937159.6
+    ],
+    "impliedGsdp": [
+     4056318,
+     4543015,
+     4930943
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     2.23,
+     2.92,
+     2.76
+    ],
+    "rdGsdp": [
+     0.34,
+     0.58,
+     0.93
+    ],
+    "liabGsdp": [
+     18.5,
+     18.6,
+     19.0
+    ],
+    "interestRr": [
+     10.6,
+     10.2,
+     11.5
+    ],
+    "committedRe": [
+     27.9,
+     25.6,
+     30.0
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "MN",
+   "name": "Manipur",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     14706.2,
+     24374.2,
+     21438.5
+    ],
+    "revenueExpenditure": [
+     13821.7,
+     19944.3,
+     19495.9
+    ],
+    "revenueDeficit": [
+     -884.4,
+     -4429.9,
+     -1942.7
+    ],
+    "grossFiscalDeficit": [
+     1863.3,
+     2087.4,
+     2096.3
+    ],
+    "interestPayments": [
+     976.6,
+     1117.9,
+     1208.6
+    ],
+    "outstandingLiabilities": [
+     18859.8,
+     21222.2,
+     23546.8
+    ],
+    "impliedGsdp": [
+     46683,
+     52172,
+     60064
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.99,
+     4.0,
+     3.49
+    ],
+    "rdGsdp": [
+     -1.89,
+     -8.49,
+     -3.23
+    ],
+    "liabGsdp": [
+     40.4,
+     40.7,
+     39.2
+    ],
+    "interestRr": [
+     6.6,
+     4.6,
+     5.6
+    ],
+    "committedRe": [
+     48.4,
+     39.0,
+     41.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "ML",
+   "name": "Meghalaya",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     17977.9,
+     24029.4,
+     25591.4
+    ],
+    "revenueExpenditure": [
+     16583.5,
+     19652.8,
+     20556.2
+    ],
+    "revenueDeficit": [
+     -1394.3,
+     -4376.6,
+     -5035.1
+    ],
+    "grossFiscalDeficit": [
+     3152.2,
+     1514.4,
+     1970.2
+    ],
+    "interestPayments": [
+     1138.1,
+     1235.7,
+     1346.8
+    ],
+    "outstandingLiabilities": [
+     22900.9,
+     23564.5,
+     26040.3
+    ],
+    "impliedGsdp": [
+     53013,
+     59196,
+     66621
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     5.95,
+     2.56,
+     2.96
+    ],
+    "rdGsdp": [
+     -2.63,
+     -7.39,
+     -7.56
+    ],
+    "liabGsdp": [
+     43.2,
+     39.8,
+     39.1
+    ],
+    "interestRr": [
+     6.3,
+     5.1,
+     5.3
+    ],
+    "committedRe": [
+     29.1,
+     26.7,
+     26.7
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "MZ",
+   "name": "Mizoram",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     11414.1,
+     13230.5,
+     12947.6
+    ],
+    "revenueExpenditure": [
+     10837.0,
+     13333.6,
+     12384.7
+    ],
+    "revenueDeficit": [
+     -577.1,
+     103.0,
+     -562.9
+    ],
+    "grossFiscalDeficit": [
+     677.7,
+     2660.6,
+     1651.7
+    ],
+    "interestPayments": [
+     581.9,
+     632.4,
+     793.0
+    ],
+    "outstandingLiabilities": [
+     12576.6,
+     13547.6,
+     14515.8
+    ],
+    "impliedGsdp": [
+     34270,
+     38697,
+     43728
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     1.98,
+     6.88,
+     3.78
+    ],
+    "rdGsdp": [
+     -1.68,
+     0.27,
+     -1.29
+    ],
+    "liabGsdp": [
+     36.7,
+     35.0,
+     33.2
+    ],
+    "interestRr": [
+     5.1,
+     4.8,
+     6.1
+    ],
+    "committedRe": [
+     36.0,
+     32.5,
+     37.4
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "NL",
+   "name": "Nagaland",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     16155.1,
+     17247.0,
+     18744.3
+    ],
+    "revenueExpenditure": [
+     14819.7,
+     16145.0,
+     17126.5
+    ],
+    "revenueDeficit": [
+     -1335.4,
+     -1102.1,
+     -1617.7
+    ],
+    "grossFiscalDeficit": [
+     1784.5,
+     3282.5,
+     1350.0
+    ],
+    "interestPayments": [
+     1068.4,
+     1193.5,
+     1326.8
+    ],
+    "outstandingLiabilities": [
+     19924.1,
+     22112.0,
+     23462.0
+    ],
+    "impliedGsdp": [
+     40406,
+     44728,
+     49892
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.42,
+     7.34,
+     2.71
+    ],
+    "rdGsdp": [
+     -3.3,
+     -2.46,
+     -3.24
+    ],
+    "liabGsdp": [
+     49.3,
+     49.4,
+     47.0
+    ],
+    "interestRr": [
+     6.6,
+     6.9,
+     7.1
+    ],
+    "committedRe": [
+     46.8,
+     47.3,
+     47.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "OD",
+   "name": "Odisha",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     179593.3,
+     214000.0,
+     232000.0
+    ],
+    "revenueExpenditure": [
+     148831.8,
+     186065.4,
+     200200.0
+    ],
+    "revenueDeficit": [
+     -30761.5,
+     -27934.6,
+     -31800.0
+    ],
+    "grossFiscalDeficit": [
+     14742.8,
+     29403.4,
+     34200.0
+    ],
+    "interestPayments": [
+     5181.1,
+     5500.0,
+     6500.0
+    ],
+    "outstandingLiabilities": [
+     169627.6,
+     195388.9,
+     215581.1
+    ],
+    "impliedGsdp": [
+     862302,
+     949900,
+     1063191
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     1.71,
+     3.1,
+     3.22
+    ],
+    "rdGsdp": [
+     -3.57,
+     -2.94,
+     -2.99
+    ],
+    "liabGsdp": [
+     19.7,
+     20.6,
+     20.3
+    ],
+    "interestRr": [
+     2.9,
+     2.6,
+     2.8
+    ],
+    "committedRe": [
+     22.6,
+     20.6,
+     21.7
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "PB",
+   "name": "Punjab",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     89192.1,
+     103720.2,
+     111740.3
+    ],
+    "revenueExpenditure": [
+     117407.4,
+     132405.1,
+     135697.6
+    ],
+    "revenueDeficit": [
+     28215.3,
+     28685.0,
+     23957.3
+    ],
+    "grossFiscalDeficit": [
+     33115.1,
+     36749.9,
+     34201.1
+    ],
+    "interestPayments": [
+     22551.9,
+     23953.7,
+     24995.5
+    ],
+    "outstandingLiabilities": [
+     346677.4,
+     379453.7,
+     413654.8
+    ],
+    "impliedGsdp": [
+     745544,
+     809071,
+     891498
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.44,
+     4.54,
+     3.84
+    ],
+    "rdGsdp": [
+     3.78,
+     3.55,
+     2.69
+    ],
+    "liabGsdp": [
+     46.5,
+     46.9,
+     46.4
+    ],
+    "interestRr": [
+     25.3,
+     23.1,
+     22.4
+    ],
+    "committedRe": [
+     45.0,
+     41.2,
+     43.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "RJ",
+   "name": "Rajasthan",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     203276.3,
+     262618.3,
+     294536.5
+    ],
+    "revenueExpenditure": [
+     242230.9,
+     294557.4,
+     325545.9
+    ],
+    "revenueDeficit": [
+     38954.6,
+     31939.2,
+     31009.4
+    ],
+    "grossFiscalDeficit": [
+     65579.5,
+     70090.8,
+     84643.6
+    ],
+    "interestPayments": [
+     34127.8,
+     39118.1,
+     40058.2
+    ],
+    "outstandingLiabilities": [
+     569273.2,
+     630348.1,
+     714993.0
+    ],
+    "impliedGsdp": [
+     1521379,
+     1703647,
+     1991628
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     4.31,
+     4.11,
+     4.25
+    ],
+    "rdGsdp": [
+     2.56,
+     1.87,
+     1.56
+    ],
+    "liabGsdp": [
+     37.4,
+     37.0,
+     35.9
+    ],
+    "interestRr": [
+     16.8,
+     14.9,
+     13.6
+    ],
+    "committedRe": [
+     29.7,
+     27.8,
+     27.0
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     true
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "SK",
+   "name": "Sikkim",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     8351.4,
+     11037.9,
+     12231.4
+    ],
+    "revenueExpenditure": [
+     8220.6,
+     9969.7,
+     11028.2
+    ],
+    "revenueDeficit": [
+     -130.8,
+     -1068.2,
+     -1203.2
+    ],
+    "grossFiscalDeficit": [
+     2530.0,
+     3226.3,
+     3302.8
+    ],
+    "interestPayments": [
+     823.6,
+     930.1,
+     1071.4
+    ],
+    "outstandingLiabilities": [
+     15914.5,
+     19088.5,
+     22024.0
+    ],
+    "impliedGsdp": [
+     48937,
+     52585,
+     57003
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     5.17,
+     6.14,
+     5.79
+    ],
+    "rdGsdp": [
+     -0.27,
+     -2.03,
+     -2.11
+    ],
+    "liabGsdp": [
+     32.5,
+     36.3,
+     38.6
+    ],
+    "interestRr": [
+     9.9,
+     8.4,
+     8.8
+    ],
+    "committedRe": [
+     36.0,
+     33.3,
+     35.3
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "TN",
+   "name": "Tamil Nadu",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     264596.7,
+     293906.4,
+     331568.8
+    ],
+    "revenueExpenditure": [
+     309717.8,
+     340373.9,
+     373203.7
+    ],
+    "revenueDeficit": [
+     45121.1,
+     46467.5,
+     41634.9
+    ],
+    "grossFiscalDeficit": [
+     90430.1,
+     101347.9,
+     106963.2
+    ],
+    "interestPayments": [
+     53565.7,
+     60357.2,
+     69113.6
+    ],
+    "outstandingLiabilities": [
+     843531.6,
+     938358.0,
+     1042858.2
+    ],
+    "impliedGsdp": [
+     2721077,
+     3106065,
+     3571443
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.32,
+     3.26,
+     2.99
+    ],
+    "rdGsdp": [
+     1.66,
+     1.5,
+     1.17
+    ],
+    "liabGsdp": [
+     31.0,
+     30.2,
+     29.2
+    ],
+    "interestRr": [
+     20.2,
+     20.5,
+     20.8
+    ],
+    "committedRe": [
+     34.4,
+     34.8,
+     35.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "TG",
+   "name": "Telangana",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     169293.4,
+     202107.7,
+     229720.6
+    ],
+    "revenueExpenditure": [
+     168514.1,
+     196219.0,
+     226982.3
+    ],
+    "revenueDeficit": [
+     -779.3,
+     -5888.7,
+     -2738.3
+    ],
+    "grossFiscalDeficit": [
+     49963.1,
+     46764.5,
+     54009.7
+    ],
+    "interestPayments": [
+     24347.2,
+     17729.8,
+     19369.0
+    ],
+    "outstandingLiabilities": [
+     395054.2,
+     440869.5,
+     494380.8
+    ],
+    "impliedGsdp": [
+     1463101,
+     1614912,
+     1797754
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.41,
+     2.9,
+     3.0
+    ],
+    "rdGsdp": [
+     -0.05,
+     -0.36,
+     -0.15
+    ],
+    "liabGsdp": [
+     27.0,
+     27.3,
+     27.5
+    ],
+    "interestRr": [
+     14.4,
+     8.8,
+     8.4
+    ],
+    "committedRe": [
+     31.1,
+     20.8,
+     19.8
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "TR",
+   "name": "Tripura",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     20538.0,
+     24513.6,
+     26416.1
+    ],
+    "revenueExpenditure": [
+     18342.0,
+     22568.6,
+     24520.2
+    ],
+    "revenueDeficit": [
+     -2196.0,
+     -1945.0,
+     -1896.0
+    ],
+    "grossFiscalDeficit": [
+     637.6,
+     5226.0,
+     4961.6
+    ],
+    "interestPayments": [
+     1333.4,
+     1407.4,
+     1446.8
+    ],
+    "outstandingLiabilities": [
+     23545.2,
+     26766.3,
+     30748.3
+    ],
+    "impliedGsdp": [
+     82249,
+     91248,
+     100814
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     0.78,
+     5.73,
+     4.92
+    ],
+    "rdGsdp": [
+     -2.67,
+     -2.13,
+     -1.88
+    ],
+    "liabGsdp": [
+     28.6,
+     29.3,
+     30.5
+    ],
+    "interestRr": [
+     6.5,
+     5.7,
+     5.5
+    ],
+    "committedRe": [
+     38.2,
+     35.7,
+     34.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "UP",
+   "name": "Uttar Pradesh",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     465801.2,
+     547606.6,
+     662690.9
+    ],
+    "revenueExpenditure": [
+     429787.9,
+     488598.4,
+     583174.6
+    ],
+    "revenueDeficit": [
+     -36013.3,
+     -59008.1,
+     -79516.4
+    ],
+    "grossFiscalDeficit": [
+     80722.6,
+     94804.6,
+     91399.8
+    ],
+    "interestPayments": [
+     47277.3,
+     53804.3,
+     64096.0
+    ],
+    "outstandingLiabilities": [
+     792302.2,
+     826148.4,
+     883977.1
+    ],
+    "impliedGsdp": [
+     2563170,
+     2753836,
+     3080283
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.15,
+     3.44,
+     2.97
+    ],
+    "rdGsdp": [
+     -1.41,
+     -2.14,
+     -2.58
+    ],
+    "liabGsdp": [
+     30.9,
+     30.0,
+     28.7
+    ],
+    "interestRr": [
+     10.1,
+     9.8,
+     9.7
+    ],
+    "committedRe": [
+     33.3,
+     33.5,
+     35.1
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "UK",
+   "name": "Uttarakhand",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     50615.0,
+     59235.7,
+     62540.5
+    ],
+    "revenueExpenditure": [
+     47274.0,
+     56383.3,
+     59954.7
+    ],
+    "revenueDeficit": [
+     -3341.1,
+     -2852.4,
+     -2585.9
+    ],
+    "grossFiscalDeficit": [
+     7749.0,
+     9526.3,
+     12604.9
+    ],
+    "interestPayments": [
+     5192.5,
+     6636.4,
+     6990.1
+    ],
+    "outstandingLiabilities": [
+     86323.7,
+     95549.9,
+     108527.4
+    ],
+    "impliedGsdp": [
+     333297,
+     377669,
+     428964
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     2.32,
+     2.52,
+     2.94
+    ],
+    "rdGsdp": [
+     -1.0,
+     -0.76,
+     -0.6
+    ],
+    "liabGsdp": [
+     25.9,
+     25.3,
+     25.3
+    ],
+    "interestRr": [
+     10.3,
+     11.2,
+     11.2
+    ],
+    "committedRe": [
+     35.1,
+     33.8,
+     36.2
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "WB",
+   "name": "West Bengal",
+   "kind": "state",
+   "raw": {
+    "revenueReceipts": [
+     200267.6,
+     227590.8,
+     266060.4
+    ],
+    "revenueExpenditure": [
+     225959.5,
+     270852.4,
+     301375.4
+    ],
+    "revenueDeficit": [
+     25691.9,
+     43261.7,
+     35314.9
+    ],
+    "grossFiscalDeficit": [
+     53993.1,
+     73017.8,
+     73178.0
+    ],
+    "interestPayments": [
+     42620.9,
+     46215.4,
+     48778.4
+    ],
+    "outstandingLiabilities": [
+     655975.0,
+     725098.9,
+     790237.7
+    ],
+    "impliedGsdp": [
+     1652333,
+     1814244,
+     2031463
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.27,
+     4.02,
+     3.6
+    ],
+    "rdGsdp": [
+     1.55,
+     2.38,
+     1.74
+    ],
+    "liabGsdp": [
+     39.7,
+     40.0,
+     38.9
+    ],
+    "interestRr": [
+     21.3,
+     20.3,
+     18.3
+    ],
+    "committedRe": [
+     35.3,
+     31.7,
+     29.9
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "code": "JK",
+   "name": "Jammu and Kashmir",
+   "kind": "ut",
+   "raw": {
+    "revenueReceipts": [
+     70107.7,
+     88504.8,
+     90529.2
+    ],
+    "revenueExpenditure": [
+     66621.5,
+     83579.7,
+     79703.1
+    ],
+    "revenueDeficit": [
+     -3486.2,
+     -4925.1,
+     -10826.1
+    ],
+    "grossFiscalDeficit": [
+     8608.1,
+     14666.2,
+     16106.7
+    ],
+    "interestPayments": [
+     9925.0,
+     10271.7,
+     11517.8
+    ],
+    "outstandingLiabilities": [
+     79830.0,
+     88543.8,
+     97262.1
+    ],
+    "impliedGsdp": [
+     238761,
+     265440,
+     288477
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     3.61,
+     5.53,
+     5.58
+    ],
+    "rdGsdp": [
+     -1.46,
+     -1.86,
+     -3.75
+    ],
+    "liabGsdp": [
+     33.4,
+     33.4,
+     33.7
+    ],
+    "interestRr": [
+     14.2,
+     11.6,
+     12.7
+    ],
+    "committedRe": [
+     46.4,
+     43.4,
+     39.4
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     false,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  {
+   "code": "DL",
+   "name": "NCT Delhi",
+   "kind": "ut",
+   "raw": {
+    "revenueReceipts": [
+     56797.8,
+     63019.5,
+     81545.8
+    ],
+    "revenueExpenditure": [
+     50335.5,
+     54705.7,
+     71884.5
+    ],
+    "revenueDeficit": [
+     -6462.3,
+     -8313.7,
+     -9661.3
+    ],
+    "grossFiscalDeficit": [
+     3934.1,
+     1523.7,
+     13703.0
+    ],
+    "interestPayments": [
+     3094.3,
+     2666.1,
+     2246.2
+    ],
+    "outstandingLiabilities": [
+     11960.7,
+     11026.4,
+     21764.7
+    ],
+    "impliedGsdp": [
+     1113789,
+     1285172,
+     1456291
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     0.35,
+     0.12,
+     0.94
+    ],
+    "rdGsdp": [
+     -0.58,
+     -0.65,
+     -0.66
+    ],
+    "liabGsdp": [
+     1.1,
+     0.9,
+     1.5
+    ],
+    "interestRr": [
+     5.4,
+     4.2,
+     2.8
+    ],
+    "committedRe": [
+     10.0,
+     9.0,
+     7.3
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "code": "PY",
+   "name": "Puducherry",
+   "kind": "ut",
+   "raw": {
+    "revenueReceipts": [
+     10042.4,
+     11168.6,
+     11498.6
+    ],
+    "revenueExpenditure": [
+     10066.4,
+     11572.7,
+     11624.7
+    ],
+    "revenueDeficit": [
+     24.0,
+     404.0,
+     126.1
+    ],
+    "grossFiscalDeficit": [
+     463.2,
+     1122.7,
+     1102.4
+    ],
+    "interestPayments": [
+     767.1,
+     849.5,
+     828.9
+    ],
+    "outstandingLiabilities": [
+     12574.3,
+     13742.5,
+     14897.0
+    ],
+    "impliedGsdp": [
+     48738,
+     52780,
+     57518
+    ]
+   },
+   "values": {
+    "gfdGsdp": [
+     0.95,
+     2.13,
+     1.92
+    ],
+    "rdGsdp": [
+     0.05,
+     0.77,
+     0.22
+    ],
+    "liabGsdp": [
+     25.8,
+     26.0,
+     25.9
+    ],
+    "interestRr": [
+     7.6,
+     7.6,
+     7.2
+    ],
+    "committedRe": [
+     28.4,
+     26.3,
+     26.6
+    ]
+   },
+   "approx": {
+    "gfdGsdp": [
+     true,
+     false,
+     false
+    ],
+    "rdGsdp": [
+     false,
+     false,
+     false
+    ]
+   }
+  }
+ ],
+ "allStates": {
+  "name": "All States and UTs",
+  "denominator": "GDP",
+  "raw": {
+   "revenueReceipts": [
+    3930240.2,
+    4584018.6,
+    5129619.6
+   ],
+   "revenueExpenditure": [
+    4023677.1,
+    4774239.1,
+    5211193.4
+   ],
+   "revenueDeficit": [
+    93436.9,
+    190220.6,
+    81573.9
+   ],
+   "grossFiscalDeficit": [
+    877194.6,
+    1161160.6,
+    1175074.7
+   ],
+   "interestPayments": [
+    507175.4,
+    561544.6,
+    624737.6
+   ],
+   "outstandingLiabilities": [
+    8466143.8,
+    9386243.6,
+    10427920.8
+   ],
+   "impliedGsdp": [
+    30149557,
+    33044838,
+    35698745
+   ]
+  },
+  "values": {
+   "gfdGsdp": [
+    2.91,
+    3.51,
+    3.29
+   ],
+   "rdGsdp": [
+    0.31,
+    0.58,
+    0.23
+   ],
+   "liabGsdp": [
+    28.1,
+    28.4,
+    29.2
+   ],
+   "interestRr": [
+    12.9,
+    12.3,
+    12.2
+   ],
+   "committedRe": [
+    31.6,
+    29.6,
+    30.6
+   ]
+  },
+  "approx": {
+   "gfdGsdp": [
+    false,
+    false,
+    false
+   ],
+   "rdGsdp": [
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "documents": [
+  {
+   "statement": "1",
+   "id": "23710",
+   "title": "Statement 1: Major Fiscal Indicators",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23710",
+   "sha256": "6e8895b0d924869cb24cbec69acbda484f7d120f2729b8c13446a96d2bf1a86d",
+   "bytes": 93803
+  },
+  {
+   "statement": "2",
+   "id": "23711",
+   "title": "Statement 2: Revenue Deficit/Surplus",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23711",
+   "sha256": "8be4b16775467fa421be62a16dce919bb1f0e5ea8dca28a6f01d08bf4fb290ad",
+   "bytes": 89465
+  },
+  {
+   "statement": "3",
+   "id": "23712",
+   "title": "Statement 3: Gross Fiscal Deficit/Surplus",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23712",
+   "sha256": "6480d8786d43b5590505efc135d0cda4e83363168413a76e6ab2dad3f2571171",
+   "bytes": 76037
+  },
+  {
+   "statement": "13",
+   "id": "23722",
+   "title": "Statement 13: Interest Payments",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23722",
+   "sha256": "2a8acbb65193424eee89c87093d85406c64b68a9c8275e216dc808e5f469651e",
+   "bytes": 76491
+  },
+  {
+   "statement": "19",
+   "id": "23728",
+   "title": "Statement 19: Total Outstanding Liabilities of State Governments",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23728",
+   "sha256": "937cd94daf6067f5effc60811d1ef18746b43fdcbb0918d24a7c3f33bd66ee33",
+   "bytes": 88930
+  },
+  {
+   "statement": "20",
+   "id": "23729",
+   "title": "Statement 20: Total Outstanding Liabilities - As per cent of GSDP",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23729",
+   "sha256": "65bf9da3b4809bc2014e4b0fe25a764eb969ff9201d2a2ea9ba38929d1295958",
+   "bytes": 84591
+  },
+  {
+   "statement": "33",
+   "id": "23742",
+   "title": "Statement 33: Revenue Receipts of State Governments and Uts",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23742",
+   "sha256": "4f8b1e141ca2c55aff3a57ff252791f6b5f57d032ab05c20ec1128df12b1b2c9",
+   "bytes": 81542
+  },
+  {
+   "statement": "A1",
+   "id": "23697",
+   "title": "Appendix Table 1: Major Deficit Indicators of State Governments",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23697",
+   "sha256": "7548ee905e0d326467a1ab4e46c3c75ce2ce289b41733eb1593353de9f0542e6",
+   "bytes": 72616
+  }
+ ],
+ "checks": [
+  {
+   "name": "Statement 2 revenue receipts, 2023-24: states add up to the printed All States and UTs",
+   "printed": 3930240.2,
+   "computed": 3930240.3,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue receipts, 2024-25: states add up to the printed All States and UTs",
+   "printed": 4584018.6,
+   "computed": 4584018.7,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue receipts, 2025-26: states add up to the printed All States and UTs",
+   "printed": 5129619.6,
+   "computed": 5129619.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue expenditure, 2023-24: states add up to the printed All States and UTs",
+   "printed": 4023677.1,
+   "computed": 4023677.4,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue expenditure, 2024-25: states add up to the printed All States and UTs",
+   "printed": 4774239.1,
+   "computed": 4774239.0,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue expenditure, 2025-26: states add up to the printed All States and UTs",
+   "printed": 5211193.4,
+   "computed": 5211193.7,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue deficit, 2023-24: states add up to the printed All States and UTs",
+   "printed": 93436.9,
+   "computed": 93436.9,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue deficit, 2024-25: states add up to the printed All States and UTs",
+   "printed": 190220.6,
+   "computed": 190220.7,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 2 revenue deficit, 2025-26: states add up to the printed All States and UTs",
+   "printed": 81573.9,
+   "computed": 81573.9,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 3 gross fiscal deficit, 2023-24: states add up to the printed All States and UTs",
+   "printed": 877194.6,
+   "computed": 877194.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 3 gross fiscal deficit, 2024-25: states add up to the printed All States and UTs",
+   "printed": 1161160.6,
+   "computed": 1161160.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 3 gross fiscal deficit, 2025-26: states add up to the printed All States and UTs",
+   "printed": 1175074.7,
+   "computed": 1175074.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 13 gross interest payments, 2023-24: states add up to the printed All States and UTs",
+   "printed": 507175.4,
+   "computed": 507175.4,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 13 gross interest payments, 2024-25: states add up to the printed All States and UTs",
+   "printed": 561544.6,
+   "computed": 561544.7,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 13 gross interest payments, 2025-26: states add up to the printed All States and UTs",
+   "printed": 624737.6,
+   "computed": 624737.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 19 outstanding liabilities, 2023-24: states add up to the printed All States and UTs",
+   "printed": 8466143.8,
+   "computed": 8466143.8,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 19 outstanding liabilities, 2024-25: states add up to the printed All States and UTs",
+   "printed": 9386243.6,
+   "computed": 9386243.5,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 19 outstanding liabilities, 2025-26: states add up to the printed All States and UTs",
+   "printed": 10427920.8,
+   "computed": 10427920.8,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Statement 1 interest/revenue receipts equals Statement 13 / Statement 2 for every state, UT and year (within rounding)",
+   "printed": 0,
+   "computed": 0,
+   "tolerance": 0.11
+  },
+  {
+   "name": "Appendix Table 1 gross fiscal deficit, 2023-24: equals the All States and UTs total",
+   "printed": 877194.6,
+   "computed": 877194.6,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Appendix Table 1 revenue deficit, 2023-24: equals the All States and UTs total",
+   "printed": 93436.9,
+   "computed": 93436.9,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Appendix Table 1 gross fiscal deficit, 2024-25: equals the All States and UTs total",
+   "printed": 1161160.6,
+   "computed": 1161160.6,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Appendix Table 1 revenue deficit, 2024-25: equals the All States and UTs total",
+   "printed": 190220.6,
+   "computed": 190220.6,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Appendix Table 1 gross fiscal deficit, 2025-26: equals the All States and UTs total",
+   "printed": 1175074.7,
+   "computed": 1175074.7,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Appendix Table 1 revenue deficit, 2025-26: equals the All States and UTs total",
+   "printed": 81573.9,
+   "computed": 81573.9,
+   "tolerance": 0.05
+  },
+  {
+   "name": "Tamil Nadu 2023-24 gross fiscal deficit: equals the figure already on the budget pages",
+   "printed": 90430,
+   "computed": 90430.1,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Tamil Nadu 2023-24 revenue deficit: equals the figure already on the budget pages",
+   "printed": 45121,
+   "computed": 45121.1,
+   "tolerance": 1.0
+  },
+  {
+   "name": "Tamil Nadu 2025-26 revenue deficit: equals the figure already on the budget pages",
+   "printed": 41635,
+   "computed": 41634.9,
+   "tolerance": 1.0
+  }
+ ],
+ "gsdpMaxGapPercent": 0.51
+}

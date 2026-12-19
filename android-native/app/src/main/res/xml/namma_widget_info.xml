@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Provider metadata for the home-screen Glance widget. `initialLayout` points at
+     Glance's bundled loading layout (Glance swaps in its own RemoteViews once it
+     composes); `previewLayout` (API 31+) gives the widget picker a live preview. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="3"
+    android:targetCellHeight="2"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_description"
+    android:previewImage="@drawable/widget_preview"
+    android:previewLayout="@layout/namma_widget_preview"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:updatePeriodMillis="0" />

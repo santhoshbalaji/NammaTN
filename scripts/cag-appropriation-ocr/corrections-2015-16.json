@@ -1,0 +1,398 @@
+[
+ {
+  "page": 6,
+  "find": "Dairying and                        Voted —_10,53,70,80         1,02,90,23                 39,40         9,76,58,76            98,26,72                 39,40",
+  "replace": "Dairying and   Voted   10,53,70,80   1,02,90,23   39,40   9,76,58,76   98,26,72   39,40",
+  "why": "Summary row checked against the page image: Dairying and Voted 10,53,70,80 1,02,90,23 39,40 9,76,58,76 98,26,72 39,40"
+ },
+ {
+  "page": 6,
+  "find": "8. Dairy Development          Charged                      1                     Fr                      -                       -                      .",
+  "replace": "8. Dairy Development   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 8. Dairy Development Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 8,
+  "find": "10. Commercial Taxes          Charged                5,00                 .                  4,99                 -",
+  "replace": "10. Commercial Taxes   Charged   5,00   ..   ..   4,99   ..   ..",
+  "why": "Summary row checked against the page image: 10. Commercial Taxes Charged 5,00 .. .. 4,99 .. .."
+ },
+ {
+  "page": 8,
+  "find": "11. Stamps and                    Charged                    1                   .                     .                                          .",
+  "replace": "11. Stamps and   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 11. Stamps and Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 10,
+  "find": "19. Health and Family          Charged            3,65,12                  es                   o              3,34,78                   “",
+  "replace": "19. Health and Family   Charged   3,65,12   ..   ..   3,34,78   ..   ..",
+  "why": "Summary row checked against the page image: 19. Health and Family Charged 3,65,12 .. .. 3,34,78 .. .."
+ },
+ {
+  "page": 10,
+  "find": "21. Highways and Minor      Charged              33,58            6,84,31                  we                30,83            6,36,07",
+  "replace": "21. Highways and Minor   Charged   33,58   6,84,31   ..   30,83   6,36,07   ..",
+  "why": "Summary row checked against the page image: 21. Highways and Minor Charged 33,58 6,84,31 .. 30,83 6,36,07 .."
+ },
+ {
+  "page": 10,
+  "find": "22. Police (Home,                 Charged             3,40,92                   .                    .               3,10,34",
+  "replace": "22. Police (Home,   Charged   3,40,92   ..   ..   3,10,34   ..   ..",
+  "why": "Summary row checked against the page image: 22. Police (Home, Charged 3,40,92 .. .. 3,10,34 .. .."
+ },
+ {
+  "page": 10,
+  "find": "23. Fire and Rescue              Charged               29,00                    .                  18,52                   _                    “",
+  "replace": "23. Fire and Rescue   Charged   29,00   ..   ..   18,52   ..   ..",
+  "why": "Summary row checked against the page image: 23. Fire and Rescue Charged 29,00 .. .. 18,52 .. .."
+ },
+ {
+  "page": 10,
+  "find": "26. Housing and Urban         Charged                     2                    .                     .                        .                     .",
+  "replace": "26. Housing and Urban   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 26. Housing and Urban Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 12,
+  "find": "Water Supply               Voted     65,94,69,79     46,46,84,93      2,70,05,55     $5,56,37,32     32,76,41,75      2,36,88,75",
+  "replace": "Water Supply   Voted   65,94,69,79   46,46,84,93   2,70,05,55   55,56,37,32   32,76,41,75   2,36,88,75",
+  "why": "Summary row checked against the page image: Water Supply Voted 65,94,69,79 46,46,84,93 2,70,05,55 55,56,37,32 32,76,41,75 2,36,88,75"
+ },
+ {
+  "page": 12,
+  "find": "36. Planning,                        Charged                    4                   Fe                    ae                    Fa                     ‘a                    ‘5",
+  "replace": "36. Planning,   Charged   4   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 36. Planning, Charged 4 .. .. .. .. .."
+ },
+ {
+  "page": 14,
+  "find": "Voted  60,37,17,77                90,03,48                       18,45          $4,36,88,93                90,00,52                       18,45",
+  "replace": "   Voted   60,37,17,77   90,03,48   18,45   54,36,88,93   90,00,52   18,45",
+  "why": "Summary row checked against the page image: (continued) Voted 60,37,17,77 90,03,48 18,45 54,36,88,93 90,00,52 18,45"
+ },
+ {
+  "page": 16,
+  "find": "47. Hindu Religious and       Charged           3,00,00                ae                  aia              3,00,00                a6                  we",
+  "replace": "47. Hindu Religious and   Charged   3,00,00   ..   ..   3,00,00   ..   ..",
+  "why": "Summary row checked against the page image: 47. Hindu Religious and Charged 3,00,00 .. .. 3,00,00 .. .."
+ },
+ {
+  "page": 16,
+  "find": "51. Relief on account of        Charged                    1                   .                    .                     en                    -",
+  "replace": "51. Relief on account of   Charged   1   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 51. Relief on account of Charged 1 .. .. .. .. .."
+ },
+ {
+  "page": 16,
+  "find": "52. Department for the          Charged                     2                    -                     “9                     ns                      «as                     “s",
+  "replace": "52. Department for the   Charged   2   ..   ..   ..   ..   ..",
+  "why": "Summary row checked against the page image: 52. Department for the Charged 2 .. .. .. .. .."
+ },
+ {
+  "page": 16,
+  "find": "Implementation                   Voted — 31,02,87,07                    i                         1 31,02,36,89                    ‘s                      -",
+  "replace": "Implementation   Voted   31,02,87,07   ..   1   31,02,36,89   ..   ..",
+  "why": "Summary row checked against the page image: Implementation Voted 31,02,87,07 .. 1 31,02,36,89 .. .."
+ },
+ {
+  "page": 16,
+  "find": "56. Debt Charges                  Charged —_1,78,47,10,73                  er                     wi        1,77,43,82,44                  6                     ‘i",
+  "replace": "56. Debt Charges   Charged   1,78,47,10,73   ..   ..   1,77,43,82,44   ..   ..",
+  "why": "Summary row checked against the page image: 56. Debt Charges Charged 1,78,47,10,73 .. .. 1,77,43,82,44 .. .."
+ },
+ {
+  "page": 54,
+  "find": "Supplementary                             i                              3                      -                        ()3",
+  "replace": "Supplementary   ..   3   ..   (-)3",
+  "why": "Grant 6 Revenue Charged: Supplementary .., total 3, actual .., saving (-)3 (summary p.6: Charged 3 / ..)"
+ },
+ {
+  "page": 60,
+  "find": "Supplementary                              --                              1                       -                        on",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 7 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.6: Charged 1 / ..)"
+ },
+ {
+  "page": 68,
+  "find": "Supplementary                                  1,86,70                           2,86,79                        291,35                      (-)35,44",
+  "replace": "Supplementary   1,86,70   2,86,79   2,51,35   (-)35,44",
+  "why": "Grant 9 Revenue Charged: actual 2,51,35 (summary p.6; OCR '291,35')"
+ },
+ {
+  "page": 68,
+  "find": "Original                                                      85, 41522",
+  "replace": "Original   85,11,22",
+  "why": "Grant 9 Capital Voted: Original 85,11,22 = total 85,11,29 - supplementary 7 (OCR '85, 41522')"
+ },
+ {
+  "page": 84,
+  "find": "Supplementary                                       DAS 27                       55,11,19,21                     54,40,20,12                    (-)70,99,09",
+  "replace": "Supplementary   2,73,27   55,11,19,21   54,40,20,12   (-)70,99,09",
+  "why": "Grant 13 Revenue Voted: Supplementary 2,73,27 = total 55,11,19,21 - original 55,08,45,94 (OCR 'DAS 27')"
+ },
+ {
+  "page": 84,
+  "find": "Supplementary                               ve                               1                        si                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 13 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.8)"
+ },
+ {
+  "page": 86,
+  "find": "Supplementary                              .-                              1                       a                        1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 14 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.8)"
+ },
+ {
+  "page": 90,
+  "find": "Supplementary                              a                              1                       =                        C1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 15 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.8)"
+ },
+ {
+  "page": 90,
+  "find": "Supplementary                              <i                      20,00,01                   1,47,12             (-)18,52,89",
+  "replace": "Supplementary   ..   20,00,01   1,47,12   (-)18,52,89",
+  "why": "Grant 15 Loans Voted: Supplementary .. (summary p.8: 20,00,01 / 1,47,12)"
+ },
+ {
+  "page": 93,
+  "find": "Supplementary                                                                     27                                                        32                                                    13                                           (19",
+  "replace": "Supplementary   27   32   13   (-)19",
+  "why": "Grant 16 Revenue Charged: saving (-)19 (summary p.8: 32 / 13)"
+ },
+ {
+  "page": 93,
+  "find": "Supplementary                                         $i                         20,00,00,00                       20,00,00             (-)19,80,00,00",
+  "replace": "Supplementary   ..   20,00,00,00   20,00,00   (-)19,80,00,00",
+  "why": "Grant 16 Capital Voted: Supplementary .. (summary p.8: 20,00,00,00 / 20,00,00)"
+ },
+ {
+  "page": 101,
+  "find": "Supplementary                              a                              1                       .-                        C1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 17 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.8)"
+ },
+ {
+  "page": 103,
+  "find": "Supplementary                              a                              2                      =                        ()2",
+  "replace": "Supplementary   ..   2   ..   (-)2",
+  "why": "Grant 18 Revenue Charged: Supplementary .., total 2, actual .., saving (-)2 (summary p.8)"
+ },
+ {
+  "page": 106,
+  "find": "Supplementary                                      2,64                              2,66                            2,65                           (1",
+  "replace": "Supplementary   2,64   2,66   2,65   (-)1",
+  "why": "Grant 20 Revenue Charged: saving (-)1 (summary p.10: 2,66 / 2,65)"
+ },
+ {
+  "page": 106,
+  "find": "Supplementary                                eis                                1                        sis                         (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 20 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.10)"
+ },
+ {
+  "page": 119,
+  "find": "Original                                     eis",
+  "replace": "Original   ..",
+  "why": "Grant 21 Capital Charged: Original .. (supplementary 6,84,31 = total 6,84,31)"
+ },
+ {
+  "page": 119,
+  "find": "Original                                                   -",
+  "replace": "Original   2",
+  "why": "Grant 21 Loans Voted: Original 2 = total 80,00,02 - supplementary 80,00,00"
+ },
+ {
+  "page": 139,
+  "find": "Original                                     ve",
+  "replace": "Original   ..",
+  "why": "Grant 23 Loans Voted: no provision (summary p.10: Voted loan .. / 7,77,17)"
+ },
+ {
+  "page": 139,
+  "find": "Supplementary                               a                            <8                     TATAT               (+)7,77,17",
+  "replace": "Supplementary   ..   ..   7,77,17   (+)7,77,17",
+  "why": "Grant 23 Loans Voted: no provision, actual 7,77,17, excess (+)7,77,17 (summary p.10)"
+ },
+ {
+  "page": 158,
+  "find": "Supplementary                              os                              1                       oe                        1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 28 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.12)"
+ },
+ {
+  "page": 160,
+  "find": "Supplementary                              a                              6                      a                        ()6",
+  "replace": "Supplementary   ..   6   ..   (-)6",
+  "why": "Grant 29 Revenue Charged: Supplementary .., total 6, actual .., saving (-)6 (summary p.12)"
+ },
+ {
+  "page": 160,
+  "find": "Supplementary                               3                               1                        .-                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 29 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.12)"
+ },
+ {
+  "page": 164,
+  "find": "Supplementary                                =                            10,03                       10,00                       (3",
+  "replace": "Supplementary   ..   10,03   10,00   (-)3",
+  "why": "Grant 30 Revenue Charged: Supplementary .., total 10,03, actual 10,00 (summary p.12)"
+ },
+ {
+  "page": 165,
+  "find": "Supplementary                              =                              1                       =                        (1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 31 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.12)"
+ },
+ {
+  "page": 165,
+  "find": "Supplementary                               a                      30,00,01                        -                (-)30,00,01",
+  "replace": "Supplementary   ..   30,00,01   ..   (-)30,00,01",
+  "why": "Grant 31 Loans Voted: Supplementary .., actual .. (summary p.12: 30,00,01 / ..)"
+ },
+ {
+  "page": 175,
+  "find": "Original                                     _",
+  "replace": "Original   ..",
+  "why": "Grant 33 Capital Voted: Original .. (supplementary 32,50 = total 32,50)"
+ },
+ {
+  "page": 175,
+  "find": "Supplementary                               s%                               1                        a                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 33 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.12)"
+ },
+ {
+  "page": 177,
+  "find": "Supplementary                              =                              3                      sz                        (-)3",
+  "replace": "Supplementary   ..   3   ..   (-)3",
+  "why": "Grant 34 Revenue Charged: Supplementary .., total 3, actual .., saving (-)3 (summary p.12)"
+ },
+ {
+  "page": 196,
+  "find": "Supplementary                              =                              4                      oe                        (-)4",
+  "replace": "Supplementary   ..   4   ..   (-)4",
+  "why": "Grant 36 Revenue Charged: Supplementary .., total 4, actual .., saving (-)4 (summary p.12)"
+ },
+ {
+  "page": 196,
+  "find": "Supplementary                               a                               1                        ws                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 36 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.12)"
+ },
+ {
+  "page": 101,
+  "find": "Supplementary                                             1                           56,64,37                       11,11,98                  (-)45,52,39",
+  "replace": "Original   56,64,36\nSupplementary   1   56,64,37   11,11,98   (-)45,52,39",
+  "why": "Grant 17 Loans Voted: OCR dropped the Original line; image shows Original 56,64,36, Supplementary 1"
+ },
+ {
+  "page": 106,
+  "find": "Original                                                  yp",
+  "replace": "Original   1",
+  "why": "Grant 20 Capital Charged: image shows Original 1 (OCR 'yp')"
+ },
+ {
+  "page": 106,
+  "find": "Supplementary                                                            67                                                 68                                             52                                     (16",
+  "replace": "Supplementary   67   68   52   (-)16",
+  "why": "Grant 20 Capital Charged: image shows saving (-)16"
+ },
+ {
+  "page": 158,
+  "find": "Supplementary                              536                       4,00,00                  3,98,26                  (-)1,74",
+  "replace": "Supplementary   ..   4,00,00   3,98,26   (-)1,74",
+  "why": "Grant 28 Capital Voted: image shows Supplementary .. (OCR '536')"
+ },
+ {
+  "page": 175,
+  "find": "Original                                     27,12,53",
+  "replace": "Original   27,72,53",
+  "why": "Grant 33 Revenue Voted: image shows Original 27,72,53 (OCR '27,12,53')"
+ },
+ {
+  "page": 290,
+  "find": "Supplementary                                                                 7,58                                                     7,60                                                757                                              (3",
+  "replace": "Supplementary   7,58   7,60   7,57   (-)3",
+  "why": "Grant 45 Revenue Charged: actual 7,57, saving (-)3 (summary p.14: 7,60 / 7,57)"
+ },
+ {
+  "page": 305,
+  "find": "Supplementary                  32,75,54              79,52,18            TSS 27          (-)1,98,91",
+  "replace": "Supplementary   32,75,54   79,52,18   77,53,27   (-)1,98,91",
+  "why": "Grant 46 Revenue Voted: actual 77,53,27 (summary p.14; OCR 'TSS 27')"
+ },
+ {
+  "page": 285,
+  "find": "Supplementary                              aa                              1                       a                        (1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 44 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.14: 1 / ..)"
+ },
+ {
+  "page": 285,
+  "find": "Supplementary                               ei                               1                        i                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 44 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.14: 1 / ..)"
+ },
+ {
+  "page": 290,
+  "find": "Supplementary                               i                               2                       $9                        (-)2",
+  "replace": "Supplementary   ..   2   ..   (-)2",
+  "why": "Grant 45 Loans Voted: Supplementary .., total 2, actual .., saving (-)2 (summary p.14: 2 / ..)"
+ },
+ {
+  "page": 306,
+  "find": "Supplementary                               ”                               1                        ss                        (-)l",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 47 Capital Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.16: 1 / ..)"
+ },
+ {
+  "page": 308,
+  "find": "Supplementary                              a                              3                      5%                        (-)3",
+  "replace": "Supplementary   ..   3   ..   (-)3",
+  "why": "Grant 48 Revenue Charged: Supplementary .., total 3, actual .., saving (-)3 (summary p.16: 3 / ..)"
+ },
+ {
+  "page": 311,
+  "find": "Supplementary                              a                              1                       =                        C1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 49 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.16: 1 / ..)"
+ },
+ {
+  "page": 311,
+  "find": "Supplementary                               ei                               1                        Si                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 49 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.16: 1 / ..)"
+ },
+ {
+  "page": 316,
+  "find": "Supplementary                              a                              1                       a                        1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 53 Revenue Charged: Supplementary .., total 1, actual .., saving (-)1 (summary p.16: 1 / ..)"
+ },
+ {
+  "page": 316,
+  "find": "Supplementary                               i                               1                        ate                        (-)1",
+  "replace": "Supplementary   ..   1   ..   (-)1",
+  "why": "Grant 53 Loans Voted: Supplementary .., total 1, actual .., saving (-)1 (summary p.16: 1 / ..)"
+ },
+ {
+  "page": 128,
+  "find": "Amount surrendered during the year                                                                                                        5573333",
+  "replace": "Amount surrendered during the year     5,73,33",
+  "why": "Grant 22 Loans Voted: image shows surrender 5,73,33 (OCR '5573333')"
+ },
+ {
+  "page": 201,
+  "find": "Amount surrendered during the year                                                                                                                 z",
+  "replace": "Amount surrendered during the year     3",
+  "why": "Grant 38 Capital Voted: image shows surrender 3 (OCR 'z')"
+ },
+ {
+  "page": 312,
+  "find": "Amount surrendered during the year                                                                                              16.52.84.88",
+  "replace": "Amount surrendered during the year     16,52,84,88",
+  "why": "Grant 50 Revenue Voted: image shows surrender 16,52,84,88 (OCR '16.52.84.88'; note 1 agrees)"
+ }
+]

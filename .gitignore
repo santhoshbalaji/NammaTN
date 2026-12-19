@@ -1,0 +1,77 @@
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+icon-build/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+
+# Local DB volume (if you ever bind-mount it)
+postgres_data/
+
+# Large source datasets (generated CSVs are kept)
+data/lgd/LGD_Villages.parquet
+data/geo/LGD_Subdistricts.parquet
+data/lgd/villages-all.csv
+
+
+/seed
+backup_pre_postgis.sql
+# database dumps (backup-db.sh / db-backup sidecar)
+backups/
+
+# spartan/ui CLI (Nx devkit) local cache
+.nx/
+
+# Review screenshots never go in the repo (owner 2026-11-16)
+docs/design-system/**/*.png
+docs/design-system/**/*.webp
+docs/design-system/**/*.jpg
+docs/design-system/**/*.jpeg
+docs/design-system/**/*.gif
+
+# Python bytecode and local Apple signing settings
+__pycache__/
+*.pyc
+/ios-native/LocalSigning.xcconfig

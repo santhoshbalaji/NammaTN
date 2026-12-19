@@ -1,0 +1,2 @@
+// Optional signing settings for the app and widget targets.
+#include? "../LocalSigning.xcconfig"

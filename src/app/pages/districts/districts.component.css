@@ -1,0 +1,4 @@
+/* Layout, spacing and the card grid come from ui-directory-page. */
+:host { display: block; }
+/* Long regions ("Central (Cauvery basin)") wrap inside the badge instead of overflowing. */
+.wrap-badge { height: auto; max-width: 100%; white-space: normal; text-align: left; }

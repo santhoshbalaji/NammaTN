@@ -1,0 +1,353 @@
+{
+ "results": [
+  {
+   "step": "deep link /budget/overview: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Overview",
+   "chars": 5292
+  },
+  {
+   "step": "deep link /budget/spending: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Receipts & spending",
+   "chars": 2336
+  },
+  {
+   "step": "deep link /budget/fiscal-health: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Fiscal health",
+   "chars": 3421
+  },
+  {
+   "step": "deep link /budget/departments: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Departments",
+   "chars": 6111
+  },
+  {
+   "step": "deep link /budget/revisions: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Revision comparison",
+   "chars": 11491
+  },
+  {
+   "step": "deep link /budget/works: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "Works",
+   "chars": 2843
+  },
+  {
+   "step": "deep link /budget/local: one h1, active tab, content rendered, no exceptions",
+   "ok": true,
+   "h1": [
+    "Tamil Nadu budget — where the money goes"
+   ],
+   "active": "My district",
+   "chars": 8563
+  },
+  {
+   "step": "tab bar: each tab navigates client-side and becomes aria-current",
+   "ok": true,
+   "seen": [
+    [
+     "/budget/overview",
+     "Overview"
+    ],
+    [
+     "/budget/spending",
+     "Receipts & spending"
+    ],
+    [
+     "/budget/fiscal-health",
+     "Fiscal health"
+    ],
+    [
+     "/budget/departments",
+     "Departments"
+    ],
+    [
+     "/budget/revisions",
+     "Revision comparison"
+    ],
+    [
+     "/budget/works",
+     "Works"
+    ],
+    [
+     "/budget/local",
+     "My district"
+    ]
+   ]
+  },
+  {
+   "step": "/budget → /budget/overview",
+   "ok": true,
+   "url": "/budget/overview"
+  },
+  {
+   "step": "/budget/announcements → /announcements?type=budget",
+   "ok": true,
+   "url": "/announcements?type=budget"
+  },
+  {
+   "step": "/budget/delivery → /announcements?type=budget",
+   "ok": true,
+   "url": "/announcements?type=budget"
+  },
+  {
+   "step": "year picker: labelled hlmSelect with both years, 2026-27 selected",
+   "ok": true,
+   "value": "2026-27",
+   "opts": [
+    "2026-27",
+    "2025-26"
+   ]
+  },
+  {
+   "step": "year picker: 2025-26 updates works, then overview/revisions tabs keep the year; URL path unchanged",
+   "ok": true,
+   "worksHead": "2025-26 · WORKS BOOKS · RELEASE · PHYSICAL PROGRESS\n\nBudget ",
+   "fy": "2025-26",
+   "url": "/budget/overview"
+  },
+  {
+   "step": "year picker: back to 2026-27 restores the data",
+   "ok": true,
+   "range": "1–4 of 4 works"
+  },
+  {
+   "step": "works: 4 works, publication chips with counts",
+   "ok": true,
+   "chips": [
+    "All publications4",
+    "Publication 582",
+    "Publication 591",
+    "Publication 671"
+   ],
+   "range": "1–4 of 4 works"
+  },
+  {
+   "step": "works: \"Publication 59\" chip → ?pub=59, 1 work, filter tag",
+   "ok": true,
+   "url": "/budget/works?pub=59",
+   "range": "1–1 of 1 works"
+  },
+  {
+   "step": "works: search \"court\" with pub 59 → empty state + Clear filters",
+   "ok": true,
+   "url": "/budget/works?pub=59&q=court"
+  },
+  {
+   "step": "works: Back → ?pub=59, Back → /budget/works, Forward → ?pub=59",
+   "ok": true,
+   "steps": [
+    "/budget/works?pub=59",
+    "/budget/works",
+    "/budget/works?pub=59"
+   ]
+  },
+  {
+   "step": "works: clicking the active chip falls back to All",
+   "ok": true,
+   "url": "/budget/works"
+  },
+  {
+   "step": "works: deep link ?pub=58&q=broadway restores chip, search box and 1 result",
+   "ok": true,
+   "range": "1–1 of 1 works"
+  },
+  {
+   "step": "revisions: 1–20 of 55 demands, page 1 / 3",
+   "ok": true,
+   "range": "1–20 of 55 demands"
+  },
+  {
+   "step": "revisions: Next → ?page=2 (21–40), » → ?page=3 (41–55)",
+   "ok": true,
+   "a": [
+    "/budget/revisions?page=2",
+    "21–40 of 55 demands"
+   ],
+   "now": [
+    "/budget/revisions?page=3",
+    "41–55 of 55 demands"
+   ]
+  },
+  {
+   "step": "revisions: Back → page 2, Forward → page 3",
+   "ok": true,
+   "a": "/budget/revisions?page=2",
+   "b": "/budget/revisions?page=3"
+  },
+  {
+   "step": "revisions: \"Combined parent total\" chip → ?scope=combined, page reset, 12 demands",
+   "ok": true,
+   "url": "/budget/revisions?scope=combined",
+   "range": "1–12 of 12 demands"
+  },
+  {
+   "step": "revisions: search \"fisheries\" narrows the combined demands (whole list)",
+   "ok": true,
+   "url": "/budget/revisions?scope=combined&q=fisheries",
+   "range": "1–3 of 3 demands"
+  },
+  {
+   "step": "revisions: Clear all → /budget/revisions",
+   "ok": true,
+   "url": "/budget/revisions"
+  },
+  {
+   "step": "revisions: sources table pages on its own key (?spage=2) without touching the demand page",
+   "ok": true,
+   "url": "/budget/revisions?page=2&spage=2",
+   "rng": "11–20 of 70"
+  },
+  {
+   "step": "revisions: deep link ?page=3&spage=7 restores both lists",
+   "ok": true,
+   "demand": "41–55 of 55 demands",
+   "rng": "61–70 of 70"
+  },
+  {
+   "step": "local: pick Madurai → focus card + its announcements; search filters the table",
+   "ok": true,
+   "focus": "Madurai",
+   "rows": 1
+  },
+  {
+   "step": "overview: glossary accordion expands (aria-expanded) with 16 terms",
+   "ok": true,
+   "before": "false",
+   "after": "true"
+  },
+  {
+   "step": "390 en /budget/overview: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/spending: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/fiscal-health: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/departments: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/revisions: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/works: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 en /budget/local: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/overview: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/spending: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/fiscal-health: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/departments: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/revisions: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/works: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "390 ta /budget/local: no page overflow, tab bar one row",
+   "ok": true,
+   "sw": 390,
+   "rows": 1
+  },
+  {
+   "step": "SSE: no stream during the first load",
+   "ok": true
+  },
+  {
+   "step": "SSE: stream opens ~5s after load",
+   "ok": true,
+   "early": 0,
+   "openedAfterMs": 5073
+  },
+  {
+   "step": "SSE: navigating away from /budget closes the stream",
+   "ok": true,
+   "url": "/about"
+  },
+  {
+   "step": "SSE: stream request canceled after leaving /budget",
+   "ok": true,
+   "closed": {
+    "t": 1794763331342,
+    "ev": "fail",
+    "id": "69420.134",
+    "err": "net::ERR_ABORTED",
+    "canceled": true
+   }
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,182 @@
+[
+ {
+  "step": "issues: \"Clear all\" also clears the search text",
+  "ok": true,
+  "tagsBefore": 1,
+  "searchAfter": ""
+ },
+ {
+  "step": "issues: » last-page button returns after a filter is toggled off",
+  "ok": true,
+  "before": true,
+  "whileFiltered": false,
+  "after": true,
+  "label": "Page 1 / 5"
+ },
+ {
+  "step": "hospitals: one h1, first page range",
+  "ok": true,
+  "h1": [
+   "Hospitals"
+  ],
+  "range": "1–24 of 3,436"
+ },
+ {
+  "step": "hospitals: Next → ?page=2",
+  "ok": true,
+  "url": "/hospitals?page=2",
+  "range": "25–48 of 3,436"
+ },
+ {
+  "step": "hospitals: » → last page",
+  "ok": true,
+  "url": "/hospitals?page=144",
+  "label": "Page 144 / 144"
+ },
+ {
+  "step": "hospitals: ‹ Prev → 143",
+  "ok": true,
+  "url": "/hospitals?page=143"
+ },
+ {
+  "step": "hospitals: Back, Back, Forward",
+  "ok": true,
+  "steps": [
+   "/hospitals?page=144",
+   "/hospitals?page=2",
+   "/hospitals?page=144"
+  ]
+ },
+ {
+  "step": "hospitals: type chip filters the whole dataset, resets to page 1",
+  "ok": true,
+  "url": "/hospitals?type=PHC",
+  "range": "1–24 of 2,237"
+ },
+ {
+  "step": "hospitals: search goes into the URL and narrows",
+  "ok": true,
+  "url": "/hospitals?type=PHC&q=salem",
+  "range": "1–24 of 90"
+ },
+ {
+  "step": "hospitals: open a hospital → its name is the h1; Back keeps the filters",
+  "ok": true,
+  "detail": "/hospitals/2851",
+  "h1": [
+   "Achankuttaipatti"
+  ],
+  "back": "/hospitals?type=PHC&q=salem"
+ },
+ {
+  "step": "stations: full dataset range",
+  "ok": true,
+  "range": "1–25 of 1,602",
+  "h1": [
+   "Police stations"
+  ]
+ },
+ {
+  "step": "stations: Next / » / Back",
+  "ok": true,
+  "steps": [
+   "/police/stations?page=2",
+   "/police/stations?page=65",
+   "/police/stations?page=2"
+  ]
+ },
+ {
+  "step": "stations: search + type chip in the URL",
+  "ok": true,
+  "url": "/police/stations?q=anna&type=law_and_order",
+  "range": "1–25 of 74"
+ },
+ {
+  "step": "stations: open a station",
+  "ok": true,
+  "url": "/police/stations/1196",
+  "h1": [
+   "Anakkavur"
+  ]
+ },
+ {
+  "step": "officers: Next / » / Back / Forward",
+  "ok": true,
+  "steps": [
+   "/government/officers?page=2",
+   "/government/officers?page=15",
+   "/government/officers?page=2",
+   "/government/officers?page=15"
+  ],
+  "range": "337–343 of 343"
+ },
+ {
+  "step": "officers: service chip + search over the whole list",
+  "ok": true,
+  "url": "/government/officers?service=IPS&q=kumar",
+  "range": "1–8 of 8"
+ },
+ {
+  "step": "assemblies: deep link ?page=4",
+  "ok": true,
+  "label": "Page 4 / 10",
+  "range": "73–96 of 234"
+ },
+ {
+  "step": "assemblies: search then open a seat; Back restores the search",
+  "ok": true,
+  "at": "/assemblies/alandur",
+  "h1": [
+   "Alandur"
+  ],
+  "back": "/assemblies?q=alandur"
+ },
+ {
+  "step": "departments: search + category chip in the URL; open a department",
+  "ok": true,
+  "list": "/government/departments?q=health&category=Health",
+  "detail": "/departments/health",
+  "h1": [
+   "Health and Family Welfare Department"
+  ]
+ },
+ {
+  "step": "districts: search + back; open a district keeps the Tamil name",
+  "ok": true,
+  "list": "/tamil-nadu/districts?q=madurai",
+  "back": "/tamil-nadu/districts",
+  "h1": [
+   "Madurai"
+  ]
+ },
+ {
+  "step": "police @1440: every tel link renders on one line",
+  "ok": true,
+  "tel": 14,
+  "broken": []
+ },
+ {
+  "step": "police @390: every tel link renders on one line",
+  "ok": true,
+  "tel": 14,
+  "broken": []
+ },
+ {
+  "step": "department detail: delete promise → Cancel keeps it (no write)",
+  "ok": true,
+  "dialog": "Delete promise?Free annual health check-ups and hospital modernisationCancelDelete",
+  "writesDuringStep": []
+ },
+ {
+  "step": "department detail: delete achievement → Cancel keeps it (no write)",
+  "ok": true,
+  "dialog": "Delete achievement?Tamil Nadu launches the TB-free JOSH volunteer initiativeCancelDelete",
+  "writesDuringStep": []
+ },
+ {
+  "step": "department detail: delete post → Cancel keeps it (no write)",
+  "ok": true,
+  "dialog": "Delete this post and all of its sub-posts? This cannot be undone.Minister for Health, Medi",
+  "writesDuringStep": []
+ }
+]

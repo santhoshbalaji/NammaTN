@@ -1,0 +1,229 @@
+[
+ {
+  "step": "heritage: one h1, 93 sites, first page 1–12",
+  "ok": true,
+  "h1": [
+   "Heritage of Tamil Nadu"
+  ],
+  "range": "1–12 of 93"
+ },
+ {
+  "step": "heritage: era chip Chola → ?era=chola, whole-catalog filter",
+  "ok": true,
+  "url": "/heritage?era=chola",
+  "range": "1–12 of 16",
+  "markers": 16
+ },
+ {
+  "step": "heritage: clicking the active era falls back to All",
+  "ok": true,
+  "url": "/heritage"
+ },
+ {
+  "step": "heritage: type chip Forts + UNESCO toggle",
+  "ok": true,
+  "url": "/heritage?category=fort&protection=UNESCO",
+  "forts": "1–12 of 13",
+  "both": "1–1 of 1"
+ },
+ {
+  "step": "heritage: Clear all resets every filter",
+  "ok": true,
+  "url": "/heritage"
+ },
+ {
+  "step": "heritage: search goes into the URL",
+  "ok": true,
+  "url": "/heritage?q=temple",
+  "range": "1–12 of 31"
+ },
+ {
+  "step": "heritage: Back returns to the unsearched list",
+  "ok": true,
+  "url": "/heritage"
+ },
+ {
+  "step": "heritage: Next → ?page=2, » → 8, Back, Forward",
+  "ok": true,
+  "steps": [
+   "/heritage?page=2",
+   "/heritage?page=8",
+   "/heritage?page=2",
+   "/heritage?page=8"
+  ],
+  "range": "85–93 of 93"
+ },
+ {
+  "step": "heritage: page size 24 resets to page 1",
+  "ok": true,
+  "url": "/heritage?size=24"
+ },
+ {
+  "step": "heritage: \"Show on map\" stays on the page (no navigation)",
+  "ok": true,
+  "url": "/heritage?size=24"
+ },
+ {
+  "step": "heritage: list card → site page; Back keeps the list state",
+  "ok": true,
+  "at": "/heritage/srivilliputhur-andal-temple",
+  "h1": [
+   "Andal Temple, Srivilliputhur"
+  ],
+  "back": "/heritage?size=24"
+ },
+ {
+  "step": "heritage: map marker click → site page",
+  "ok": true,
+  "url": "/heritage/srivilliputhur-andal-temple",
+  "h1": [
+   "Andal Temple, Srivilliputhur"
+  ]
+ },
+ {
+  "step": "heritage: deep link keeps era/district params (page=1 dropped on change)",
+  "ok": true,
+  "url": "/heritage?era=pallava&district=1&page=1",
+  "tags": [
+   "Pallava",
+   "Ariyalur"
+  ]
+ },
+ {
+  "step": "timeline: one h1, breadcrumb, 7 era chapters (h2)",
+  "ok": true,
+  "h1": [
+   "Tamil Nadu through time"
+  ],
+  "crumbs": "Heritage › Tamil Nadu through time"
+ },
+ {
+  "step": "timeline: era band link → /heritage?era=chola",
+  "ok": true,
+  "url": "/heritage?era=chola"
+ },
+ {
+  "step": "timeline: Back → timeline; chapter CTA → /heritage?era=",
+  "ok": true,
+  "back": "/heritage/timeline",
+  "url": "/heritage?era=sangam"
+ },
+ {
+  "step": "site: h1, breadcrumb Heritage › district › site, badges",
+  "ok": true,
+  "h1": [
+   "Brihadisvara Temple, Thanjavur"
+  ],
+  "crumbs": "Heritage › Thanjavur › Brihadisvara Temple, Thanjavur"
+ },
+ {
+  "step": "site: district crumb → /heritage?district=",
+  "ok": true,
+  "url": "/heritage?district=25",
+  "range": "1–5 of 5"
+ },
+ {
+  "step": "site: Back → site; Heritage crumb → /heritage",
+  "ok": true,
+  "back": "/heritage/brihadisvara-temple-thanjavur",
+  "url": "/heritage"
+ },
+ {
+  "step": "site: unknown slug → empty state with Browse all sites",
+  "ok": true,
+  "text": "This heritage site could not be found.Browse all sites"
+ },
+ {
+  "step": "welcome: heritage layer toggle shows era-coloured markers + legend",
+  "ok": true,
+  "dots": 93,
+  "bg": "rgb(13, 124, 124)",
+  "legend": [
+   "rgb(13, 124, 124)",
+   "rgb(192, 120, 24)",
+   "rgb(155, 28, 28)"
+  ]
+ },
+ {
+  "step": "tn-map: one h1 (hub) + h2 tab header, crumb \"Tamil Nadu\"",
+  "ok": true,
+  "h1": [
+   "Know your Tamil Nadu"
+  ],
+  "crumbs": "Tamil Nadu"
+ },
+ {
+  "step": "tn-map: district search filters the list",
+  "ok": true,
+  "n": 1
+ },
+ {
+  "step": "tn-map: click a district polygon → drill (crumb + divisions list + Reset)",
+  "ok": true,
+  "crumbs": "Tamil Nadu › Chennai",
+  "rows": 3,
+  "title": "Taluks & divisions"
+ },
+ {
+  "step": "tn-map: officials card shows the Collector chain",
+  "ok": true,
+  "n": 1
+ },
+ {
+  "step": "tn-map: division row → taluk list; taluk row → villages",
+  "ok": true,
+  "c1": "Tamil Nadu › Chennai › Chennai Central",
+  "crumbs": "Tamil Nadu › Chennai › Chennai Central › Ambattur",
+  "villages": 1
+ },
+ {
+  "step": "tn-map: Layers → Villages toggle enabled at taluk level, toggles off/on",
+  "ok": true,
+  "before": "true",
+  "after": "false"
+ },
+ {
+  "step": "tn-map: basemap segment → Satellite, persisted",
+  "ok": true,
+  "pressed": "true",
+  "ls": "satellite"
+ },
+ {
+  "step": "tn-map: Labels + Offices overlay toggles",
+  "ok": true,
+  "l": "true",
+  "o": "true",
+  "legendOffices": true
+ },
+ {
+  "step": "tn-map: breadcrumb back to the district, then Areas | Offices segment",
+  "ok": true,
+  "crumbs": "Tamil Nadu › Chennai",
+  "title": "Offices in Chennai"
+ },
+ {
+  "step": "tn-map: breadcrumb \"Tamil Nadu\" resets to the state view",
+  "ok": true,
+  "crumbs": "Tamil Nadu"
+ },
+ {
+  "step": "tn-map: ?district=Madurai deep link pre-selects",
+  "ok": true,
+  "crumbs": "Tamil Nadu › Madurai"
+ },
+ {
+  "step": "tn-map 390: no horizontal overflow",
+  "ok": true,
+  "sw": 390
+ },
+ {
+  "step": "heritage 390: no horizontal overflow",
+  "ok": true,
+  "sw": 390
+ },
+ {
+  "step": "console errors (all pages)",
+  "ok": true,
+  "errors": []
+ }
+]

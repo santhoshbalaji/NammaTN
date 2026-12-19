@@ -1,0 +1,710 @@
+<ui-dashboard-page>
+  <ui-page-header class="db-head" [bordered]="false"
+    [title]="i18n.t('Admin console')"
+    [description]="i18n.t('Manage platform data, accounts and roles. Data syncs that used to live on the public reference pages now run from here.')" />
+
+  <app-admin-nav [active]="activeTab()" />
+
+  <!-- ===== Users ===== -->
+  @if (activeTab() === 'users') {
+    <section class="adm-section" aria-labelledby="adm-users-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-users-h" class="adm-h2">
+            {{ i18n.t('Users') }}
+            <span hlmBadge variant="secondary">{{ users().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t('All accounts that have signed in to the platform.') }}</p>
+        </div>
+        <div class="adm-tools">
+          <div class="adm-search">
+            <svg lucideSearch class="adm-search-ico" aria-hidden="true"></svg>
+            <input hlmInput type="search" class="adm-search-input" [value]="userList.get('q')"
+              (input)="userList.setFilters({ q: $any($event.target).value }, { replace: true })"
+              [placeholder]="i18n.t('Search users…')" [attr.aria-label]="i18n.t('Search users…')" />
+          </div>
+          <a hlmBtn size="sm" routerLink="/admin/users/new" [queryParams]="{ type: 'admin' }">
+            <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Create user') }}
+          </a>
+        </div>
+      </div>
+
+      <ui-async [state]="usersState()" [errorText]="error() || i18n.t('Could not load users')" (retry)="loadUsers()"
+        [emptyText]="i18n.t('No users found.')" [skeletonRows]="6">
+        <ui-data-table [columns]="userColumns()" [rows]="filteredUsers()" [rowKey]="userKey"
+          [caption]="i18n.t('Users')" [emptyText]="i18n.t('No users found.')" [pageSizes]="userPageSizes"
+          [page]="userList.page()" (pageChange)="userList.go($event)"
+          [pageSize]="userList.pageSize()" (pageSizeChange)="userList.setPageSize($event)">
+          <ng-template uiCell="user" let-u>
+            <div class="adm-user">
+              <hlm-avatar class="adm-avatar">
+                @if (u.avatarUrl) { <img hlmAvatarImage [src]="u.avatarUrl" alt="" referrerpolicy="no-referrer" /> }
+                <span hlmAvatarFallback class="adm-avatar-fb">{{ initials(u.displayName, u.email) }}</span>
+              </hlm-avatar>
+              <div class="adm-user-text">
+                <span class="adm-user-name">{{ u.displayName || '—' }}</span>
+                <span class="adm-user-email">{{ u.email }}</span>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template uiCell="provider" let-u>
+            <span hlmBadge variant="outline" class="adm-provider">
+              @if (u.authProvider === 'google' || u.authProvider === 'apple') {
+                <svg lucideGlobe class="h-3 w-3" aria-hidden="true"></svg>{{ u.authProvider === 'google' ? 'Google' : 'Apple' }}
+              } @else {
+                <svg lucideKey class="h-3 w-3" aria-hidden="true"></svg>{{ i18n.t('Password') }}
+              }
+            </span>
+          </ng-template>
+          <ng-template uiCell="roles" let-u>
+            <div class="adm-badges">
+              @for (role of staffRoles(u); track role) {
+                <span hlmBadge [variant]="role === 'admin' ? 'brand' : 'secondary'">{{ roleLabel(role) }}</span>
+              } @empty {
+                <span class="adm-muted">{{ i18n.t('Citizen') }}</span>
+              }
+            </div>
+          </ng-template>
+          <ng-template uiCell="joined" let-u>
+            <span class="adm-muted">{{ u.createdAt | date: 'd MMM y' }}</span>
+          </ng-template>
+          <ng-template uiCell="actions" let-u>
+            <div class="adm-row-actions">
+              @if (togglingAdminId() === u.id || deletingId() === u.id) {
+                <hlm-spinner class="h-4 w-4" [attr.aria-label]="i18n.t('Updating…')" />
+              }
+              <button hlmBtn variant="outline" size="sm" type="button" [hlmDropdownMenuTrigger]="userMenu"
+                [hlmDropdownMenuTriggerData]="{ $implicit: u }"
+                [disabled]="togglingAdminId() === u.id || deletingId() === u.id"
+                [attr.aria-label]="i18n.t('Manage') + ' ' + (u.displayName || u.email)">
+                <svg lucideUserCog class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Manage') }}
+              </button>
+            </div>
+          </ng-template>
+        </ui-data-table>
+      </ui-async>
+
+      <ng-template #userMenu let-u>
+        <hlm-dropdown-menu class="adm-menu">
+          <hlm-dropdown-menu-label>{{ i18n.t('Roles') }}</hlm-dropdown-menu-label>
+          @if (!u.roles.includes('admin')) {
+            <button hlmDropdownMenuItem (triggered)="grantAdmin(u)">
+              <svg lucideCrown class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Make admin') }}
+            </button>
+          } @else {
+            <button hlmDropdownMenuItem (triggered)="revokeAdmin(u)">
+              <svg lucideShieldOff class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Revoke admin') }}
+            </button>
+          }
+          <button hlmDropdownMenuItem (triggered)="toggleCrimeInsights(u)">
+            @if (u.roles.includes('crime_insights')) {
+              <svg lucideShieldOff class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Revoke Crime Insights access') }}
+            } @else {
+              <svg lucideShield class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Grant Crime Insights access') }}
+            }
+          </button>
+          <button hlmDropdownMenuItem (triggered)="toggleCmDashboard(u)">
+            @if (u.roles.includes('cm_dashboard')) {
+              <svg lucideShieldOff class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Revoke CM Dashboard access') }}
+            } @else {
+              <svg lucideShield class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Grant CM Dashboard access') }}
+            }
+          </button>
+          <hlm-dropdown-menu-separator />
+          <button hlmDropdownMenuItem variant="destructive" (triggered)="deleteUser(u)">
+            <svg lucideTrash2 class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Delete user') }}
+          </button>
+        </hlm-dropdown-menu>
+      </ng-template>
+    </section>
+  }
+
+  <!-- ===== Flagged content (UGC moderation queue) ===== -->
+  @if (activeTab() === 'moderation') {
+    <section class="adm-section" aria-labelledby="adm-flags-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-flags-h" class="adm-h2">
+            {{ i18n.t('Flagged content') }}
+            <span hlmBadge variant="secondary">{{ flags().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t("Content citizens reported as objectionable. Hide a report or petition from public view, remove it permanently, or dismiss the flags if there's nothing wrong.") }}</p>
+        </div>
+      </div>
+
+      <ui-async [state]="flagsState()" skeleton="cards" [skeletonRows]="3"
+        [errorText]="flagError() || i18n.t('Could not load flagged content')" (retry)="loadFlags()"
+        [emptyText]="i18n.t('No content has open flags right now.')">
+        <ul class="adm-list">
+          @for (it of flagView().items; track flagKey(it)) {
+            <li>
+              <ui-list-card [title]="it.title || ('#' + it.targetId)" [level]="3"
+                [trailing]="i18n.t('Last flagged') + ' ' + (it.lastFlaggedAt | date: 'd MMM y, h:mm a')">
+                <ng-container badges>
+                  <span hlmBadge variant="secondary">{{ flagTypeLabel(it.targetType) }}</span>
+                  <span hlmBadge variant="critical">{{ it.flagCount }} {{ it.flagCount === 1 ? i18n.t('flag') : i18n.t('flags') }}</span>
+                  @if ((it.targetType === 'issue' || it.targetType === 'proposal') && it.exists) {
+                    @if (it.isPublic === false) {
+                      <span hlmBadge variant="outline">{{ i18n.t('Hidden') }}</span>
+                    } @else {
+                      <span hlmBadge variant="resolved">{{ i18n.t('Public') }}</span>
+                    }
+                  }
+                  @if (!it.exists) { <span hlmBadge variant="outline">{{ i18n.t('Deleted') }}</span> }
+                </ng-container>
+                <ng-container meta>
+                  @for (r of it.reasons; track r) { <span hlmBadge variant="outline">{{ reasonLabel(r) }}</span> }
+                </ng-container>
+                <div class="adm-card-actions">
+                  @if ((it.targetType === 'issue' || it.targetType === 'proposal') && it.exists && it.isPublic !== false) {
+                    <button hlmBtn [variant]="it.targetType === 'proposal' ? 'default' : 'outline'" size="sm" type="button" (click)="actOnFlag(it, 'hide')" [disabled]="flagActioning() === flagKey(it)">
+                      <svg lucideEyeOff class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Hide') }}
+                    </button>
+                  }
+                  @if (it.exists) {
+                    <button hlmBtn variant="destructive" size="sm" type="button" (click)="actOnFlag(it, 'remove')" [disabled]="flagActioning() === flagKey(it)">
+                      <svg lucideTrash2 class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Remove') }}
+                    </button>
+                  }
+                  <button hlmBtn variant="ghost" size="sm" type="button" (click)="actOnFlag(it, 'dismiss')" [disabled]="flagActioning() === flagKey(it)">
+                    <svg lucideX class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Dismiss') }}
+                  </button>
+                  @if (flagActioning() === flagKey(it)) { <hlm-spinner class="h-4 w-4" [attr.aria-label]="i18n.t('Updating…')" /> }
+                </div>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        @if (flagView().pageCount > 1) {
+          <ui-pager class="adm-pager" [page]="flagView().page" [hasMore]="flagView().page < flagView().pageCount" [lastPage]="flagView().pageCount"
+            [pageSize]="flagList.pageSize()" [pageSizes]="listPageSizes" [sizeLabel]="i18n.t('Items per page')"
+            (first)="flagList.go(1)" (prev)="flagList.go(flagView().page - 1)" (next)="flagList.go(flagView().page + 1)"
+            (last)="flagList.go(flagView().pageCount)" (pageSizeChange)="flagList.setPageSize($event)" />
+        }
+      </ui-async>
+    </section>
+  }
+
+  <!-- ===== Government officials ===== -->
+  @if (activeTab() === 'officials') {
+    <section class="adm-section" aria-labelledby="adm-off-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-off-h" class="adm-h2">
+            {{ i18n.t('Government officials') }}
+            <span hlmBadge variant="secondary">{{ officials().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t("Promote a user to a department official. They can post badged official replies on issues routed to their scope (they can't change issue status).") }}</p>
+        </div>
+        <a hlmBtn size="sm" variant="outline" routerLink="/admin/users/new" [queryParams]="{ type: 'official' }">
+          <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Create official') }}
+        </a>
+      </div>
+
+      <form hlmCard class="adm-form" (ngSubmit)="promoteOfficial()">
+        <div class="adm-field adm-field--wide">
+          <label hlmLabel for="adm-off-user">{{ i18n.t('User') }}</label>
+          <select hlmSelect id="adm-off-user" name="promoteUserId" [(ngModel)]="promoteUserId">
+            <option value="">{{ i18n.t('— Select user —') }}</option>
+            @for (u of users(); track u.id) { <option [value]="u.id">{{ u.displayName || u.email }} ({{ u.email }})</option> }
+          </select>
+        </div>
+        <div class="adm-field adm-field--wide">
+          <label hlmLabel for="adm-off-dept">{{ i18n.t('Department') }}</label>
+          <select hlmSelect id="adm-off-dept" name="promoteDept" [(ngModel)]="promoteDept">
+            <option value="">{{ i18n.t('— Select department —') }}</option>
+            @for (d of departments(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="adm-off-district">{{ i18n.t('District (optional)') }}</label>
+          <select hlmSelect id="adm-off-district" name="promoteDistrict" [(ngModel)]="promoteDistrict">
+            <option [ngValue]="null">{{ i18n.t('All districts') }}</option>
+            @for (d of adminDistricts(); track d.id) { <option [ngValue]="d.id">{{ d.name }}</option> }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="promote-local-body">{{ i18n.t('Ward / local body (optional)') }}</label>
+          <ui-combobox inputId="promote-local-body" [options]="localBodyOptions()" [value]="promoteLocalBodyText"
+            [placeholder]="i18n.t('e.g. madurai 52')" (valueChange)="onLocalBodyQuery($event)" (picked)="onLocalBodyPicked($event)" />
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="adm-off-level">{{ i18n.t('Level') }}</label>
+          <select hlmSelect id="adm-off-level" name="promoteLevel" [(ngModel)]="promoteLevel">
+            <option value="staff">{{ i18n.t('Staff') }}</option>
+            <option value="lead">{{ i18n.t('Department lead') }}</option>
+          </select>
+        </div>
+        <div class="adm-form-actions">
+          <button hlmBtn type="submit" [disabled]="promoting()">
+            @if (promoting()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }
+            {{ promoting() ? i18n.t('Assigning…') : i18n.t('Make official') }}
+          </button>
+        </div>
+        @if (promoteError()) { <ui-notice class="adm-form-note" tone="critical" boxed live>{{ promoteError() }}</ui-notice> }
+      </form>
+
+      @if (officials().length === 0) {
+        <ui-empty-state variant="inline" [message]="i18n.t('No officials assigned yet.')" />
+      } @else {
+        <ul class="adm-list">
+          @for (a of officialView().items; track a.id) {
+            <li>
+              <ui-list-card dense asideCompact [title]="a.userName || a.userEmail || ''" [level]="3">
+                <ng-container badges><span hlmBadge variant="brand">{{ a.displayLabel }}</span></ng-container>
+                @if (a.userName) { <ng-container meta><span>{{ a.userEmail }}</span></ng-container> }
+                <div aside>
+                  <button hlmBtn variant="destructive" size="sm" type="button" (click)="revokeOfficial(a)">{{ i18n.t('Revoke') }}</button>
+                </div>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        @if (officialView().pageCount > 1) {
+          <ui-pager class="adm-pager" [page]="officialView().page" [hasMore]="officialView().page < officialView().pageCount" [lastPage]="officialView().pageCount"
+            [pageSize]="officialList.pageSize()" [pageSizes]="listPageSizes" [sizeLabel]="i18n.t('Items per page')"
+            (first)="officialList.go(1)" (prev)="officialList.go(officialView().page - 1)" (next)="officialList.go(officialView().page + 1)"
+            (last)="officialList.go(officialView().pageCount)" (pageSizeChange)="officialList.setPageSize($event)" />
+        }
+      }
+    </section>
+  }
+
+  <!-- ===== Elected representatives (MLA / MP) ===== -->
+  @if (activeTab() === 'representatives') {
+    <section class="adm-section" aria-labelledby="adm-rep-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-rep-h" class="adm-h2">
+            {{ i18n.t('Elected representatives (MLA / MP)') }}
+            <span hlmBadge variant="secondary">{{ reps().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t("Link a user to the constituency they represent. They get a constituency-scoped workspace and can post badged MLA / MP replies (they can't change issue status).") }}</p>
+        </div>
+        <a hlmBtn size="sm" variant="outline" routerLink="/admin/users/new" [queryParams]="{ type: 'representative' }">
+          <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Create representative') }}
+        </a>
+      </div>
+
+      <form hlmCard class="adm-form" (ngSubmit)="assignRep()">
+        <div class="adm-field adm-field--wide">
+          <label hlmLabel for="adm-rep-user">{{ i18n.t('User') }}</label>
+          <select hlmSelect id="adm-rep-user" name="repUserId" [(ngModel)]="repUserId">
+            <option value="">{{ i18n.t('— Select user —') }}</option>
+            @for (u of users(); track u.id) { <option [value]="u.id">{{ u.displayName || u.email }} ({{ u.email }})</option> }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="adm-rep-kind">{{ i18n.t('Role') }}</label>
+          <select hlmSelect id="adm-rep-kind" name="repKind" [(ngModel)]="repKind">
+            <option value="mla">{{ i18n.t('MLA (assembly)') }}</option>
+            <option value="mp">{{ i18n.t('MP (parliament)') }}</option>
+          </select>
+        </div>
+        @if (repKind === 'mla') {
+          <div class="adm-field adm-field--wide">
+            <label hlmLabel for="adm-rep-ac">{{ i18n.t('Assembly constituency') }}</label>
+            <select hlmSelect id="adm-rep-ac" name="repAcId" [(ngModel)]="repAcId">
+              <option [ngValue]="null">{{ i18n.t('— Select constituency —') }}</option>
+              @for (a of allACs(); track a.id) {
+                <option [ngValue]="a.id">{{ a.number }}. {{ a.name }}@if (a.districtName) { — {{ a.districtName }} }</option>
+              }
+            </select>
+          </div>
+        } @else {
+          <div class="adm-field adm-field--wide">
+            <label hlmLabel for="adm-rep-pc">{{ i18n.t('Parliamentary constituency') }}</label>
+            <select hlmSelect id="adm-rep-pc" name="repPcId" [(ngModel)]="repPcId">
+              <option [ngValue]="null">{{ i18n.t('— Select constituency —') }}</option>
+              @for (p of allPCs(); track p.id) { <option [ngValue]="p.id">{{ p.number }}. {{ p.name }}</option> }
+            </select>
+          </div>
+        }
+        <div class="adm-form-actions">
+          <button hlmBtn type="submit" [disabled]="repAssigning()">
+            @if (repAssigning()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }
+            {{ repAssigning() ? i18n.t('Assigning…') : i18n.t('Make representative') }}
+          </button>
+        </div>
+        @if (repError()) { <ui-notice class="adm-form-note" tone="critical" boxed live>{{ repError() }}</ui-notice> }
+      </form>
+
+      @if (reps().length === 0) {
+        <ui-empty-state variant="inline" [message]="i18n.t('No representatives assigned yet.')" />
+      } @else {
+        <ul class="adm-list">
+          @for (a of repView().items; track a.id) {
+            <li>
+              <ui-list-card dense asideCompact [title]="a.userName || a.userEmail || ''" [level]="3">
+                <ng-container badges>
+                  <span hlmBadge variant="civic">{{ a.kind === 'mla' ? i18n.t('MLA') : i18n.t('MP') }} · {{ a.kind === 'mla' ? a.acName : a.pcName }}</span>
+                </ng-container>
+                @if (a.userName) { <ng-container meta><span>{{ a.userEmail }}</span></ng-container> }
+                <div aside>
+                  <button hlmBtn variant="destructive" size="sm" type="button" (click)="revokeRep(a)">{{ i18n.t('Revoke') }}</button>
+                </div>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        @if (repView().pageCount > 1) {
+          <ui-pager class="adm-pager" [page]="repView().page" [hasMore]="repView().page < repView().pageCount" [lastPage]="repView().pageCount"
+            [pageSize]="repList.pageSize()" [pageSizes]="listPageSizes" [sizeLabel]="i18n.t('Items per page')"
+            (first)="repList.go(1)" (prev)="repList.go(repView().page - 1)" (next)="repList.go(repView().page + 1)"
+            (last)="repList.go(repView().pageCount)" (pageSizeChange)="repList.setPageSize($event)" />
+        }
+      }
+    </section>
+  }
+
+  <!-- ===== Police officer assignments ===== -->
+  @if (activeTab() === 'police') {
+    <section class="adm-section" aria-labelledby="adm-pol-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-pol-h" class="adm-h2">
+            {{ i18n.t('Police officers') }}
+            <span hlmBadge variant="secondary">{{ policeOfficerAssignments().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t('Enrol a user as a police officer scoped to a station, unit, wing, or the whole state. They can post badged police replies on issues routed to their scope.') }}</p>
+        </div>
+      </div>
+
+      <form hlmCard class="adm-form" (ngSubmit)="assignPoliceOfficer()">
+        <div class="adm-field adm-field--wide">
+          <label hlmLabel for="adm-pol-user">{{ i18n.t('User') }}</label>
+          <select hlmSelect id="adm-pol-user" name="policeUserId" [(ngModel)]="policeUserId">
+            <option value="">{{ i18n.t('— Select user —') }}</option>
+            @for (u of users(); track u.id) { <option [value]="u.id">{{ u.displayName || u.email }} ({{ u.email }})</option> }
+          </select>
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="adm-pol-scope">{{ i18n.t('Scope') }}</label>
+          <select hlmSelect id="adm-pol-scope" name="policeScope" [(ngModel)]="policeScope">
+            <option value="station">{{ i18n.t('Station') }}</option>
+            <option value="unit">{{ i18n.t('Unit (office)') }}</option>
+            <option value="wing">{{ i18n.t('Wing / directorate') }}</option>
+            <option value="state">{{ i18n.t('State-wide') }}</option>
+          </select>
+        </div>
+        @if (policeScope === 'station') {
+          <div class="adm-field adm-field--wide">
+            <label hlmLabel for="adm-pol-station">{{ i18n.t('Police station') }}</label>
+            <select hlmSelect id="adm-pol-station" name="policeStationId" [(ngModel)]="policeStationId">
+              <option [ngValue]="null">{{ i18n.t('— Select station —') }}</option>
+              @for (s of policeStations(); track s.id) {
+                <option [ngValue]="s.id">{{ s.name }}@if (s.districtName) { — {{ s.districtName }} }</option>
+              }
+            </select>
+          </div>
+        }
+        @if (policeScope === 'unit') {
+          <div class="adm-field adm-field--wide">
+            <label hlmLabel for="adm-pol-unit">{{ i18n.t('Police unit') }}</label>
+            <select hlmSelect id="adm-pol-unit" name="policeUnitId" [(ngModel)]="policeUnitId">
+              <option [ngValue]="null">{{ i18n.t('— Select unit —') }}</option>
+              @for (u of policeUnits(); track u.id) {
+                <option [ngValue]="u.id">{{ u.name }}@if (u.abbreviation) { ({{ u.abbreviation }}) }</option>
+              }
+            </select>
+          </div>
+        }
+        @if (policeScope === 'wing') {
+          <div class="adm-field adm-field--wide">
+            <label hlmLabel for="adm-pol-wing">{{ i18n.t('Wing / directorate') }}</label>
+            <select hlmSelect id="adm-pol-wing" name="policeWingSlug" [(ngModel)]="policeWingSlug">
+              <option value="">{{ i18n.t('— Select wing —') }}</option>
+              @for (w of policeWings(); track w.slug) {
+                <option [value]="w.slug">{{ w.name }}@if (w.abbr) { ({{ w.abbr }}) }</option>
+              }
+            </select>
+          </div>
+        }
+        <div class="adm-field">
+          <label hlmLabel for="adm-pol-rank">{{ i18n.t('Rank (optional)') }}</label>
+          <input hlmInput id="adm-pol-rank" name="policeRankLabel" type="text" [(ngModel)]="policeRankLabel" [placeholder]="i18n.t('e.g. SI, DSP, SP')" />
+        </div>
+        <div class="adm-field">
+          <label hlmLabel for="adm-pol-label">{{ i18n.t('Display label (optional)') }}</label>
+          <input hlmInput id="adm-pol-label" name="policeDisplayLabel" type="text" [(ngModel)]="policeDisplayLabel" [placeholder]="i18n.t('e.g. Station House Officer')" />
+        </div>
+        <div class="adm-form-actions">
+          <button hlmBtn type="submit" [disabled]="policeAssigning()">
+            @if (policeAssigning()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }
+            {{ policeAssigning() ? i18n.t('Assigning…') : i18n.t('Enrol officer') }}
+          </button>
+        </div>
+        @if (policeError()) { <ui-notice class="adm-form-note" tone="critical" boxed live>{{ policeError() }}</ui-notice> }
+      </form>
+
+      @if (policeOfficerAssignments().length === 0) {
+        <ui-empty-state variant="inline" [message]="i18n.t('No police officers enrolled yet.')" />
+      } @else {
+        <ul class="adm-list">
+          @for (a of policeView().items; track a.id) {
+            <li>
+              <ui-list-card dense asideCompact [title]="a.userName || a.userEmail || ''" [level]="3">
+                <ng-container badges>
+                  <span hlmBadge variant="brand">{{ policeScopeLabel(a) }}</span>
+                  @if (a.rankLabel) { <span hlmBadge variant="secondary">{{ a.rankLabel }}</span> }
+                </ng-container>
+                @if (a.displayLabel) { <ng-container meta><span>{{ a.displayLabel }}</span></ng-container> }
+                <div aside>
+                  <button hlmBtn variant="destructive" size="sm" type="button" (click)="revokePoliceOfficer(a)">{{ i18n.t('Revoke') }}</button>
+                </div>
+              </ui-list-card>
+            </li>
+          }
+        </ul>
+        @if (policeView().pageCount > 1) {
+          <ui-pager class="adm-pager" [page]="policeView().page" [hasMore]="policeView().page < policeView().pageCount" [lastPage]="policeView().pageCount"
+            [pageSize]="policeList.pageSize()" [pageSizes]="listPageSizes" [sizeLabel]="i18n.t('Items per page')"
+            (first)="policeList.go(1)" (prev)="policeList.go(policeView().page - 1)" (next)="policeList.go(policeView().page + 1)"
+            (last)="policeList.go(policeView().pageCount)" (pageSizeChange)="policeList.setPageSize($event)" />
+        }
+      }
+    </section>
+  }
+
+  <!-- ===== Issue categories ===== -->
+  @if (activeTab() === 'categories') {
+    <section class="adm-section" aria-labelledby="adm-cat-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-cat-h" class="adm-h2">
+            {{ i18n.t('Issue Categories') }}
+            <span hlmBadge variant="secondary">{{ adminCategories().length }}</span>
+          </h2>
+          <p class="adm-lead">{{ i18n.t('Manage issue categories, their sub-fields, department routing and confidentiality settings. Seed-managed categories are restored on restart unless marked as admin-modified.') }}</p>
+        </div>
+        @if (!categoryFormOpen()) {
+          <button hlmBtn size="sm" type="button" (click)="openNewCategory()">
+            <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('New category') }}
+          </button>
+        }
+      </div>
+
+      @if (categoryFormOpen()) {
+        <form hlmCard class="adm-cat-form" (ngSubmit)="saveCategory()" aria-labelledby="adm-cat-form-h">
+          <div class="adm-cat-form-head">
+            <h3 id="adm-cat-form-h" class="adm-h3">{{ editingCategoryId() ? i18n.t('Edit category') : i18n.t('New category') }}</h3>
+            <button hlmBtn variant="ghost" size="icon-sm" type="button" (click)="closeCategoryForm()" [attr.aria-label]="i18n.t('Close')">
+              <svg lucideX class="h-4 w-4" aria-hidden="true"></svg>
+            </button>
+          </div>
+
+          @if (categoryError()) { <ui-notice tone="critical" boxed live>{{ categoryError() }}</ui-notice> }
+
+          <div class="adm-grid2">
+            <div class="adm-field">
+              <label hlmLabel for="cat-name">{{ i18n.t('Name (English) *') }}</label>
+              <input hlmInput id="cat-name" name="name" type="text" [ngModel]="categoryForm().name" (ngModelChange)="patchCategory({ name: $event })" [placeholder]="i18n.t('e.g. Road Damage')" />
+            </div>
+            <div class="adm-field">
+              <label hlmLabel for="cat-name-ta">{{ i18n.t('Name (Tamil)') }}</label>
+              <input hlmInput id="cat-name-ta" name="nameLocal" type="text" lang="ta" [ngModel]="categoryForm().nameLocal" (ngModelChange)="patchCategory({ nameLocal: $event })" placeholder="சாலை சேதம்" />
+            </div>
+            <div class="adm-field adm-span">
+              <label hlmLabel for="cat-desc">{{ i18n.t('Description') }}</label>
+              <input hlmInput id="cat-desc" name="description" type="text" [ngModel]="categoryForm().description" (ngModelChange)="patchCategory({ description: $event })" [placeholder]="i18n.t('Short description shown to citizens')" />
+            </div>
+            <div class="adm-field">
+              <label hlmLabel for="cat-dept">{{ i18n.t('Responsible department') }}</label>
+              <select hlmSelect id="cat-dept" name="departmentSlug" [ngModel]="categoryForm().departmentSlug" (ngModelChange)="patchCategory({ departmentSlug: $event })">
+                <option value="">{{ i18n.t('— Auto-route (no fixed department) —') }}</option>
+                @for (d of departments(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }
+                @if (categoryForm().departmentSlug && !departmentExists(categoryForm().departmentSlug)) {
+                  <option [value]="categoryForm().departmentSlug">{{ categoryForm().departmentSlug }} {{ i18n.t('(unknown department)') }}</option>
+                }
+              </select>
+            </div>
+            <div class="adm-field">
+              <label hlmLabel for="cat-icon">{{ i18n.t('Icon (Lucide name)') }}</label>
+              <input hlmInput id="cat-icon" name="icon" type="text" [ngModel]="categoryForm().icon" (ngModelChange)="patchCategory({ icon: $event })" placeholder="triangle-alert, shield-alert" />
+            </div>
+            <div class="adm-field">
+              <label hlmLabel for="cat-sev">{{ i18n.t('Default severity') }}</label>
+              <select hlmSelect id="cat-sev" name="defaultSeverity" [ngModel]="categoryForm().defaultSeverity" (ngModelChange)="patchCategory({ defaultSeverity: $event })">
+                @for (s of severityOptions; track s) { <option [value]="s">{{ severityLabel(s) }}</option> }
+              </select>
+            </div>
+            <div class="adm-field">
+              <label hlmLabel for="cat-order">{{ i18n.t('Display order') }}</label>
+              <input hlmInput id="cat-order" name="displayOrder" type="number" min="0" [ngModel]="categoryForm().displayOrder" (ngModelChange)="patchCategory({ displayOrder: +$event })" />
+            </div>
+          </div>
+
+          <div class="adm-checks">
+            <label class="adm-check">
+              <hlm-checkbox name="confidential" [ngModel]="categoryForm().confidential" (ngModelChange)="patchCategory({ confidential: $event })" />
+              <span>{{ i18n.t('Confidential (disables community voting, reports default to private)') }}</span>
+            </label>
+            @if (editingCategoryId()) {
+              <label class="adm-check">
+                <hlm-checkbox name="active" [ngModel]="categoryForm().active" (ngModelChange)="patchCategory({ active: $event })" />
+                <span>{{ i18n.t('Active (visible to citizens)') }}</span>
+              </label>
+            }
+          </div>
+
+          <!-- Sub-fields -->
+          <fieldset class="adm-fields">
+            <div class="adm-fields-head">
+              <legend class="adm-h4">{{ i18n.t('Sub-fields (optional)') }}</legend>
+              <button hlmBtn variant="outline" size="sm" type="button" (click)="addField()">
+                <svg lucidePlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Add field') }}
+              </button>
+            </div>
+            @for (field of categoryForm().fields; track $index; let fi = $index) {
+              <div class="adm-subfield">
+                <div class="adm-field">
+                  <label hlmLabel [for]="'sf-key-' + fi">{{ i18n.t('Key') }}</label>
+                  <input hlmInput [id]="'sf-key-' + fi" [name]="'sf-key-' + fi" type="text" [ngModel]="field.key" (ngModelChange)="updateField(fi, { key: $event })" [placeholder]="i18n.t('e.g. crimeType')" />
+                </div>
+                <div class="adm-field">
+                  <label hlmLabel [for]="'sf-label-' + fi">{{ i18n.t('Label') }}</label>
+                  <input hlmInput [id]="'sf-label-' + fi" [name]="'sf-label-' + fi" type="text" [ngModel]="field.label" (ngModelChange)="updateField(fi, { label: $event })" [placeholder]="i18n.t('e.g. Type of crime')" />
+                </div>
+                <div class="adm-field">
+                  <label hlmLabel [for]="'sf-type-' + fi">{{ i18n.t('Type') }}</label>
+                  <select hlmSelect [id]="'sf-type-' + fi" [name]="'sf-type-' + fi" [ngModel]="field.type" (ngModelChange)="updateField(fi, { type: $event })">
+                    @for (t of fieldTypes; track t) { <option [value]="t">{{ t }}</option> }
+                  </select>
+                </div>
+                <button hlmBtn variant="ghost" size="icon-sm" type="button" class="adm-subfield-remove" (click)="removeField(fi)"
+                  [attr.aria-label]="i18n.t('Remove field') + ' ' + (field.label || field.key || fi + 1)">
+                  <svg lucideX class="h-4 w-4" aria-hidden="true"></svg>
+                </button>
+                @if (field.type === 'select') {
+                  <div class="adm-field adm-span">
+                    <label hlmLabel [for]="'sf-opts-' + fi">{{ i18n.t('Options (one per line)') }}</label>
+                    <textarea hlmInput [id]="'sf-opts-' + fi" [name]="'sf-opts-' + fi" rows="3" [ngModel]="fieldOptionsText(field)" (ngModelChange)="setFieldOptions(fi, $event)"></textarea>
+                  </div>
+                }
+                <label class="adm-check adm-span">
+                  <hlm-checkbox [name]="'sf-req-' + fi" [ngModel]="field.required" (ngModelChange)="updateField(fi, { required: $event })" />
+                  <span>{{ i18n.t('Required') }}</span>
+                </label>
+              </div>
+            } @empty {
+              <p class="adm-muted">{{ i18n.t('No sub-fields — citizens will only fill in the standard title/description/location fields.') }}</p>
+            }
+          </fieldset>
+
+          <div class="adm-cat-form-foot">
+            <button hlmBtn type="submit" [disabled]="categorySaving()">
+              @if (categorySaving()) { <hlm-spinner class="h-4 w-4" aria-hidden="true" /> }
+              {{ categorySaving() ? i18n.t('Saving…') : (editingCategoryId() ? i18n.t('Save changes') : i18n.t('Create category')) }}
+            </button>
+            <button hlmBtn variant="outline" type="button" (click)="closeCategoryForm()">{{ i18n.t('Cancel') }}</button>
+          </div>
+        </form>
+      }
+
+      <ui-async [state]="categoriesState()" [skeletonRows]="5" [errorText]="i18n.t('Could not load categories.')" (retry)="loadAdminCategories()"
+        [emptyText]="i18n.t('No categories yet.')">
+        <ul class="adm-list">
+          @for (cat of adminCategories(); track cat.id) {
+            <li>
+              <article hlmCard class="adm-cat" [class.adm-cat--off]="!cat.active">
+                <div class="adm-cat-row">
+                  <button hlmBtn variant="ghost" size="icon-sm" type="button" (click)="toggleExpandCategory(cat.id)"
+                    [attr.aria-expanded]="expandedCategoryId() === cat.id" [attr.aria-controls]="'cat-panel-' + cat.id"
+                    [attr.aria-label]="i18n.t('Show details') + ': ' + cat.name">
+                    @if (expandedCategoryId() === cat.id) {
+                      <svg lucideChevronUp class="h-4 w-4" aria-hidden="true"></svg>
+                    } @else {
+                      <svg lucideChevronDown class="h-4 w-4" aria-hidden="true"></svg>
+                    }
+                  </button>
+                  <div class="adm-cat-main">
+                    <div class="adm-cat-title">
+                      <h3 class="adm-h3">{{ cat.name }}</h3>
+                      @if (cat.nameLocal) { <span class="adm-muted" lang="ta">{{ cat.nameLocal }}</span> }
+                      @if (!cat.active) { <span hlmBadge variant="outline">{{ i18n.t('Inactive') }}</span> }
+                      @if (cat.confidential) { <span hlmBadge variant="critical">{{ i18n.t('Confidential') }}</span> }
+                      @if (cat.adminModified) { <span hlmBadge variant="civic">{{ i18n.t('Admin-modified') }}</span> }
+                    </div>
+                    <p class="adm-cat-meta">
+                      {{ cat.departmentSlug ? departmentName(cat.departmentSlug) : i18n.t('Auto-route') }} · {{ severityLabel(cat.defaultSeverity) }} · {{ i18n.t('order') }} {{ cat.displayOrder }}
+                      @if (cat.fields?.length) { · {{ cat.fields!.length }} {{ cat.fields!.length > 1 ? i18n.t('sub-fields') : i18n.t('sub-field') }} }
+                    </p>
+                  </div>
+                  <div class="adm-cat-actions">
+                    <button hlmBtn variant="outline" size="sm" type="button" (click)="openEditCategory(cat)">
+                      <svg lucidePencil class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Edit') }}
+                    </button>
+                    <button hlmBtn variant="outline" size="sm" type="button" (click)="toggleCategoryActive(cat)" [disabled]="togglingCategoryId() === cat.id">
+                      {{ cat.active ? i18n.t('Deactivate') : i18n.t('Activate') }}
+                    </button>
+                  </div>
+                </div>
+                @if (expandedCategoryId() === cat.id) {
+                  <div class="adm-cat-panel" [id]="'cat-panel-' + cat.id">
+                    @if (cat.description) { <p class="adm-lead">{{ cat.description }}</p> }
+                    @if (cat.fields && cat.fields.length > 0) {
+                      <p class="adm-h4">{{ i18n.t('Sub-fields') }}</p>
+                      <ul class="adm-sf-list">
+                        @for (f of cat.fields; track f.key) {
+                          <li>
+                            <code class="adm-code">{{ f.key }}</code>
+                            <span>{{ f.label }}</span>
+                            <span class="adm-muted">({{ f.type }}{{ f.required ? ', ' + i18n.t('required') : '' }})</span>
+                            @if (f.options && f.options.length > 0) { <span class="adm-muted">— {{ f.options.join(', ') }}</span> }
+                          </li>
+                        }
+                      </ul>
+                    } @else {
+                      <p class="adm-muted">{{ i18n.t('No sub-fields defined.') }}</p>
+                    }
+                  </div>
+                }
+              </article>
+            </li>
+          }
+        </ul>
+      </ui-async>
+    </section>
+  }
+
+  <!-- ===== Data & Sync ===== -->
+  @if (activeTab() === 'sync') {
+    <section class="adm-section" aria-labelledby="adm-sync-h">
+      <div class="adm-head">
+        <div class="adm-head-text">
+          <h2 id="adm-sync-h" class="adm-h2">
+            {{ i18n.t('Data & Sync') }}
+          </h2>
+          <p class="adm-lead">{{ i18n.t('Pull the latest official data from tn.gov.in, Wikipedia and TNGIS. Each run can take up to a few minutes.') }}</p>
+        </div>
+      </div>
+
+      <ul class="adm-sync-grid">
+        @for (task of syncTasks; track task.key) {
+          <li hlmCard class="adm-sync">
+            <div class="adm-sync-top">
+              <span class="adm-sync-ico"><svg [lucideIcon]="task.icon" class="h-4 w-4" aria-hidden="true"></svg></span>
+              <div class="adm-sync-text">
+                <h3 class="adm-h3">{{ task.label }}</h3>
+                <p class="adm-sync-desc">{{ task.description }}</p>
+              </div>
+            </div>
+            <button hlmBtn variant="outline" size="sm" type="button" class="adm-sync-btn" (click)="runSync(task)" [disabled]="runningKey() !== null">
+              @if (runningKey() === task.key) {
+                <hlm-spinner class="h-4 w-4" aria-hidden="true" />
+              } @else {
+                <svg lucidePlay class="h-4 w-4" aria-hidden="true"></svg>
+              }
+              <span>{{ runningKey() === task.key ? i18n.t('Running…') : i18n.t('Run sync') }}</span>
+            </button>
+            @if (resultFor(task.key); as r) {
+              @if (r.message) {
+                <ui-notice [tone]="r.tone" boxed live>{{ r.message }}</ui-notice>
+              }
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</ui-dashboard-page>

@@ -1,0 +1,167 @@
+[
+  {
+    "flow": "hospitals: type chip",
+    "ok": true,
+    "detail": "/hospitals?type=PHC · 1–24 of 2,237 hospitals"
+  },
+  {
+    "flow": "hospitals: search (debounced → URL)",
+    "ok": true,
+    "detail": "/hospitals?type=PHC&q=madurai · 1–24 of 103 hospitals"
+  },
+  {
+    "flow": "hospitals: back undoes the search",
+    "ok": true,
+    "detail": "/hospitals?type=PHC · input=\"\""
+  },
+  {
+    "flow": "hospitals: district select",
+    "ok": true,
+    "detail": "/hospitals?type=PHC&district=4 · 1–24 of 96 hospitals"
+  },
+  {
+    "flow": "hospitals: pager next",
+    "ok": true,
+    "detail": "/hospitals?page=2 · 25–48 of 3,436 hospitals · first \"Adyar CHC\""
+  },
+  {
+    "flow": "hospitals: back → page 1",
+    "ok": true,
+    "detail": "1–24 of 3,436 hospitals"
+  },
+  {
+    "flow": "hospitals: forward → page 2",
+    "ok": true,
+    "detail": "25–48 of 3,436 hospitals"
+  },
+  {
+    "flow": "hospitals: card link",
+    "ok": true,
+    "detail": "/hospitals/3842"
+  },
+  {
+    "flow": "stations: zero-count chip is enabled → empty state",
+    "ok": true,
+    "detail": "/police/stations?type=cyber"
+  },
+  {
+    "flow": "stations: Near me (mocked geolocation: Adyar, Chennai)",
+    "ok": true,
+    "detail": "40 nearest stations · first \"Adyar J2\" · 1 km away"
+  },
+  {
+    "flow": "stations: typing exits Near me",
+    "ok": true,
+    "detail": "/police/stations?q=adyar · 1–2 of 2 stations"
+  },
+  {
+    "flow": "stations: no \"Chennai · CHENNAI\" duplicates",
+    "ok": true,
+    "detail": "Chennai | Chennai"
+  },
+  {
+    "flow": "stations: district deep link",
+    "ok": true,
+    "detail": "1–24 of 178 stations"
+  },
+  {
+    "flow": "police: section chip",
+    "ok": true,
+    "detail": "/government/police?section=city · 1–9 of 9 offices"
+  },
+  {
+    "flow": "police: zone select",
+    "ok": true,
+    "detail": "/government/police?zone=South · 1–13 of 13 offices · first \"Dindigul\""
+  },
+  {
+    "flow": "police: old ?name= deep link → ?q=",
+    "ok": true,
+    "detail": "/government/police?q=Tiruppur · 1–2 of 2 offices"
+  },
+  {
+    "flow": "police: office names in Title Case",
+    "ok": true,
+    "detail": "Tiruppur, Tiruppur City, Senthil kumar T, Saranya R"
+  },
+  {
+    "flow": "police: \"Find your police station\" → /police/stations",
+    "ok": true,
+    "detail": "/police/stations"
+  },
+  {
+    "flow": "assemblies: sort by AC number",
+    "ok": true,
+    "detail": "/assemblies?sort=ac · first \"Gummidipoondi\""
+  },
+  {
+    "flow": "assemblies: district select",
+    "ok": true,
+    "detail": "/assemblies?sort=ac&district=Madurai · 1–10 of 10 constituencies"
+  },
+  {
+    "flow": "assemblies: back clears the district",
+    "ok": true,
+    "detail": "1–24 of 234 constituencies"
+  },
+  {
+    "flow": "assemblies: card link",
+    "ok": true,
+    "detail": "/assemblies/gummidipoondi"
+  },
+  {
+    "flow": "ministers: pager (35 → 24 + 11)",
+    "ok": true,
+    "detail": "25–35 of 35 ministers · 11 cards"
+  },
+  {
+    "flow": "ministers: back → page 1",
+    "ok": true,
+    "detail": "1–24 of 35 ministers"
+  },
+  {
+    "flow": "ministers: filter chip",
+    "ok": true,
+    "detail": "1–14 of 14 ministers"
+  },
+  {
+    "flow": "departments: category chip",
+    "ok": true,
+    "detail": "1–2 of 2 departments"
+  },
+  {
+    "flow": "departments: search",
+    "ok": true,
+    "detail": "1–1 of 1 departments"
+  },
+  {
+    "flow": "officers: service chip",
+    "ok": true,
+    "detail": "1–24 of 27 officers"
+  },
+  {
+    "flow": "officers: no ALL-CAPS names shown",
+    "ok": true,
+    "detail": "Shankar Jiwal, Sanjay Arora, Mahesh Kumar Aggarwal, Davidson Devasirvatham"
+  },
+  {
+    "flow": "districts: sort by population (the old highlights)",
+    "ok": true,
+    "detail": "first \"Chennai\""
+  },
+  {
+    "flow": "districts: pager",
+    "ok": true,
+    "detail": "25–38 of 38 districts"
+  },
+  {
+    "flow": "districts: back twice → unsorted page 1",
+    "ok": true,
+    "detail": "first \"Ariyalur\""
+  },
+  {
+    "flow": "no console errors across flows",
+    "ok": true,
+    "detail": "none"
+  }
+]
