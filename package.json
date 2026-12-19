@@ -75,7 +75,7 @@
     "prettier": "^3.10.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "@emnapi/wasi-threads": "^1.0.0"
