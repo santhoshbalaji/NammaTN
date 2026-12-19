@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  LucideArrowUpRight, LucideDatabase, LucideLandmark, LucideMail, LucideMessageSquare,
+  LucideArrowUpRight, LucideBookOpen, LucideDatabase, LucideLandmark, LucideMail, LucideMessageSquare,
   LucideScale, LucideShieldCheck, LucideUser, LucideUsers, LucideWallet,
 } from '@lucide/angular';
 import { AppConfigService } from '../../core/config/app-config.service';
@@ -16,7 +16,26 @@ import { PanelComponent } from '../../ui/panel.component';
 /** Public contact for concerns, corrections, privacy and removal requests. */
 export const ABOUT_CONTACT_EMAIL = 'contact@santhoshbalaji.cloud';
 export const ABOUT_MAINTAINER = 'Santhosh Balaji S';
-export const ABOUT_UPDATED = '4 November 2026';
+export const ABOUT_UPDATED = '20 December 2026';
+/** Public source repository (AGPL-3.0). */
+export const ABOUT_SOURCE_URL = 'https://github.com/santhoshbalaji/NammaTN';
+
+/** Tamil for the open-source section, registered by this lazy page only (keeps the initial bundle flat). */
+const ABOUT_SOURCE_TA: Readonly<Record<string, string>> = {
+  'Open source project': 'திறந்த மூலத் திட்டம்',
+  'NammaTN’s source code is public on GitHub under the GNU Affero General Public Licence v3.0 (AGPL-3.0).':
+    'நம்ம TN-இன் மூலக் குறியீடு GNU Affero General Public Licence v3.0 (AGPL-3.0) உரிமத்தின் கீழ் GitHub-இல் பொதுவில் உள்ளது.',
+  'View the source code on GitHub': 'GitHub-இல் மூலக் குறியீட்டைப் பார்க்கவும்',
+  'Contributions are welcome.': 'பங்களிப்புகள் வரவேற்கப்படுகின்றன.',
+  'Anyone can read how it works, report a problem or suggest a change. The maintainer reviews every change before it goes live.':
+    'இது எவ்வாறு செயல்படுகிறது என்பதை யார் வேண்டுமானாலும் படிக்கலாம், ஒரு குறையைத் தெரிவிக்கலாம் அல்லது ஒரு மாற்றத்தைப் பரிந்துரைக்கலாம். ஒவ்வொரு மாற்றமும் நேரலைக்கு வரும் முன் பராமரிப்பாளர் அதைச் சரிபார்க்கிறார்.',
+  'How to contribute': 'எவ்வாறு பங்களிப்பது',
+  'Security problems.': 'பாதுகாப்புக் குறைகள்.',
+  'Report them privately through GitHub, not in a public issue.':
+    'அவற்றைப் பொது issue-ஆகப் பதிவிடாமல், GitHub வழியாகத் தனிப்பட்ட முறையில் தெரிவிக்கவும்.',
+  'Report a vulnerability': 'பாதிப்பைத் தெரிவிக்கவும்',
+  'Source code is public under the AGPL-3.0 licence.': 'மூலக் குறியீடு AGPL-3.0 உரிமத்தின் கீழ் பொதுவில் உள்ளது.',
+};
 
 /**
  * About NammaTN — who builds it, why, how it is funded and how it stays
@@ -26,7 +45,7 @@ export const ABOUT_UPDATED = '4 November 2026';
   selector: 'app-about',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, ProsePageComponent, PageHeaderComponent, NoticeComponent, PanelComponent, HlmCard, LucideArrowUpRight, LucideDatabase, LucideLandmark, LucideMail, LucideMessageSquare,
+    RouterLink, ProsePageComponent, PageHeaderComponent, NoticeComponent, PanelComponent, HlmCard, LucideArrowUpRight, LucideBookOpen, LucideDatabase, LucideLandmark, LucideMail, LucideMessageSquare,
     LucideScale, LucideShieldCheck, LucideUser, LucideUsers, LucideWallet,
   ],
   template: `
@@ -86,6 +105,18 @@ export const ABOUT_UPDATED = '4 November 2026';
             </ul>
           </section>
 
+          <section aria-labelledby="about-source">
+            <h2 id="about-source"><svg lucideBookOpen class="h-5 w-5" aria-hidden="true"></svg> {{ i18n.t('Open source project') }}</h2>
+            <p>
+              {{ i18n.t('NammaTN’s source code is public on GitHub under the GNU Affero General Public Licence v3.0 (AGPL-3.0).') }}
+              <a [href]="sourceUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('View the source code on GitHub') }}</a>
+            </p>
+            <ul class="points">
+              <li><strong>{{ i18n.t('Contributions are welcome.') }}</strong> {{ i18n.t('Anyone can read how it works, report a problem or suggest a change. The maintainer reviews every change before it goes live.') }} <a [href]="sourceUrl + '/blob/main/CONTRIBUTING.md'" target="_blank" rel="noopener noreferrer">{{ i18n.t('How to contribute') }}</a></li>
+              <li><strong>{{ i18n.t('Security problems.') }}</strong> {{ i18n.t('Report them privately through GitHub, not in a public issue.') }} <a [href]="sourceUrl + '/security/advisories/new'" target="_blank" rel="noopener noreferrer">{{ i18n.t('Report a vulnerability') }}</a></li>
+            </ul>
+          </section>
+
           <footer class="updated">
             {{ i18n.t('Last updated') }}: {{ updated }} ·
             <a routerLink="/privacy">{{ i18n.t('Privacy') }}</a> ·
@@ -111,6 +142,11 @@ export const ABOUT_UPDATED = '4 November 2026';
                 <svg lucideWallet class="h-5 w-5" aria-hidden="true"></svg>
                 <strong>{{ i18n.t('Self-funded') }}</strong>
                 <span>{{ i18n.t('No government, party or advertising money. No data is sold.') }}</span>
+              </li>
+              <li hlmCard>
+                <svg lucideBookOpen class="h-5 w-5" aria-hidden="true"></svg>
+                <strong>{{ i18n.t('Open source project') }}</strong>
+                <span>{{ i18n.t('Source code is public under the AGPL-3.0 licence.') }}</span>
               </li>
             </ul>
           </ui-panel>
@@ -185,12 +221,17 @@ export const ABOUT_UPDATED = '4 November 2026';
 })
 export class AboutComponent implements OnInit {
   readonly i18n = injectLayoutI18n();
+
+  constructor() {
+    this.i18n.extend(ABOUT_SOURCE_TA);
+  }
   private readonly meta = inject(MetaService);
   private readonly appConfig = inject(AppConfigService);
 
   readonly email = ABOUT_CONTACT_EMAIL;
   readonly maintainer = ABOUT_MAINTAINER;
   readonly updated = ABOUT_UPDATED;
+  readonly sourceUrl = ABOUT_SOURCE_URL;
   readonly feedbackEnabled = computed(() => {
     this.appConfig.config();
     return this.appConfig.featureFlag('productFeedback', false);
