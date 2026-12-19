@@ -50,8 +50,9 @@ updates:
       - dependency-name: "node"
         update-types: ["version-update:semver-major"]
       # Stay on nginx stable (even minor versions); odd minors are mainline.
+      # Numeric ranges: Dependabot's docker matcher does not expand ".x".
       - dependency-name: "nginx"
-        versions: ["1.31.x", "1.33.x", "1.35.x"]
+        versions: [">= 1.31, < 1.32", ">= 1.33, < 1.34", ">= 1.35, < 1.36"]
 
   # Dockerfile for the Go backend image
   - package-ecosystem: docker
