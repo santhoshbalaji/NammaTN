@@ -21,7 +21,7 @@ RUN --mount=type=cache,target=/app/.angular/cache \
 FROM scratch AS web-dist
 COPY --from=build /app/dist/front-end/browser /
 
-FROM nginx:1.30-alpine
+FROM nginx:1.31-alpine
 COPY --from=web-dist / /usr/share/nginx/html
 # Per-URL <head> for client-rendered pages: add the SSI include to the app
 # shell only (prerendered pages are untouched). Runs here, not in the node
