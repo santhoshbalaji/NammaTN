@@ -20,23 +20,6 @@ export const ABOUT_UPDATED = '20 December 2026';
 /** Public source repository (AGPL-3.0). */
 export const ABOUT_SOURCE_URL = 'https://github.com/santhoshbalaji/NammaTN';
 
-/** Tamil for the open-source section, registered by this lazy page only (keeps the initial bundle flat). */
-const ABOUT_SOURCE_TA: Readonly<Record<string, string>> = {
-  'Open source project': 'திறந்த மூலத் திட்டம்',
-  'NammaTN’s source code is public on GitHub under the GNU Affero General Public Licence v3.0 (AGPL-3.0).':
-    'நம்ம TN-இன் மூலக் குறியீடு GNU Affero General Public Licence v3.0 (AGPL-3.0) உரிமத்தின் கீழ் GitHub-இல் பொதுவில் உள்ளது.',
-  'View the source code on GitHub': 'GitHub-இல் மூலக் குறியீட்டைப் பார்க்கவும்',
-  'Contributions are welcome.': 'பங்களிப்புகள் வரவேற்கப்படுகின்றன.',
-  'Anyone can read how it works, report a problem or suggest a change. The maintainer reviews every change before it goes live.':
-    'இது எவ்வாறு செயல்படுகிறது என்பதை யார் வேண்டுமானாலும் படிக்கலாம், ஒரு குறையைத் தெரிவிக்கலாம் அல்லது ஒரு மாற்றத்தைப் பரிந்துரைக்கலாம். ஒவ்வொரு மாற்றமும் நேரலைக்கு வரும் முன் பராமரிப்பாளர் அதைச் சரிபார்க்கிறார்.',
-  'How to contribute': 'எவ்வாறு பங்களிப்பது',
-  'Security problems.': 'பாதுகாப்புக் குறைகள்.',
-  'Report them privately through GitHub, not in a public issue.':
-    'அவற்றைப் பொது issue-ஆகப் பதிவிடாமல், GitHub வழியாகத் தனிப்பட்ட முறையில் தெரிவிக்கவும்.',
-  'Report a vulnerability': 'பாதிப்பைத் தெரிவிக்கவும்',
-  'Source code is public under the AGPL-3.0 licence.': 'மூலக் குறியீடு AGPL-3.0 உரிமத்தின் கீழ் பொதுவில் உள்ளது.',
-};
-
 /**
  * About NammaTN — who builds it, why, how it is funded and how it stays
  * independent. A transparency platform has to be transparent about itself.
@@ -221,10 +204,6 @@ const ABOUT_SOURCE_TA: Readonly<Record<string, string>> = {
 })
 export class AboutComponent implements OnInit {
   readonly i18n = injectLayoutI18n();
-
-  constructor() {
-    this.i18n.extend(ABOUT_SOURCE_TA);
-  }
   private readonly meta = inject(MetaService);
   private readonly appConfig = inject(AppConfigService);
 

@@ -32,13 +32,21 @@ describe('About page', () => {
 
   it('says the project is open source and links the public repository', () => {
     const { el } = render();
-    expect(el.querySelector('#about-source')?.textContent).toContain('Open source project');
-    expect(el.textContent).toContain('AGPL-3.0');
-    const source = el.querySelector(`a[href="${ABOUT_SOURCE_URL}"]`);
-    expect(source?.textContent).toContain('View the source code on GitHub');
-    expect(source?.getAttribute('rel')).toBe('noopener noreferrer');
-    expect(el.querySelector(`a[href="${ABOUT_SOURCE_URL}/blob/main/CONTRIBUTING.md"]`)).not.toBeNull();
-    expect(el.querySelector(`a[href="${ABOUT_SOURCE_URL}/security/advisories/new"]`)).not.toBeNull();
+    expect(ABOUT_SOURCE_URL).toBe('https://github.com/santhoshbalaji/NammaTN');
+    const section = el.querySelector('#about-source')?.closest('section');
+    expect(section?.querySelector('h2')?.textContent).toContain('Open source project');
+    expect(section?.textContent).toContain('AGPL-3.0');
+    const links: [string, string][] = [
+      ['https://github.com/santhoshbalaji/NammaTN', 'View the source code on GitHub'],
+      ['https://github.com/santhoshbalaji/NammaTN/blob/main/CONTRIBUTING.md', 'How to contribute'],
+      ['https://github.com/santhoshbalaji/NammaTN/security/advisories/new', 'Report a vulnerability'],
+    ];
+    for (const [href, text] of links) {
+      const a = section?.querySelector(`a[href="${href}"]`);
+      expect(a?.textContent).toContain(text);
+      expect(a?.getAttribute('target')).toBe('_blank');
+      expect(a?.getAttribute('rel')).toBe('noopener noreferrer');
+    }
   });
 
   it('never mentions a party brand', () => {
@@ -57,8 +65,9 @@ describe('About page', () => {
     const text = (f.nativeElement as HTMLElement).textContent ?? '';
     expect(text).toContain('சுயாதீன டெவலப்பரான Santhosh Balaji S மட்டுமே');
     expect(text).not.toContain('{name}');
-    expect(text).toContain('திறந்த மூலத் திட்டம்');
-    expect(text).not.toContain('ஆதாரத்தைத் திற');
+    const sourceHeading = (f.nativeElement as HTMLElement).querySelector('#about-source')?.textContent ?? '';
+    expect(sourceHeading).toContain('திறந்த மூலத் திட்டம்');
+    expect(sourceHeading).not.toContain('ஆதாரத்தைத் திற');
     if (i18n.lang() !== 'en') i18n.toggle();
   });
 });
