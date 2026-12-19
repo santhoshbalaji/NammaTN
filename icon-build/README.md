@@ -26,6 +26,8 @@ the Dark appearance.
 
 ## Regenerating
 
+Needs Node.js 20.9 or later (sharp 0.35 dropped Node 18).
+
 ```sh
 cd icon-build
 npm install      # installs sharp (SVG → PNG rasteriser)

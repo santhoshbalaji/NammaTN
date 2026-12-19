@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Single-source generator for the NammaTN unified app icon across iOS, Android, web and Apple Icon Composer.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "build": "node generate.mjs"
   },
