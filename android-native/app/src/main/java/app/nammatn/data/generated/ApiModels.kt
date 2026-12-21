@@ -1907,7 +1907,8 @@ data class PoliceOrgHead(
     val source: String,
     val sourceLabel: String? = null,
     val curated: Boolean? = null,
-    val note: String? = null
+    val note: String? = null,
+    val dateNotPublished: Boolean? = null
 )
 
 @Serializable

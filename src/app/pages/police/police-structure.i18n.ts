@@ -131,6 +131,13 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
   // ── Curated holder (e.g. the DGP / HoPF) ──
   'Named in the official record linked here; the date is that record’s own last-updated date.':
     'இங்கு இணைக்கப்பட்ட அதிகாரப்பூர்வ பதிவில் குறிப்பிடப்பட்டவர்; தேதி அந்தப் பதிவு கடைசியாகப் புதுப்பிக்கப்பட்ட தேதி.',
+  // ── Undated directory holder (tn.gov.in HOD directory) ──
+  'Posting date not published': 'பணியேற்ற தேதி வெளியிடப்படவில்லை',
+  'posting date not published': 'பணியேற்ற தேதி வெளியிடப்படவில்லை',
+  'Read on': 'படித்த நாள்',
+  'read on': 'படித்த நாள்',
+  'Listed in the official directory linked here, which does not publish when the officer took up the post. The date shown is when NammaTN last read it.':
+    'இங்கு இணைக்கப்பட்ட அதிகாரப்பூர்வ அடைவில் பட்டியலிடப்பட்டவர்; அதிகாரி பதவியேற்ற தேதியை அந்த அடைவு வெளியிடவில்லை. காட்டப்படும் தேதி NammaTN அதைக் கடைசியாகப் படித்த நாள்.',
   // ── Kinds ──
   'State headquarters': 'மாநிலத் தலைமையகம்',
   'Wing': 'பிரிவு',

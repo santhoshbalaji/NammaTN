@@ -163,4 +163,27 @@ func TestPreferHead(t *testing.T) {
 		AsOf: "2026-10-12", Seen: "2026-11-17"}, "DGP"); h != nil {
 		t.Errorf("non-government source accepted: %+v", h)
 	}
+
+	// An undated directory listing: shown with the read date, flagged, and
+	// never preferred over a different person in a dated portal record.
+	hod := "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA=="
+	undated := curatedHead(&policedata.OrgHolder{Name: "Garad Karun Uddhavrao", Title: "SP, Organised Crime Intelligence Unit",
+		SourceURL: hod, SourceLabel: "tn.gov.in HOD directory", Seen: "2026-12-21", DateNotPublished: true}, "")
+	if undated == nil || !undated.DateNotPublished || !undated.AsOf.Equal(day("2026-12-21")) || undated.RankAbbr != "SP" {
+		t.Fatalf("undated head: %+v", undated)
+	}
+	if got := preferHead(older, undated); got != older {
+		t.Errorf("undated listing must not override a dated portal record, got %+v", got)
+	}
+	if got := preferHead(nil, undated); got != undated {
+		t.Errorf("no portal head → undated listing, got %+v", got)
+	}
+	// date_not_published needs an empty as_of; a dated holder still needs one.
+	if h := curatedHead(&policedata.OrgHolder{Name: "X", Title: "SP", SourceLabel: "x", SourceURL: hod,
+		AsOf: "2026-10-12", Seen: "2026-12-21", DateNotPublished: true}, "SP"); h != nil {
+		t.Errorf("undated holder with an as_of accepted: %+v", h)
+	}
+	if h := curatedHead(&policedata.OrgHolder{Name: "X", Title: "SP", SourceLabel: "x", SourceURL: hod, Seen: "2026-12-21"}, "SP"); h != nil {
+		t.Errorf("dated holder without as_of accepted: %+v", h)
+	}
 }

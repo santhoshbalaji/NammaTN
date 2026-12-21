@@ -1746,6 +1746,7 @@ export interface PoliceOrgHead {
   sourceLabel?: string;
   curated?: boolean;
   note?: string;
+  dateNotPublished?: boolean;
 }
 
 export interface PoliceOrgReference {

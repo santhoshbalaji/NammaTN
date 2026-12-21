@@ -79,8 +79,11 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                 @if (n.head; as h) {
                   <ui-list-card dense [title]="h.name | displayCase" [description]="h.designation | displayCase" [level]="3"
                     [link]="h.unitId ? ['/police/offices', h.unitId] : null" [chevron]="!!h.unitId">
-                    <ng-container badges>@if (h.rankAbbr) { <span hlmBadge variant="secondary">{{ h.rankAbbr }}</span> }</ng-container>
-                    <ng-container meta><span>{{ i18n.t('Post') }}: {{ i18n.t(n.headTitle || '') }}</span></ng-container>
+                    <ng-container badges>
+                      @if (h.rankAbbr) { <span hlmBadge variant="secondary">{{ h.rankAbbr }}</span> }
+                      @if (h.dateNotPublished) { <span hlmBadge variant="outline">{{ i18n.t('Posting date not published') }}</span> }
+                    </ng-container>
+                    <ng-container meta><span>{{ i18n.t('Post') }}: {{ n.headTitle ? i18n.t(n.headTitle) : (h.designation | displayCase) }}</span></ng-container>
                   </ui-list-card>
                 } @else if (n.headTitle) {
                   <p class="sn-text"><strong>{{ i18n.t(n.headTitle) }}</strong></p>
@@ -89,8 +92,11 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                   <p class="sn-muted">{{ i18n.t('The note does not state who heads this unit.') }}</p>
                 }
                 @if (n.head; as h) {
-                  <ui-source-note foot compact [asOf]="h.asOf" [sources]="[{ label: h.sourceLabel || 'police.tn.gov.in', href: h.source }]"
-                    [coverage]="h.curated
+                  <ui-source-note foot compact [asOf]="h.asOf" [asOfLabel]="h.dateNotPublished ? i18n.t('Read on') : ''"
+                    [sources]="[{ label: h.sourceLabel || 'police.tn.gov.in', href: h.source }]"
+                    [coverage]="h.dateNotPublished
+                      ? i18n.t('Listed in the official directory linked here, which does not publish when the officer took up the post. The date shown is when NammaTN last read it.')
+                      : h.curated
                       ? i18n.t('Named in the official record linked here; the date is that record’s own last-updated date.')
                       : i18n.t('The senior-most officer the official portal lists in this post’s rank for this unit.')" />
                 }

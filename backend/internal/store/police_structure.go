@@ -482,6 +482,9 @@ type OrgHead struct {
 	SourceLabel string    `json:"sourceLabel,omitempty"`
 	Curated     bool      `json:"curated,omitempty"`
 	Note        string    `json:"note,omitempty"`
+	// DateNotPublished: the source names the holder but gives no date; AsOf
+	// is then the date NammaTN read the source, not a record date.
+	DateNotPublished bool `json:"dateNotPublished,omitempty"`
 }
 
 // curatedHead turns a dataset holder into an OrgHead (nil when absent/invalid).
@@ -489,13 +492,40 @@ func curatedHead(h *policedata.OrgHolder, headRank string) *OrgHead {
 	if h == nil || policedata.ValidateHolder(*h) != nil {
 		return nil
 	}
-	asOf, _ := time.Parse("2006-01-02", h.AsOf)
+	date := h.AsOf
+	if h.DateNotPublished {
+		date = h.Seen
+	}
+	asOf, _ := time.Parse("2006-01-02", date)
 	abbr := policedata.RankAbbr(h.Title)
+	if abbr == "" {
+		abbr = leadingRankAbbr(h.Title)
+	}
 	if abbr == "" {
 		abbr = headRank
 	}
 	return &OrgHead{Name: h.Name, Designation: h.Title, RankAbbr: abbr, AsOf: asOf,
-		Source: h.SourceURL, SourceLabel: h.SourceLabel, Curated: true, Note: h.Note}
+		Source: h.SourceURL, SourceLabel: h.SourceLabel, Curated: true, Note: h.Note,
+		DateNotPublished: h.DateNotPublished}
+}
+
+// leadingRankAbbr reads a rank abbreviation that opens a designation, as the
+// tn.gov.in HOD directory words posts ("ADGP, Welfare", "SP, Special Division").
+func leadingRankAbbr(title string) string {
+	first, _, _ := strings.Cut(strings.TrimSpace(title), ",")
+	switch strings.ToUpper(strings.TrimSpace(first)) {
+	case "DGP":
+		return "DGP"
+	case "ADGP":
+		return "ADGP"
+	case "IGP":
+		return "IGP"
+	case "DIGP", "DIG":
+		return "DIG"
+	case "SP":
+		return "SP"
+	}
+	return ""
 }
 
 // headPersonKey folds a name for comparing two records of the same person
@@ -517,7 +547,8 @@ func headPersonKey(name string) string {
 // preferHead reconciles a portal-derived head with a curated one. The same
 // person → the portal row (it links to the live office). Different people →
 // the more recent official record wins (portal: its sync time; curated: the
-// source's own date), so neither silently overrides a newer record.
+// source's own date), so neither silently overrides a newer record. An
+// undated curated listing loses to the portal.
 func preferHead(portal, curated *OrgHead) *OrgHead {
 	switch {
 	case curated == nil:
@@ -526,6 +557,8 @@ func preferHead(portal, curated *OrgHead) *OrgHead {
 		return curated
 	case headPersonKey(portal.Name) == headPersonKey(curated.Name):
 		return portal
+	case curated.DateNotPublished:
+		return portal // an undated listing never overrides a dated record
 	case curated.AsOf.After(portal.AsOf):
 		return curated
 	default:

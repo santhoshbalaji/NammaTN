@@ -284,7 +284,17 @@
     "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
    },
    "chart": "222",
-   "sort": 3
+   "sort": 3,
+   "holder": {
+    "name": "Dr Maheshwar Dayal",
+    "title": "ADGP, Administration",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "phq-headquarters",
@@ -327,7 +337,17 @@
     "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
    },
    "chart": "222",
-   "sort": 4
+   "sort": 4,
+   "holder": {
+    "name": "Ayush Mani Tiwari",
+    "title": "ADGP, Headquarters, DGP/HOPF, Chennai",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "phq-welfare",
@@ -346,7 +366,17 @@
     }
    ],
    "chart": "222",
-   "sort": 5
+   "sort": 5,
+   "holder": {
+    "name": "Dr Mahender Kumar Rathod",
+    "title": "ADGP, Welfare",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "phq-modernisation",
@@ -1746,7 +1776,17 @@
      "sanctioned": 203
     }
    ],
-   "sort": 77
+   "sort": 77,
+   "holder": {
+    "name": "N. Silambarasan",
+    "title": "SP, Special Division, SB CID",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "ociu",
@@ -1777,7 +1817,17 @@
    "digigov_org_ids": [
     "70027401"
    ],
-   "sort": 78
+   "sort": 78,
+   "holder": {
+    "name": "Garad Karun Uddhavrao",
+    "title": "SP, Organised Crime Intelligence Unit",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "ats",

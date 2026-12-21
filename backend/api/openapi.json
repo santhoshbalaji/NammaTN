@@ -12824,7 +12824,7 @@
           "asOf": {
             "type": "string",
             "format": "date-time",
-            "description": "When the official portal data was last synced, or for a curated holder the date the official source states."
+            "description": "When the official portal data was last synced, or for a curated holder the date the official source states (the date NammaTN read the source when dateNotPublished)."
           },
           "source": {
             "type": "string",
@@ -12839,6 +12839,10 @@
           },
           "note": {
             "type": "string"
+          },
+          "dateNotPublished": {
+            "type": "boolean",
+            "description": "True when the official listing names the holder but publishes no posting date."
           }
         }
       },

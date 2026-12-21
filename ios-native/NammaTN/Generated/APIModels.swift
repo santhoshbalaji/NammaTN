@@ -1778,6 +1778,7 @@ enum API {
         var sourceLabel: String?
         var curated: Bool?
         var note: String?
+        var dateNotPublished: Bool?
     }
 
     struct PoliceOrgReference: Codable, Sendable {

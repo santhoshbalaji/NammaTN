@@ -198,7 +198,7 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
     <ng-template #headLine let-n>
       @if (n.head; as h) {
         <p class="ps-head">{{ i18n.t(n.headTitle || h.designation) }}: <strong>{{ h.name | displayCase }}</strong>
-          <span class="ps-muted">&#32;({{ i18n.t('as of') }} {{ h.asOf | date: 'd MMM y' }} ·
+          <span class="ps-muted">&#32;(@if (h.dateNotPublished) { {{ i18n.t('posting date not published') }} · {{ i18n.t('read on') }} } @else { {{ i18n.t('as of') }} } {{ h.asOf | date: 'd MMM y' }} ·
             @if (h.curated) { <a class="ps-src" [href]="h.source" target="_blank" rel="noopener">{{ h.sourceLabel || 'police.tn.gov.in' }}</a> } @else { police.tn.gov.in })</span></p>
       } @else if (n.headTitle) {
         <p class="ps-head">{{ i18n.t(n.headTitle) }} · <span class="ps-muted">{{ i18n.t('officer not published') }}</span></p>

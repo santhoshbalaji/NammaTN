@@ -80,6 +80,11 @@ type OrgHolder struct {
 	AsOf        string `json:"as_of"`        // YYYY-MM-DD the source states (e.g. its last-updated date)
 	Seen        string `json:"seen"`         // YYYY-MM-DD NammaTN last read the source
 	Note        string `json:"note,omitempty"`
+	// DateNotPublished marks an official listing that names the holder but
+	// publishes no date (e.g. the tn.gov.in HOD directory). as_of must then be
+	// empty; the page shows the date NammaTN read the source and says the
+	// posting date is not published. Owner decision 2026-12-21.
+	DateNotPublished bool `json:"date_not_published,omitempty"`
 }
 
 // officialSourceHosts are the government domains a structure record may cite.
@@ -91,14 +96,20 @@ func ValidateHolder(h OrgHolder) error {
 	if strings.TrimSpace(h.Name) == "" || strings.TrimSpace(h.Title) == "" || strings.TrimSpace(h.SourceLabel) == "" {
 		return fmt.Errorf("name, title and source_label are required")
 	}
-	if _, err := time.Parse("2006-01-02", h.AsOf); err != nil {
-		return fmt.Errorf("as_of %q: want YYYY-MM-DD", h.AsOf)
-	}
 	if _, err := time.Parse("2006-01-02", h.Seen); err != nil {
 		return fmt.Errorf("seen %q: want YYYY-MM-DD", h.Seen)
 	}
-	if h.Seen < h.AsOf {
-		return fmt.Errorf("seen %s is before as_of %s", h.Seen, h.AsOf)
+	if h.DateNotPublished {
+		if h.AsOf != "" {
+			return fmt.Errorf("as_of %q: must be empty when date_not_published", h.AsOf)
+		}
+	} else {
+		if _, err := time.Parse("2006-01-02", h.AsOf); err != nil {
+			return fmt.Errorf("as_of %q: want YYYY-MM-DD", h.AsOf)
+		}
+		if h.Seen < h.AsOf {
+			return fmt.Errorf("seen %s is before as_of %s", h.Seen, h.AsOf)
+		}
 	}
 	return validateOfficialSourceURL(h.SourceURL)
 }

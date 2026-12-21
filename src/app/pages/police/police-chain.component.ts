@@ -46,7 +46,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
               </div>
               @if (s.head; as h) {
                 <p class="pc-head">{{ h.rankAbbr || (h.designation | displayCase) }} · {{ h.name | displayCase }}
-                  <span class="pc-asof">({{ i18n.t('as of') }} {{ h.asOf | date: 'd MMM y' }}@if (h.curated) { · {{ h.sourceLabel }} })</span></p>
+                  <span class="pc-asof">(@if (h.dateNotPublished) { {{ i18n.t('posting date not published') }} · {{ i18n.t('read on') }} } @else { {{ i18n.t('as of') }} } {{ h.asOf | date: 'd MMM y' }}@if (h.curated) { · {{ h.sourceLabel }} })</span></p>
               } @else if (s.headTitle) {
                 <p class="pc-head">{{ i18n.t(s.headTitle) }} · <span class="pc-muted">{{ i18n.t('officer not published') }}</span></p>
               }
