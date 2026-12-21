@@ -131,6 +131,65 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
   // ── Curated holder (e.g. the DGP / HoPF) ──
   'Named in the official record linked here; the date is that record’s own last-updated date.':
     'இங்கு இணைக்கப்பட்ட அதிகாரப்பூர்வ பதிவில் குறிப்பிடப்பட்டவர்; தேதி அந்தப் பதிவு கடைசியாகப் புதுப்பிக்கப்பட்ட தேதி.',
+  // ── Unit summaries (Police Policy Note 2026-27) ──
+  'Collects, collates and shares information on security, peace and other matters of public importance. It is made up of six units and is led by the Inspector General of Police (Intelligence).':
+    'பாதுகாப்பு, அமைதி மற்றும் பொது முக்கியத்துவம் வாய்ந்த விவகாரங்கள் குறித்த தகவல்களைத் திரட்டித் தொகுத்துப் பகிர்கிறது. ஆறு பிரிவுகளைக் கொண்ட இது, காவல்துறைத் தலைவர் (நுண்ணறிவு) தலைமையில் இயங்குகிறது.',
+  'Watches for rumours and posts likely to disturb public peace, follows developments among labour, student, farmer and service groups, and shares intelligence in advance so that preventive action can be taken.':
+    'பொது அமைதியைக் குலைக்கக்கூடிய வதந்திகளையும் பதிவுகளையும் கண்காணிக்கிறது; தொழிலாளர், மாணவர், விவசாயி மற்றும் பணியாளர் அமைப்புகளின் நிகழ்வுகளைக் கவனிக்கிறது; தடுப்பு நடவடிக்கைக்காக முன்கூட்டியே தகவல்களைப் பகிர்கிறது.',
+  'Formed in 1987 by splitting the Special Branch CID. It looks after the security of VIPs, visiting foreign heads and other protected persons.':
+    'சிறப்புப் பிரிவு சி.ஐ.டி.யைப் பிரித்து 1987-இல் உருவாக்கப்பட்டது. மிக முக்கியப் பிரமுகர்கள், வருகை தரும் வெளிநாட்டுத் தலைவர்கள் மற்றும் பாதுகாக்கப்பட்ட நபர்களின் பாதுகாப்பைக் கவனிக்கிறது.',
+  'Formed in 2024 within the Intelligence Wing. Its units at Chennai, Coimbatore and Madurai are police stations with powers to investigate scheduled offences.':
+    'நுண்ணறிவுப் பிரிவில் 2024-இல் உருவாக்கப்பட்டது. சென்னை, கோயம்புத்தூர், மதுரை ஆகிய இடங்களில் உள்ள இதன் பிரிவுகள், பட்டியலிடப்பட்ட குற்றங்களை விசாரிக்கும் அதிகாரம் கொண்ட காவல் நிலையங்களாகும்.',
+  'The State’s premier investigating agency for sensitive and complex criminal cases. It takes up cases entrusted by the High Court, the Government and the Director General of Police.':
+    'உணர்வுபூர்வமான, சிக்கலான குற்ற வழக்குகளுக்கான மாநிலத்தின் முதன்மை விசாரணை அமைப்பு. உயர் நீதிமன்றம், அரசு மற்றும் காவல்துறைத் தலைமை இயக்குநர் ஒப்படைக்கும் வழக்குகளை விசாரிக்கிறது.',
+  'Deals with cyber crime across the State from its headquarters in Chennai, through three divisions: the command centre, the investigation centre and Cyber Arangam.':
+    'சென்னைத் தலைமையகத்திலிருந்து மாநிலம் முழுவதும் இணையக் குற்றங்களைக் கையாள்கிறது. கட்டளை மையம், விசாரணை மையம், சைபர் அரங்கம் என மூன்று பிரிவுகளைக் கொண்டது.',
+  'First formed at Chennai in 1963. Its units gather intelligence, detect and investigate offences involving narcotic drugs and psychotropic substances.':
+    'சென்னையில் 1963-இல் முதன்முதலில் உருவாக்கப்பட்டது. போதைப்பொருள் மற்றும் மனமயக்கப் பொருள் குற்றங்கள் குறித்துத் தகவல் திரட்டி, கண்டறிந்து, விசாரிக்கிறது.',
+  'Established in 2017 to enforce intellectual property laws. It has 12 units, three of them in Chennai.':
+    'அறிவுசார் சொத்துரிமைச் சட்டங்களைச் செயல்படுத்த 2017-இல் நிறுவப்பட்டது. 12 பிரிவுகள் உள்ளன; அவற்றில் மூன்று சென்னையில் உள்ளன.',
+  'Runs the 15 Tamil Nadu Special Police battalions, a training centre and the Small Arms Unit at Avadi. Its personnel are sent for law and order and election duties within and outside the State.':
+    '15 தமிழ்நாடு சிறப்புக் காவல் படைப்பிரிவுகள், ஒரு பயிற்சி மையம், ஆவடியில் உள்ள சிறு ஆயுதப் பிரிவு ஆகியவற்றை நிர்வகிக்கிறது. மாநிலத்திற்குள்ளும் வெளியிலும் சட்டம் ஒழுங்கு மற்றும் தேர்தல் பணிகளுக்கு இதன் காவலர்கள் அனுப்பப்படுகின்றனர்.',
+  'Reserve battalions based across the State. They reinforce local police during disturbances, festivals and elections, guard vital installations and help in disaster relief.':
+    'மாநிலம் முழுவதும் அமைந்துள்ள காவல் படைப்பிரிவுகள். கலவரம், திருவிழா, தேர்தல் காலங்களில் உள்ளூர்க் காவல்துறைக்கு வலுச்சேர்க்கின்றன; முக்கிய நிறுவல்களைக் காக்கின்றன; பேரிடர் நிவாரணத்தில் உதவுகின்றன.',
+  'Prevents and detects crime and maintains law and order on the railways, for the safety of passengers. It has two railway police districts, Chennai and Tiruchirappalli.':
+    'பயணிகளின் பாதுகாப்பிற்காக இரயில்வேயில் குற்றங்களைத் தடுத்துக் கண்டறிந்து, சட்டம் ஒழுங்கைப் பராமரிக்கிறது. சென்னை, திருச்சிராப்பள்ளி என இரண்டு இரயில்வே காவல் மாவட்டங்கள் உள்ளன.',
+  'Has four subdivisions: Chennai Egmore, Central Chennai, Coimbatore and Salem.':
+    'சென்னை எழும்பூர், சென்னை சென்ட்ரல், கோயம்புத்தூர், சேலம் என நான்கு உட்கோட்டங்களைக் கொண்டது.',
+  'Established in 1932. It has three subdivisions: Tiruchirappalli, Madurai and Tirunelveli.':
+    '1932-இல் நிறுவப்பட்டது. திருச்சிராப்பள்ளி, மதுரை, திருநெல்வேலி என மூன்று உட்கோட்டங்களைக் கொண்டது.',
+  'Constituted in 1993 to keep armed extremists out of forest areas, secure forest regions and handle special situations that need expert intervention.':
+    'வனப்பகுதிகளில் ஆயுதமேந்திய தீவிரவாதிகளின் ஊடுருவலைத் தடுக்கவும், வனப்பகுதிகளைப் பாதுகாக்கவும், சிறப்புச் சூழல்களைக் கையாளவும் 1993-இல் அமைக்கப்பட்டது.',
+  'Controls the Tamil Nadu Commando Force, the Tamil Nadu Commando School and the Tamil Nadu Disaster Response Force.':
+    'தமிழ்நாடு கமாண்டோ படை, தமிழ்நாடு கமாண்டோ பள்ளி, தமிழ்நாடு பேரிடர் மீட்புப் படை ஆகியவை இதன் கட்டுப்பாட்டில் இயங்குகின்றன.',
+  'Set up under the Tamil Nadu Home Guards Act and Rules, 1963. It helps the police with law and order, traffic, first aid, and flood and disaster relief.':
+    'தமிழ்நாடு ஊர்க்காவல் படைச் சட்டம் மற்றும் விதிகள், 1963-இன் கீழ் நிறுவப்பட்ட படை. சட்டம் ஒழுங்கு, போக்குவரத்து, முதலுதவி, வெள்ளம் மற்றும் பேரிடர் நிவாரணப் பணிகளில் காவல்துறைக்கு உதவுகிறது.',
+  'Established in 1972 to prevent atrocities against Scheduled Castes and Scheduled Tribes and to promote social harmony.':
+    'பட்டியல் சாதியினர் மற்றும் பழங்குடியினருக்கு எதிரான வன்கொடுமைகளைத் தடுக்கவும் சமூக நல்லிணக்கத்தை வளர்க்கவும் 1972-இல் நிறுவப்பட்டது.',
+  'Formed in 2005 as the State Traffic Planning Cell to reduce road accidents and improve road safety; later renamed.':
+    'சாலை விபத்துகளைக் குறைக்கவும் சாலைப் பாதுகாப்பை மேம்படுத்தவும் 2005-இல் மாநிலப் போக்குவரத்துத் திட்டமிடல் பிரிவாக உருவாக்கப்பட்டது; பின்னர் பெயர் மாற்றப்பட்டது.',
+  'Improves the crime records system. It consists of the Police Computer Wing, Finger Print Bureau, Modus Operandi Bureau and Statistical Cell.':
+    'குற்றப் பதிவேட்டு முறையை மேம்படுத்துகிறது. காவல் கணினிப் பிரிவு, விரல்ரேகைப் பிரிவு, குற்றச் செயல்முறைப் பிரிவு, புள்ளியியல் பிரிவு ஆகியவற்றைக் கொண்டது.',
+  'Constituted in 1971 to computerise crime and criminal records. It is the nodal agency for the Crime and Criminal Tracking Network and Systems (CCTNS).':
+    'குற்றம் மற்றும் குற்றவாளிகள் பதிவேடுகளைக் கணினிமயமாக்க 1971-இல் அமைக்கப்பட்டது. குற்றம் மற்றும் குற்றவாளிகள் கண்காணிப்பு வலையமைப்பிற்கான (CCTNS) முதன்மை முகமை.',
+  'Trains police officers of the rank of Sub-Inspector and above on a 129-acre campus at Oonamancherry, Vandalur. Training began there on 15 March 2008.':
+    'வண்டலூர் ஊனமாஞ்சேரியில் 129 ஏக்கர் வளாகத்தில், உதவி ஆய்வாளர் மற்றும் அதற்கு மேற்பட்ட நிலை அதிகாரிகளுக்குப் பயிற்சி அளிக்கிறது. பயிற்சிகள் 15 மார்ச் 2008-இல் தொடங்கின.',
+  'A Government company established in 1981 to build housing for police personnel. It now also builds for the police, fire, prisons and forensic departments, among others.':
+    'காவலர்களுக்கு வீடுகள் கட்ட 1981-இல் நிறுவப்பட்ட அரசு நிறுவனம். தற்போது காவல், தீயணைப்பு, சிறை, தடய அறிவியல் உள்ளிட்ட துறைகளுக்கும் கட்டடங்கள் கட்டுகிறது.',
+  'Follows up important police cases before the Madras High Court, its Madurai Bench and the Supreme Court.':
+    'சென்னை உயர் நீதிமன்றம், அதன் மதுரைக் கிளை மற்றும் உச்ச நீதிமன்றத்தில் உள்ள முக்கியக் காவல்துறை வழக்குகளைப் பின்தொடர்கிறது.',
+  'Headed by the Commissioner of Police, assisted by 5 Additional, 8 Joint and 31 Deputy Commissioners.':
+    'காவல் ஆணையர் தலைமையில் இயங்குகிறது; 5 கூடுதல், 8 இணை மற்றும் 31 துணை ஆணையர்கள் உதவுகின்றனர்.',
+  'Formed when the erstwhile Greater Chennai Police was split into three commissionerates.':
+    'முந்தைய பெருநகர சென்னைக் காவல்துறை மூன்று ஆணையரகங்களாகப் பிரிக்கப்பட்டபோது உருவாக்கப்பட்டது.',
+  'Formed when the Greater Chennai Police was split into three, with some stations added from Tiruvallur district.':
+    'பெருநகர சென்னைக் காவல்துறை மூன்றாகப் பிரிக்கப்பட்டு, திருவள்ளூர் மாவட்டத்தின் சில நிலையங்களும் சேர்க்கப்பட்டு உருவாக்கப்பட்டது.',
+  // ── Officers the public contact pages list ──
+  'Name': 'பெயர்',
+  'Officers in this unit': 'இந்தப் பிரிவின் அதிகாரிகள்',
+  'Designations are shown as police.tn.gov.in words them.': 'பதவிப் பெயர்கள் police.tn.gov.in குறிப்பிடும் வடிவிலேயே காட்டப்படுகின்றன.',
+  'The officer police.tn.gov.in lists for this post on its public contact pages.': 'police.tn.gov.in-இன் பொதுத் தொடர்புப் பக்கங்களில் இந்தப் பதவிக்குப் பட்டியலிடப்பட்டுள்ள அதிகாரி.',
+  'The senior-most officer police.tn.gov.in lists for this unit. The Policy Note gives a different rank for the head post.': 'இந்தப் பிரிவுக்கு police.tn.gov.in பட்டியலிடும் மிக மூத்த அதிகாரி. தலைமைப் பதவிக்குக் கொள்கை விளக்கக் குறிப்பு வேறொரு பதவிநிலையைக் குறிப்பிடுகிறது.',
   // ── Undated directory holder (tn.gov.in HOD directory) ──
   'Posting date not published': 'பணியேற்ற தேதி வெளியிடப்படவில்லை',
   'posting date not published': 'பணியேற்ற தேதி வெளியிடப்படவில்லை',

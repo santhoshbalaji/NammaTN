@@ -503,7 +503,7 @@ func isPlaceholderOfficer(name string) bool {
 	if u == "" {
 		return true
 	}
-	for _, k := range []string{"NOMINATED", "VACANT", "NOT FILLED", "NIL"} {
+	for _, k := range []string{"NOMINATED", "VACANT", "VACCANT", "VACATN", "NOT FILLED", "NIL", "CONTROL ROOM"} {
 		if strings.Contains(u, k) {
 			return true
 		}

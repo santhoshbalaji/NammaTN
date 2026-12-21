@@ -509,21 +509,18 @@ func curatedHead(h *policedata.OrgHolder, headRank string) *OrgHead {
 		DateNotPublished: h.DateNotPublished}
 }
 
-// leadingRankAbbr reads a rank abbreviation that opens a designation, as the
-// tn.gov.in HOD directory words posts ("ADGP, Welfare", "SP, Special Division").
+// leadingRankAbbr reads the rank abbreviation that opens a designation, as the
+// official directories word posts ("ADGP, Welfare", "DIGP Vellore", "SP NIB").
 func leadingRankAbbr(title string) string {
-	first, _, _ := strings.Cut(strings.TrimSpace(title), ",")
-	switch strings.ToUpper(strings.TrimSpace(first)) {
-	case "DGP":
-		return "DGP"
-	case "ADGP":
-		return "ADGP"
-	case "IGP":
-		return "IGP"
-	case "DIGP", "DIG":
+	first := strings.ToUpper(title)
+	if i := strings.IndexFunc(first, func(r rune) bool { return r < 'A' || r > 'Z' }); i >= 0 {
+		first = first[:i]
+	}
+	switch first {
+	case "DGP", "ADGP", "IGP", "DIG", "AIG", "SP", "ADSP", "DSP":
+		return first
+	case "DIGP":
 		return "DIG"
-	case "SP":
-		return "SP"
 	}
 	return ""
 }
@@ -616,6 +613,15 @@ type OrgUnitDetail struct {
 	Children []OrgUnit    `json:"children"` // direct children, in order
 	Posts    []OrgPostRow `json:"posts"`
 	Offices  []OrgOffice  `json:"offices"`
+	Officers []OrgOfficer `json:"officers"` // wings, HQ branches, zones and ranges: who the public pages list
+}
+
+// OrgOfficer is an officer the public Contact Us pages list for a node.
+type OrgOfficer struct {
+	Name        string    `json:"name"`
+	Designation string    `json:"designation"`
+	UnitID      int       `json:"unitId"`
+	AsOf        time.Time `json:"asOf"`
 }
 
 // ListOrgUnits returns every node with counts and plausible live heads, in
@@ -676,7 +682,21 @@ func (s *PoliceStore) ListOrgUnits(ctx context.Context) ([]OrgUnit, error) {
 			holders[n.Slug] = n.Holder
 		}
 	}
+	public, err := s.publicOfficers(ctx)
+	if err != nil {
+		return nil, err
+	}
 	for i := range out {
+		if pub, ok := public[out[i].Slug]; ok {
+			if pub.head != nil {
+				heads[out[i].ID] = pub.head
+			}
+			if out[i].OfficeID == nil && len(pub.officers) > 0 {
+				id := pub.officers[0].UnitID
+				out[i].OfficeID, out[i].OfficeCount = &id, 1
+				out[i].OfficerCount = len(pub.officers)
+			}
+		}
 		out[i].Head = preferHead(heads[out[i].ID], curatedHead(holders[out[i].Slug], out[i].HeadRank))
 	}
 	return out, nil
@@ -741,6 +761,76 @@ func (s *PoliceStore) orgHeads(ctx context.Context, units []OrgUnit) (map[int]*O
 	return out, nil
 }
 
+// nodeOfficers are the officers the public pages list for one node.
+type nodeOfficers struct {
+	head     *OrgHead
+	officers []OrgOfficer
+}
+
+// publicOfficers matches the public Contact Us blocks to structure nodes by
+// exact block name and designation (policedata.StructurePublicPosts). A head
+// needs exactly one real person in the head post.
+func (s *PoliceStore) publicOfficers(ctx context.Context) (map[string]nodeOfficers, error) {
+	rows, err := s.pool.Query(ctx, `
+		SELECT u.name, u.id, u.updated_at, po.name, po.designation
+		FROM police_officers po JOIN police_units u ON u.id = po.unit_id
+		WHERE u.public_section_code IS NOT NULL AND u.duplicate_of IS NULL AND u.unit_type = 'Special Unit'
+		ORDER BY u.id, po.rank_order, po.sort_order, po.id`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	blocks := map[string][]OrgOfficer{}
+	for rows.Next() {
+		var block string
+		var o OrgOfficer
+		if err := rows.Scan(&block, &o.UnitID, &o.AsOf, &o.Name, &o.Designation); err != nil {
+			return nil, err
+		}
+		if isPlaceholderOfficer(o.Name) {
+			continue
+		}
+		k := policedata.PublicPostKey(block)
+		blocks[k] = append(blocks[k], o)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	out := map[string]nodeOfficers{}
+	for slug, p := range policedata.StructurePublicPosts() {
+		if n := matchPublicPosts(p, blocks[policedata.PublicPostKey(p.Section)]); len(n.officers) > 0 {
+			out[slug] = n
+		}
+	}
+	return out, nil
+}
+
+// matchPublicPosts picks a node's officers out of its block, head first.
+func matchPublicPosts(p policedata.PublicPosts, block []OrgOfficer) nodeOfficers {
+	others := map[string]bool{}
+	for _, t := range p.Others {
+		others[policedata.PublicPostKey(t)] = true
+	}
+	head := policedata.PublicPostKey(p.Head)
+	var n nodeOfficers
+	var heads, rest []OrgOfficer
+	for _, o := range block {
+		switch k := policedata.PublicPostKey(o.Designation); {
+		case head != "" && k == head:
+			heads = append(heads, o)
+		case p.Whole || others[k]:
+			rest = append(rest, o)
+		}
+	}
+	n.officers = append(heads, rest...)
+	if len(heads) == 1 {
+		h := heads[0]
+		n.head = &OrgHead{Name: h.Name, Designation: h.Designation, RankAbbr: leadingRankAbbr(h.Designation),
+			UnitID: h.UnitID, AsOf: h.AsOf, Source: "https://www.police.tn.gov.in"}
+	}
+	return n
+}
+
 // OrgUnitBySlug returns one node with its chain, children, posts and mapped
 // offices. (nil, nil) when the slug is unknown.
 func (s *PoliceStore) OrgUnitBySlug(ctx context.Context, slug string) (*OrgUnitDetail, error) {
@@ -760,7 +850,7 @@ func (s *PoliceStore) OrgUnitDetailFrom(ctx context.Context, all []OrgUnit, slug
 	if !ok {
 		return nil, nil
 	}
-	d := &OrgUnitDetail{OrgUnit: all[i], Chain: []OrgUnit{}, Children: []OrgUnit{}, Posts: []OrgPostRow{}, Offices: []OrgOffice{}}
+	d := &OrgUnitDetail{OrgUnit: all[i], Chain: []OrgUnit{}, Children: []OrgUnit{}, Posts: []OrgPostRow{}, Offices: []OrgOffice{}, Officers: []OrgOfficer{}}
 	for p := all[i].Parent; p != ""; {
 		j, ok := idx[p]
 		if !ok {
@@ -803,7 +893,18 @@ func (s *PoliceStore) OrgUnitDetailFrom(ctx context.Context, all []OrgUnit, slug
 		}
 		d.Offices = append(d.Offices, o)
 	}
-	return d, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+	public, err := s.publicOfficers(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if pub, ok := public[slug]; ok {
+		d.Officers = pub.officers
+	}
+	return d, nil
 }
 
 // orgSlugsByUnit returns police_units.id → structure slug for mapped offices.

@@ -13106,6 +13106,32 @@
           }
         }
       },
+      "PoliceOrgOfficer": {
+        "type": "object",
+        "required": [
+          "name",
+          "designation",
+          "unitId",
+          "asOf"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "designation": {
+            "type": "string",
+            "description": "The post as the official page words it."
+          },
+          "unitId": {
+            "type": "integer",
+            "description": "The live office the officer is listed in."
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "PoliceOrgReference": {
         "type": "object",
         "required": [
@@ -13147,6 +13173,13 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PoliceOrgUnit"
+                }
+              },
+              "officers": {
+                "type": "array",
+                "description": "Officers the public police.tn.gov.in contact pages list for this unit (wings, Police Headquarters branches, zones and ranges), head first. Empty for police districts and commissionerates: see their office.",
+                "items": {
+                  "$ref": "#/components/schemas/PoliceOrgOfficer"
                 }
               },
               "references": {

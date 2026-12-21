@@ -400,20 +400,3 @@ func LooseStationKey(name string) string {
 	}
 	return b.String()
 }
-
-// structurePublicSections links structure wings to the office the public
-// Contact Us pages publish for them (police_units.name = the block's name).
-// Their DigiGov organisation IDs named branch offices that are no longer
-// police units: units are the public blocks only.
-var structurePublicSections = map[string]string{
-	"cb-cid":             "CB CID",
-	"eow":                "Economic Offences Wing",
-	"sb-cid":             "Security Branch CID",
-	"civil-supplies-cid": "Civil Supplies CID",
-	"csg":                "Coastal Security Group",
-	"scrb":               "State Crime Records Bureau",
-	"sjhr":               "Social Justice and Human Rights",
-}
-
-// StructurePublicSections returns slug → public Contact Us block name.
-func StructurePublicSections() map[string]string { return structurePublicSections }

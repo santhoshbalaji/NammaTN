@@ -95,7 +95,8 @@ Police Head Quarters branches.
   district, "COMMISSIONER OF POLICE" for a city (else the single most senior
   officer in the head-rank band, e.g. one IGP in an IGP/DIG city), and for
   wings exactly one officer at the head rank. Two or more → "officer not
-  published". Zones and ranges have no live office, so no named head.
+  published". Zones, ranges, wings and HQ branches: see "Officers from the
+  public blocks".
 
 ## Match counts (prod-equivalent data, 17 Nov 2026)
 
@@ -183,23 +184,30 @@ date. It never overrides a different person in a dated portal record.
 
 | Post | Holder (as the directory words it) | Seen |
 |---|---|---|
-| ADGP, Administration (`phq-administration`) | Dr Maheshwar Dayal | 21 Dec 2026 |
-| ADGP, Headquarters (`phq-headquarters`) | Ayush Mani Tiwari | 21 Dec 2026 |
-| ADGP, Welfare (`phq-welfare`) | Dr Mahender Kumar Rathod | 21 Dec 2026 |
-| SP, Special Division, SB CID (`special-division`) | N. Silambarasan | 21 Dec 2026 |
+| IGP, Intelligence (`intelligence`) | Asra Garg | 21 Dec 2026 |
 | SP, Organised Crime Intelligence Unit (`ociu`) | Garad Karun Uddhavrao | 21 Dec 2026 |
 
-Only head posts are shown; the directory's IGP, DIG and AIG entries for the HQ
-branches are subordinate posts. Q Branch CID's SP line has no name in the
-directory, so that post stays "officer not published".
+Use this only when police.tn.gov.in lists nobody for the post: the directory
+lags behind it (on 21 Dec 2026 it still had previous holders for CB CID, Cyber
+Crime Wing and Enforcement).
+
+## Officers from the public blocks
+
+The Contact Us blocks on police.tn.gov.in name the zone IGPs, range DIGs, HQ
+branch heads and wing heads, but word posts as abbreviations ("DIGP Vellore"),
+and one block can cover many nodes. `policedata/public_posts.go` maps each node
+to its block and exact designations. The node page shows the head and the other
+officers, dated with the sync time. If the portal renames a post, the node goes
+back to "officer not published" until the map is updated.
 
 ## What's missing
 
 - **Sub-divisions (277) and circles**: the note gives only the count and no
   station → sub-division mapping, so they are not in the tree.
-- **Named zone and range heads** (IGPs/DIGs), ADGP L&O and wing heads: the
-  portal does not publish zone or range offices, and no official, dated source
-  for those names was found, so those posts show "officer not published".
+- **Heads still unnamed** (22 Dec 2026): Tirupathur district (the portal lists
+  no Superintendent), Enforcement Bureau CID, ANTF, ATS, 'Q' Branch CID, SB-CID,
+  Singappen STF, TNDRF, Finger Print Bureau, the training centre and Avadi's two
+  Law and Order districts. No official page names a current holder.
 - **Greater Chennai / Tambaram / Avadi station lists**: `getPSListFromDistrict`
   returns none, so most Chennai-area stations are unmapped.
 - **Head ranks not stated in the note**: Crime against Women and Children Wing

@@ -187,3 +187,60 @@ func TestPreferHead(t *testing.T) {
 		t.Errorf("dated holder without as_of accepted: %+v", h)
 	}
 }
+
+// Every mapped slug is a real node, and one block's officers are split by
+// their exact published designation.
+func TestPublicPosts(t *testing.T) {
+	st, err := policedata.Structure()
+	if err != nil {
+		t.Fatal(err)
+	}
+	slugs := map[string]bool{}
+	for _, u := range st.Units {
+		slugs[u.Slug] = true
+	}
+	wholeBy := map[string]string{}
+	for slug, p := range policedata.StructurePublicPosts() {
+		if !slugs[slug] {
+			t.Errorf("%s is not a structure node", slug)
+		}
+		if p.Whole {
+			if other := wholeBy[p.Section]; other != "" {
+				t.Errorf("block %q belongs to both %s and %s", p.Section, slug, other)
+			}
+			wholeBy[p.Section] = slug
+		}
+	}
+	for _, u := range st.Units {
+		if _, ok := policedata.StructurePublicPosts()[u.Slug]; !ok && (u.Kind == "zone" || u.Kind == "range") {
+			t.Errorf("%s has no public post", u.Slug)
+		}
+	}
+
+	hq := []OrgOfficer{{Name: "A", Designation: "ADGP Admin"}, {Name: "B", Designation: "IGP Admin"}, {Name: "C", Designation: "DIGP  Vellore"}, {Name: "D", Designation: "ADGP Hqrs"}}
+	posts := policedata.StructurePublicPosts()
+	if n := matchPublicPosts(posts["phq-administration"], hq); n.head == nil || n.head.Name != "A" || n.head.RankAbbr != "ADGP" || len(n.officers) != 2 {
+		t.Errorf("administration: %+v", n)
+	}
+	if n := matchPublicPosts(posts["range-vellore"], hq); n.head == nil || n.head.Name != "C" || n.head.RankAbbr != "DIG" || len(n.officers) != 1 {
+		t.Errorf("vellore range: %+v", n)
+	}
+	if n := matchPublicPosts(posts["zone-north"], hq); n.head != nil || len(n.officers) != 0 {
+		t.Errorf("post not listed must stay empty: %+v", n)
+	}
+	// Two people in the head post: both listed, no head claimed.
+	if n := matchPublicPosts(posts["grp"], []OrgOfficer{{Name: "A", Designation: "DGP"}, {Name: "B", Designation: "DGP"}, {Name: "C", Designation: "SP Chennai"}}); n.head != nil || len(n.officers) != 3 {
+		t.Errorf("ambiguous head: %+v", n)
+	}
+}
+
+func TestPlaceholderOfficer(t *testing.T) {
+	for _, n := range []string{"", "Vacant", "Vacatn", "Vaccant", "Control Room"} {
+		if !isPlaceholderOfficer(n) {
+			t.Errorf("%q should be a placeholder", n)
+		}
+	}
+	if isPlaceholderOfficer("Najmul Hoda") {
+		t.Error("a real name is not a placeholder")
+	}
+}

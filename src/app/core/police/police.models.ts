@@ -1,5 +1,5 @@
 import type {
-  PoliceOrgFact, PoliceOrgHead, PoliceOrgUnit, PoliceStructure as GeneratedPoliceStructure,
+  PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgUnit, PoliceStructure as GeneratedPoliceStructure,
   PoliceStructureNode as GeneratedPoliceStructureNode, PoliceStructureSource,
 } from '../api/generated/models';
 
@@ -298,7 +298,7 @@ export interface PoliceResponsiveness {
 
 // ── Official organisational structure (GET /police/structure[/{slug}]) ──
 // The generated models type the inline arrays loosely; these narrow them.
-export type { PoliceOrgFact, PoliceOrgHead, PoliceOrgUnit, PoliceStructureSource };
+export type { PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgUnit, PoliceStructureSource };
 
 export interface PoliceRankStrength { rank: string; abbr: string; sanctioned: number }
 export interface PoliceStationCount { key: string; label: string; count: number; page: string }

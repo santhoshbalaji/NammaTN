@@ -7,7 +7,7 @@ import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { MetaService } from '../../core/meta/meta.service';
 import { policeStructureNodeMeta } from '../../core/meta/page-meta';
-import type { PoliceOrgPost, PoliceStructureNode } from '../../core/police/police.models';
+import type { PoliceOrgOfficer, PoliceOrgPost, PoliceStructureNode } from '../../core/police/police.models';
 import { PoliceService } from '../../core/police/police.service';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
@@ -98,9 +98,19 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                       ? i18n.t('Listed in the official directory linked here, which does not publish when the officer took up the post. The date shown is when NammaTN last read it.')
                       : h.curated
                       ? i18n.t('Named in the official record linked here; the date is that record’s own last-updated date.')
-                      : i18n.t('The senior-most officer the official portal lists in this post’s rank for this unit.')" />
+                      : i18n.t(headCoverage())" />
                 }
               </ui-panel>
+
+              @if (otherOfficers().length) {
+                <ui-panel [level]="2" [title]="i18n.t('Officers in this unit')" [count]="otherOfficers().length">
+                  <ui-data-table [columns]="officerColumns()" [rows]="otherOfficers()" [rowKey]="officerKey" [caption]="i18n.t('Officers in this unit')" [paginate]="otherOfficers().length > 20">
+                    <ng-template uiCell="name" let-row>{{ row.name | displayCase }}</ng-template>
+                  </ui-data-table>
+                  <ui-source-note foot compact [asOf]="otherOfficers()[0].asOf" [sources]="[{ label: 'police.tn.gov.in', href: 'https://www.police.tn.gov.in' }]"
+                    [coverage]="i18n.t('Designations are shown as police.tn.gov.in words them.')" />
+                </ui-panel>
+              }
 
               @if (n.posts.length) {
                 <ui-panel [level]="2" [title]="i18n.t('Sanctioned posts')" [count]="n.posts.length">
@@ -211,6 +221,24 @@ export class PoliceStructureNodeComponent {
     return [{ label: `${title}, ${this.i18n.t('page')} ${pages}`, href: reference?.url ?? n.source.url }];
   });
 
+  /** Officers besides the head, who has a card of their own. */
+  protected readonly otherOfficers = computed(() => {
+    const n = this.node();
+    const h = n?.head;
+    return (n?.officers ?? []).filter((o) => !h || o.name !== h.name || o.designation !== h.designation);
+  });
+
+  /** How the head was picked from the official listing. */
+  protected readonly headCoverage = computed(() => {
+    const n = this.node();
+    const h = n?.head;
+    if (!n?.officers?.length || !h) return 'The senior-most officer the official portal lists in this post’s rank for this unit.';
+    const sameRank = !n.headRank || !h.rankAbbr || n.headRank.split('/').includes(h.rankAbbr) || (n.headRank === 'SP' && h.rankAbbr === 'AIG');
+    return sameRank
+      ? 'The officer police.tn.gov.in lists for this post on its public contact pages.'
+      : 'The senior-most officer police.tn.gov.in lists for this unit. The Policy Note gives a different rank for the head post.';
+  });
+
   protected readonly crumbs = computed(() => {
     const n = this.node();
     const items: { label: string; link?: string | unknown[] }[] = [
@@ -230,6 +258,12 @@ export class PoliceStructureNodeComponent {
     { key: 'sanctioned', header: this.i18n.t('Sanctioned'), align: 'end' },
   ]);
   protected readonly postKey = (p: PoliceOrgPost) => p.title;
+
+  protected readonly officerColumns = computed<DataTableColumn<PoliceOrgOfficer>[]>(() => [
+    { key: 'name', header: this.i18n.t('Name') },
+    { key: 'designation', header: this.i18n.t('Post') },
+  ]);
+  protected readonly officerKey = (o: PoliceOrgOfficer) => `${o.designation}|${o.name}`;
 
   constructor() {
     effect(() => this.load(this.slug()));

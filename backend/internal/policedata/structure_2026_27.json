@@ -284,17 +284,7 @@
     "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
    },
    "chart": "222",
-   "sort": 3,
-   "holder": {
-    "name": "Dr Maheshwar Dayal",
-    "title": "ADGP, Administration",
-    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
-    "source_label": "tn.gov.in HOD directory",
-    "as_of": "",
-    "seen": "2026-12-21",
-    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
-    "date_not_published": true
-   }
+   "sort": 3
   },
   {
    "slug": "phq-headquarters",
@@ -337,17 +327,7 @@
     "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
    },
    "chart": "222",
-   "sort": 4,
-   "holder": {
-    "name": "Ayush Mani Tiwari",
-    "title": "ADGP, Headquarters, DGP/HOPF, Chennai",
-    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
-    "source_label": "tn.gov.in HOD directory",
-    "as_of": "",
-    "seen": "2026-12-21",
-    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
-    "date_not_published": true
-   }
+   "sort": 4
   },
   {
    "slug": "phq-welfare",
@@ -366,17 +346,7 @@
     }
    ],
    "chart": "222",
-   "sort": 5,
-   "holder": {
-    "name": "Dr Mahender Kumar Rathod",
-    "title": "ADGP, Welfare",
-    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
-    "source_label": "tn.gov.in HOD directory",
-    "as_of": "",
-    "seen": "2026-12-21",
-    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
-    "date_not_published": true
-   }
+   "sort": 5
   },
   {
    "slug": "phq-modernisation",
@@ -1211,6 +1181,7 @@
    "head_rank": "ADGP",
    "head_title": "Commissioner of Police (Additional Director General of Police cadre)",
    "group": "law_and_order",
+   "summary": "Headed by the Commissioner of Police, assisted by 5 Additional, 8 Joint and 31 Deputy Commissioners.",
    "facts": [
     {
      "label": "Law and Order police stations",
@@ -1285,6 +1256,7 @@
    "head_rank": "DGP/ADGP",
    "head_title": "Commissioner of Police",
    "group": "law_and_order",
+   "summary": "Formed when the erstwhile Greater Chennai Police was split into three commissionerates.",
    "facts": [
     {
      "label": "Formed by",
@@ -1350,6 +1322,7 @@
    "head_rank": "ADGP",
    "head_title": "Commissioner of Police (Additional Director General of Police cadre)",
    "group": "law_and_order",
+   "summary": "Formed when the Greater Chennai Police was split into three, with some stations added from Tiruvallur district.",
    "facts": [
     {
      "label": "Law and Order districts",
@@ -1558,10 +1531,11 @@
    "name": "High Court Cases Monitoring Cell",
    "kind": "unit",
    "parent": "tn-police",
-   "page": "21",
+   "page": "21-22",
    "head_rank": "SP",
    "head_title": "Assistant Inspector General of Police (Superintendent of Police rank)",
    "group": "law_and_order",
+   "summary": "Follows up important police cases before the Madras High Court, its Madurai Bench and the Supreme Court.",
    "facts": [
     {
      "label": "Ministerial staff",
@@ -1607,16 +1581,28 @@
    "head_rank": "IGP",
    "head_title": "Inspector General of Police (Intelligence)",
    "group": "intelligence",
-   "sort": 73
+   "summary": "Collects, collates and shares information on security, peace and other matters of public importance. It is made up of six units and is led by the Inspector General of Police (Intelligence).",
+   "sort": 73,
+   "holder": {
+    "name": "Asra Garg",
+    "title": "IGP, Intelligence",
+    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
+    "source_label": "tn.gov.in HOD directory",
+    "as_of": "",
+    "seen": "2026-12-21",
+    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
+    "date_not_published": true
+   }
   },
   {
    "slug": "sb-cid",
    "name": "Special Branch CID",
    "kind": "sub_wing",
    "parent": "intelligence",
-   "page": "54",
+   "page": "54-55",
    "group": "intelligence",
    "abbr": "SB-CID",
+   "summary": "Watches for rumours and posts likely to disturb public peace, follows developments among labour, student, farmer and service groups, and shares intelligence in advance so that preventive action can be taken.",
    "digigov_org_ids": [
     "70027318"
    ],
@@ -1629,6 +1615,7 @@
    "parent": "intelligence",
    "page": "73",
    "group": "intelligence",
+   "summary": "Formed in 1987 by splitting the Special Branch CID. It looks after the security of VIPs, visiting foreign heads and other protected persons.",
    "facts": [
     {
      "label": "Sanctioned strength",
@@ -1776,17 +1763,7 @@
      "sanctioned": 203
     }
    ],
-   "sort": 77,
-   "holder": {
-    "name": "N. Silambarasan",
-    "title": "SP, Special Division, SB CID",
-    "source_url": "https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==",
-    "source_label": "tn.gov.in HOD directory",
-    "as_of": "",
-    "seen": "2026-12-21",
-    "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
-    "date_not_published": true
-   }
+   "sort": 77
   },
   {
    "slug": "ociu",
@@ -1839,6 +1816,7 @@
    "head_title": "Deputy Inspector General of Police",
    "group": "intelligence",
    "abbr": "ATS",
+   "summary": "Formed in 2024 within the Intelligence Wing. Its units at Chennai, Coimbatore and Madurai are police stations with powers to investigate scheduled offences.",
    "facts": [
     {
      "label": "Sanctioned strength",
@@ -1863,11 +1841,12 @@
    "name": "Crime Branch Criminal Investigation Department",
    "kind": "wing",
    "parent": "tn-police",
-   "page": "85",
+   "page": "84-85",
    "head_rank": "DGP",
    "head_title": "Director General of Police",
    "group": "crime",
    "abbr": "CB-CID",
+   "summary": "The State’s premier investigating agency for sensitive and complex criminal cases. It takes up cases entrusted by the High Court, the Government and the Director General of Police.",
    "facts": [
     {
      "label": "Detachments",
@@ -1954,6 +1933,7 @@
    "head_rank": "DGP",
    "head_title": "Director General of Police",
    "group": "crime",
+   "summary": "Deals with cyber crime across the State from its headquarters in Chennai, through three divisions: the command centre, the investigation centre and Cyber Arangam.",
    "facts": [
     {
      "label": "Headquarters sanctioned strength",
@@ -2143,6 +2123,7 @@
    "page": "160",
    "group": "crime",
    "abbr": "NIB-CID",
+   "summary": "First formed at Chennai in 1963. Its units gather intelligence, detect and investigate offences involving narcotic drugs and psychotropic substances.",
    "facts": [
     {
      "label": "Units",
@@ -2200,6 +2181,7 @@
    "head_title": "Superintendent of Police",
    "group": "crime",
    "abbr": "IPREC",
+   "summary": "Established in 2017 to enforce intellectual property laws. It has 12 units, three of them in Chennai.",
    "facts": [
     {
      "label": "Units",
@@ -2360,6 +2342,7 @@
    "head_rank": "ADGP",
    "head_title": "Additional Director General of Police, Armed Police",
    "group": "field",
+   "summary": "Runs the 15 Tamil Nadu Special Police battalions, a training centre and the Small Arms Unit at Avadi. Its personnel are sent for law and order and election duties within and outside the State.",
    "posts": [
     {
      "title": "Inspector General of Police",
@@ -2397,9 +2380,10 @@
    "name": "Tamil Nadu Special Police Battalions",
    "kind": "battalion",
    "parent": "armed-police",
-   "page": "131",
+   "page": "131-133",
    "group": "field",
    "abbr": "TSP",
+   "summary": "Reserve battalions based across the State. They reinforce local police during disturbances, festivals and elections, guard vital installations and help in disaster relief.",
    "facts": [
     {
      "label": "Battalions",
@@ -2428,6 +2412,7 @@
    "page": "144-146",
    "group": "field",
    "abbr": "GRP",
+   "summary": "Prevents and detects crime and maintains law and order on the railways, for the safety of passengers. It has two railway police districts, Chennai and Tiruchirappalli.",
    "facts": [
     {
      "label": "Railway police stations",
@@ -2446,6 +2431,7 @@
    "head_rank": "SP",
    "head_title": "Superintendent of Police",
    "group": "field",
+   "summary": "Has four subdivisions: Chennai Egmore, Central Chennai, Coimbatore and Salem.",
    "facts": [
     {
      "label": "Sub-divisions (DSP)",
@@ -2477,6 +2463,7 @@
    "head_rank": "SP",
    "head_title": "Superintendent of Police",
    "group": "field",
+   "summary": "Established in 1932. It has three subdivisions: Tiruchirappalli, Madurai and Tirunelveli.",
    "facts": [
     {
      "label": "Sub-divisions (DSP)",
@@ -2509,11 +2496,12 @@
    "name": "Special Task Force",
    "kind": "wing",
    "parent": "tn-police",
-   "page": "126",
+   "page": "126-127",
    "head_rank": "IGP",
    "head_title": "Inspector General of Police",
    "group": "field",
    "abbr": "STF",
+   "summary": "Constituted in 1993 to keep armed extremists out of forest areas, secure forest regions and handle special situations that need expert intervention.",
    "posts": [
     {
      "title": "Superintendent of Police",
@@ -2563,6 +2551,7 @@
    "head_rank": "ADGP",
    "head_title": "Additional Director General of Police (Operations)",
    "group": "field",
+   "summary": "Controls the Tamil Nadu Commando Force, the Tamil Nadu Commando School and the Tamil Nadu Disaster Response Force.",
    "sort": 102
   },
   {
@@ -2799,6 +2788,7 @@
    "parent": "tn-police",
    "page": "156",
    "group": "field",
+   "summary": "Set up under the Tamil Nadu Home Guards Act and Rules, 1963. It helps the police with law and order, traffic, first aid, and flood and disaster relief.",
    "facts": [
     {
      "label": "Home Guards sanctioned (men)",
@@ -2828,6 +2818,7 @@
    "head_title": "Additional Director General of Police",
    "group": "field",
    "abbr": "SJ&HR",
+   "summary": "Established in 1972 to prevent atrocities against Scheduled Castes and Scheduled Tribes and to promote social harmony.",
    "facts": [
     {
      "label": "SJ&HR units in districts and commissionerates",
@@ -2875,6 +2866,7 @@
    "head_rank": "IGP",
    "head_title": "Inspector General of Police",
    "group": "other_units",
+   "summary": "Formed in 2005 as the State Traffic Planning Cell to reduce road accidents and improve road safety; later renamed.",
    "posts": [
     {
      "title": "Deputy Superintendent of Police",
@@ -2919,6 +2911,7 @@
    "head_title": "Additional Director General of Police",
    "group": "other_units",
    "abbr": "SCRB",
+   "summary": "Improves the crime records system. It consists of the Police Computer Wing, Finger Print Bureau, Modus Operandi Bureau and Statistical Cell.",
    "digigov_org_ids": [
     "70027461"
    ],
@@ -2929,10 +2922,11 @@
    "name": "Police Computer Wing",
    "kind": "sub_wing",
    "parent": "scrb",
-   "page": "110",
+   "page": "110-111",
    "head_rank": "SP",
    "head_title": "Superintendent of Police",
    "group": "other_units",
+   "summary": "Constituted in 1971 to computerise crime and criminal records. It is the nodal agency for the Crime and Criminal Tracking Network and Systems (CCTNS).",
    "sort": 111
   },
   {
@@ -3055,6 +3049,7 @@
    "head_rank": "ADGP",
    "head_title": "Director / Additional Director General of Police",
    "group": "training",
+   "summary": "Trains police officers of the rank of Sub-Inspector and above on a 129-acre campus at Oonamancherry, Vandalur. Training began there on 15 March 2008.",
    "facts": [
     {
      "label": "Police officers / personnel",
@@ -3110,6 +3105,7 @@
    "head_title": "Director General of Police / Chairman and Managing Director",
    "group": "board_corporation",
    "abbr": "TNPHC",
+   "summary": "A Government company established in 1981 to build housing for police personnel. It now also builds for the police, fire, prisons and forensic departments, among others.",
    "facts": [
     {
      "label": "Circle offices",

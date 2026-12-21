@@ -1749,6 +1749,13 @@ export interface PoliceOrgHead {
   dateNotPublished?: boolean;
 }
 
+export interface PoliceOrgOfficer {
+  name: string;
+  designation: string;
+  unitId: number;
+  asOf: string;
+}
+
 export interface PoliceOrgReference {
   label: string;
   url: string;
@@ -1838,6 +1845,7 @@ export interface PoliceStructureNode {
   head?: PoliceOrgHead;
   chain: PoliceOrgUnit[];
   children: PoliceOrgUnit[];
+  officers?: PoliceOrgOfficer[];
   references?: PoliceOrgReference[];
   postsReference?: PoliceOrgReference;
   posts: Record<string, unknown>[];
