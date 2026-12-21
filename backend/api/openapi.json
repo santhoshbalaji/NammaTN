@@ -13102,6 +13102,22 @@
           }
         }
       },
+      "PoliceOrgReference": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
       "PoliceStructureNode": {
         "allOf": [
           {
@@ -13128,6 +13144,15 @@
                 "items": {
                   "$ref": "#/components/schemas/PoliceOrgUnit"
                 }
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PoliceOrgReference"
+                }
+              },
+              "postsReference": {
+                "$ref": "#/components/schemas/PoliceOrgReference"
               },
               "posts": {
                 "type": "array",

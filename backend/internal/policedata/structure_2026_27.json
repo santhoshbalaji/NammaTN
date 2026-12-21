@@ -249,7 +249,40 @@
    "kind": "unit",
    "parent": "police-headquarters",
    "page": "222",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police (Administration)",
    "group": "police_hq",
+   "summary": "The Administration branch is part of Police Head Quarters. Its Additional Director General of Police serves on the Police Establishment Board, which recommends promotions, transfers and postings.",
+   "posts": [
+    {
+     "title": "Additional Director General of Police (Administration)",
+     "rank": "ADGP",
+     "page": "34",
+     "sanctioned": 1
+    },
+    {
+     "title": "Inspector General of Police (Administration)",
+     "rank": "IGP",
+     "page": "35",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Inspector General of Police (Administration)",
+     "rank": "DIG",
+     "page": "35",
+     "sanctioned": 1
+    }
+   ],
+   "references": [
+    {
+     "label": "Tamil Nadu Police (Reforms) Act, 2013",
+     "url": "https://stationeryprinting.tn.gov.in/extraordinary/2013/255-Ex-IV-2.pdf#page=3"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   },
    "chart": "222",
    "sort": 3
   },
@@ -259,7 +292,40 @@
    "kind": "unit",
    "parent": "police-headquarters",
    "page": "222",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police (Headquarters)",
    "group": "police_hq",
+   "summary": "The Head Quarters branch is part of Police Head Quarters. Its Additional Director General of Police is one of the officers named in law as members of the Police Establishment Board.",
+   "posts": [
+    {
+     "title": "Additional Director General of Police (Headquarters)",
+     "rank": "ADGP",
+     "page": "34",
+     "sanctioned": 1
+    },
+    {
+     "title": "Inspector General of Police (Headquarters)",
+     "rank": "IGP",
+     "page": "35",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Inspector General of Police (Headquarters)",
+     "rank": "DIG",
+     "page": "35",
+     "sanctioned": 1
+    }
+   ],
+   "references": [
+    {
+     "label": "Tamil Nadu Police (Reforms) Act, 2013",
+     "url": "https://stationeryprinting.tn.gov.in/extraordinary/2013/255-Ex-IV-2.pdf#page=3"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   },
    "chart": "222",
    "sort": 4
   },
@@ -268,8 +334,17 @@
    "name": "Welfare",
    "kind": "unit",
    "parent": "police-headquarters",
-   "page": "222",
+   "page": "45-53, 222",
+   "head_rank": "ADGP",
+   "head_title": "Additional Director General of Police (Welfare)",
    "group": "police_hq",
+   "summary": "The Welfare branch is part of Police Head Quarters. Police welfare programmes support personnel and their families through services such as subsidised education, healthcare and housing. The department also provides welfare canteens.",
+   "references": [
+    {
+     "label": "Tamil Nadu Police Welfare Canteen",
+     "url": "https://tnpolicecanteen.tn.gov.in/"
+    }
+   ],
    "chart": "222",
    "sort": 5
   },
@@ -278,8 +353,23 @@
    "name": "Modernisation",
    "kind": "unit",
    "parent": "police-headquarters",
-   "page": "222",
+   "page": "42-44, 222",
+   "head_rank": "IGP",
+   "head_title": "Inspector General of Police (Modernisation)",
    "group": "police_hq",
+   "summary": "The Modernisation branch is part of Police Head Quarters. The Policy Note describes upgrades to police equipment and communications through a joint State and Central Government scheme and state-funded projects.",
+   "posts": [
+    {
+     "title": "Inspector General of Police (Modernisation)",
+     "rank": "IGP",
+     "page": "35",
+     "sanctioned": 1
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   },
    "chart": "222",
    "sort": 6
   },
@@ -1420,6 +1510,7 @@
    "parent": "cp-avadi",
    "page": "36",
    "group": "law_and_order",
+   "summary": "Avadi is one of two Law and Order districts under the Avadi Police Commissionerate. The other district is Red Hills (Sengunram).",
    "sort": 68
   },
   {
@@ -1429,6 +1520,7 @@
    "parent": "cp-avadi",
    "page": "36",
    "group": "law_and_order",
+   "summary": "Red Hills (Sengunram) is one of two Law and Order districts under the Avadi Police Commissionerate. The other district is Avadi.",
    "sort": 69
   },
   {
@@ -1521,9 +1613,68 @@
    "name": "'Q' Branch CID",
    "kind": "sub_wing",
    "parent": "intelligence",
-   "page": "65",
+   "page": "65-66",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police (Q Branch CID)",
    "group": "intelligence",
    "abbr": "Q Branch",
+   "summary": "Originally formed to monitor Naxalite activity, the unit took the name Q Branch CID in 1976. It gained investigative powers in 1993 and registers and investigates cases through its detachments.",
+   "facts": [
+    {
+     "label": "Detachments designated as police stations",
+     "value": 31,
+     "page": "65"
+    },
+    {
+     "label": "Sanctioned strength",
+     "value": 865,
+     "page": "66"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "66",
+     "sanctioned": 1
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "66",
+     "sanctioned": 3
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "66",
+     "sanctioned": 13
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "66",
+     "sanctioned": 36
+    },
+    {
+     "title": "Sub-Inspector of Police (including Technical)",
+     "rank": "SI",
+     "page": "66",
+     "sanctioned": 283
+    },
+    {
+     "title": "Head Constable",
+     "rank": "HC",
+     "page": "66",
+     "sanctioned": 320
+    },
+    {
+     "title": "Police Constable",
+     "rank": "PC",
+     "page": "66",
+     "sanctioned": 209
+    }
+   ],
    "digigov_org_ids": [
     "70003140"
    ],
@@ -1534,8 +1685,67 @@
    "name": "Special Division",
    "kind": "sub_wing",
    "parent": "intelligence",
-   "page": "69",
+   "page": "69-71",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police",
    "group": "intelligence",
+   "summary": "Formed in 1998, the Special Division gathers intelligence on religious extremist and terrorist groups to help prevent incidents and maintain communal harmony.",
+   "facts": [
+    {
+     "label": "Special Intelligence Units",
+     "value": 11,
+     "page": "70"
+    },
+    {
+     "label": "Sanctioned strength",
+     "value": 385,
+     "page": "70"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "70",
+     "sanctioned": 1
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "70",
+     "sanctioned": 2
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "70",
+     "sanctioned": 14
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "70",
+     "sanctioned": 34
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "70",
+     "sanctioned": 109
+    },
+    {
+     "title": "Sub-Inspector of Police (Technical)",
+     "rank": "SI",
+     "page": "70",
+     "sanctioned": 3
+    },
+    {
+     "title": "Other police personnel",
+     "rank": "",
+     "page": "70",
+     "sanctioned": 203
+    }
+   ],
    "sort": 77
   },
   {
@@ -1543,9 +1753,27 @@
    "name": "Organised Crime Intelligence Unit",
    "kind": "sub_wing",
    "parent": "intelligence",
-   "page": "64",
+   "page": "56-65",
    "group": "intelligence",
    "abbr": "OCIU",
+   "summary": "Formed in 2010, the unit gathers intelligence on organised crime and gangs. It alerts local police to threats and offences including trafficking, money laundering and counterfeiting.",
+   "facts": [
+    {
+     "label": "Criminal profiles recorded in OASIS",
+     "value": 21186,
+     "page": "58"
+    },
+    {
+     "label": "Cases recorded in OASIS",
+     "value": 49535,
+     "page": "58"
+    },
+    {
+     "label": "Life-threat alerts issued, Jan–Jul 2026",
+     "value": 1581,
+     "page": "61"
+    }
+   ],
    "digigov_org_ids": [
     "70027401"
    ],
@@ -1715,8 +1943,21 @@
    "name": "State Cyber Command Centre (1930 helpline)",
    "kind": "sub_wing",
    "parent": "cyber-crime-wing",
-   "page": "77",
+   "page": "77-78, 81-82",
    "group": "crime",
+   "summary": "The centre operates the statewide cyber crime helpline around the clock. It helps trace lost or stolen phones, coordinates action against unlawful online activity and maintains a cyber forensics laboratory.",
+   "facts": [
+    {
+     "label": "Helpline calls received",
+     "value": 444081,
+     "page": "81"
+    },
+    {
+     "label": "Helpline calls recorded as complaints",
+     "value": 52404,
+     "page": "82"
+    }
+   ],
    "sort": 82
   },
   {
@@ -1724,8 +1965,9 @@
    "name": "State Cyber Crime Investigation Centre",
    "kind": "sub_wing",
    "parent": "cyber-crime-wing",
-   "page": "77",
+   "page": "77, 79-81",
    "group": "crime",
+   "summary": "Based at Cyber Crime Wing headquarters in Chennai, the centre investigates complex and significant cyber crime cases, including cases that span multiple police jurisdictions or require coordination with other states or countries.",
    "sort": 83
   },
   {
@@ -1733,8 +1975,21 @@
    "name": "Cyber Arangam",
    "kind": "sub_wing",
    "parent": "cyber-crime-wing",
-   "page": "77",
+   "page": "77, 80-81",
    "group": "crime",
+   "summary": "Cyber Arangam raises public awareness of cyber crime and the cyber crime helpline. It trains officers in cyber crime and law and order police stations to handle cyber offences.",
+   "facts": [
+    {
+     "label": "Student interns, Jan–Jul 2026",
+     "value": 41,
+     "page": "81"
+    },
+    {
+     "label": "Colleges represented, Jan–Jul 2026",
+     "value": 15,
+     "page": "81"
+    }
+   ],
    "sort": 84
   },
   {
@@ -2265,8 +2520,16 @@
    "name": "Tamil Nadu Commando Force",
    "kind": "unit",
    "parent": "operations",
-   "page": "104-105",
+   "page": "104-106",
    "group": "field",
+   "summary": "The force operates under the Operations Wing. It responds to terrorism and hijacking incidents and provides security during visits by dignitaries and at major events.",
+   "facts": [
+    {
+     "label": "Personnel attending capacity-building courses",
+     "value": 76,
+     "page": "106"
+    }
+   ],
    "sort": 103
   },
   {
@@ -2274,8 +2537,26 @@
    "name": "Tamil Nadu Commando School",
    "kind": "unit",
    "parent": "operations",
-   "page": "104-106",
+   "page": "104, 106",
    "group": "field",
+   "summary": "The school operates under the Operations Wing and provides specialised training for police personnel through five training centres.",
+   "facts": [
+    {
+     "label": "Training centres",
+     "value": 5,
+     "page": "106"
+    },
+    {
+     "label": "Personnel trained in annual calendar courses",
+     "value": 966,
+     "page": "106"
+    },
+    {
+     "label": "Personnel trained in ad hoc courses",
+     "value": 926,
+     "page": "106"
+    }
+   ],
    "sort": 104
   },
   {
@@ -2283,8 +2564,83 @@
    "name": "Tamil Nadu Disaster Response Force",
    "kind": "unit",
    "parent": "operations",
-   "page": "104",
+   "page": "104, 107-108",
+   "head_rank": "Commandant",
+   "head_title": "Commandant",
    "group": "field",
+   "summary": "The force operates under the Operations Wing. It carries out disaster preparedness and response duties and provides community awareness programmes and training for volunteers.",
+   "facts": [
+    {
+     "label": "Personnel attending disaster management courses",
+     "value": 699,
+     "page": "107"
+    },
+    {
+     "label": "Community awareness programmes",
+     "value": 9,
+     "page": "108"
+    },
+    {
+     "label": "Community awareness participants",
+     "value": 1520,
+     "page": "108"
+    },
+    {
+     "label": "Volunteers trained in 2026",
+     "value": 400,
+     "page": "108"
+    }
+   ],
+   "posts": [
+    {
+     "title": "Commandant",
+     "rank": "Commandant",
+     "page": "107",
+     "sanctioned": 1
+    },
+    {
+     "title": "Deputy Commandant",
+     "rank": "Deputy Commandant",
+     "page": "107",
+     "sanctioned": 1
+    },
+    {
+     "title": "Assistant Commandant",
+     "rank": "Assistant Commandant",
+     "page": "107",
+     "sanctioned": 6
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "page": "107",
+     "sanctioned": 7
+    },
+    {
+     "title": "Inspector of Police (Training)",
+     "rank": "Insp.",
+     "page": "107",
+     "sanctioned": 1
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "page": "107",
+     "sanctioned": 21
+    },
+    {
+     "title": "Sub-Inspector of Police (Technical)",
+     "rank": "SI",
+     "page": "107",
+     "sanctioned": 1
+    },
+    {
+     "title": "Other ranks",
+     "rank": "",
+     "page": "107",
+     "sanctioned": 948
+    }
+   ],
    "sort": 105
   },
   {
@@ -2534,9 +2890,44 @@
    "name": "Finger Print Bureau",
    "kind": "sub_wing",
    "parent": "scrb",
-   "page": "110",
+   "page": "110, 116-118",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police (Finger Print)",
    "group": "other_units",
    "abbr": "FPB",
+   "summary": "Established in 1895, the bureau supports investigations through fingerprint examination. Its single-digit fingerprint units collect prints at crime scenes and compare them with records, including the national fingerprint database.",
+   "facts": [
+    {
+     "label": "Single Digit Finger Print Bureaux",
+     "value": 47,
+     "page": "117"
+    },
+    {
+     "label": "Special unit at the Economic Offences Wing",
+     "value": 1,
+     "page": "117"
+    },
+    {
+     "label": "Crime scenes examined, Jan–Jul 2026",
+     "value": 3430,
+     "page": "118"
+    },
+    {
+     "label": "Cases with a fingerprint match, Jan–Jul 2026",
+     "value": 456,
+     "page": "118"
+    },
+    {
+     "label": "Cases matched through NAFIS, Jan–Jul 2026",
+     "value": 341,
+     "page": "118"
+    },
+    {
+     "label": "Cases matched manually, Jan–Jul 2026",
+     "value": 115,
+     "page": "118"
+    }
+   ],
    "digigov_org_ids": [
     "70027462"
    ],
@@ -2547,8 +2938,9 @@
    "name": "Modus Operandi Bureau",
    "kind": "sub_wing",
    "parent": "scrb",
-   "page": "110",
+   "page": "110, 116",
    "group": "other_units",
+   "summary": "The bureau collects and shares records on crimes and offenders. The Inspector General of Police, State Crime Records Bureau, has administrative oversight. The Superintendent of Police, State Crime Records Bureau, monitors its work.",
    "sort": 113
   },
   {
@@ -2558,6 +2950,7 @@
    "parent": "scrb",
    "page": "110",
    "group": "other_units",
+   "summary": "The Statistical Cell is part of the State Crime Records Bureau. The Superintendent of Police of the bureau monitors its work.",
    "sort": 114
   },
   {

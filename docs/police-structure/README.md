@@ -17,6 +17,9 @@ show a "Chain of command" panel.
 | Greater Chennai / Tambaram / Avadi internals | same | pp. 23, 31–32, 36–37 |
 | Wings, sub-units, head ranks | same | pp. 17–21, 53–219 (page per node in the dataset) |
 | **Chart I** (DGP/HoPF → Law & Order + Police Head Quarters) and **Chart II** (units grouped as Law & Order, Intelligence, Crime, Field, Other Units, Training, Board / Corporation) | same | pp. 222–223 (images; read from PDF pages 225–226 — both fully legible) |
+| Police Head Quarters branch posts | [Tamil Nadu Government Gazette, 11 June 2025](https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2), G.O. Ms. No. 233 | printed pp. 34–35, IPS cadre posts for Administration, Headquarters and Modernisation |
+| Police Establishment Board membership | [Tamil Nadu Police (Reforms) Act, 2013](https://stationeryprinting.tn.gov.in/extraordinary/2013/255-Ex-IV-2.pdf#page=3) | s. 8(1), printed p. 83 |
+| Welfare designation and canteens | [Tamil Nadu Police Welfare Canteen](https://tnpolicecanteen.tn.gov.in/) | public Government of Tamil Nadu site |
 | Live offices + officers ("current head") | police.tn.gov.in DigiGov contact API (`/digigov/contactUs/getDistrict`), already synced into `police_units` / `police_officers` | sync time = "as of" |
 | Official station lists per police district / city | `https://www.police.tn.gov.in/digigov/services/getPSListFromDistrict?distId=<ORGANIZATION_ID>` | snapshot 17 Nov 2026 |
 
@@ -30,6 +33,12 @@ published: `head_rank` (DGP / ADGP / IGP / DIG / SP / combos such as
 `DGP/ADGP`), `head_title`, `abbr`, Chart II `group`, `summary`, `facts`
 (label · value · page), `posts` (title · rank · sanctioned · page), the DigiGov
 `digigov_org_ids` and the host `revenue_districts`.
+
+`references` cites official material that supplements the Policy Note for a
+unit. `posts_reference` identifies the source for the unit's entire posts table
+when those posts come from another official document. In that case the post
+page numbers refer to that document. The detail API includes these references
+alongside the Policy Note source.
 
 Kinds: `state_hq`, `zone`, `range`, `district`, `commissionerate`,
 `cp_district` (Avadi's two Law and Order districts), `railway_district`,
@@ -57,7 +66,9 @@ posts + mapped offices). In `backend/api/openapi.json`.
 ## Official vs mapped by us
 
 **Official (from the note):** every node, its parent, its head rank/title,
-posts, published figures, strength, station counts, Chart II grouping.
+posts, published figures, strength, station counts, Chart II grouping. The
+source table also identifies the supplementary records used for the four
+Police Head Quarters branches.
 
 **Mapped by NammaTN (heuristics, re-run on boot and on the admin police sync):**
 
@@ -105,6 +116,26 @@ Unmapped: 329 stations, half of them in Chennai (165), where the Greater
 Chennai, Tambaram and Avadi station lists come back empty from the official
 API.
 
+## Unit-page coverage
+
+The public API listed 18 pages without any unit-specific content on 21 Dec
+2026. The counts below compare those responses and the previous dataset with
+the updated dataset. All 18 pages now have an English and Tamil summary.
+
+| Coverage | Before | After |
+|---|---:|---:|
+| Pages with a summary | 16 | 34 |
+| Pages with a published head rank and title | 89 | 97 |
+| Pages with published figures | 25 | 34 |
+| Pages with sanctioned posts | 17 | 23 |
+| Pages with a curated named holder | 1 | 1 |
+| Pages without a summary, head post, figures, posts, children or offices | 18 | 0 using the same live office and child counts |
+
+The Avadi counts on p. 36 apply to the whole commissionerate. The two district
+summaries therefore describe their place in the commissionerate. The Special
+Division's published total on p. 70 is 385. The individual entries on that
+page add to 366. Both are recorded as printed.
+
 ## Duplicate portal offices
 
 `getDistrict` lists two organisations named ERODE, RAMANATHAPURAM, SIVAGANGAI,
@@ -143,6 +174,11 @@ more recent official record wins.
 |---|---|---|---|
 | DGP / Head of Police Force | Dr. Mahesh Kumar Aggarwal | <https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls> (the DGP card on the police.tn.gov.in home page) | record updated 12 Oct 2026 · seen 17 Nov 2026 |
 
+The [Tamil Nadu HOD directory](https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==)
+includes Administration, Headquarters and Organised Crime Intelligence Unit
+designations. Its 13 Oct 2026 capture has no source-published posting dates.
+The PR records the matches for the owner's decision about undated records.
+
 ## What's missing
 
 - **Sub-divisions (277) and circles**: the note gives only the count and no
@@ -155,12 +191,14 @@ more recent official record wins.
 - **Head ranks not stated in the note**: Crime against Women and Children Wing
   (state level), Government Railway Police, Civil Defence & Home Guards,
   Technical Services, TNUSRB, Police Head Quarters and its four branches,
-  Avadi's two Law and Order districts. Internal structure of the six
-  IGP/DIG-level commissionerates is not published either.
+  Avadi's two Law and Order districts. The branch pages cite separate official
+  sources for their head posts. Internal structure of the six IGP/DIG-level
+  commissionerates is not published either.
 - **Charts**: Charts I and II were fully readable; nothing is missing from
   them. Chart I shows only Law & Order and Police Head Quarters under the
   DGP/HoPF; finer reporting lines inside wings come from the text.
-- **Tamil names** of units are not in the note; units show in English.
+- **Tamil names** of units are not in the note; unit names show in English.
+  The site translates the published figures, post titles and unit summaries.
 
 ## Updating for the 2027-28 note
 

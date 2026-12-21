@@ -39,24 +39,32 @@ type OrgPost struct {
 	Page       string `json:"page"`
 }
 
+// OrgReference cites an official document that supplements the Policy Note.
+type OrgReference struct {
+	Label string `json:"label"`
+	URL   string `json:"url"`
+}
+
 // OrgNode is one unit of the structure: the State HQ, a zone, range, police
 // district, commissionerate, wing, sub-wing, battalion or other unit.
 type OrgNode struct {
-	Slug             string    `json:"slug"`
-	Name             string    `json:"name"`
-	Kind             string    `json:"kind"`
-	Parent           string    `json:"parent"`
-	Page             string    `json:"page"`
-	HeadRank         string    `json:"head_rank,omitempty"`
-	HeadTitle        string    `json:"head_title,omitempty"`
-	Group            string    `json:"group,omitempty"`
-	Abbr             string    `json:"abbr,omitempty"`
-	Summary          string    `json:"summary,omitempty"`
-	Facts            []OrgFact `json:"facts,omitempty"`
-	Posts            []OrgPost `json:"posts,omitempty"`
-	DigiGovOrgIDs    []string  `json:"digigov_org_ids,omitempty"`
-	RevenueDistricts []string  `json:"revenue_districts,omitempty"`
-	Sort             int       `json:"sort"`
+	Slug             string         `json:"slug"`
+	Name             string         `json:"name"`
+	Kind             string         `json:"kind"`
+	Parent           string         `json:"parent"`
+	Page             string         `json:"page"`
+	HeadRank         string         `json:"head_rank,omitempty"`
+	HeadTitle        string         `json:"head_title,omitempty"`
+	Group            string         `json:"group,omitempty"`
+	Abbr             string         `json:"abbr,omitempty"`
+	Summary          string         `json:"summary,omitempty"`
+	Facts            []OrgFact      `json:"facts,omitempty"`
+	Posts            []OrgPost      `json:"posts,omitempty"`
+	References       []OrgReference `json:"references,omitempty"`
+	PostsReference   *OrgReference  `json:"posts_reference,omitempty"`
+	DigiGovOrgIDs    []string       `json:"digigov_org_ids,omitempty"`
+	RevenueDistricts []string       `json:"revenue_districts,omitempty"`
+	Sort             int            `json:"sort"`
 	// Holder is a curated, officially sourced current holder of the head post,
 	// for posts the DigiGov contact grid does not list (e.g. the DGP / HoPF).
 	Holder *OrgHolder `json:"holder,omitempty"`
@@ -74,8 +82,8 @@ type OrgHolder struct {
 	Note        string `json:"note,omitempty"`
 }
 
-// officialHolderHosts are the government domains a curated holder may cite.
-var officialHolderHosts = []string{"police.tn.gov.in", "tn.gov.in", "gov.in", "nic.in"}
+// officialSourceHosts are the government domains a structure record may cite.
+var officialSourceHosts = []string{"police.tn.gov.in", "tn.gov.in", "gov.in", "nic.in"}
 
 // ValidateHolder checks a curated holder is complete and cites an official
 // government site over https.
@@ -92,17 +100,28 @@ func ValidateHolder(h OrgHolder) error {
 	if h.Seen < h.AsOf {
 		return fmt.Errorf("seen %s is before as_of %s", h.Seen, h.AsOf)
 	}
-	u, err := url.Parse(h.SourceURL)
+	return validateOfficialSourceURL(h.SourceURL)
+}
+
+func validateOfficialSourceURL(source string) error {
+	u, err := url.Parse(source)
 	if err != nil || u.Scheme != "https" {
-		return fmt.Errorf("source_url %q: want an https URL", h.SourceURL)
+		return fmt.Errorf("source_url %q: want an https URL", source)
 	}
 	host := strings.ToLower(u.Hostname())
-	for _, ok := range officialHolderHosts {
+	for _, ok := range officialSourceHosts {
 		if host == ok || host == "www."+ok || strings.HasSuffix(host, "."+ok) {
 			return nil
 		}
 	}
 	return fmt.Errorf("source_url host %q is not an official government site", host)
+}
+
+func validateOrgReference(ref OrgReference) error {
+	if strings.TrimSpace(ref.Label) == "" {
+		return fmt.Errorf("label is required")
+	}
+	return validateOfficialSourceURL(ref.URL)
 }
 
 // RankStrength is one row of the sanctioned-strength table.
@@ -224,6 +243,16 @@ func ValidateStructure(s OrgStructure) error {
 		if u.Holder != nil {
 			if err := ValidateHolder(*u.Holder); err != nil {
 				return fmt.Errorf("node %q holder: %w", u.Slug, err)
+			}
+		}
+		for _, ref := range u.References {
+			if err := validateOrgReference(ref); err != nil {
+				return fmt.Errorf("node %q reference: %w", u.Slug, err)
+			}
+		}
+		if u.PostsReference != nil {
+			if err := validateOrgReference(*u.PostsReference); err != nil {
+				return fmt.Errorf("node %q posts reference: %w", u.Slug, err)
 			}
 		}
 		by[u.Slug] = u

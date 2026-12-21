@@ -249,6 +249,46 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
   'Circle offices': 'வட்ட அலுவலகங்கள்',
   'Divisional offices': 'கோட்ட அலுவலகங்கள்',
   'Staff strength': 'பணியாளர் எண்ணிக்கை',
+  'Tamil Nadu Government Gazette, 11 June 2025': 'தமிழ்நாடு அரசிதழ், 11 ஜூன் 2025',
+  'Tamil Nadu Police (Reforms) Act, 2013': 'தமிழ்நாடு காவல்துறை (சீர்திருத்தங்கள்) சட்டம், 2013',
+  'Tamil Nadu Police Welfare Canteen': 'தமிழ்நாடு காவலர் நலன் அங்காடி',
+  'Additional Director General of Police (Administration)': 'காவல்துறை கூடுதல் தலைமை இயக்குநர் (நிர்வாகம்)',
+  'Inspector General of Police (Administration)': 'காவல்துறைத் தலைவர் (நிர்வாகம்)',
+  'Deputy Inspector General of Police (Administration)': 'காவல்துறைத் துணைத் தலைவர் (நிர்வாகம்)',
+  'Additional Director General of Police (Headquarters)': 'காவல்துறை கூடுதல் தலைமை இயக்குநர் (தலைமையகம்)',
+  'Inspector General of Police (Headquarters)': 'காவல்துறைத் தலைவர் (தலைமையகம்)',
+  'Deputy Inspector General of Police (Headquarters)': 'காவல்துறைத் துணைத் தலைவர் (தலைமையகம்)',
+  'Additional Director General of Police (Welfare)': 'காவல்துறை கூடுதல் தலைமை இயக்குநர் (நலன்)',
+  'Inspector General of Police (Modernisation)': 'காவல்துறைத் தலைவர் (நவீனமயமாக்கல்)',
+  'Superintendent of Police (Q Branch CID)': 'காவல் கண்காணிப்பாளர் (கியூ பிரிவு சி.ஐ.டி.)',
+  'Superintendent of Police (Finger Print)': 'காவல் கண்காணிப்பாளர் (கைரேகை)',
+  'Sub-Inspector of Police (including Technical)': 'காவல் உதவி ஆய்வாளர் (தொழில்நுட்பப் பணியிடங்கள் உட்பட)',
+  'Inspector of Police (Training)': 'காவல் ஆய்வாளர் (பயிற்சி)',
+  'Head Constable': 'தலைமைக் காவலர்',
+  'Police Constable': 'காவலர்',
+  'Detachments designated as police stations': 'காவல் நிலையங்களாக அறிவிக்கப்பட்ட அலகுகள்',
+  'Special Intelligence Units': 'சிறப்பு உளவுப் பிரிவுகள்',
+  'Criminal profiles recorded in OASIS': 'OASIS-இல் பதிவான குற்றவாளி விவரத் தொகுப்புகள்',
+  'Cases recorded in OASIS': 'OASIS-இல் பதிவான வழக்குகள்',
+  'Life-threat alerts issued, Jan–Jul 2026': 'விடுக்கப்பட்ட உயிருக்கு ஆபத்து குறித்த எச்சரிக்கைகள், ஜன–ஜூலை 2026',
+  'Helpline calls received': 'உதவிச் சேவைக்கு வந்த அழைப்புகள்',
+  'Helpline calls recorded as complaints': 'புகார்களாகப் பதிவான உதவிச் சேவை அழைப்புகள்',
+  'Student interns, Jan–Jul 2026': 'உள்ளகப் பயிற்சி பெற்ற மாணவர்கள், ஜன–ஜூலை 2026',
+  'Colleges represented, Jan–Jul 2026': 'உள்ளகப் பயிற்சி மாணவர்கள் வந்த கல்லூரிகள், ஜன–ஜூலை 2026',
+  'Personnel attending capacity-building courses': 'திறன் மேம்பாட்டுப் பயிற்சியில் பங்கேற்ற பணியாளர்கள்',
+  'Training centres': 'பயிற்சி மையங்கள்',
+  'Personnel trained in annual calendar courses': 'ஆண்டுப் பயிற்சித் திட்டத்தில் பயிற்சி பெற்ற பணியாளர்கள்',
+  'Personnel trained in ad hoc courses': 'தேவைக்கேற்ப நடத்தப்பட்ட பயிற்சிகளைப் பெற்ற பணியாளர்கள்',
+  'Personnel attending disaster management courses': 'பேரிடர் மேலாண்மைப் பயிற்சியில் பங்கேற்ற பணியாளர்கள்',
+  'Community awareness programmes': 'சமூக விழிப்புணர்வு நிகழ்ச்சிகள்',
+  'Community awareness participants': 'சமூக விழிப்புணர்வு நிகழ்ச்சிகளில் பங்கேற்றோர்',
+  'Volunteers trained in 2026': '2026-இல் பயிற்சி பெற்ற தன்னார்வலர்கள்',
+  'Single Digit Finger Print Bureaux': 'ஒற்றை விரல் கைரேகைப் பிரிவுகள்',
+  'Special unit at the Economic Offences Wing': 'பொருளாதாரக் குற்றப் பிரிவின் சிறப்பு அலகு',
+  'Crime scenes examined, Jan–Jul 2026': 'ஆய்வு செய்யப்பட்ட குற்ற இடங்கள், ஜன–ஜூலை 2026',
+  'Cases with a fingerprint match, Jan–Jul 2026': 'கைரேகை பொருந்திய வழக்குகள், ஜன–ஜூலை 2026',
+  'Cases matched through NAFIS, Jan–Jul 2026': 'NAFIS மூலம் கைரேகை பொருந்திய வழக்குகள், ஜன–ஜூலை 2026',
+  'Cases matched manually, Jan–Jul 2026': 'கைமுறையில் கைரேகை பொருந்திய வழக்குகள், ஜன–ஜூலை 2026',
   // ── Unit summaries (dataset) ──
   'Functions under the Home Department. The DGP/HoPF supervises and directs all police activities across the State.':
     'உள்துறையின் கீழ் செயல்படுகிறது. DGP/HoPF மாநிலம் முழுவதும் அனைத்துக் காவல் பணிகளையும் மேற்பார்வையிட்டு வழிநடத்துகிறார்.',
@@ -273,6 +313,42 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
   'The Police Radio Branch, established in 1948, now known as Technical Services.': '1948-இல் நிறுவப்பட்ட காவல் வானொலிக் கிளை, இப்போது தொழில்நுட்பச் சேவைகள் என அழைக்கப்படுகிறது.',
   'At Oonamancherry, Vandaloor. Eight permanent Police Training Schools.': 'ஊனமாஞ்சேரி, வண்டலூரில். எட்டு நிரந்தரக் காவல் பயிற்சிப் பள்ளிகள்.',
   'Established in 1991; recruits for Police, Prisons and Fire & Rescue Services.': '1991-இல் நிறுவப்பட்டது; காவல், சிறை மற்றும் தீயணைப்பு & மீட்புப் பணிகளுக்கு ஆள் சேர்க்கிறது.',
+  'The Administration branch is part of Police Head Quarters. Its Additional Director General of Police serves on the Police Establishment Board, which recommends promotions, transfers and postings.':
+    'நிர்வாகப் பிரிவு காவல்துறைத் தலைமையகத்தின் ஓர் அங்கம். இதன் காவல்துறை கூடுதல் தலைமை இயக்குநர், பதவி உயர்வுகள், பணியிட மாற்றங்கள் மற்றும் பணியமர்த்தல்களைப் பரிந்துரைக்கும் காவல்துறைப் பணியமைப்பு வாரியத்தில் உறுப்பினராக உள்ளார்.',
+  'The Head Quarters branch is part of Police Head Quarters. Its Additional Director General of Police is one of the officers named in law as members of the Police Establishment Board.':
+    'தலைமையகப் பிரிவு காவல்துறைத் தலைமையகத்தின் ஓர் அங்கம். இதன் காவல்துறை கூடுதல் தலைமை இயக்குநர், காவல்துறைப் பணியமைப்பு வாரிய உறுப்பினராகச் சட்டத்தில் குறிப்பிடப்பட்ட அதிகாரிகளில் ஒருவர்.',
+  'The Welfare branch is part of Police Head Quarters. Police welfare programmes support personnel and their families through services such as subsidised education, healthcare and housing. The department also provides welfare canteens.':
+    'நலன்புரிப் பிரிவு காவல்துறைத் தலைமையகத்தின் ஓர் அங்கம். காவல் பணியாளர்களுக்கும் அவர்களது குடும்பங்களுக்கும் கல்வி, மருத்துவம், வீட்டு வசதி போன்ற சேவைகள் மானியத்துடன் வழங்கப்படுகின்றன. காவல்துறை நலன் அங்காடிகளையும் நடத்துகிறது.',
+  'The Modernisation branch is part of Police Head Quarters. The Policy Note describes upgrades to police equipment and communications through a joint State and Central Government scheme and state-funded projects.':
+    'நவீனமயமாக்கல் பிரிவு காவல்துறைத் தலைமையகத்தின் ஓர் அங்கம். மாநில மற்றும் மத்திய அரசுகளின் கூட்டுத் திட்டம் மற்றும் மாநில அரசு நிதியளிக்கும் திட்டங்கள் மூலம் காவல்துறை உபகரணங்களும் தகவல்தொடர்பு வசதிகளும் மேம்படுத்தப்படுவதாகக் கொள்கைக் குறிப்பு தெரிவிக்கிறது.',
+  'Avadi is one of two Law and Order districts under the Avadi Police Commissionerate. The other district is Red Hills (Sengunram).':
+    'ஆவடி காவல் ஆணையரகத்தின் கீழுள்ள இரண்டு சட்டம் ஒழுங்கு மாவட்டங்களில் ஆவடியும் ஒன்று. மற்றொரு மாவட்டம் செங்குன்றம் (ரெட் ஹில்ஸ்).',
+  'Red Hills (Sengunram) is one of two Law and Order districts under the Avadi Police Commissionerate. The other district is Avadi.':
+    'ஆவடி காவல் ஆணையரகத்தின் கீழுள்ள இரண்டு சட்டம் ஒழுங்கு மாவட்டங்களில் செங்குன்றமும் (ரெட் ஹில்ஸ்) ஒன்று. மற்றொரு மாவட்டம் ஆவடி.',
+  'Originally formed to monitor Naxalite activity, the unit took the name Q Branch CID in 1976. It gained investigative powers in 1993 and registers and investigates cases through its detachments.':
+    'நக்சலைட் நடவடிக்கைகளைக் கண்காணிக்க உருவாக்கப்பட்ட இந்தப் பிரிவு 1976-இல் கியூ பிரிவு சி.ஐ.டி. எனப் பெயர் பெற்றது. 1993-இல் புலனாய்வு அதிகாரம் பெற்றது. இதன் அலகுகள் வழக்குகளைப் பதிவு செய்து விசாரிக்கின்றன.',
+  'Formed in 1998, the Special Division gathers intelligence on religious extremist and terrorist groups to help prevent incidents and maintain communal harmony.':
+    '1998-இல் உருவாக்கப்பட்ட சிறப்புப் பிரிவு, அசம்பாவிதங்களைத் தடுக்கவும் சமூக நல்லிணக்கத்தைப் பேணவும் மதத் தீவிரவாத மற்றும் பயங்கரவாத அமைப்புகள் குறித்த உளவுத் தகவல்களைச் சேகரிக்கிறது.',
+  'Formed in 2010, the unit gathers intelligence on organised crime and gangs. It alerts local police to threats and offences including trafficking, money laundering and counterfeiting.':
+    '2010-இல் உருவாக்கப்பட்ட இந்தப் பிரிவு, திட்டமிட்ட குற்றங்கள் மற்றும் குற்றக் கும்பல்கள் குறித்த உளவுத் தகவல்களைச் சேகரிக்கிறது. கடத்தல், சட்டவிரோதப் பணப் பரிவர்த்தனை, கள்ளநோட்டுப் புழக்கம் உள்ளிட்ட குற்றங்கள் மற்றும் அச்சுறுத்தல்கள் குறித்து உள்ளூர்க் காவல்துறைக்கு எச்சரிக்கை அளிக்கிறது.',
+  'The centre operates the statewide cyber crime helpline around the clock. It helps trace lost or stolen phones, coordinates action against unlawful online activity and maintains a cyber forensics laboratory.':
+    'மாநில அளவிலான சைபர் குற்ற உதவிச் சேவையை இந்த மையம் 24 மணி நேரமும் இயக்குகிறது. தொலைந்த அல்லது திருடப்பட்ட கைப்பேசிகளைக் கண்டறிய உதவுகிறது. சட்டவிரோத இணையச் செயல்பாடுகளுக்கு எதிரான நடவடிக்கைகளை ஒருங்கிணைப்பதுடன் சைபர் தடயவியல் ஆய்வகத்தையும் பராமரிக்கிறது.',
+  'Based at Cyber Crime Wing headquarters in Chennai, the centre investigates complex and significant cyber crime cases, including cases that span multiple police jurisdictions or require coordination with other states or countries.':
+    'சென்னையில் உள்ள சைபர் குற்றப் பிரிவின் தலைமையகத்தில் இந்த மையம் செயல்படுகிறது. பல காவல் எல்லைகளுக்கு உட்பட்டவை அல்லது பிற மாநிலங்களுடனும் நாடுகளுடனும் ஒருங்கிணைப்பு தேவைப்படுபவை உள்ளிட்ட சிக்கலான, முக்கியமான சைபர் குற்ற வழக்குகளை விசாரிக்கிறது.',
+  'Cyber Arangam raises public awareness of cyber crime and the cyber crime helpline. It trains officers in cyber crime and law and order police stations to handle cyber offences.':
+    'சைபர் குற்றங்கள் மற்றும் சைபர் குற்ற உதவிச் சேவை குறித்து சைபர் அரங்கம் பொதுமக்களிடம் விழிப்புணர்வு ஏற்படுத்துகிறது. சைபர் குற்றங்களைக் கையாள சைபர் குற்றக் காவல் நிலையங்கள் மற்றும் சட்டம் ஒழுங்கு காவல் நிலையங்களில் பணியாற்றும் காவலர்களுக்குப் பயிற்சி அளிக்கிறது.',
+  'The force operates under the Operations Wing. It responds to terrorism and hijacking incidents and provides security during visits by dignitaries and at major events.':
+    'இந்தப் படை செயல்பாடுகள் பிரிவின் கீழ் இயங்குகிறது. பயங்கரவாதம் மற்றும் வாகனக் கடத்தல் சம்பவங்களை எதிர்கொள்வதுடன், முக்கியப் பிரமுகர்களின் வருகைகளிலும் பெரிய நிகழ்ச்சிகளிலும் பாதுகாப்புப் பணிகளை மேற்கொள்கிறது.',
+  'The school operates under the Operations Wing and provides specialised training for police personnel through five training centres.':
+    'இந்தப் பள்ளி செயல்பாடுகள் பிரிவின் கீழ் இயங்குகிறது. ஐந்து பயிற்சி மையங்கள் மூலம் காவல் பணியாளர்களுக்குச் சிறப்புப் பயிற்சி அளிக்கிறது.',
+  'The force operates under the Operations Wing. It carries out disaster preparedness and response duties and provides community awareness programmes and training for volunteers.':
+    'இந்தப் படை செயல்பாடுகள் பிரிவின் கீழ் இயங்குகிறது. பேரிடர் முன்னெச்சரிக்கை மற்றும் மீட்புப் பணிகளை மேற்கொள்வதுடன், பொதுமக்களுக்கான விழிப்புணர்வு நிகழ்ச்சிகளையும் தன்னார்வலர்களுக்கான பயிற்சிகளையும் நடத்துகிறது.',
+  'Established in 1895, the bureau supports investigations through fingerprint examination. Its single-digit fingerprint units collect prints at crime scenes and compare them with records, including the national fingerprint database.':
+    '1895-இல் நிறுவப்பட்ட இந்தப் பிரிவு, கைரேகைப் பரிசோதனை மூலம் புலனாய்வுக்கு உதவுகிறது. அதன் ஒற்றை விரல் கைரேகைப் பிரிவுகள் குற்றம் நடந்த இடங்களிலிருந்து கைரேகைகளைச் சேகரித்து, தேசியக் கைரேகைத் தரவுத்தளம் உள்ளிட்ட பதிவுகளுடன் ஒப்பிடுகின்றன.',
+  'The bureau collects and shares records on crimes and offenders. The Inspector General of Police, State Crime Records Bureau, has administrative oversight. The Superintendent of Police, State Crime Records Bureau, monitors its work.':
+    'இந்தப் பிரிவு குற்றங்கள் மற்றும் குற்றவாளிகள் குறித்த பதிவுகளைச் சேகரித்துப் பகிர்கிறது. மாநிலக் குற்ற ஆவணக் காப்பகத்தின் காவல்துறைத் தலைவர் இதன் நிர்வாகத்தை மேற்பார்வையிடுகிறார். அதே காப்பகத்தின் காவல் கண்காணிப்பாளர் இதன் பணிகளைக் கண்காணிக்கிறார்.',
+  'The Statistical Cell is part of the State Crime Records Bureau. The Superintendent of Police of the bureau monitors its work.':
+    'புள்ளிவிவரப் பிரிவு மாநிலக் குற்ற ஆவணக் காப்பகத்தின் ஓர் அங்கம். அந்தக் காப்பகத்தின் காவல் கண்காணிப்பாளர் இதன் பணிகளைக் கண்காணிக்கிறார்.',
 };
 
 /** Kind → English label (keys of POLICE_STRUCTURE_TA). */

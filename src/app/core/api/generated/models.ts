@@ -1748,6 +1748,11 @@ export interface PoliceOrgHead {
   note?: string;
 }
 
+export interface PoliceOrgReference {
+  label: string;
+  url: string;
+}
+
 export interface PoliceOrgUnit {
   id: number;
   slug: string;
@@ -1832,6 +1837,8 @@ export interface PoliceStructureNode {
   head?: PoliceOrgHead;
   chain: PoliceOrgUnit[];
   children: PoliceOrgUnit[];
+  references?: PoliceOrgReference[];
+  postsReference?: PoliceOrgReference;
   posts: Record<string, unknown>[];
   offices: Record<string, unknown>[];
   source: PoliceStructureSource;

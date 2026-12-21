@@ -48,7 +48,9 @@ type PoliceStructure struct {
 // PoliceStructureNode is the response of GET /police/structure/{slug}.
 type PoliceStructureNode struct {
 	store.OrgUnitDetail
-	Source PoliceStructureSource `json:"source"`
+	Source         PoliceStructureSource     `json:"source"`
+	References     []policedata.OrgReference `json:"references,omitempty"`
+	PostsReference *policedata.OrgReference  `json:"postsReference,omitempty"`
 }
 
 // structureCache keeps the assembled tree for a few minutes: it changes only
@@ -140,5 +142,13 @@ func (h *PoliceHandler) StructureNode(w http.ResponseWriter, r *http.Request) {
 		httputil.WriteError(w, http.StatusNotFound, "unit not found")
 		return
 	}
-	httputil.WriteJSON(w, http.StatusOK, PoliceStructureNode{OrgUnitDetail: *d, Source: structureSource(s)})
+	response := PoliceStructureNode{OrgUnitDetail: *d, Source: structureSource(s)}
+	for _, unit := range s.Units {
+		if unit.Slug == slug {
+			response.References = unit.References
+			response.PostsReference = unit.PostsReference
+			break
+		}
+	}
+	httputil.WriteJSON(w, http.StatusOK, response)
 }

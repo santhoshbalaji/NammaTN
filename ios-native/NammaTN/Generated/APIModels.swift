@@ -1780,6 +1780,11 @@ enum API {
         var note: String?
     }
 
+    struct PoliceOrgReference: Codable, Sendable {
+        var label: String
+        var url: String
+    }
+
     struct PoliceOrgUnit: Codable, Sendable {
         var id: Int
         var slug: String
@@ -1864,6 +1869,8 @@ enum API {
         var head: PoliceOrgHead?
         var chain: [PoliceOrgUnit]
         var children: [PoliceOrgUnit]
+        var references: [PoliceOrgReference]?
+        var postsReference: PoliceOrgReference?
         var posts: [[String: AnyCodableValue]]
         var offices: [[String: AnyCodableValue]]
         var source: PoliceStructureSource

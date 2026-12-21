@@ -53,8 +53,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
               @if (n.abbr) { <span hlmBadge variant="outline">{{ n.abbr }}</span> }
               @if (n.headRank) { <span hlmBadge variant="outline">{{ i18n.t('Headed by') }} {{ n.headRank }}</span> }
             </div>
-            <ui-source-note meta [asOfLabel]="i18n.t('Data to')" [asOf]="n.source.dataTo"
-              [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('page') + ' ' + n.sourcePage, href: n.source.url }]" />
+            <ui-source-note meta [asOfLabel]="i18n.t('Data to')" [asOf]="n.source.dataTo" [sources]="unitSources()" />
             @if (n.officeId) {
               <a actions hlmBtn variant="outline" size="sm" class="dt-link" [routerLink]="['/police/offices', n.officeId]">{{ i18n.t('Police office') }}</a>
             }
@@ -103,7 +102,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                     <ng-template uiCell="title" let-row>{{ i18n.t(row.title) }}</ng-template>
                     <ng-template uiCell="sanctioned" let-row>{{ row.sanctioned ?? i18n.t('Not published') }}</ng-template>
                   </ui-data-table>
-                  <ui-source-note foot compact [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('page') + ' ' + n.posts[0].sourcePage, href: n.source.url }]" />
+                  <ui-source-note foot compact [sources]="postSources()" />
                 </ui-panel>
               }
 
@@ -187,6 +186,24 @@ export class PoliceStructureNodeComponent {
   private readonly missing = signal(false);
   protected readonly state = computed<AsyncState>(() =>
     this.error() ? 'error' : this.missing() ? 'empty' : this.node() ? 'ready' : 'loading');
+
+  protected readonly unitSources = computed(() => {
+    const n = this.node();
+    if (!n) return [];
+    return [
+      { label: `${this.i18n.t('Police Policy Note 2026-27')}, ${this.i18n.t('page')} ${n.sourcePage}`, href: n.source.url },
+      ...(n.references ?? []).map((ref) => ({ label: this.i18n.t(ref.label), href: ref.url })),
+    ];
+  });
+
+  protected readonly postSources = computed(() => {
+    const n = this.node();
+    if (!n?.posts.length) return [];
+    const reference = n.postsReference;
+    const title = this.i18n.t(reference?.label ?? 'Police Policy Note 2026-27');
+    const pages = [...new Set(n.posts.map((post) => post.sourcePage))].join(', ');
+    return [{ label: `${title}, ${this.i18n.t('page')} ${pages}`, href: reference?.url ?? n.source.url }];
+  });
 
   protected readonly crumbs = computed(() => {
     const n = this.node();

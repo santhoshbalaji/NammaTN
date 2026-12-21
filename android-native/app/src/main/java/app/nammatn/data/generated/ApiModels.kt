@@ -1911,6 +1911,12 @@ data class PoliceOrgHead(
 )
 
 @Serializable
+data class PoliceOrgReference(
+    val label: String,
+    val url: String
+)
+
+@Serializable
 data class PoliceOrgUnit(
     val id: Int,
     val slug: String,
@@ -1999,6 +2005,8 @@ data class PoliceStructureNode(
     val head: PoliceOrgHead? = null,
     val chain: List<PoliceOrgUnit>,
     val children: List<PoliceOrgUnit>,
+    val references: List<PoliceOrgReference>? = null,
+    val postsReference: PoliceOrgReference? = null,
     val posts: List<Map<String, JsonElement>>,
     val offices: List<Map<String, JsonElement>>,
     val source: PoliceStructureSource
