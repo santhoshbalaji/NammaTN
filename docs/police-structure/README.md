@@ -174,10 +174,24 @@ more recent official record wins.
 |---|---|---|---|
 | DGP / Head of Police Force | Dr. Mahesh Kumar Aggarwal | <https://www.police.tn.gov.in/digigov/infoServices/getDGPDtls> (the DGP card on the police.tn.gov.in home page) | record updated 12 Oct 2026 · seen 17 Nov 2026 |
 
-The [Tamil Nadu HOD directory](https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==)
-includes Administration, Headquarters and Organised Crime Intelligence Unit
-designations. Its 13 Oct 2026 capture has no source-published posting dates.
-The PR records the matches for the owner's decision about undated records.
+**Undated holders** (owner decision 2026-12-21). The
+[Tamil Nadu HOD directory](https://www.tn.gov.in/detail_contact_hod.php?org_name=Njk0Ng==&category_value=NA==)
+names some heads but publishes no posting date. Such a holder carries
+`date_not_published: true`, an empty `as_of` and `seen` = the date NammaTN read
+the directory. The pages show it with "posting date not published" and the read
+date. It never overrides a different person in a dated portal record.
+
+| Post | Holder (as the directory words it) | Seen |
+|---|---|---|
+| ADGP, Administration (`phq-administration`) | Dr Maheshwar Dayal | 21 Dec 2026 |
+| ADGP, Headquarters (`phq-headquarters`) | Ayush Mani Tiwari | 21 Dec 2026 |
+| ADGP, Welfare (`phq-welfare`) | Dr Mahender Kumar Rathod | 21 Dec 2026 |
+| SP, Special Division, SB CID (`special-division`) | N. Silambarasan | 21 Dec 2026 |
+| SP, Organised Crime Intelligence Unit (`ociu`) | Garad Karun Uddhavrao | 21 Dec 2026 |
+
+Only head posts are shown; the directory's IGP, DIG and AIG entries for the HQ
+branches are subordinate posts. Q Branch CID's SP line has no name in the
+directory, so that post stays "officer not published".
 
 ## What's missing
 
