@@ -12,8 +12,8 @@ import (
 
 // The tn.gov.in HOD directory exposes, per directorate / organisation, a detail page
 // listing its officers as rows of: Designation | Name | Direct phone | Residence.
-// Most directorate heads are IAS/IPS/IFS officers; their names are pulled here and
-// matched to the administrative posts in each department's org tree.
+// store.SyncOfficers puts each into the org-tree post whose exact organisation and
+// title the reviewed table (store/department_posts.go) names.
 
 // SyncOfficers fetches IAS/IPS officers from the tn.gov.in HOD directory and fills the
 // department org-tree posts (HOD / Senior level) with their incumbents.
@@ -53,10 +53,16 @@ func (h *DirectoryHandler) fetchDepartmentOfficers(ctx context.Context) ([]store
 		return nil, nil
 	}
 
-	// Only crawl directorates that resemble one of our org-tree posts.
-	idxs, err := h.departments.OrgIndicesForPosts(ctx, orgs)
+	// Only read the pages the reviewed post table names.
+	wanted, err := store.OfficerOrganisations()
 	if err != nil {
 		return nil, err
+	}
+	var idxs []int
+	for i, org := range orgs {
+		if wanted[store.NormalizeName(org)] {
+			idxs = append(idxs, i)
+		}
 	}
 
 	var mu sync.Mutex

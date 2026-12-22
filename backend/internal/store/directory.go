@@ -40,12 +40,6 @@ type HeadInput struct {
 	Title  string
 }
 
-type HODInput struct {
-	Organisation string
-	Name         string
-	Designation  string
-}
-
 type DirectoryStore struct {
 	pool *pgxpool.Pool
 }
@@ -301,119 +295,6 @@ func (s *DirectoryStore) ReplaceHeads(ctx context.Context, in []HeadInput) (int,
 }
 
 // ---- Heads of Departments ----
-
-// SyncHODs matches each scraped organisation to a department and upserts its head.
-// Returns the number matched and the organisation names with no matching department.
-func (s *DirectoryStore) SyncHODs(ctx context.Context, in []HODInput) (int, []string, error) {
-	rows, err := s.pool.Query(ctx, `SELECT id, slug, name FROM departments`)
-	if err != nil {
-		return 0, nil, err
-	}
-	type dm struct {
-		id     int
-		slug   string
-		tokens map[string]bool
-	}
-	var depts []dm
-	for rows.Next() {
-		var d dm
-		var name string
-		if err := rows.Scan(&d.id, &d.slug, &name); err != nil {
-			rows.Close()
-			return 0, nil, err
-		}
-		d.tokens = deptTokens(name)
-		depts = append(depts, d)
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return 0, nil, err
-	}
-
-	tx, err := s.pool.Begin(ctx)
-	if err != nil {
-		return 0, nil, err
-	}
-	defer tx.Rollback(ctx)
-
-	// Full replace so previously-synced heads that no longer resolve are cleared.
-	if _, err := tx.Exec(ctx, `DELETE FROM department_hods`); err != nil {
-		return 0, nil, err
-	}
-
-	matched := 0
-	var unmatched []string
-	usedDept := map[int]bool{}
-	for _, h := range in {
-		idx := matchDepartment(h.Organisation, len(depts), func(i int) (string, map[string]bool) {
-			return depts[i].slug, depts[i].tokens
-		})
-		if idx < 0 || usedDept[depts[idx].id] {
-			if idx < 0 {
-				unmatched = append(unmatched, h.Organisation)
-			}
-			continue
-		}
-		usedDept[depts[idx].id] = true
-		if _, err := tx.Exec(ctx, `
-			INSERT INTO department_hods (department_id, organisation, name, designation)
-			VALUES ($1, $2, $3, $4)
-			ON CONFLICT (department_id) DO UPDATE SET
-				organisation = EXCLUDED.organisation, name = EXCLUDED.name,
-				designation = EXCLUDED.designation, phone = NULL, updated_at = now()`,
-			depts[idx].id, h.Organisation, h.Name, h.Designation); err != nil {
-			return 0, nil, err
-		}
-		matched++
-	}
-	if err := tx.Commit(ctx); err != nil {
-		return 0, nil, err
-	}
-	return matched, unmatched, nil
-}
-
-// MatchingOrgIndices returns the indices of org names that match one of our
-// departments (at most one org per department). Used to bound the HOD crawl to
-// the ~34 relevant detail pages instead of all ~240.
-func (s *DirectoryStore) MatchingOrgIndices(ctx context.Context, orgs []string) ([]int, error) {
-	rows, err := s.pool.Query(ctx, `SELECT id, slug, name FROM departments`)
-	if err != nil {
-		return nil, err
-	}
-	type dm struct {
-		id     int
-		slug   string
-		tokens map[string]bool
-	}
-	var depts []dm
-	for rows.Next() {
-		var d dm
-		var name string
-		if err := rows.Scan(&d.id, &d.slug, &name); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		d.tokens = deptTokens(name)
-		depts = append(depts, d)
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-
-	get := func(i int) (string, map[string]bool) { return depts[i].slug, depts[i].tokens }
-	usedDept := map[int]bool{}
-	var indices []int
-	for i, org := range orgs {
-		idx := matchDepartment(org, len(depts), get)
-		if idx < 0 || usedDept[depts[idx].id] {
-			continue
-		}
-		usedDept[depts[idx].id] = true
-		indices = append(indices, i)
-	}
-	return indices, nil
-}
 
 // DepartmentOrgNames returns each department's id, slug and name for caller-side matching.
 func (s *DirectoryStore) DepartmentOrgNames(ctx context.Context) (map[string]int, error) {

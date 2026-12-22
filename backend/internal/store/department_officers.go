@@ -2,14 +2,13 @@ package store
 
 import (
 	"context"
-	"sort"
 	"strings"
 )
 
 // OfficerInput is one officer row scraped from a tn.gov.in directorate / HOD
 // detail page. SourceOrg is the directorate name (page title); Designation is the
 // officer's role on that page; Name is the cleaned incumbent (e.g. "N. Muruganandam,
-// IAS"). These are matched to the administrative posts in each department's org tree.
+// IAS").
 type OfficerInput struct {
 	SourceOrg   string
 	Designation string
@@ -17,151 +16,39 @@ type OfficerInput struct {
 	Source      string
 }
 
-// fillablePost is an administrative post in the org tree that can hold a single,
-// State-wide office-holder (a directorate head). Generic field/regional posts
-// (Tahsildar, "Superintending Engineer (Circle)") are excluded by level.
-type fillablePost struct {
-	id      int
-	subject map[string]bool // distinctive subject tokens of the designation
-	role    map[string]bool // role tokens (director / commissioner / ...)
-}
-
-// loadFillablePosts returns the HOD- and Senior-level posts of every department.
-// These are the directorate-head positions normally held by IAS/IPS/IFS officers.
-func (s *DepartmentStore) loadFillablePosts(ctx context.Context) ([]fillablePost, error) {
-	rows, err := s.pool.Query(ctx, `
-		SELECT id, designation
-		FROM org_members
-		WHERE level IN ('HOD', 'Senior')
-		ORDER BY department_id, position, id`)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var out []fillablePost
-	for rows.Next() {
-		var id int
-		var designation string
-		if err := rows.Scan(&id, &designation); err != nil {
-			return nil, err
-		}
-		out = append(out, fillablePost{
-			id:      id,
-			subject: subjectTokens(designation),
-			role:    roleTokens(designation),
-		})
-	}
-	return out, rows.Err()
-}
-
-// OrgIndicesForPosts returns the indices of directorate org names that look like a
-// directorate behind one of our org-tree posts. Used to bound the detail-page crawl
-// to the relevant directorates instead of all ~240 organisations.
-func (s *DepartmentStore) OrgIndicesForPosts(ctx context.Context, orgNames []string) ([]int, error) {
-	posts, err := s.loadFillablePosts(ctx)
-	if err != nil {
-		return nil, err
-	}
-	var indices []int
-	for i, org := range orgNames {
-		orgSubj := subjectTokens(org)
-		if len(orgSubj) == 0 {
-			continue
-		}
-		for _, p := range posts {
-			if combineScore(p.subject, orgSubj) >= officerMatchThreshold {
-				indices = append(indices, i)
-				break
-			}
-		}
-	}
-	return indices, nil
-}
-
-// SyncOfficers fills each HOD/Senior org-tree post with the best-matching scraped
-// officer. Each post and each officer is used at most once (global greedy match by
-// score). Only posts with a confident match are updated; others keep their current
-// value. Returns the number of posts filled.
+// SyncOfficers fills the HOD/Senior org-tree posts from the official listings
+// named in the reviewed post table (department_posts.go): each post takes the
+// one officer its exact organisation page and title list. Posts without a row
+// there are never touched. Nothing is guessed from similar wording: an earlier
+// fuzzy match put people in posts they never held. Returns the posts filled.
 func (s *DepartmentStore) SyncOfficers(ctx context.Context, officers []OfficerInput) (int, error) {
-	posts, err := s.loadFillablePosts(ctx)
+	table, err := departmentPosts()
 	if err != nil {
 		return 0, err
 	}
-	if len(posts) == 0 || len(officers) == 0 {
-		return 0, nil
+	police, err := s.policeOfficerInputs(ctx)
+	if err != nil {
+		return 0, err
 	}
-
-	// Pre-compute officer token sets once.
-	type offTokens struct {
-		desigSubj map[string]bool
-		orgSubj   map[string]bool
-		role      map[string]bool
-	}
-	ot := make([]offTokens, len(officers))
-	for i, o := range officers {
-		ot[i] = offTokens{
-			desigSubj: subjectTokens(o.Designation),
-			orgSubj:   subjectTokens(o.SourceOrg),
-			role:      roleTokens(o.Designation),
-		}
-	}
-
-	// Score every (post, officer) pair that clears the bar, then assign greedily so
-	// the strongest matches win and nothing is double-assigned.
-	type pair struct {
-		post, off int
-		score     float64
-	}
-	var pairs []pair
-	for pi, p := range posts {
-		for oi := range officers {
-			if officers[oi].Name == "" {
-				continue
-			}
-			sDesig := combineScore(p.subject, ot[oi].desigSubj)
-			sOrg := combineScore(p.subject, ot[oi].orgSubj)
-			if sDesig < officerMatchThreshold && sOrg < officerMatchThreshold {
-				continue
-			}
-			score := sDesig + 0.55*sOrg + 0.2*roleOverlap(p.role, ot[oi].role)
-			pairs = append(pairs, pair{post: pi, off: oi, score: score})
-		}
-	}
-	sort.SliceStable(pairs, func(i, j int) bool { return pairs[i].score > pairs[j].score })
-
-	usedPost := make([]bool, len(posts))
-	usedOff := make([]bool, len(officers))
-	assigned := map[int]int{} // postID -> officer index
-	for _, pr := range pairs {
-		if usedPost[pr.post] || usedOff[pr.off] {
-			continue
-		}
-		usedPost[pr.post] = true
-		usedOff[pr.off] = true
-		assigned[posts[pr.post].id] = pr.off
-	}
-	if len(assigned) == 0 {
-		return 0, nil
-	}
-
+	listed := officersByPost(append(append([]OfficerInput{}, officers...), police...))
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return 0, err
 	}
 	defer tx.Rollback(ctx)
-	for postID, oi := range assigned {
-		o := officers[oi]
-		if _, err := tx.Exec(ctx, `
-			UPDATE org_members
-			SET name = $1, phone = NULL, email = NULL
-			WHERE id = $2`, o.Name, postID); err != nil {
+	filled := 0
+	for _, p := range table.Posts {
+		name := listed[p.key()]
+		if name == "" {
+			continue // page unreadable, post vacant, or two holders listed: keep the last known
+		}
+		tag, err := tx.Exec(ctx, setPostHolderSQL, name, p.Department, p.Post)
+		if err != nil {
 			return 0, err
 		}
+		filled += int(tag.RowsAffected())
 	}
-	if err := tx.Commit(ctx); err != nil {
-		return 0, err
-	}
-	return len(assigned), nil
+	return filled, tx.Commit(ctx)
 }
 
 const officerMatchThreshold = 0.5
@@ -194,17 +81,6 @@ func subjectTokens(s string) map[string]bool {
 			continue
 		}
 		out[stem(t)] = true
-	}
-	return out
-}
-
-// roleTokens returns the role words present in a designation.
-func roleTokens(s string) map[string]bool {
-	out := map[string]bool{}
-	for _, t := range splitTokens(s) {
-		if roleWords[t] {
-			out[t] = true
-		}
 	}
 	return out
 }
@@ -271,18 +147,4 @@ func combineScore(a, b map[string]bool) float64 {
 		return cont
 	}
 	return jac
-}
-
-// roleOverlap is the fraction of the post's role words also present on the officer.
-func roleOverlap(post, off map[string]bool) float64 {
-	if len(post) == 0 {
-		return 0
-	}
-	inter := 0
-	for k := range post {
-		if off[k] {
-			inter++
-		}
-	}
-	return float64(inter) / float64(len(post))
 }

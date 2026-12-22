@@ -5,7 +5,6 @@ import (
 	"io"
 	"net/http"
 	"regexp"
-	"sync"
 	"time"
 
 	"nammatn/backend/internal/httputil"
@@ -102,14 +101,12 @@ func (h *DirectoryHandler) runDirectorySync(ctx context.Context) map[string]any 
 			summary["heads"] = n
 		}
 	}
-	if hods, err := h.fetchHODs(ctx); err == nil && len(hods) > 0 {
-		if m, _, e := h.directory.SyncHODs(ctx, hods); e == nil {
-			summary["hods"] = m
-		}
-	}
 	if officers, err := h.fetchDepartmentOfficers(ctx); err == nil && len(officers) > 0 {
 		if m, e := h.departments.SyncOfficers(ctx, officers); e == nil {
 			summary["officers"] = m
+		}
+		if m, e := h.directory.SyncHODs(ctx, officers); e == nil {
+			summary["hods"] = m
 		}
 	}
 
@@ -173,45 +170,6 @@ func (h *DirectoryHandler) fetchHeads(ctx context.Context) ([]store.HeadInput, e
 	return out, nil
 }
 
-func (h *DirectoryHandler) fetchHODs(ctx context.Context) ([]store.HODInput, error) {
-	page, err := fetchPage(ctx, hodListURL)
-	if err != nil {
-		return nil, err
-	}
-	orgs, urls := hodOrgLinks(page)
-	if len(orgs) == 0 {
-		return nil, nil
-	}
-
-	// Only crawl the detail pages for organisations that match a department.
-	idxs, err := h.directory.MatchingOrgIndices(ctx, orgs)
-	if err != nil {
-		return nil, err
-	}
-
-	out := make([]store.HODInput, 0, len(idxs))
-	var mu sync.Mutex
-	var wg sync.WaitGroup
-	sem := make(chan struct{}, 8)
-	for _, i := range idxs {
-		wg.Add(1)
-		sem <- struct{}{}
-		go func(i int) {
-			defer wg.Done()
-			defer func() { <-sem }()
-			desig, name := h.fetchHODDetail(ctx, urls[i])
-			if name == "" {
-				return
-			}
-			mu.Lock()
-			out = append(out, store.HODInput{Organisation: orgs[i], Name: name, Designation: desig})
-			mu.Unlock()
-		}(i)
-	}
-	wg.Wait()
-	return out, nil
-}
-
 // hodOrgLinks splits the HOD list page into parallel org-name / detail-URL slices.
 func hodOrgLinks(page string) ([]string, []string) {
 	var orgs, urls []string
@@ -220,20 +178,4 @@ func hodOrgLinks(page string) ([]string, []string) {
 		urls = append(urls, l.URL)
 	}
 	return orgs, urls
-}
-
-// fetchHODDetail returns the (designation, name) of the first officer listed.
-func (h *DirectoryHandler) fetchHODDetail(ctx context.Context, url string) (string, string) {
-	page, err := fetchPage(ctx, url)
-	if err != nil {
-		return "", ""
-	}
-	// Use the first officer row whose name is a real name (skip placeholder/blank rows).
-	for _, row := range livecontacts.ParseHODDetail(page) {
-		if len(row.Name) < 2 || row.Name == "-" {
-			continue
-		}
-		return row.Designation, row.Name
-	}
-	return "", ""
 }

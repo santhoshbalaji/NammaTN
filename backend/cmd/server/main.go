@@ -1348,6 +1348,17 @@ func main() {
 		}
 	}
 
+	// Department posts: replace the names an earlier fuzzy match had guessed
+	// with the holders the official directories list for exactly that post.
+	if applied, err := store.ApplyDepartmentPosts(ctx, pool); err != nil {
+		log.Printf("department posts not corrected; existing data retained: %v", err)
+	} else if applied {
+		log.Println("applied reviewed department posts")
+		if _, err := aisOfficers.ReconcileFromPosts(ctx); err != nil {
+			log.Printf("relink officers to corrected posts: %v", err)
+		}
+	}
+
 	// Hospitals: official sources only. Once, remove what the retired Google
 	// Maps import left (facilities, phones, addresses) and re-pick each
 	// district's headquarters hospital from the official records. After the

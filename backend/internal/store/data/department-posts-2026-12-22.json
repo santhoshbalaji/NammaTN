@@ -1,0 +1,626 @@
+{
+ "version": "department-posts-exact-2026-12-22",
+ "checkedOn": "2026-12-22",
+ "source": "https://www.tn.gov.in/cont_dir_All_hod_list.php",
+ "posts": [
+  {
+   "department": "adi-dravidar",
+   "post": "Director of Adi Dravidar Welfare",
+   "organisation": "Adi Dravidar and Tribal Welfare",
+   "title": "Director (ADW)",
+   "name": "K. Senthil Raj, IAS"
+  },
+  {
+   "department": "agriculture",
+   "post": "Director of Agricultural Marketing and Agri Business",
+   "organisation": "Agricultural Marketing and Agri Business Directorate",
+   "title": "Director",
+   "name": "Chandra Sekhar Sakhamuri, IAS"
+  },
+  {
+   "department": "agriculture",
+   "post": "Director of Agriculture",
+   "organisation": "Agriculture Directorate",
+   "title": "Director",
+   "name": "K.V Muralidharan, IAS"
+  },
+  {
+   "department": "agriculture",
+   "post": "Director of Horticulture and Plantation Crops",
+   "organisation": "Horticulture & Plantation Crops",
+   "title": "Director",
+   "name": "J. Vijaya Rani, IAS"
+  },
+  {
+   "department": "animal-husbandry",
+   "post": "Director of Animal Husbandry and Veterinary Services",
+   "organisation": "Animal Husbandry Directorate",
+   "title": "Director",
+   "name": "H. Krishnanunni, IAS"
+  },
+  {
+   "department": "animal-husbandry",
+   "post": "Director of Dairy Development / Managing Director, Aavin",
+   "organisation": "Dairy Development",
+   "title": "Director",
+   "name": "S. Sivarasu, IAS"
+  },
+  {
+   "department": "bc-mbc",
+   "post": "Commissioner, Wakf Board / Minorities Welfare",
+   "organisation": "Directorate of Minorities Welfare",
+   "title": "Director",
+   "name": "M. Asia Mariam, IAS"
+  },
+  {
+   "department": "bc-mbc",
+   "post": "Director of Backward Classes Welfare",
+   "organisation": "Backward Classes Welfare Directorate",
+   "title": "Commissioner",
+   "name": "S. Suresh Kumar, IAS"
+  },
+  {
+   "department": "bc-mbc",
+   "post": "Director of Most Backward Classes & Denotified Communities Welfare",
+   "organisation": "Most Backward Classes and Denotified Communities Welfare",
+   "title": "Commissioner",
+   "name": "V. Kalaiarasi, IAS"
+  },
+  {
+   "department": "commercial-taxes",
+   "post": "Commissioner of Commercial Taxes (GST)",
+   "organisation": "Commercial Taxes, Chennai-5",
+   "title": "Commissioner",
+   "name": "S. Nagarajan, IAS"
+  },
+  {
+   "department": "commercial-taxes",
+   "post": "Inspector General of Registration",
+   "organisation": "Registration",
+   "title": "Inspector General of Registration",
+   "name": "G.K. Arun Sundar Thayalan, IAS"
+  },
+  {
+   "department": "cooperation-food",
+   "post": "Commissioner of Civil Supplies and Consumer Protection",
+   "organisation": "Civil Supplies and Consumer Protection Commissionerate",
+   "title": "Commissioner",
+   "name": "Ajay Yadav, IAS"
+  },
+  {
+   "department": "differently-abled",
+   "post": "Commissioner for Welfare of Differently Abled Persons",
+   "organisation": "Welfare of Differently Abled",
+   "title": "Director",
+   "name": "M. Laxshmi, IAS"
+  },
+  {
+   "department": "environment-forests",
+   "post": "Director of Environment and Climate Change",
+   "organisation": "Environment Directorate",
+   "title": "Director",
+   "name": "Asha Ajith, IAS"
+  },
+  {
+   "department": "finance",
+   "post": "Director of Local Fund Audit",
+   "organisation": "Local Fund Audit",
+   "title": "Director",
+   "name": "K.Arumugam"
+  },
+  {
+   "department": "finance",
+   "post": "Director of Treasuries and Accounts",
+   "organisation": "Treasuries and Accounts",
+   "title": "Director",
+   "name": "T. Charusree, IAS"
+  },
+  {
+   "department": "fisheries",
+   "post": "Director of Fisheries",
+   "organisation": "Fisheries Directorate",
+   "title": "Director",
+   "name": "K. Vijayakarthikeyan, IAS"
+  },
+  {
+   "department": "handlooms",
+   "post": "Director of Handlooms and Textiles",
+   "organisation": "Commissionerate of Handlooms",
+   "title": "Director",
+   "name": "P.Uma Maheswari, IAS"
+  },
+  {
+   "department": "health",
+   "post": "Director of Family Welfare",
+   "organisation": "Family Welfare Directorate",
+   "title": "Director",
+   "name": "G.Azzi Kannammal"
+  },
+  {
+   "department": "health",
+   "post": "Director of Medical Education and Research",
+   "organisation": "Medical Education",
+   "title": "Director of Medical Education",
+   "name": "A.Edwin Joe M.D., B.L."
+  },
+  {
+   "department": "health",
+   "post": "Director of Medical and Rural Health Services",
+   "organisation": "Medical and Rural Health Services",
+   "title": "Director of Medical and Rural Healh Services (FAC)",
+   "name": "A.Rajmohan, MS(GS)."
+  },
+  {
+   "department": "health",
+   "post": "Director of Public Health and Preventive Medicine",
+   "organisation": "Public Health and Preventive Medicine",
+   "title": "Director",
+   "name": "A.Somasundaram"
+  },
+  {
+   "department": "higher-education",
+   "post": "Director of Collegiate Education",
+   "organisation": "Collegiate education",
+   "title": "Commissioner",
+   "name": "P. Ponniah, IAS"
+  },
+  {
+   "department": "higher-education",
+   "post": "Director of Technical Education",
+   "organisation": "Technical Education",
+   "title": "Director",
+   "name": "P. Rathinasamy, IAS"
+  },
+  {
+   "department": "highways",
+   "post": "Chief Engineer (Construction & Maintenance)",
+   "organisation": "Construction and Maintenance, Chennai",
+   "title": "Chief Engineer",
+   "name": "S.Palanivel"
+  },
+  {
+   "department": "highways",
+   "post": "Engineer-in-Chief (Highways) & Chief Engineer (General)",
+   "organisation": "Director General, Highways",
+   "title": "Director General",
+   "name": "R. Selvadurai"
+  },
+  {
+   "department": "home",
+   "post": "Additional Director General of Police (Law & Order)",
+   "policeBlock": "Police Headquarters",
+   "title": "ADGP Law and Order",
+   "name": "T.S.Anbu, IPS"
+  },
+  {
+   "department": "home",
+   "post": "Commissioner of Prohibition and Excise",
+   "organisation": "Prohibition and Excise",
+   "title": "Commissioner",
+   "name": "R. Gajalakshmi, IAS"
+  },
+  {
+   "department": "home",
+   "post": "Director General of Police / Head of Police Force",
+   "policeBlock": "Police Headquarters",
+   "title": "DGP/ Head of Police Force,",
+   "name": "Mahesh Kumar Aggarwal, IPS"
+  },
+  {
+   "department": "home",
+   "post": "Director, Fire and Rescue Services",
+   "organisation": "Fire and Rescue Service",
+   "title": "DGP / Director",
+   "name": "G. Venkataraman, IPS"
+  },
+  {
+   "department": "housing-urban",
+   "post": "Director of Town and Country Planning",
+   "organisation": "Town and Country Planning",
+   "title": "Commissioner",
+   "name": "Kiran Gurrala, IAS"
+  },
+  {
+   "department": "hr-ce",
+   "post": "Commissioner, HR & CE Administration Department",
+   "organisation": "Hindu Religious and Charitable Endowments",
+   "title": "Commissioner",
+   "name": "T.G. Vinay, IAS"
+  },
+  {
+   "department": "hr-management",
+   "post": "Director of Ex-Servicemen & Sainik Welfare",
+   "organisation": "Ex-Servicemen's Welfare",
+   "title": "Director",
+   "name": "Sajjansingh R Chavan, IAS"
+  },
+  {
+   "department": "industries",
+   "post": "Commissioner of Geology and Mining",
+   "organisation": "Geology and Mining",
+   "title": "Director",
+   "name": "T. Prabhushankar, IAS"
+  },
+  {
+   "department": "industries",
+   "post": "Industries Commissioner & Director of Industries and Commerce",
+   "organisation": "Industries and Commerce Commissionerate",
+   "title": "Industries Commissioner and Director of Industries and Commerce",
+   "name": "P. Umanath, IAS"
+  },
+  {
+   "department": "labour",
+   "post": "Commissioner of Labour",
+   "organisation": "Labour Commissionerate",
+   "title": "Commissioner",
+   "name": "M. Vallalar, IAS"
+  },
+  {
+   "department": "labour",
+   "post": "Director of Employment and Training",
+   "organisation": "Directorate of Employment and Training",
+   "title": "Director",
+   "name": "C. Palani, IAS"
+  },
+  {
+   "department": "labour",
+   "post": "Director of Industrial Safety and Health",
+   "organisation": "Directorate of Industrial Safety and Health",
+   "title": "Director of Industrial safety and Health",
+   "name": "S.Ananth M.E., F.I.E."
+  },
+  {
+   "department": "law",
+   "post": "Director of Legal Studies",
+   "organisation": "Legal Studies",
+   "title": "Director",
+   "name": "Dr. S.NARAYANAPERUMAL"
+  },
+  {
+   "department": "law",
+   "post": "State Public Prosecutor",
+   "organisation": "Prosecution",
+   "title": "State Public Prosecutor, Madras High Court / Director of Prosecution (i/c)",
+   "name": "Hasan Mohamed Jinnah"
+  },
+  {
+   "department": "msme",
+   "post": "Director of Industries and Commerce (MSME)",
+   "organisation": "Industries and Commerce Commissionerate",
+   "title": "Industries Commissioner and Director of Industries and Commerce",
+   "name": "P. Umanath, IAS"
+  },
+  {
+   "department": "municipal-admin",
+   "post": "Commissioner of Municipal Administration",
+   "organisation": "Municipal Administration",
+   "title": "Director of Municipal Administration",
+   "name": "P. Madhusudhan Reddy, IAS"
+  },
+  {
+   "department": "municipal-admin",
+   "post": "Director of Town Panchayats",
+   "organisation": "Town Panchayats Commissioner (CTP)",
+   "title": "Director",
+   "name": "Kiran Gurrala, IAS"
+  },
+  {
+   "department": "natural-resources",
+   "post": "Director of Geology and Mining",
+   "organisation": "Geology and Mining",
+   "title": "Director",
+   "name": "T. Prabhushankar, IAS"
+  },
+  {
+   "department": "planning",
+   "post": "Director of Evaluation and Applied Research",
+   "organisation": "Evaluation and Applied Research",
+   "title": "Director (Full Additional Charge) and Additional Director",
+   "name": "R. Ganesan, M.A (Pub Admin.), M.A., (Eco.)"
+  },
+  {
+   "department": "planning",
+   "post": "Director of Statistics",
+   "organisation": "Economics and Statistics",
+   "title": "Principal Secretary / Commissioner",
+   "name": "Satyabrata Sahoo, IAS"
+  },
+  {
+   "department": "planning",
+   "post": "Member Secretary, State Planning Commission",
+   "organisation": "State Planning Commission",
+   "title": "Member Secretary",
+   "name": "P. Kumaravel Pandian, IAS"
+  },
+  {
+   "department": "public-works",
+   "post": "Engineer-in-Chief, Buildings",
+   "organisation": "Public Works Department",
+   "title": "EIC, Buildings & CE, Chennai",
+   "name": "S. Sampath"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "post": "Commissioner of Disaster Management & Mitigation",
+   "organisation": "Revenue Administration, Disaster Management and Mitigation",
+   "title": "Additional Chief Secretary/Commissioner",
+   "name": "B. Chandra Mohan, IAS"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "post": "Commissioner of Revenue Administration",
+   "organisation": "Revenue Administration, Disaster Management and Mitigation",
+   "title": "Additional Chief Secretary/Commissioner",
+   "name": "B. Chandra Mohan, IAS"
+  },
+  {
+   "department": "rural-development",
+   "post": "Director of Rural Development and Panchayat Raj",
+   "organisation": "Rural Development and Panchayat Raj",
+   "title": "Commissioner",
+   "name": "V. Amuthavalli, IAS"
+  },
+  {
+   "department": "school-education",
+   "post": "Director of Elementary Education",
+   "organisation": "Elementary Education",
+   "title": "Director",
+   "name": "P.A. Naresh"
+  },
+  {
+   "department": "school-education",
+   "post": "Director of Government Examinations",
+   "organisation": "Government Examinations",
+   "title": "Director",
+   "name": "K. Sasikala"
+  },
+  {
+   "department": "school-education",
+   "post": "Director of School Education",
+   "organisation": "School Education Directorate",
+   "title": "Director",
+   "name": "S. Kannappan"
+  },
+  {
+   "department": "social-justice",
+   "post": "Commissioner, Tamil Nadu Social Justice & Human Rights Cell",
+   "policeBlock": "Social Justice and Human Rights",
+   "title": "IGP",
+   "name": "G.Karthikeyan, IPS"
+  },
+  {
+   "department": "social-welfare",
+   "post": "Director of Integrated Child Development Services (ICDS)",
+   "organisation": "Integrated Child Development Services Project(ICDS)",
+   "title": "Director / Mission Director",
+   "name": "K. Santhi, IAS"
+  },
+  {
+   "department": "social-welfare",
+   "post": "Director of Social Welfare",
+   "organisation": "Directorate of Social Welfare",
+   "title": "Director",
+   "name": "R. Brindha Devi, IAS"
+  },
+  {
+   "department": "tamil-development",
+   "post": "Commissioner of Archaeology",
+   "organisation": "Archaeology",
+   "title": "Commissioner",
+   "name": "P. Shankar, IAS"
+  },
+  {
+   "department": "tamil-development",
+   "post": "Commissioner of Archives and Historical Research",
+   "organisation": "Archives and Historical Research",
+   "title": "Principal Secretary / Commissioner",
+   "name": "G. Prakash, IAS"
+  },
+  {
+   "department": "tamil-development",
+   "post": "Director of Information and Public Relations",
+   "organisation": "Information and Public Relations",
+   "title": "Director of I P.R",
+   "name": "A. Arun Thamburaj, IAS"
+  },
+  {
+   "department": "tamil-development",
+   "post": "Director of Tamil Development",
+   "organisation": "Tamil Development",
+   "title": "Director",
+   "name": "N. Arul"
+  },
+  {
+   "department": "transport",
+   "post": "Transport Commissioner",
+   "organisation": "Transport",
+   "title": "Principal Secretary / Commissioner",
+   "name": "Sigy Thomas Vaidhyan, IAS"
+  },
+  {
+   "department": "water-resources",
+   "post": "Chief Engineer (State Ground & Surface Water Resources Data Centre)",
+   "organisation": "State Groundwater and Surfacewater Resources Data Centre",
+   "title": "Chief Engineer",
+   "name": "N.K. Raman"
+  }
+ ],
+ "heads": [
+  {
+   "department": "adi-dravidar",
+   "organisation": "Adi Dravidar and Tribal Welfare",
+   "title": "Director (ADW)",
+   "name": "K. Senthil Raj, IAS"
+  },
+  {
+   "department": "municipal-admin",
+   "organisation": "Municipal Administration",
+   "title": "Director of Municipal Administration",
+   "name": "P. Madhusudhan Reddy, IAS"
+  },
+  {
+   "department": "hr-ce",
+   "organisation": "Hindu Religious and Charitable Endowments",
+   "title": "Commissioner",
+   "name": "T.G. Vinay, IAS"
+  },
+  {
+   "department": "public-works",
+   "organisation": "Public Works Department",
+   "title": "EIC, Buildings & CE, Chennai",
+   "name": "S. Sampath"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "organisation": "Revenue Administration, Disaster Management and Mitigation",
+   "title": "Additional Chief Secretary/Commissioner",
+   "name": "B. Chandra Mohan, IAS"
+  },
+  {
+   "department": "rural-development",
+   "organisation": "Rural Development and Panchayat Raj",
+   "title": "Commissioner",
+   "name": "V. Amuthavalli, IAS"
+  },
+  {
+   "department": "school-education",
+   "organisation": "School Education Directorate",
+   "title": "Director",
+   "name": "S. Kannappan"
+  },
+  {
+   "department": "tamil-development",
+   "organisation": "Tamil Development",
+   "title": "Director",
+   "name": "N. Arul"
+  },
+  {
+   "department": "differently-abled",
+   "organisation": "Welfare of Differently Abled",
+   "title": "Director",
+   "name": "M. Laxshmi, IAS"
+  }
+ ],
+ "unmatched": [
+  {
+   "department": "adi-dravidar",
+   "post": "Director of Tribal Welfare"
+  },
+  {
+   "department": "animal-husbandry",
+   "post": "Commissioner of Fisheries"
+  },
+  {
+   "department": "energy",
+   "post": "Chairman, Tamil Nadu Electricity Regulatory Commission"
+  },
+  {
+   "department": "environment-forests",
+   "post": "Chairman, Tamil Nadu Pollution Control Board"
+  },
+  {
+   "department": "finance",
+   "post": "Commissioner of Treasuries"
+  },
+  {
+   "department": "fisheries",
+   "post": "Commissioner of Fisheries"
+  },
+  {
+   "department": "home",
+   "post": "Director General of Prisons & Correctional Services"
+  },
+  {
+   "department": "housing-urban",
+   "post": "Member Secretary, Chennai Metropolitan Development Authority (CMDA)"
+  },
+  {
+   "department": "hr-management",
+   "post": "Director, Anna Institute of Management (Training)"
+  },
+  {
+   "department": "it",
+   "post": "Chief Executive Officer, Tamil Nadu e-Governance Agency (TNeGA)"
+  },
+  {
+   "department": "msme",
+   "post": "Commissioner of Micro, Small and Medium Enterprises"
+  },
+  {
+   "department": "mudhalvarin-mugavari",
+   "post": "State Grievance Monitoring Officer"
+  },
+  {
+   "department": "municipal-admin",
+   "post": "Commissioner, Greater Chennai Corporation"
+  },
+  {
+   "department": "municipal-admin",
+   "post": "Managing Director, TWAD Board"
+  },
+  {
+   "department": "natural-resources",
+   "post": "Commissioner of Geology and Mining"
+  },
+  {
+   "department": "public",
+   "post": "Secretary (Public)"
+  },
+  {
+   "department": "public-works",
+   "post": "Chief Engineer (Region)"
+  },
+  {
+   "department": "public-works",
+   "post": "Engineer-in-Chief, Water Resources Department (WRD)"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "post": "Commissioner of Land Administration"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "post": "Commissioner of Land Reforms"
+  },
+  {
+   "department": "revenue-disaster-management",
+   "post": "Director of Survey and Settlement"
+  },
+  {
+   "department": "school-education",
+   "post": "State Project Director, Samagra Shiksha"
+  },
+  {
+   "department": "social-justice",
+   "post": "Director of Backward Classes, MBC & Denotified Communities Welfare"
+  },
+  {
+   "department": "social-reforms",
+   "post": "Director of Social Reforms & Self-Respect Schemes"
+  },
+  {
+   "department": "special-programme",
+   "post": "Director, Special Programme Implementation"
+  },
+  {
+   "department": "tourism-culture",
+   "post": "Commissioner of Museums / Art and Culture"
+  },
+  {
+   "department": "transport",
+   "post": "Managing Directors, State Transport Undertakings (MTC / SETC / TNSTC)"
+  },
+  {
+   "department": "water-resources",
+   "post": "Engineer-in-Chief, WRD & Chief Engineer (General)"
+  },
+  {
+   "department": "youth-sports",
+   "post": "Director of Youth Welfare"
+  },
+  {
+   "department": "youth-sports",
+   "post": "Member Secretary, Sports Development Authority of Tamil Nadu (SDAT)"
+  }
+ ]
+}
