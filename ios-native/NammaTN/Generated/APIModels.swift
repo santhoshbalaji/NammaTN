@@ -95,6 +95,13 @@ enum API {
         var fullName: String?
     }
 
+    struct AreaFollowRequest: Codable, Sendable {
+        var follower: String
+        var district: String?
+        var lang: String?
+        var subscription: [String: AnyCodableValue]?
+    }
+
     struct AssetDepartmentRelation: Codable, Sendable {
         var departmentSlug: String
         var departmentName: String

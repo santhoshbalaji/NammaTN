@@ -28,6 +28,7 @@ import (
 	"nammatn/backend/internal/config"
 	"nammatn/backend/internal/constituencydata"
 	"nammatn/backend/internal/crypto"
+	"nammatn/backend/internal/damdata"
 	"nammatn/backend/internal/deptdata"
 	"nammatn/backend/internal/districtdata"
 	"nammatn/backend/internal/energysync"
@@ -42,6 +43,7 @@ import (
 	"nammatn/backend/internal/storage"
 	"nammatn/backend/internal/store"
 	"nammatn/backend/internal/tngis"
+	"nammatn/backend/internal/webpush"
 	"nammatn/backend/internal/xsocial"
 )
 
@@ -852,6 +854,26 @@ func main() {
 		log.Fatalf("ensure wards schema: %v", err)
 	}
 	wardHandler := handler.NewWardHandler(wards)
+
+	// Dam levels, read from the Government's daily report.
+	dams := store.NewDamStore(pool)
+	if err := dams.EnsureSchema(ctx); err != nil {
+		log.Fatalf("ensure dam levels schema: %v", err)
+	}
+	go damdata.Sync(ctx, dams)
+	damHandler := handler.NewDamHandler(dams)
+
+	// "My Area": what is new in a district, following one, and the evening alert.
+	areas := store.NewAreaStore(pool)
+	if err := areas.EnsureSchema(ctx); err != nil {
+		log.Fatalf("ensure areas schema: %v", err)
+	}
+	pushKey, err := areas.PushKey(ctx)
+	if err != nil {
+		log.Fatalf("web push key: %v", err)
+	}
+	areaHandler := handler.NewAreaHandler(areas, damHandler, webpush.NewClient(pushKey))
+	go areaHandler.RunAlerts(ctx)
 	if n, err := localBodies.SeedCorporations(ctx); err != nil {
 		log.Printf("seed corporations: %v", err)
 	} else {
@@ -1477,13 +1499,18 @@ func main() {
 	locationStore := store.NewLocationStore(pool)
 	profileHandler := handler.NewProfileHandler(users, locationStore)
 
+	sitemapHandler := handler.NewSitemapHandler(pool, districtProfiles, publicDashboards)
+	sitemapHandler.SetDams(dams)
+	seoHeadHandler := handler.NewSEOHeadHandler(store.NewSEOStore(pool), publicDashboards, constituencies)
+	seoHeadHandler.SetDams(dams)
+
 	r := buildRouter(routerDeps{
 		cfg:                  cfg,
 		logger:               logger,
 		pool:                 pool,
 		tokens:               tokens,
-		sitemap:              handler.NewSitemapHandler(pool, districtProfiles, publicDashboards),
-		seoHead:              handler.NewSEOHeadHandler(store.NewSEOStore(pool), publicDashboards, constituencies),
+		sitemap:              sitemapHandler,
+		seoHead:              seoHeadHandler,
 		social:               socialHandler,
 		auth:                 authHandler,
 		users:                usersHandler,
@@ -1552,6 +1579,8 @@ func main() {
 		scheme:               schemeHandler,
 		heritage:             heritageHandler,
 		wards:                wardHandler,
+		dams:                 damHandler,
+		areas:                areaHandler,
 		home:                 homeHandler,
 	})
 
@@ -1754,6 +1783,8 @@ type routerDeps struct {
 	scheme               *handler.SchemeHandler
 	heritage             *handler.HeritageHandler
 	wards                *handler.WardHandler
+	dams                 *handler.DamHandler
+	areas                *handler.AreaHandler
 	home                 *handler.HomeHandler
 }
 
@@ -1835,6 +1866,8 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	schemeHandler := deps.scheme
 	heritageHandler := deps.heritage
 	wardHandler := deps.wards
+	damHandler := deps.dams
+	areaHandler := deps.areas
 
 	authLimiter := ratelimit.New(15, time.Minute)
 	issueLimiter := ratelimit.New(20, time.Hour)
@@ -1860,6 +1893,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	// Live official contacts proxy upstream government sites on a cache miss;
 	// a tighter per-IP ceiling keeps a scraper from turning us into one.
 	liveContactsLimiter := ratelimit.New(60, time.Minute)
+	followLimiter := ratelimit.New(60, time.Hour)
 	// Starting a petition: the check is run while writing, publishing is rare.
 	petitionCheckLimiter := ratelimit.New(60, time.Hour)
 	petitionCreateLimiter := ratelimit.New(5, time.Hour)
@@ -2010,6 +2044,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// Admin-access audit log (review privileged actions).
 			r.Get("/admin/audit-log", auditHandler.List)
 			r.Get("/admin/visits", visitHandler.Weeks)
+			r.Get("/admin/area-follows", areaHandler.Counts)
 			r.Get("/users", usersHandler.List)
 			// Admin provisioning: create a user with a generated temp password,
 			// rename one, or reset a password (each temp password returned once).
@@ -2689,6 +2724,17 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Get("/wards/search", wardHandler.Search)
 			r.Post("/wards/locate", wardHandler.Locate)
 			r.Get("/wards/places/{slug}", wardHandler.Place)
+
+			// Dam levels, from the Government's daily report.
+			r.Get("/dams", damHandler.List)
+			r.Get("/dams/{slug}", damHandler.Get)
+
+			// My Area: a district's news, and following it without an account.
+			r.Get("/areas/{district}", areaHandler.Area)
+			r.Get("/area-alerts/key", areaHandler.AlertsKey)
+			r.With(followLimiter.Middleware).Put("/area-alerts", areaHandler.SetAlerts)
+			r.With(followLimiter.Middleware).Post("/area-follows", areaHandler.Follow)
+			r.With(followLimiter.Middleware).Delete("/area-follows", areaHandler.Unfollow)
 
 			// Government schemes — public directory seeded from the Budget Citizen's Guide.
 			r.Get("/schemes", schemeHandler.List)

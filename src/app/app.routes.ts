@@ -230,6 +230,11 @@ export const routes: Routes = [
       { path: 'my-ward', title: 'Who runs my ward now? Councillors of every town in Tamil Nadu', data: { description: 'Find your ward councillor, or the officer in charge, in 650 towns and 12,500 village panchayats of Tamil Nadu, and see until when they are in charge.' }, loadComponent: () => import('./pages/my-ward/my-ward.component').then((m) => m.MyWardComponent) },
       { path: 'my-ward/:slug', title: 'Who runs my ward now?', loadComponent: () => import('./pages/my-ward/ward-place.component').then((m) => m.WardPlaceComponent) },
 
+      // ── My Area — news of the districts the reader follows — and the daily dam levels. ──
+      { path: 'my-area', title: 'My Area: dam levels, holidays and news of your district', data: { description: 'Follow your district in Tamil Nadu: dam levels, government holidays, new officers, petitions and citizen reports, with an alert when something is new.' }, loadComponent: () => import('./pages/my-area/my-area.component').then((m) => m.MyAreaComponent) },
+      { path: 'dams', title: 'Dam water levels in Tamil Nadu today: Mettur, Vaigai and 87 more', data: { description: 'Today’s water level and storage in 89 dams and lakes of Tamil Nadu, from the Government’s daily report, with the change since yesterday and last year.' }, loadComponent: () => import('./pages/dams/dams.component').then((m) => m.DamsComponent) },
+      { path: 'dams/:slug', title: 'Dam levels today', loadComponent: () => import('./pages/dams/dam-detail.component').then((m) => m.DamDetailComponent) },
+
       // ── Water bodies & dams — reservoirs, tanks & rivers with citizen reports. ──
       { path: 'water-resources', title: 'Water bodies & dams', data: { description: 'Reservoirs, dams and tanks of Tamil Nadu on a map — location, custodian and citizen-reported issues such as encroachment, on NammaTN.' }, loadComponent: () => import('./pages/water-resources/water-resources.component').then((m) => m.WaterResourcesComponent) },
       { path: 'water-resources/:id', title: 'Waterbody', loadComponent: () => import('./pages/water-resources/water-asset-detail.component').then((m) => m.WaterAssetDetailComponent) },

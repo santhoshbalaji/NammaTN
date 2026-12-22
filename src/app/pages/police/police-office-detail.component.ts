@@ -9,6 +9,7 @@ import { PoliceService } from '../../core/police/police.service';
 import { PoliceOfficer, PoliceStationRecord, PoliceUnit } from '../../core/police/police.models';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
+import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { BreadcrumbComponent } from '../../ui/detail/breadcrumb.component';
 import { DetailPageComponent } from '../../ui/detail/detail-page.component';
@@ -34,6 +35,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
 @Component({
   selector: 'app-police-office-detail',
   imports: [
+    FollowDistrictComponent,
     RouterLink, LucideChevronRight, LucideMapPin, LucideMegaphone, LucideUsers, LiveContactComponent, LiveSourceComponent,
     HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DisplayCasePipe, ListCardComponent,
     NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
@@ -54,6 +56,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
             </div>
             @if (u.revenueDistrictId) {
               <ng-container actions>
+                @if (u.districtName; as name) { <app-follow-district class="dt-link" [district]="districtRef(name)" /> }
                 <a hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/police/stations" [queryParams]="{ districtId: u.revenueDistrictId }">{{ i18n.t('Police stations') }}</a>
                 <a hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="{ districtId: u.revenueDistrictId }">
                   <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
@@ -188,6 +191,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
   ],
 })
 export class PoliceOfficeDetailComponent implements OnInit {
+  readonly districtRef = districtRef;
   private readonly police = inject(PoliceService);
   private readonly route = inject(ActivatedRoute);
   readonly i18n = injectDetailI18n();

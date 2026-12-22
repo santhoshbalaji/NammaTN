@@ -50,7 +50,9 @@ func seoHasBody(requestURI string) bool {
 	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
 		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
 		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
-		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/")
+		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/") ||
+		u.Path == seoDamHubPath || strings.HasPrefix(u.Path, seoDamHubPath+"/") ||
+		u.Path == seoAreaPath || strings.HasPrefix(u.Path, "/districts/")
 }
 
 // seoBodyTA mirrors the app's Tamil for the body's own strings

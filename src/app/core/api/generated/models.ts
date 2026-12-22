@@ -63,6 +63,13 @@ export interface AppleSignInRequest {
   fullName?: string;
 }
 
+export interface AreaFollowRequest {
+  follower: string;
+  district?: string;
+  lang?: string;
+  subscription?: Record<string, unknown>;
+}
+
 export interface AssetDepartmentRelation {
   departmentSlug: string;
   departmentName: string;

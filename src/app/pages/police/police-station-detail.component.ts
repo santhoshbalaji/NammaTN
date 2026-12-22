@@ -14,6 +14,7 @@ import { IssueStatusBadgeComponent } from '../../shared/issues/issue-status-badg
 import { TimeAgoPipe } from '../../shared/format/time-ago.pipe';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
+import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { ListCardComponent } from '../../ui/list-card.component';
 import { NoticeComponent } from '../../ui/notice.component';
@@ -38,6 +39,7 @@ import { PoliceChainComponent } from './police-chain.component';
 @Component({
   selector: 'app-police-station-detail',
   imports: [
+    FollowDistrictComponent,
     RouterLink,
     LucideMapPin,
     LucideExternalLink,
@@ -80,6 +82,7 @@ import { PoliceChainComponent } from './police-chain.component';
             @if (d.unitId) {
               <a actions hlmBtn variant="outline" size="sm" class="dt-link" [routerLink]="['/police/offices', d.unitId]">{{ i18n.t('Police office') }}</a>
             }
+            @if (d.districtName; as name) { <app-follow-district actions class="dt-link" [district]="districtRef(name)" /> }
             <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report"
               [queryParams]="{ policeStationId: d.id, station: d.name, facility: d.name, districtId: d.districtId, lat: d.latitude, lng: d.longitude, locationText: d.name }">
               <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
@@ -222,6 +225,7 @@ import { PoliceChainComponent } from './police-chain.component';
   ],
 })
 export class PoliceStationDetailComponent implements OnInit {
+  readonly districtRef = districtRef;
   private readonly police = inject(PoliceService);
   private readonly issues = inject(IssueService);
   private readonly route = inject(ActivatedRoute);

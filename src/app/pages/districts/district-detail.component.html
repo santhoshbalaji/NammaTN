@@ -28,6 +28,7 @@
               [coverage]="i18n.t('Demographics from the Census of India 2011.')" />
           }
           <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/tamil-nadu/map" [queryParams]="{ district: d.name }">{{ i18n.t('Revenue jurisdiction & map') }}</a>
+          <app-follow-district actions class="dt-link" [district]="{ slug: d.slug, name: d.name }" />
           <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="{ districtId: d.id }">
             <svg lucideMegaphone aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
           </a>
@@ -47,6 +48,8 @@
 
         <div class="dt-body">
           <div class="dt-main">
+        <app-area-today [slug]="d.slug" />
+
         <!-- Citizen issues -->
         @if (issueSummary(); as s) {
           <ui-panel [title]="i18n.t('Citizen issues')" [level]="2">

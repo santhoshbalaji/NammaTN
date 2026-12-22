@@ -48,6 +48,8 @@ import { DirectoryService } from '../../core/directory/directory.service';
 import { DistrictCollector } from '../../core/directory/directory.models';
 import { PoliceService } from '../../core/police/police.service';
 import { PoliceUnit } from '../../core/police/police.models';
+import { AreaTodayComponent } from '../../shared/area/area-today.component';
+import { FollowDistrictComponent } from '../../shared/area/follow-district.component';
 import { PoliceChainComponent } from '../police/police-chain.component';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
@@ -64,7 +66,7 @@ import { HeritageDistrictIdentity, HeritageSite, eraMeta } from '../../core/heri
     LucideBookmark, LucideFlag, LucideArrowRight,
     LucideIdCard, LucideUser, LucideShield, LiveContactComponent, LiveSourceComponent,
     LucideChevronRight, LucideCompass, LucideNavigation, LucideTrainFront,
-    LucidePlane, LucideAnchor, PoliceChainComponent],
+    LucidePlane, LucideAnchor, PoliceChainComponent, AreaTodayComponent, FollowDistrictComponent],
   providers: [provideLucideIcons(LucideTag, LucideMegaphone, LucideMapPin, LucideUsers,
     LucideTrendingUp, LucideBuilding2, LucideShield,
     // Issue-category icons resolved dynamically via [lucideIcon].

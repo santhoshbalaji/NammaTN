@@ -318,6 +318,8 @@ func homeModules() []homeModule {
 		{Key: "workforce", Title: "Government workforce", TitleLocal: "அரசு பணியாளர்கள்", Icon: "briefcase", Route: "/workforce", Enabled: true},
 		{Key: "tamil-nadu", Title: "Districts & map", TitleLocal: "மாவட்டங்கள்", Icon: "map-pin", Route: "/tamil-nadu", Enabled: true},
 		{Key: "my-ward", Title: "Who runs my ward now?", TitleLocal: "என் வார்டு இப்போது யார் பொறுப்பில்?", Icon: "house", Route: "/my-ward", Enabled: true},
+		{Key: "my-area", Title: "My Area", TitleLocal: "என் பகுதி", Icon: "bell", Route: "/my-area", Enabled: true},
+		{Key: "dams", Title: "Dam levels today", TitleLocal: "இன்றைய அணை நீர்மட்டம்", Icon: "droplets", Route: "/dams", Enabled: true},
 		{Key: "visit", Title: "Visit Tamil Nadu", TitleLocal: "தமிழ்நாட்டைக் காணுங்கள்", Icon: "compass", Route: "/visit", Enabled: true},
 		{Key: "heritage", Title: "Heritage & history", TitleLocal: "மரபு & வரலாறு", Icon: "landmark", Route: "/heritage", Enabled: true},
 		{Key: "open-data", Title: "Open data", TitleLocal: "திறந்த தரவு", Icon: "database", Route: "/open-data", Enabled: true},

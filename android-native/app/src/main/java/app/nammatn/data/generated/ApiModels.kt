@@ -73,6 +73,14 @@ data class AppleSignInRequest(
 )
 
 @Serializable
+data class AreaFollowRequest(
+    val follower: String,
+    val district: String? = null,
+    val lang: String? = null,
+    val subscription: Map<String, JsonElement>? = null
+)
+
+@Serializable
 data class AssetDepartmentRelation(
     val departmentSlug: String,
     val departmentName: String,

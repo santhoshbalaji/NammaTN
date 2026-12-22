@@ -10,7 +10,9 @@ import {
   LucideLandmark,
   LucideWaves,
   LucideRoute,
+  LucideBell,
   LucideCompass,
+  LucideDroplets,
   LucideHouse,
   LucideLandPlot,
   LucideZap,
@@ -199,6 +201,28 @@ export const CIVIC_MODULES: CivicModule[] = [
     route: '/my-ward',
     blurb: 'Councillors by ward, and officers in charge of towns & villages',
     group: 'Governance',
+    placeAware: false,
+    status: 'live'
+  },
+  {
+    id: 'my-area',
+    label: 'My Area',
+    labelTa: 'என் பகுதி',
+    icon: LucideBell,
+    route: '/my-area',
+    blurb: 'Dam levels, holidays and news of the districts you follow',
+    group: 'Geography',
+    placeAware: false,
+    status: 'live'
+  },
+  {
+    id: 'dams',
+    label: 'Dam levels today',
+    labelTa: 'இன்றைய அணை நீர்மட்டம்',
+    icon: LucideDroplets,
+    route: '/dams',
+    blurb: 'Water level and storage of 89 dams, every day',
+    group: 'Geography',
     placeAware: false,
     status: 'live'
   },

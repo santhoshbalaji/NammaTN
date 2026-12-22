@@ -12,6 +12,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"nammatn/backend/internal/damdata"
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
 	"nammatn/backend/internal/warddata"
@@ -30,15 +31,19 @@ import (
 // public report, issues with next to nothing in them) are left out, matching the noindex the head fragment gives
 // them.
 //
-// <lastmod> is written only where it is a real change date (issues, petitions). Static
+// <lastmod> is written only where it is a real change date (issues, petitions, dam levels). Static
 // pages have none, and the GIS layers' updated_at is bumped by every source
 // resync — a lastmod that is always "today" teaches Google to ignore it.
 type SitemapHandler struct {
 	pool       *pgxpool.Pool
 	districts  *store.DistrictProfileStore
 	dashboards *store.PublicDashboardStore
+	dams       seoDamSource
 	base       string
 }
+
+// SetDams gives the dam pages their change date.
+func (h *SitemapHandler) SetDams(d seoDamSource) { h.dams = d }
 
 func NewSitemapHandler(pool *pgxpool.Pool, districts *store.DistrictProfileStore, dashboards *store.PublicDashboardStore) *SitemapHandler {
 	base := strings.TrimRight(os.Getenv("PUBLIC_BASE_URL"), "/")
@@ -60,7 +65,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/dams", "/my-area", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
@@ -73,7 +78,7 @@ var sitemapStatic = []string{
 type sitemapEntry struct{ path, lastmod string }
 
 // sitemapSections is the fixed list of child sitemaps, in index order.
-var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards"}
+var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards", "dams"}
 
 // sitemapRecords lists simple per-record sections: a path prefix and a query
 // returning each record's URL key (id or slug).
@@ -254,6 +259,17 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 		}
 		for _, u := range warddata.Unions() {
 			add(seoWardHubPath+"/"+u.Slug, "")
+		}
+	case "dams":
+		// The level changes every day, so the newest report is the change date.
+		day := ""
+		if h.dams != nil {
+			if d, err := h.dams.Latest(ctx); err == nil && d != nil {
+				day = d.Day
+			}
+		}
+		for _, e := range damdata.Dams {
+			add(seoDamHubPath+"/"+e.Slug, day)
 		}
 	case "issues":
 		// Public issues the head fragment indexes (thin ones are left out),

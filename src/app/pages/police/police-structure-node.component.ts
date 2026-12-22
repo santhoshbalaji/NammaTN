@@ -9,6 +9,7 @@ import { MetaService } from '../../core/meta/meta.service';
 import { policeStructureNodeMeta } from '../../core/meta/page-meta';
 import type { PoliceOrgOfficer, PoliceOrgPost, PoliceStructureNode } from '../../core/police/police.models';
 import { PoliceService } from '../../core/police/police.service';
+import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
 import { DataTableCellDirective, DataTableComponent, type DataTableColumn } from '../../ui/data-table.component';
@@ -38,6 +39,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
 @Component({
   selector: 'app-police-structure-node',
   imports: [
+    FollowDistrictComponent,
     RouterLink, DecimalPipe, HlmBadge, HlmButton, DisplayCasePipe, AsyncComponent, SourceNoteComponent,
     DataTableComponent, DataTableCellDirective, BreadcrumbComponent, DetailPageComponent, ListCardComponent,
     PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
@@ -60,6 +62,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
             @if (n.officeId) {
               <a actions hlmBtn variant="outline" size="sm" class="dt-link" [routerLink]="['/police/offices', n.officeId]">{{ i18n.t('Police office') }}</a>
             }
+            @if (n.kind === 'district' && n.districtName; as name) { <app-follow-district actions class="dt-link" [district]="districtRef(name)" /> }
             @if (n.kind === 'district' && n.districtId) {
               <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/police/stations" [queryParams]="{ districtId: n.districtId }">{{ i18n.t('Police stations') }}</a>
             }
@@ -202,6 +205,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
   `],
 })
 export class PoliceStructureNodeComponent {
+  readonly districtRef = districtRef;
   protected readonly i18n = injectPoliceStructureI18n();
   private readonly police = inject(PoliceService);
   private readonly meta = inject(MetaService);

@@ -171,6 +171,14 @@
         own browser. If you send a plan to someone, the link itself lists the places. “Near me” uses
         your location on your device to sort the trips; it is not sent to us.
       </li>
+      <li>
+        You can <strong>follow a district</strong> without an account. Your browser makes up a random
+        number for this. We keep only a one-way digest of that number, the districts you follow and your
+        language (English or Tamil). If you turn on <strong>alerts</strong>, we also keep the push address
+        your browser gives us, which is needed to deliver them. When you turn alerts off we delete the
+        address, and when you unfollow your last district we delete everything. “Use my location” on My
+        Area sends your position to our server once to find your district; it is not stored.
+      </li>
     </ul>
 
     <h3>h. The iPhone and Android apps</h3>
@@ -297,7 +305,9 @@
       </li>
       <li>
         <strong>Push delivery</strong> — Apple Push Notification service (iPhone) and Google
-        Firebase Cloud Messaging (Android and web browsers) deliver alerts to your device token.
+        Firebase Cloud Messaging (Android and web browsers) deliver alerts to your device token. Alerts
+        about the districts you follow go through the push service of your browser’s maker (such as
+        Google, Mozilla, Microsoft or Apple). They are encrypted, so that service cannot read them.
       </li>
       <li>
         <strong>X (formerly Twitter)</strong> — when a post link is added, we read the public post

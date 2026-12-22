@@ -58,6 +58,222 @@
     }
   ],
   "paths": {
+    "/api/v1/dams/{slug}": {
+      "get": {
+        "operationId": "getDam",
+        "tags": [
+          "dams"
+        ],
+        "summary": "One dam with its readings since January 2025",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dams": {
+      "get": {
+        "operationId": "getDams",
+        "tags": [
+          "dams"
+        ],
+        "summary": "Every dam with its newest level",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/areas/{district}": {
+      "get": {
+        "operationId": "getArea",
+        "tags": [
+          "areas"
+        ],
+        "summary": "What is new in a district: dams, holidays, petitions, officers and reports",
+        "parameters": [
+          {
+            "name": "district",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/area-follows": {
+      "post": {
+        "operationId": "postAreaFollows",
+        "tags": [
+          "areas"
+        ],
+        "summary": "Follow a district without an account",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaFollowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteAreaFollows",
+        "tags": [
+          "areas"
+        ],
+        "summary": "Stop following a district",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaFollowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/area-alerts/key": {
+      "get": {
+        "operationId": "getAreaAlertsKey",
+        "tags": [
+          "areas"
+        ],
+        "summary": "The public key a browser needs to ask for alerts",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/area-alerts": {
+      "put": {
+        "operationId": "putAreaAlerts",
+        "tags": [
+          "areas"
+        ],
+        "summary": "Turn the alerts of a browser on, or off without a subscription",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AreaFollowRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/issues/{id}/x/tag-edits": {
       "post": {
         "operationId": "recordIssueXTagEdit",
@@ -898,6 +1114,18 @@
         "security": [{ "bearerAuth": [] }],
         "responses": {
           "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ProductFeedbackSummary" } } } },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/v1/admin/area-follows": {
+      "get": {
+        "operationId": "adminCountAreaFollows",
+        "tags": ["admin"],
+        "summary": "How many people follow each district",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK" },
           "default": { "$ref": "#/components/responses/Error" }
         }
       }
@@ -13057,6 +13285,38 @@
   },
   "components": {
     "schemas": {
+      "AreaFollowRequest": {
+        "type": "object",
+        "required": [
+          "follower"
+        ],
+        "properties": {
+          "follower": {
+            "type": "string",
+            "description": "Random UUID made by the browser"
+          },
+          "district": {
+            "type": "string"
+          },
+          "lang": {
+            "type": "string"
+          },
+          "subscription": {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string"
+              },
+              "p256dh": {
+                "type": "string"
+              },
+              "auth": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
       "BudgetRollover": {
         "type": "object",
         "required": ["targetYear", "scheduled", "running", "datasets", "sources"],

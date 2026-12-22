@@ -4,6 +4,7 @@ import type { MineralAssetDetail, MineralType } from '../mineral-assets/mineral-
 import type { Petition } from '../petitions/petition.service';
 import type { PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
 import type { PublicAssemblyRow, PublicDepartmentRow, PublicMinisterRow } from '../public-dashboards/public-dashboard.models';
+import type { DamRow } from '../areas/area.models';
 import type { WaterAssetDetail } from '../water-assets/water-asset.models';
 import type { PlaceKind, WardPlace } from '../wards/ward.models';
 import type { SubstationDetail } from '../../pages/energy-portal/energy-portal.models';
@@ -27,6 +28,7 @@ import type { PageMeta } from './meta.service';
  */
 export interface MetaI18n {
   t(key: string): string;
+  lang?(): string;
   tf(key: string, params: Record<string, string | number>): string;
   /** Local-language variant when the UI is Tamil and one exists (I18nService.pick). */
   pick?(en: string, local?: string | null): string;
@@ -377,6 +379,17 @@ export function wardPlaceMeta(p: WardPlace, i18n: MetaI18n): PageMeta {
     url: `/my-ward/${p.slug}`,
     type: 'article',
   };
+}
+
+/** `/dams/:slug` — the level is the point of the search, so it is in the description. Mirrors seoDamPage in seo_dams.go. */
+export function damMeta(d: DamRow, i18n: MetaI18n): PageMeta {
+  const dam = pickName(i18n, d.name.en, d.name.ta);
+  const l = d.level;
+  const day = l && new Intl.DateTimeFormat(i18n.lang?.() === 'ta' ? 'ta-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(`${l.day}T00:00:00Z`));
+  const description = l
+    ? i18n.tf('{dam} water level on {day}: {level} ft. It holds {pct}% of its capacity. See the change since yesterday and the level a year ago.', { dam, day: day ?? '', level: Math.round(l.levelFt * 100) / 100, pct: Math.round(l.pct) })
+    : i18n.tf('Water level and storage of {dam}, {district} district, from the Government’s daily report.', { dam, district: pickName(i18n, d.district.en, d.district.ta) });
+  return { title: clipTitle(i18n.tf('{dam} water level today', { dam }), 66), description: clip(description), url: `/dams/${d.slug}`, type: 'article' };
 }
 
 /** `/departments/:slug/budget` — the department's money (figures left out: one source of truth, the page). */
