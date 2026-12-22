@@ -5,7 +5,7 @@
     <a emptyActions hlmBtn variant="outline" size="sm" routerLink="/heritage">{{ i18n.t('Browse all sites') }}</a>
     @if (site(); as s) {
       <!-- ── Header ──────────────────────────────────────────── -->
-      <ui-page-header class="dt-head" [title]="s.name" [subtitle]="i18n.lang() === 'ta' ? '' : (s.nameLocal ?? '')">
+      <ui-page-header class="dt-head" [title]="siteName(s)" [subtitle]="i18n.lang() === 'ta' ? '' : (s.nameLocal ?? '')">
         <p meta class="dt-meta">
           <span>
             <svg lucideMapPin aria-hidden="true"></svg>
@@ -22,14 +22,50 @@
         </div>
         <ui-source-note meta [asOfLabel]="i18n.t('Checked')" [asOf]="s.referenceCheckedOn || ''" [sources]="sources()"
           [coverage]="s.referenceCheckedOn ? i18n.t(s.referenceScope || '') : i18n.t('Historical description retained. A current site-specific source review is pending.')" />
-        <a actions hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/heritage/timeline">{{ i18n.t('Tamil Nadu through time') }}</a>
+        <a actions hlmBtn variant="outline" size="sm" class="dt-link" [href]="directions()" target="_blank" rel="noopener noreferrer">
+          <svg lucideNavigation class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Get directions') }}
+        </a>
+        <a actions hlmBtn variant="outline" size="sm" class="dt-link" [href]="share()" target="_blank" rel="noopener noreferrer">
+          <svg lucideMessageCircle class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Send on WhatsApp') }}
+        </a>
         <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="reportParams()">
-          <svg lucideMegaphone aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+          <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
         </a>
       </ui-page-header>
 
       <div class="dt-body">
         <div class="dt-main">
+          <!-- What people come for: hours, the way there, help close by. -->
+          <ui-panel [title]="i18n.t('Plan your visit')" [level]="2">
+            @if (!hours()) {
+              <p class="note">{{ i18n.t('We have not found the opening hours on an official page. Ask the place before you travel.') }}</p>
+            }
+            <dl class="dt-facts visit-facts">
+              @if (hours()) { <div><dt>{{ i18n.t('Timings') }}</dt><dd class="hours">{{ hours() }}</dd></div> }
+              @if (s.visitNote) { <div><dt>{{ i18n.t('Good to know') }}</dt><dd>{{ i18n.pick(s.visitNote, s.visitNoteLocal) }}</dd></div> }
+              @if (s.visitEntry) { <div><dt>{{ i18n.t('Entry') }}</dt><dd>{{ i18n.pick(s.visitEntry, s.visitEntryLocal) }}</dd></div> }
+              @if (s.visitAccess && i18n.lang() === 'en') { <div><dt>{{ i18n.t('Getting there') }}</dt><dd>{{ s.visitAccess }}</dd></div> }
+              @if (visit(); as v) {
+                <div><dt>{{ i18n.t('Railway station') }}</dt><dd>{{ stop(v.station) }}</dd></div>
+                <div><dt>{{ i18n.t('Airport') }}</dt><dd>{{ stop(v.airport) }}</dd></div>
+                @if (v.hospital; as h) { <div><dt>{{ i18n.t('Government hospital') }}</dt><dd><a [routerLink]="['/hospitals', h.id]">{{ stop(h) }}</a></dd></div> }
+                @if (v.police; as p) { <div><dt>{{ i18n.t('Police station') }}</dt><dd><a [routerLink]="['/police/stations', p.id]">{{ stop(p) }}</a></dd></div> }
+              }
+            </dl>
+            @if (hours()) {
+              <p class="note">{{ i18n.t('Timings can change — please verify before you travel.') }}</p>
+            }
+            @if (visit()) {
+              <p class="note">{{ i18n.t('Straight-line distances. Station and airport positions: © OpenStreetMap contributors.') }}</p>
+            }
+            @if (hours() && s.visitSourceUrl) {
+              <ui-source-note foot compact [asOfLabel]="i18n.t('Checked')" [asOf]="s.visitCheckedOn || ''"
+                [sources]="[{ label: i18n.t('Official page'), href: s.visitSourceUrl }]" />
+            }
+          </ui-panel>
+
+          @if (visit(); as v) { <app-place-condition [site]="s" [visit]="v" /> }
+
           <ui-panel [title]="i18n.t('About this site')" [level]="2">
             <p class="summary">{{ displaySummary(s) }}</p>
           </ui-panel>
@@ -37,7 +73,7 @@
           <!-- Position on the era band -->
           <ui-panel [title]="i18n.t('On the timeline')" [level]="2">
             <a actions hlmBtn variant="link" size="sm" class="more-link" [routerLink]="['/heritage']" [queryParams]="{ era: s.era }">
-              {{ i18n.t('See every site from this era') }} <svg lucideArrowRight aria-hidden="true"></svg>
+              {{ i18n.t('See every site from this era') }} <svg lucideArrowRight class="h-4 w-4" aria-hidden="true"></svg>
             </a>
             <div class="band" aria-hidden="true">
               @for (e of eras; track e.id) {
@@ -98,30 +134,6 @@
             <ui-detail-map [lat]="s.latitude" [lng]="s.longitude" [title]="siteName(s)" [district]="s.district" />
           </ui-panel>
 
-          <!-- Plan your visit — curated hours / fee class / access -->
-          <ui-panel [title]="i18n.t('Plan your visit')" [level]="2">
-            @if (hasVisitInfo()) {
-              <dl class="dt-facts">
-                @if (s.visitHours) {
-                  <div><dt>{{ i18n.t('Timings') }}</dt><dd>{{ s.visitHours }}</dd></div>
-                }
-                @if (s.visitEntry) {
-                  <div><dt>{{ i18n.t('Entry') }}</dt><dd>{{ s.visitEntry }}</dd></div>
-                }
-                @if (s.visitAccess) {
-                  <div><dt>{{ i18n.t('Getting there') }}</dt><dd>{{ s.visitAccess }}</dd></div>
-                }
-              </dl>
-              <p class="note">{{ i18n.t('Timings can change — please verify before you travel.') }}</p>
-            } @else {
-              <p class="note">{{ i18n.t('Current visiting hours and fees have not been confirmed. Check with the site before travelling.') }}</p>
-            }
-            @if (hasVisitInfo()) {
-              <ui-source-note foot compact [asOfLabel]="i18n.t('Checked')" [asOf]="s.referenceCheckedOn || ''"
-                [sources]="[{ label: i18n.t('Published visiting information'), href: s.referenceSourceUrl }]" />
-            }
-          </ui-panel>
-
           <!-- District identity — GI-registered products -->
           @if (identity()?.giProducts?.length) {
             <ui-panel [title]="identity()!.district + ' · ' + i18n.t('Made only here — GI registered')" [level]="2">
@@ -135,8 +147,9 @@
 
       @if (s.districtId) {
         <nav class="dt-related" [attr.aria-label]="i18n.t('Related')">
+          <a hlmBtn variant="link" size="sm" routerLink="/visit">{{ i18n.t('Visit Tamil Nadu') }}</a>
           <a hlmBtn variant="link" size="sm" [routerLink]="['/heritage']" [queryParams]="{ district: s.districtId }">
-            {{ i18n.t('More heritage in') }} {{ s.district }} <svg lucideArrowRight aria-hidden="true"></svg>
+            {{ i18n.t('More heritage in') }} {{ s.district }} <svg lucideArrowRight class="h-4 w-4" aria-hidden="true"></svg>
           </a>
         </nav>
       }

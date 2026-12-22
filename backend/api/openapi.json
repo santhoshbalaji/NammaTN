@@ -11643,6 +11643,64 @@
         ]
       }
     },
+    "/api/v1/heritage/trips": {
+      "get": {
+        "operationId": "getHeritageTrips",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "Pilgrim circuits, day trips and coming festival days",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/heritage/trips/{slug}": {
+      "get": {
+        "operationId": "getHeritageTrip",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "One trip with its stops",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/api/v1/heritage/districts/{districtId}": {
       "get": {
         "operationId": "getHeritageDistrictIdentity",

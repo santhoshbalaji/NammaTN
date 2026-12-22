@@ -7,6 +7,7 @@ import {
   LucideChurch,
   LucideCrown,
   LucideFilter,
+  LucideCompass,
   LucideHistory,
   LucideLandmark,
   LucideMapPin,
@@ -56,6 +57,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   railway: LucideTrainFront,
   church: LucideChurch,
   mosque: LucideMoonStar,
+  jain: LucideLandmark,
   town: LucideMapPin,
   observatory: LucideMountain,
 };
@@ -64,7 +66,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
 const CATEGORY_LABELS: Record<string, string> = {
   temple: 'Temples', fort: 'Forts', palace: 'Palaces', museum: 'Museums',
   memorial: 'Memorials', monument: 'Monuments', archaeology: 'Archaeology',
-  natural: 'Natural', railway: 'Railways', church: 'Churches', mosque: 'Mosques & dargahs',
+  natural: 'Natural', railway: 'Railways', church: 'Churches', mosque: 'Mosques & dargahs', jain: 'Jain sites',
   dam: 'Dams', beach: 'Beaches', library: 'Libraries', town: 'Heritage towns',
   observatory: 'Observatories', bridge: 'Bridges',
 };
@@ -101,7 +103,7 @@ export function matchesHeritage(s: HeritageSite, f: HeritageFilters, skip: (keyo
     MapPageComponent, RankPanelComponent, PageHeaderComponent, StatTileComponent, FilterChipsComponent, FilterTagComponent,
     ListCardComponent, PagerComponent, AsyncComponent, InputDirective, SelectDirective,
     HlmBadge, HlmButton,
-    LucideSearch, LucideMapPin, LucideHistory, LucideFilter,
+    LucideSearch, LucideMapPin, LucideHistory, LucideFilter, LucideCompass,
   ],
   providers: [
     provideLucideIcons(

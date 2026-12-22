@@ -4,6 +4,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 	"unicode"
 )
 
@@ -82,6 +83,58 @@ func TestNearestStops(t *testing.T) {
 	for slug, code := range hillStation {
 		if StationFor(slug, 0, 0).Code != code {
 			t.Errorf("%s: station %s is not in the list", slug, code)
+		}
+	}
+}
+
+func TestTripsAndCalendar(t *testing.T) {
+	both := func(where string, x Text, required bool) {
+		if (required && x.En == "") || (x.En == "") != (x.Ta == "") || (x.Ta != "" && !hasTamil(x.Ta)) {
+			t.Errorf("%s: English and Tamil do not match up", where)
+		}
+	}
+	seen := map[string]bool{}
+	for _, trip := range Trips {
+		if trip.Slug == "" || seen[trip.Slug] || (trip.Kind != "pilgrim" && trip.Kind != "day") || len(trip.Stops) == 0 {
+			t.Errorf("trip %q is not complete", trip.Slug)
+		}
+		seen[trip.Slug] = true
+		both(trip.Slug, trip.Title, true)
+		both(trip.Slug, trip.Summary, true)
+		for _, tip := range trip.Tips {
+			both(trip.Slug, tip, true)
+		}
+		for _, s := range trip.Stops {
+			both(trip.Slug+"/"+s.Slug, s.Note, false)
+			both(trip.Slug+"/"+s.Slug, s.Name, s.Slug == "")
+			if _, ok := SiteBySlug(s.Slug); s.Slug != "" && !ok {
+				t.Errorf("%s: unknown place %q", trip.Slug, s.Slug)
+			}
+		}
+	}
+	if !seen[GirivalamTrip] {
+		t.Error("no girivalam trip")
+	}
+	last := ""
+	for _, d := range Calendar {
+		both(d.Name.En, d.Name, true)
+		both(d.Name.En, d.Note, true)
+		if d.From < last || d.To < d.From {
+			t.Errorf("%s: dates out of order", d.Name.En)
+		}
+		last = d.From
+		if _, ok := SiteBySlug(d.Site); (d.Trip != "" && !seen[d.Trip]) || (d.Site != "" && !ok) {
+			t.Errorf("%s: broken link", d.Name.En)
+		}
+	}
+	for i, m := range FullMoons {
+		a, err1 := time.Parse("2006-01-02T15:04", m.Start)
+		b, err2 := time.Parse("2006-01-02T15:04", m.End)
+		if err1 != nil || err2 != nil || b.Sub(a) < 19*time.Hour || b.Sub(a) > 27*time.Hour {
+			t.Errorf("full moon %+v", m)
+		}
+		if i > 0 && !strings.HasPrefix(m.Start, "2027-") {
+			t.Errorf("full moon %+v is not in 2027", m)
 		}
 	}
 }

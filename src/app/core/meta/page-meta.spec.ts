@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import type { HeritageSite } from '../heritage/heritage.models';
 import type { HospitalDetail } from '../hospitals/hospital.models';
 import { TA } from '../i18n/translations';
 import type { MineralAssetDetail } from '../mineral-assets/mineral-asset.models';
@@ -8,7 +9,7 @@ import type { SubstationDetail } from '../../pages/energy-portal/energy-portal.m
 import type { PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
 import type { PublicAssemblyRow, PublicDepartmentRow, PublicMinisterRow } from '../public-dashboards/public-dashboard.models';
 import {
-  assemblyMeta, clip, cmHelplineMeta, departmentBudgetMeta, districtMeta, departmentDashboardMeta, hospitalMeta, isPlaceholderName, issueMetaTitle, maskContactDetails, mineralAssetMeta, ministerMeta,
+  assemblyMeta, clip, cmHelplineMeta, departmentBudgetMeta, districtMeta, departmentDashboardMeta, heritageMeta, hospitalMeta, isPlaceholderName, issueMetaTitle, maskContactDetails, mineralAssetMeta, ministerMeta,
   policeOfficeMeta, policeStationMeta, policeStructureMeta, policeStructureNodeMeta, substationMeta, substationName, titleCase, waterAssetMeta,
 } from './page-meta';
 
@@ -26,6 +27,14 @@ const ta = {
 };
 
 describe('page meta builders', () => {
+  it('leads a place page with its timings when they are known', () => {
+    const palani = { slug: 'palani', name: 'Palani temple', nameLocal: 'பழநி', summary: 'A hill temple.', summaryLocal: 'மலைக்கோயில்.' } as HeritageSite;
+    expect(heritageMeta(palani, en)).toMatchObject({ title: 'Palani temple: how to reach', description: 'A hill temple.' });
+    const open = { ...palani, visitHours: '5 am to 9 pm.', visitHoursLocal: 'காலை 5 முதல் இரவு 9 வரை.' };
+    expect(heritageMeta(open, en)).toMatchObject({ title: 'Palani temple: timings and how to reach', description: 'Timings: 5 am to 9 pm. A hill temple.' });
+    expect(heritageMeta(open, ta)).toMatchObject({ title: 'பழநி: நேரமும் செல்லும் வழியும்', description: 'நேரம்: காலை 5 முதல் இரவு 9 வரை. மலைக்கோயில்.' });
+  });
+
   it('title-cases shouty official names only', () => {
     expect(titleCase('COIMBATORE CITY')).toBe('Coimbatore City');
     expect(titleCase('INSPECTOR GENERAL OF POLICE')).toBe('Inspector General of Police');

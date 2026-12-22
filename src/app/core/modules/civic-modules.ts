@@ -10,6 +10,7 @@ import {
   LucideLandmark,
   LucideWaves,
   LucideRoute,
+  LucideCompass,
   LucideLandPlot,
   LucideZap,
   LucideBriefcase,
@@ -187,6 +188,17 @@ export const CIVIC_MODULES: CivicModule[] = [
     blurb: 'All 38 districts, local offices & map',
     group: 'Geography',
     placeAware: true,
+    status: 'live'
+  },
+  {
+    id: 'visit',
+    label: 'Visit Tamil Nadu',
+    labelTa: 'தமிழ்நாட்டைக் காணுங்கள்',
+    icon: LucideCompass,
+    route: '/visit',
+    blurb: 'Temple timings, pilgrim circuits, day trips & festival dates',
+    group: 'Geography',
+    placeAware: false,
     status: 'live'
   },
   {

@@ -330,7 +330,7 @@ func TestSEOHeadRecordWording(t *testing.T) {
 		{"/districts/madurai?lang=ta", "<title>மதுரை மாவட்டம் — ஆட்சியர், காவல்துறை, எம்எல்ஏக்கள் &amp; வட்டங்கள் · NammaTN</title>"},
 		{"/districts/ariyalur?lang=ta", "<title>Ariyalur மாவட்டம் — ஆட்சியர், காவல்துறை, எம்எல்ஏக்கள் &amp; வட்டங்கள் · NammaTN</title>"},
 		{"/heritage/brihadisvara-temple", `content="Chola temple &lt;1010 CE&gt;."`},
-		{"/heritage/brihadisvara-temple?lang=ta", "<title>பெருவுடையார் கோயில் · NammaTN</title>"},
+		{"/heritage/brihadisvara-temple?lang=ta", "<title>பெருவுடையார் கோயில்: செல்லும் வழி · NammaTN</title>"},
 		{"/departments/health", "<title>Health &amp; Family Welfare · NammaTN</title>"},
 		{"/departments/mudhalvarin-mugavari", "<title>Mudhalvarin Mugavari (CM Helpline 1100) — how to petition · NammaTN</title>"},
 		{"/departments/mudhalvarin-mugavari", `content="How to petition Mudhalvarin Mugavari, the Chief Minister’s grievance cell: file on the official CM Helpline portal, call 1100 and track your grievance ID."`},

@@ -150,6 +150,8 @@ object ApiEndpoints {
     val getHeritageSitesPoints = ApiEndpoint("GET", "/heritage/sites/points")
     val getHeritageSiteVisit = ApiEndpoint("GET", "/heritage/sites/{slug}/visit")
     val getHeritageSummary = ApiEndpoint("GET", "/heritage/summary")
+    val getHeritageTrip = ApiEndpoint("GET", "/heritage/trips/{slug}")
+    val getHeritageTrips = ApiEndpoint("GET", "/heritage/trips")
     val getHome = ApiEndpoint("GET", "/home")
     val getHospitalAdminMe = ApiEndpoint("GET", "/hospital-admin/me")
     val getHospitalMoved = ApiEndpoint("GET", "/hospitals/{id}")

@@ -29,7 +29,110 @@ export interface HeritageSite extends HeritagePoint {
   visitHours?: string;
   visitEntry?: string;
   visitAccess?: string;
+  visitHoursLocal?: string;
+  visitEntryLocal?: string;
+  /** What to know beside the hours: a weekly holiday, festival hours. */
+  visitNote?: string;
+  visitNoteLocal?: string;
+  /** Official page the hours were read from, and when (YYYY-MM-DD). */
+  visitSourceUrl?: string;
+  visitCheckedOn?: string;
   updatedAt?: string;
+}
+
+/** A railway station or airport; `km` is a straight line, absent where hills make it misleading. */
+export interface PlaceStop {
+  code: string;
+  name: string;
+  nameLocal: string;
+  km?: number;
+}
+
+/** The nearest government hospital or police station on record. */
+export interface PlaceHelp {
+  id: number;
+  name: string;
+  nameLocal?: string;
+  km: number;
+}
+
+export type ConditionItem = 'toilets' | 'water' | 'clean' | 'access' | 'lights';
+
+/** Visitors' answers about one facility in the last `conditionDays` days. */
+export interface PlaceCondition {
+  item: ConditionItem;
+  good: number;
+  poor: number;
+  last?: string;
+}
+
+/** Travel, help and condition facts of one place. */
+export interface PlaceVisit {
+  station: PlaceStop;
+  airport: PlaceStop;
+  hospital?: PlaceHelp;
+  police?: PlaceHelp;
+  conditionDays: number;
+  condition: PlaceCondition[];
+  openReports: number;
+  fixedReports: number;
+}
+
+/** One line in English and Tamil. */
+export interface LocalText {
+  en: string;
+  ta: string;
+}
+
+export interface TripSummary {
+  slug: string;
+  kind: 'pilgrim' | 'day';
+  title: LocalText;
+  summary: LocalText;
+  stops: number;
+}
+
+/** A festival or holiday; dates are YYYY-MM-DD. */
+export interface CalendarDay {
+  from: string;
+  to: string;
+  name: LocalText;
+  note: LocalText;
+  trip?: string;
+  place?: string;
+}
+
+/** A Pournami window, YYYY-MM-DDTHH:MM in Indian time. */
+export interface FullMoon {
+  start: string;
+  end: string;
+}
+
+/** The /visit hub: trips, coming festival days and coming full moons. */
+export interface VisitGuide {
+  trips: TripSummary[];
+  calendar: CalendarDay[];
+  fullMoons: FullMoon[];
+}
+
+export interface TripStop {
+  /** Absent for a named stop without a page of its own. */
+  slug?: string;
+  name: LocalText;
+  district?: string;
+  note: LocalText;
+  hours: LocalText;
+  station?: LocalText;
+  latitude?: number;
+  longitude?: number;
+  /** Straight line from the stop before. */
+  kmFromPrevious?: number;
+}
+
+export interface Trip extends Omit<TripSummary, 'stops'> {
+  stops: TripStop[];
+  tips: LocalText[];
+  fullMoons?: FullMoon[];
 }
 
 export interface HeritageEraCount {

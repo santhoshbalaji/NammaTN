@@ -136,7 +136,14 @@ var seoTA = map[string]string{
 	"Find government hospitals across Tamil Nadu — medical colleges, district and taluk hospitals, CHCs and PHCs — with departments, beds and facilities. Independent directory on NammaTN.": "தமிழ்நாடு முழுவதும் உள்ள அரசு மருத்துவமனைகளைக் கண்டறியுங்கள் — மருத்துவக் கல்லூரிகள், மாவட்ட மற்றும் வட்ட மருத்துவமனைகள், சமுதாய மற்றும் ஆரம்ப சுகாதார நிலையங்கள் — துறைகள், படுக்கைகள் மற்றும் வசதிகளுடன். நம்ம TN-இன் சுயாதீன அடைவு.",
 	"Police stations in Tamil Nadu — find your nearest station": "தமிழ்நாட்டின் காவல் நிலையங்கள் — உங்கள் அருகிலுள்ள நிலையத்தைக் கண்டறியுங்கள்",
 	"Find any police station in Tamil Nadu by name, district or your location — addresses, jurisdiction and officers in charge. Independent public directory on NammaTN.": "தமிழ்நாட்டின் எந்தக் காவல் நிலையத்தையும் பெயர், மாவட்டம் அல்லது உங்கள் இருப்பிடம் மூலம் கண்டறியுங்கள் — முகவரிகள், எல்லை மற்றும் பொறுப்பு அதிகாரிகள். நம்ம TN-இன் சுயாதீன பொது அடைவு.",
-	"Heritage of Tamil Nadu": "தமிழ்நாட்டின் மரபு",
+	"Heritage of Tamil Nadu":           "தமிழ்நாட்டின் மரபு",
+	seoVisitTitle:                      "தமிழ்நாடு சுற்றுலா: கோயில் நேரம், பயணங்கள், விழா நாட்கள்",
+	seoVisitDescription:                "தமிழ்நாட்டுக் கோயில்கள் திறக்கும் நேரம், புனிதப் பயணங்கள், ஒருநாள் சுற்றுலா, விழா நாட்கள், கிரிவல நேரம் — செல்லும் வழியும் பார்வையாளர் கருத்தும்.",
+	"Visit Tamil Nadu":                 "தமிழ்நாட்டைக் காணுங்கள்",
+	"{name}: how to reach":             "{name}: செல்லும் வழி",
+	"{name}: timings and how to reach": "{name}: நேரமும் செல்லும் வழியும்",
+	"Timings":                          "நேரம்",
+	"Railway station":                  "இரயில் நிலையம்",
 	"Explore Tamil Nadu’s monuments, temples, forts, archaeological sites and natural landmarks on a live map — filtered by historical era, from the Sangam age to today.": "தமிழ்நாட்டின் நினைவுச்சின்னங்கள், கோயில்கள், கோட்டைகள், தொல்லியல் தளங்கள் மற்றும் இயற்கை அடையாளங்களை நேரடி வரைபடத்தில் ஆராயுங்கள் — சங்க காலம் முதல் இன்று வரை, வரலாற்றுக் காலம் வாரியாக.",
 	"Tamil Nadu through time": "காலப்பயணத்தில் தமிழ்நாடு",
 	"Two thousand years in one scroll — the Sangam age, Pallavas, Cholas, Pandyas, Nayaks, the colonial centuries and modern Tamil Nadu, each linked to the monuments it left behind.": "ஒரே பக்கத்தில் இரண்டாயிரம் ஆண்டுகள் — சங்க காலம், பல்லவர், சோழர், பாண்டியர், நாயக்கர், காலனித்துவ நூற்றாண்டுகள் மற்றும் நவீன தமிழ்நாடு, ஒவ்வொன்றும் அது விட்டுச்சென்ற நினைவுச்சின்னங்களுடன்.",
@@ -533,15 +540,6 @@ func seoDistrictPage(d *store.SEODistrict, l seoI18n) seoPage {
 	}
 }
 
-func seoHeritagePage(h *store.SEOHeritage, l seoI18n) seoPage {
-	return seoPage{
-		Title:       l.pick(h.Name, h.NameLocal),
-		Description: l.pick(h.Summary, h.SummaryLocal),
-		Path:        "/heritage/" + h.Slug,
-		Type:        "article",
-	}
-}
-
 // seoCMHelplineSlug is the Chief Minister's grievance cell; mirrors
 // page-meta.ts cmHelplineMeta (searchers want how to petition, not the name).
 const seoCMHelplineSlug = "mudhalvarin-mugavari"
@@ -800,6 +798,11 @@ var seoHubs = map[string]seoHub{
 	"/heritage": {
 		"Heritage of Tamil Nadu",
 		"Explore Tamil Nadu’s monuments, temples, forts, archaeological sites and natural landmarks on a live map — filtered by historical era, from the Sangam age to today.",
+		false,
+	},
+	"/visit": {
+		seoVisitTitle,
+		seoVisitDescription,
 		false,
 	},
 	"/heritage/timeline": {

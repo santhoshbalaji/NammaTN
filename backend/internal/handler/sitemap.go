@@ -12,6 +12,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
 )
 
@@ -58,7 +59,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
@@ -214,6 +215,9 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 			for _, slug := range slugs {
 				add("/departments/"+url.PathEscape(slug)+"/budget", "")
 			}
+		}
+		for _, t := range heritagedata.Trips {
+			add("/visit/"+t.Slug, "")
 		}
 		if rows, err := h.pool.Query(ctx, `SELECT slug FROM heritage_sites WHERE slug <> '' ORDER BY slug`); err == nil {
 			for rows.Next() {

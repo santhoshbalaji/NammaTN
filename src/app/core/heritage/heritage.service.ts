@@ -4,11 +4,16 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Issue } from '../issues/issue.models';
 import {
+  ConditionItem,
   HeritageDistrictIdentity,
   HeritageFilter,
   HeritagePoint,
   HeritageSite,
   HeritageSummary,
+  PlaceCondition,
+  PlaceVisit,
+  Trip,
+  VisitGuide,
 } from './heritage.models';
 
 @Injectable({ providedIn: 'root' })
@@ -45,6 +50,26 @@ export class HeritageService {
   /** Open civic issues within 1 km of the site (the civic tie-in block). */
   nearbyIssues(slug: string): Observable<Issue[]> {
     return this.http.get<Issue[]>(`${this.base}/sites/${encodeURIComponent(slug)}/nearby-issues`);
+  }
+
+  /** How to reach a place, help close by and what visitors say about it. */
+  visit(slug: string): Observable<PlaceVisit> {
+    return this.http.get<PlaceVisit>(`${this.base}/sites/${encodeURIComponent(slug)}/visit`);
+  }
+
+  /** Answer "good" or "poor" for one facility; `counted` is false for a second answer on the same day. */
+  recordCondition(slug: string, item: ConditionItem, good: boolean): Observable<{ counted: boolean; condition: PlaceCondition[] }> {
+    return this.http.post<{ counted: boolean; condition: PlaceCondition[] }>(`${this.base}/sites/${encodeURIComponent(slug)}/condition`, { item, good });
+  }
+
+  /** Trips, coming festival days and coming full moons. */
+  trips(): Observable<VisitGuide> {
+    return this.http.get<VisitGuide>(`${this.base}/trips`);
+  }
+
+  /** One trip with its stops in visiting order. */
+  trip(slug: string): Observable<Trip> {
+    return this.http.get<Trip>(`${this.base}/trips/${encodeURIComponent(slug)}`);
   }
 
   /** Headline counts for the welcome tile and explorer header. */

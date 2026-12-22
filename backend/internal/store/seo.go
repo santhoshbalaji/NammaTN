@@ -67,6 +67,7 @@ type SEOHeritage struct {
 	NameLocal    string
 	Summary      string
 	SummaryLocal string
+	Lat, Lng     float64
 }
 
 type SEODepartment struct {
@@ -187,8 +188,8 @@ func (s *SEOStore) District(ctx context.Context, slug string) (*SEODistrict, err
 func (s *SEOStore) Heritage(ctx context.Context, slug string) (*SEOHeritage, error) {
 	var h SEOHeritage
 	err := s.pool.QueryRow(ctx, `
-		SELECT slug, name, COALESCE(name_local,''), COALESCE(summary,''), COALESCE(summary_local,'')
-		FROM heritage_sites WHERE slug = $1`, slug).Scan(&h.Slug, &h.Name, &h.NameLocal, &h.Summary, &h.SummaryLocal)
+		SELECT slug, name, COALESCE(name_local,''), COALESCE(summary,''), COALESCE(summary_local,''), latitude, longitude
+		FROM heritage_sites WHERE slug = $1`, slug).Scan(&h.Slug, &h.Name, &h.NameLocal, &h.Summary, &h.SummaryLocal, &h.Lat, &h.Lng)
 	return noRow(&h, err)
 }
 

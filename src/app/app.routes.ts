@@ -220,6 +220,10 @@ export const routes: Routes = [
       { path: 'heritage/timeline', title: 'Tamil Nadu through time', loadComponent: () => import('./pages/heritage/heritage-timeline.component').then((m) => m.HeritageTimelineComponent) },
       { path: 'heritage/:slug', title: 'Heritage site', loadComponent: () => import('./pages/heritage/heritage-site-detail.component').then((m) => m.HeritageSiteDetailComponent) },
 
+      // ── Visit Tamil Nadu — festival dates, pilgrim circuits and day trips. ──
+      { path: 'visit', title: 'Visit Tamil Nadu: temple timings, trips and festival dates', data: { description: 'Opening hours, pilgrim circuits, day trips, festival dates and girivalam times for Tamil Nadu, with how to reach each place and what visitors say about it.' }, loadComponent: () => import('./pages/visit/visit.component').then((m) => m.VisitComponent) },
+      { path: 'visit/:slug', title: 'Visit Tamil Nadu', loadComponent: () => import('./pages/visit/trip.component').then((m) => m.TripComponent) },
+
       // ── Water bodies & dams — reservoirs, tanks & rivers with citizen reports. ──
       { path: 'water-resources', title: 'Water bodies & dams', data: { description: 'Reservoirs, dams and tanks of Tamil Nadu on a map — location, custodian and citizen-reported issues such as encroachment, on NammaTN.' }, loadComponent: () => import('./pages/water-resources/water-resources.component').then((m) => m.WaterResourcesComponent) },
       { path: 'water-resources/:id', title: 'Waterbody', loadComponent: () => import('./pages/water-resources/water-asset-detail.component').then((m) => m.WaterAssetDetailComponent) },

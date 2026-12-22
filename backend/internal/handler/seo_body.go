@@ -1,6 +1,6 @@
 package handler
 
-// The server-written body of the petition and issue pages: nginx SSI-includes it into the
+// The server-written body of the petition, issue, place and trip pages: nginx SSI-includes it into the
 // client-render shell's <app-root>, so the text is in the raw HTML for readers
 // and crawlers that run no JavaScript. Angular empties <app-root> when it starts
 // and renders the page itself.
@@ -25,7 +25,7 @@ import (
 func (h *SEOHeadHandler) ServeBody(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	raw := r.URL.RawQuery
-	// Every page asks; only petitions and issues have a body, so nothing else costs a lookup.
+	// Every page asks; only petitions, issues, places and trips have a body, so nothing else costs a lookup.
 	if r.Header.Get("X-Portal-Host") == "1" || len(raw) > 2048 || !seoHasBody(raw) {
 		w.WriteHeader(http.StatusNoContent)
 		return
@@ -48,7 +48,8 @@ func seoHasBody(requestURI string) bool {
 	}
 	// The issue list is prerendered, so only a single report has a body.
 	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
-		strings.HasPrefix(u.Path, seoIssueHubPath+"/")
+		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
+		strings.HasPrefix(u.Path, "/heritage/") || strings.HasPrefix(u.Path, "/visit/")
 }
 
 // seoBodyTA mirrors the app's Tamil for the body's own strings
@@ -253,6 +254,12 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 {{- range .Text}}<p>{{.}}</p>{{end -}}
 <p>{{.Updates}}</p></article><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
 {{- end -}}
+{{- define "place" -}}
+<main class="seo-body"><article><h1>{{.Title}}</h1>{{range .Text}}<p>{{.}}</p>{{end}}
+{{- if .Facts}}<dl>{{range .Facts}}<dt>{{.Name}}</dt><dd>{{.Value}}</dd>{{end}}</dl>{{end}}
+{{- if .Stops}}<ol>{{range .Stops}}<li>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{with .Note}} — {{.}}{{end}}</li>{{end}}</ol>{{end -}}
+</article><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
+{{- end -}}
 `))
 
 // renderSEOBody is the body fragment of a page: "" unless it is indexed and has one.
@@ -265,6 +272,8 @@ func renderSEOBody(p *seoPage) (string, error) {
 		name = "hub"
 	case *seoIssueBodyData:
 		name = "issue"
+	case *seoPlaceBodyData:
+		name = "place"
 	}
 	if name == "" || p.NoIndex {
 		return "", nil

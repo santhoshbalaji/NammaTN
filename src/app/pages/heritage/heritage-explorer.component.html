@@ -3,8 +3,11 @@
     [title]="i18n.t('Heritage of Tamil Nadu')"
     subtitle="நம் மரபு"
     [description]="i18n.t('Monuments, temples, forts and natural landmarks — from the Sangam age to today.')">
+    <a actions hlmBtn variant="outline" size="sm" routerLink="/visit">
+      <svg lucideCompass class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Visit Tamil Nadu') }} →
+    </a>
     <a actions hlmBtn variant="outline" size="sm" routerLink="/heritage/timeline">
-      <svg lucideHistory aria-hidden="true"></svg>{{ i18n.t('Tamil Nadu through time') }} →
+      <svg lucideHistory class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Tamil Nadu through time') }} →
     </a>
   </ui-page-header>
 
@@ -106,7 +109,7 @@
             <button aside hlmBtn variant="ghost" size="icon-sm" type="button"
               [attr.aria-label]="i18n.t('Show on map') + ': ' + siteName(s)" [title]="i18n.t('Show on map')"
               (click)="focusOnMap(s)">
-              <svg lucideMapPin aria-hidden="true"></svg>
+              <svg lucideMapPin class="h-4 w-4" aria-hidden="true"></svg>
             </button>
           </ui-list-card>
         </li>

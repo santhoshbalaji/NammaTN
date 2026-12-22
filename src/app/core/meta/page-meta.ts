@@ -1,3 +1,4 @@
+import type { HeritageSite, Trip } from '../heritage/heritage.models';
 import type { HospitalDetail } from '../hospitals/hospital.models';
 import type { MineralAssetDetail, MineralType } from '../mineral-assets/mineral-asset.models';
 import type { Petition } from '../petitions/petition.service';
@@ -322,6 +323,29 @@ export function substationMeta(s: SubstationDetail, i18n: MetaI18n): PageMeta {
     facts: facts.length ? ` — ${facts.join('; ')}` : '',
   });
   return { title, description: clip(description), url: `/energy/substations/${s.id}`, type: 'article' };
+}
+
+/** `/heritage/:slug` — people search a place for its timings and the way there. Mirrors seoHeritagePage in seo_visit.go. */
+export function heritageMeta(s: HeritageSite, i18n: MetaI18n): PageMeta {
+  const name = pickName(i18n, s.name, s.nameLocal);
+  const summary = pickName(i18n, s.summary, s.summaryLocal);
+  const hours = pickName(i18n, s.visitHours ?? '', s.visitHoursLocal).replace(/\.$/, '');
+  return {
+    title: clipTitle(i18n.tf(hours ? '{name}: timings and how to reach' : '{name}: how to reach', { name }), 66),
+    description: clip(hours ? `${i18n.t('Timings')}: ${hours}. ${summary}` : summary),
+    url: `/heritage/${s.slug}`,
+    type: 'article',
+  };
+}
+
+/** `/visit/:slug` — a pilgrim circuit or day trip. Mirrors seoTripPage in seo_visit.go. */
+export function tripMeta(t: Trip, i18n: MetaI18n): PageMeta {
+  return {
+    title: clipTitle(pickName(i18n, t.title.en, t.title.ta), 66),
+    description: clip(pickName(i18n, t.summary.en, t.summary.ta)),
+    url: `/visit/${t.slug}`,
+    type: 'article',
+  };
 }
 
 /** `/departments/:slug/budget` — the department's money (figures left out: one source of truth, the page). */

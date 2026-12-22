@@ -6,32 +6,38 @@ import {
   LucideLandmark,
   LucideMapPin,
   LucideMegaphone,
+  LucideMessageCircle,
+  LucideNavigation,
   provideLucideIcons,
 } from '@lucide/angular';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HeritageService } from '../../core/heritage/heritage.service';
-import { HERITAGE_ERAS, HeritageDistrictIdentity, HeritageSite, eraMeta } from '../../core/heritage/heritage.models';
+import { HERITAGE_ERAS, HeritageDistrictIdentity, HeritageSite, PlaceVisit, eraMeta } from '../../core/heritage/heritage.models';
 import { Issue } from '../../core/issues/issue.models';
 import { MetaService } from '../../core/meta/meta.service';
+import { heritageMeta } from '../../core/meta/page-meta';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent, type SourceLink } from '../../ui/dashboard/source-note.component';
 import { BreadcrumbComponent, type Crumb } from '../../ui/detail/breadcrumb.component';
 import { DetailMapComponent } from '../../ui/detail/detail-map.component';
 import { DetailPageComponent } from '../../ui/detail/detail-page.component';
-import { injectDetailI18n } from '../../ui/detail/detail.i18n';
+import { displayCase } from '../../ui/display-text';
 import { ListCardComponent } from '../../ui/list-card.component';
 import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
+import { PlaceConditionComponent } from '../visit/place-condition.component';
+import { directionsUrl, shownKm, whatsappUrl } from '../visit/visit-format';
+import { injectVisitI18n } from '../visit/visit.i18n';
 
 @Component({
   selector: 'app-heritage-site-detail',
   standalone: true,
   imports: [
     RouterLink, PageHeaderComponent, PanelComponent, NoticeComponent, ListCardComponent, AsyncComponent, BreadcrumbComponent,
-    DetailMapComponent, DetailPageComponent, SourceNoteComponent, HlmBadge, HlmButton,
-    LucideArrowRight, LucideLandmark, LucideMapPin, LucideMegaphone,
+    DetailMapComponent, DetailPageComponent, SourceNoteComponent, PlaceConditionComponent, HlmBadge, HlmButton,
+    LucideArrowRight, LucideLandmark, LucideMapPin, LucideMegaphone, LucideMessageCircle, LucideNavigation,
   ],
   // Kebab-case icons passed by name to ui-notice.
   providers: [provideLucideIcons(LucideCircleCheck)],
@@ -43,7 +49,7 @@ export class HeritageSiteDetailComponent implements OnInit {
   private readonly service = inject(HeritageService);
   private readonly route = inject(ActivatedRoute);
   private readonly meta = inject(MetaService);
-  readonly i18n = injectDetailI18n();
+  readonly i18n = injectVisitI18n();
 
   readonly eras = HERITAGE_ERAS;
   readonly eraMeta = eraMeta;
@@ -59,13 +65,26 @@ export class HeritageSiteDetailComponent implements OnInit {
   /** District identity (GI-registered products) for the "from this district" card. */
   identity = signal<HeritageDistrictIdentity | null>(null);
 
+  /** Station, airport, help close by and visitors' answers. */
+  readonly visit = signal<PlaceVisit | null>(null);
+
   /** Page state for ui-async: a missing site is the empty state (with a way back); any other failure can be retried. */
   readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.failed() ? 'error' : this.notFound() || !this.site() ? 'empty' : 'ready'));
 
-  /** True when any "plan your visit" row is curated for this site. */
-  readonly hasVisitInfo = computed(() => {
+  /** Official opening hours in the reader's language; empty when none were found. */
+  readonly hours = computed(() => {
     const s = this.site();
-    return !!(s && (s.visitHours || s.visitEntry || s.visitAccess));
+    return s ? this.i18n.pick(s.visitHours ?? '', s.visitHoursLocal) : '';
+  });
+
+  readonly directions = computed(() => {
+    const s = this.site();
+    return s ? directionsUrl(s.latitude, s.longitude) : '';
+  });
+
+  readonly share = computed(() => {
+    const s = this.site();
+    return s ? whatsappUrl([this.siteName(s), this.hours()], `/heritage/${s.slug}`, this.i18n.lang()) : '';
   });
 
   /** Nearby issues grouped as "Roads (2) · Water (1)" for the civic lead line. */
@@ -131,16 +150,13 @@ export class HeritageSiteDetailComponent implements OnInit {
     this.notFound.set(false);
     this.nearbyLoaded.set(false);
     this.identity.set(null);
+    this.visit.set(null);
     this.service.get(slug).subscribe({
       next: (site) => {
         this.site.set(site);
         this.loading.set(false);
-        this.meta.set({
-          title: this.i18n.pick(site.name, site.nameLocal),
-          description: this.i18n.pick(site.summary, site.summaryLocal),
-          type: 'article',
-          url: `/heritage/${site.slug}`,
-        });
+        this.meta.set(heritageMeta(site, this.i18n));
+        this.service.visit(slug).subscribe({ next: (v) => this.visit.set(v), error: () => {} });
         this.loadNearby(slug);
         this.loadRelated(site);
         if (site.districtId) {
@@ -184,6 +200,12 @@ export class HeritageSiteDetailComponent implements OnInit {
 
   siteName(s: HeritageSite): string {
     return this.i18n.lang() === 'ta' && s.nameLocal ? s.nameLocal : s.name;
+  }
+
+  /** "Katpadi Junction · 12 km"; the distance is left out where hills make it misleading. */
+  stop(p: { name: string; nameLocal?: string; km?: number }): string {
+    const name = this.i18n.pick(displayCase(p.name), p.nameLocal);
+    return p.km ? `${name} · ${this.i18n.tf('{km} km', { km: shownKm(p.km) })}` : name;
   }
 
   displaySummary(s: HeritageSite): string {

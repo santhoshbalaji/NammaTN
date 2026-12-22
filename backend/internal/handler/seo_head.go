@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
 )
 
@@ -318,7 +319,14 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if err != nil || rec == nil {
 			return seoNotFoundOr(err)
 		}
-		p := seoHeritagePage(rec, l)
+		p := seoHeritagePage(h.base, rec, l)
+		return &p, nil
+	case len(seg) == 2 && seg[0] == "visit" && seg[1] != "":
+		trip, ok := heritagedata.TripBySlug(seg[1])
+		if !ok {
+			return seoNotFound(), nil
+		}
+		p := seoTripPage(h.base, trip, l)
 		return &p, nil
 	case len(seg) == 2 && seg[0] == "departments" && seg[1] != "":
 		rec, err := h.src.Department(ctx, seg[1])

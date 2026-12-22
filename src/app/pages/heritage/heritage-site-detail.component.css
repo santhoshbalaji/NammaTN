@@ -11,7 +11,7 @@
 .unesco-badge { background: var(--heritage-unesco); color: var(--text-inverse); border-color: transparent; letter-spacing: 0.04em; }
 
 .summary { margin: 0; font-size: var(--ds-text-body); line-height: 1.7; color: var(--text-primary); max-width: 68ch; }
-.more-link { padding-inline: 0; height: auto; font-weight: 600; white-space: normal; }
+.more-link { padding-inline: 0; max-width: 100%; flex-shrink: 1; text-align: left; height: auto; font-weight: 600; white-space: normal; }
 
 /* Timeline position (data graphic). */
 .band { display: flex; height: 1.1rem; border-radius: var(--ds-radius-pill); overflow: hidden; }
@@ -24,6 +24,12 @@
 .related ui-list-card { flex: 1; min-width: 0; }
 
 .note { margin: 0; font-size: var(--ds-text-meta); line-height: var(--ds-text-meta-leading); color: var(--text-secondary); }
+/* The visit facts read as text, so they start beside their label. */
+.visit-facts dt { flex: 0 0 8.5rem; }
+.visit-facts dd { flex: 1; text-align: left; }
+.visit-facts .hours { font-weight: 600; color: var(--text-primary); }
+.visit-facts a { color: var(--text-brand); font-weight: 600; text-decoration: none; }
+.visit-facts a:hover { text-decoration: underline; }
 .lead { margin: 0 0 var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
 .lead strong { color: var(--text-primary); }
 .gi { display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); }

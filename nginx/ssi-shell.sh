@@ -12,8 +12,8 @@
 #                                 (/__seo/head, see nginx.conf). An empty, failed
 #                                 or slow fragment falls back to the stub.
 #   <app-root></app-root>       → an include of the server-written body
-#                                 (/__seo/body; only petition and issue pages
-#                                 have one), which Angular replaces when it starts.
+#                                 (/__seo/body; only petition, issue, place
+#                                 and trip pages have one), which Angular replaces when it starts.
 #                                 Falls back to empty, as today.
 #
 # Fails the build if the shell doesn't look as expected (so a change to

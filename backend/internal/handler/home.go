@@ -317,6 +317,7 @@ func homeModules() []homeModule {
 		{Key: "natural-resources", Title: "Mines & minerals", TitleLocal: "சுரங்கங்கள் & கனிமங்கள்", Icon: "land-plot", Route: "/natural-resources", Enabled: true},
 		{Key: "workforce", Title: "Government workforce", TitleLocal: "அரசு பணியாளர்கள்", Icon: "briefcase", Route: "/workforce", Enabled: true},
 		{Key: "tamil-nadu", Title: "Districts & map", TitleLocal: "மாவட்டங்கள்", Icon: "map-pin", Route: "/tamil-nadu", Enabled: true},
+		{Key: "visit", Title: "Visit Tamil Nadu", TitleLocal: "தமிழ்நாட்டைக் காணுங்கள்", Icon: "compass", Route: "/visit", Enabled: true},
 		{Key: "heritage", Title: "Heritage & history", TitleLocal: "மரபு & வரலாறு", Icon: "landmark", Route: "/heritage", Enabled: true},
 		{Key: "open-data", Title: "Open data", TitleLocal: "திறந்த தரவு", Icon: "database", Route: "/open-data", Enabled: true},
 	}
