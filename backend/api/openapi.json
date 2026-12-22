@@ -902,6 +902,18 @@
         }
       }
     },
+    "/api/v1/admin/visits": {
+      "get": {
+        "operationId": "adminListVisitWeeks",
+        "tags": ["admin"],
+        "summary": "Visit counters by week, including returning devices",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/VisitWeek" } } } } },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
     "/api/v1/admin/feedback/{id}": {
       "patch": {
         "operationId": "adminUpdateProductFeedback",
@@ -6087,7 +6099,8 @@
         "tags": [
           "stats"
         ],
-        "summary": "POST /api/v1/stats/visit",
+        "summary": "Count one visit; the optional body says whether this browser was here before",
+        "requestBody": { "required": false, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/VisitRequest" } } } },
         "responses": {
           "200": {
             "description": "OK"
@@ -15418,6 +15431,23 @@
           "total": { "type": "integer" },
           "limit": { "type": "integer" },
           "offset": { "type": "integer" }
+        }
+      },
+      "VisitRequest": {
+        "type": "object",
+        "properties": { "seen": { "type": "string", "enum": ["never", "week", "month", "older"] } }
+      },
+      "VisitWeek": {
+        "type": "object",
+        "required": ["weekStart", "visitors", "visits", "new", "returnedWithinWeek", "returnedWithinMonth", "returnedLater"],
+        "properties": {
+          "weekStart": { "type": "string", "format": "date" },
+          "visitors": { "type": "integer", "format": "int64" },
+          "visits": { "type": "integer", "format": "int64" },
+          "new": { "type": "integer", "format": "int64" },
+          "returnedWithinWeek": { "type": "integer", "format": "int64" },
+          "returnedWithinMonth": { "type": "integer", "format": "int64" },
+          "returnedLater": { "type": "integer", "format": "int64" }
         }
       },
       "ProductFeedbackSummary": {

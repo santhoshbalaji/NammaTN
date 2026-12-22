@@ -61,13 +61,19 @@ func New(limit int, window time.Duration) *Limiter {
 	}
 }
 
-// clientIP returns the caller's IP. With chi's RealIP middleware in front,
-// RemoteAddr is already a bare IP; otherwise it is host:port, which we split.
+// clientIP returns the address a request is counted under. The visitorAddress
+// middleware has already made RemoteAddr a bare address; otherwise it is
+// host:port, which we split. An IPv6 address is cut to its /64: a phone or a
+// home router holds a whole /64 and can use a new address for every request.
 func clientIP(r *http.Request) string {
-	if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
-		return host
+	host, _, err := net.SplitHostPort(r.RemoteAddr)
+	if err != nil {
+		host = r.RemoteAddr
 	}
-	return r.RemoteAddr
+	if ip := net.ParseIP(host); ip != nil && ip.To4() == nil {
+		return ip.Mask(net.CIDRMask(64, 128)).String()
+	}
+	return host
 }
 
 func (l *Limiter) allow(key string, now time.Time) bool {

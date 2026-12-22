@@ -6,7 +6,7 @@ import { injectAdminI18n } from './admin.i18n';
 /** Every admin destination. Console sections are `/admin?tab=…`; the rest are routes. */
 export type AdminSection =
   | 'users' | 'moderation' | 'officials' | 'representatives' | 'police' | 'categories' | 'sync'
-  | 'feedback' | 'x-directory' | 'x-officials' | 'x-feedback' | 'industries' | 'portals' | 'commitments' | 'policy-notes' | 'officer-updates' | 'budget-announcements' | 'budget-rollover' | 'petitions';
+  | 'feedback' | 'x-directory' | 'x-officials' | 'x-feedback' | 'industries' | 'portals' | 'commitments' | 'policy-notes' | 'officer-updates' | 'budget-announcements' | 'budget-rollover' | 'petitions' | 'visits';
 
 /** The admin-console tabs that live on `/admin` itself (selected by `?tab=`). */
 export const CONSOLE_TABS = ['users', 'moderation', 'officials', 'representatives', 'police', 'categories', 'sync'] as const;
@@ -29,6 +29,7 @@ const ITEMS: AdminNavItem[] = [
   { key: 'police', label: 'Police officers', link: '/admin', tab: 'police', group: 'console' },
   { key: 'categories', label: 'Issue Categories', link: '/admin', tab: 'categories', group: 'console' },
   { key: 'sync', label: 'Data & Sync', link: '/admin', tab: 'sync', group: 'console' },
+  { key: 'visits', label: 'Visitors', link: '/admin/visits', group: 'console' },
   { key: 'petitions', label: 'Petitions', link: '/admin/petitions', group: 'content' },
   { key: 'feedback', label: 'Public feedback', link: '/admin/feedback', group: 'content' },
   { key: 'x-directory', label: 'Government X directory', link: '/admin/social/directory', group: 'content' },

@@ -39,7 +39,7 @@ describe('Step 4b — admin console', () => {
     f.componentRef.setInput('active', 'police');
     f.detectChanges();
     const links = [...(f.nativeElement as HTMLElement).querySelectorAll('a')];
-    expect(links.length).toBe(19);
+    expect(links.length).toBe(20);
     const current = links.filter((a) => a.getAttribute('aria-current') === 'page');
     expect(current).toHaveLength(1);
     expect(current[0].getAttribute('href')).toBe('/admin?tab=police');

@@ -2449,6 +2449,22 @@ data class UserProfile(
 )
 
 @Serializable
+data class VisitRequest(
+    val seen: String? = null  // (one of: never, week, month, older)
+)
+
+@Serializable
+data class VisitWeek(
+    val weekStart: String,
+    val visitors: Int,
+    val visits: Int,
+    val new: Int,
+    val returnedWithinWeek: Int,
+    val returnedWithinMonth: Int,
+    val returnedLater: Int
+)
+
+@Serializable
 data class VoteRequest(
     val vote: String  // (one of: confirm, dispute)
 )

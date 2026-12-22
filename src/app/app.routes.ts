@@ -416,6 +416,13 @@ export const routes: Routes = [
           import('./pages/admin/admin-petitions.component').then((m) => m.AdminPetitionsComponent)
       },
       {
+        path: 'admin/visits',
+        title: 'Visitors',
+        canActivate: [authGuard, roleGuard(['admin'])],
+        loadComponent: () =>
+          import('./pages/admin/admin-visits.component').then((m) => m.AdminVisitsComponent)
+      },
+      {
         path: 'admin/officer-updates',
         title: 'Officer updates',
         canActivate: [authGuard, roleGuard(['admin'])],

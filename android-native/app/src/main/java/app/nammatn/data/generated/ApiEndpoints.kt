@@ -14,6 +14,7 @@ object ApiEndpoints {
     val adminListPetitionLinks = ApiEndpoint("GET", "/admin/petitions/{id}/links")
     val adminListPetitions = ApiEndpoint("GET", "/admin/petitions")
     val adminListProductFeedback = ApiEndpoint("GET", "/admin/feedback")
+    val adminListVisitWeeks = ApiEndpoint("GET", "/admin/visits")
     val adminMarkOfficerRefreshReviewed = ApiEndpoint("POST", "/admin/officer-updates/{id}/reviewed")
     val adminMergePetition = ApiEndpoint("POST", "/admin/petitions/{id}/merge")
     val adminMovePetitionToReport = ApiEndpoint("POST", "/admin/petitions/{id}/move-to-report")

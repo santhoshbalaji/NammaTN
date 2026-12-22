@@ -2272,6 +2272,20 @@ enum API {
         var acNumber: Int?
     }
 
+    struct VisitRequest: Codable, Sendable {
+        var seen: String?  // (one of: never, week, month, older)
+    }
+
+    struct VisitWeek: Codable, Sendable {
+        var weekStart: String
+        var visitors: Int
+        var visits: Int
+        var new: Int
+        var returnedWithinWeek: Int
+        var returnedWithinMonth: Int
+        var returnedLater: Int
+    }
+
     struct VoteRequest: Codable, Sendable {
         var vote: String  // (one of: confirm, dispute)
     }

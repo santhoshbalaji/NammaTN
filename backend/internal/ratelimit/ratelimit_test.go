@@ -107,3 +107,19 @@ func TestMiddlewareByKeysPerAccount(t *testing.T) {
 		t.Error("an IP key must not share the account's count")
 	}
 }
+
+func TestClientIPKeysOneNetworkTogether(t *testing.T) {
+	for addr, want := range map[string]string{
+		"203.0.113.7":            "203.0.113.7",
+		"203.0.113.7:4431":       "203.0.113.7",
+		"2001:db8:1:2:aaaa::1":   "2001:db8:1:2::",
+		"2001:db8:1:2:bbbb::9":   "2001:db8:1:2::",
+		"[2001:db8:1:3::9]:4431": "2001:db8:1:3::",
+	} {
+		r := httptest.NewRequest(http.MethodGet, "/", nil)
+		r.RemoteAddr = addr
+		if got := clientIP(r); got != want {
+			t.Errorf("clientIP(%q) = %q, want %q", addr, got, want)
+		}
+	}
+}

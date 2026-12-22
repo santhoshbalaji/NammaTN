@@ -10,6 +10,34 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
+// SeenBefore is what a browser says about its own previous visit. It is sent on
+// the first visit of a day only, so the counts are devices per day.
+type SeenBefore string
+
+const (
+	SeenNever SeenBefore = "never" // no earlier visit remembered
+	SeenWeek  SeenBefore = "week"  // last here 1–7 days ago
+	SeenMonth SeenBefore = "month" // last here 8–30 days ago
+	SeenOlder SeenBefore = "older" // last here more than 30 days ago
+)
+
+// visitSeenColumn maps an answer to its counter column; anything else (the
+// apps, blocked storage, a second visit the same day) counts nowhere.
+var visitSeenColumn = map[SeenBefore]string{
+	SeenNever: "seen_never", SeenWeek: "seen_week", SeenMonth: "seen_month", SeenOlder: "seen_older",
+}
+
+// VisitWeek is one Monday-to-Sunday week of the visit counters, for staff.
+type VisitWeek struct {
+	WeekStart string `json:"weekStart"`
+	Visitors  int64  `json:"visitors"` // sum of daily uniques
+	Visits    int64  `json:"visits"`
+	New       int64  `json:"new"`
+	Week      int64  `json:"returnedWithinWeek"`
+	Month     int64  `json:"returnedWithinMonth"`
+	Older     int64  `json:"returnedLater"`
+}
+
 // VisitStats is the public, aggregate visitor count. It contains only numbers —
 // never any personal data.
 type VisitStats struct {
@@ -29,8 +57,12 @@ type VisitStats struct {
 // single day. The salt is random per day; the per-visitor digests are pruned
 // once the day rolls over. So the digests are never reversible to an IP and
 // cannot be correlated across days. We never persist the IP, the user agent, or
-// a cookie/identifier on the device. "Unique" therefore means unique-per-day:
-// the same person returning on another day is, by design, not re-identified.
+// an identifier on the device. "Unique" therefore means unique-per-day: the same
+// person returning on another day is, by design, not re-identified.
+//
+// Whether people come back is counted separately (see SeenBefore): the browser
+// keeps only the date of its own last visit and sends a coarse answer, never the
+// date and nothing that tells two devices apart.
 type VisitStore struct {
 	pool *pgxpool.Pool
 
@@ -64,7 +96,12 @@ func (s *VisitStore) EnsureSchema(ctx context.Context) error {
 			day          DATE NOT NULL,
 			visitor_hash BYTEA NOT NULL,
 			PRIMARY KEY (day, visitor_hash)
-		);`)
+		);
+		-- Returning visitors: plain per-day totals, no per-visitor row.
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_never BIGINT NOT NULL DEFAULT 0;
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_week  BIGINT NOT NULL DEFAULT 0;
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_month BIGINT NOT NULL DEFAULT 0;
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_older BIGINT NOT NULL DEFAULT 0;`)
 	return err
 }
 
@@ -103,8 +140,9 @@ func (s *VisitStore) daySalt(ctx context.Context, day string) ([]byte, error) {
 
 // Record registers one visit and reports whether it was a new unique visitor for
 // the day. ip and userAgent are used ONLY to compute the salted one-way digest
-// and are never stored.
-func (s *VisitStore) Record(ctx context.Context, ip, userAgent string) (bool, error) {
+// and are never stored. seen is the browser's own answer; unknown values are
+// ignored.
+func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen SeenBefore) (bool, error) {
 	day := time.Now().UTC().Format("2006-01-02")
 	salt, err := s.daySalt(ctx, day)
 	if err != nil {
@@ -136,7 +174,35 @@ func (s *VisitStore) Record(ctx context.Context, ip, userAgent string) (bool, er
 			SET uniques = visit_daily.uniques + EXCLUDED.uniques,
 			    hits    = visit_daily.hits + 1`,
 		day, uniqInc)
+	if err != nil {
+		return isUnique, err
+	}
+	if col, ok := visitSeenColumn[seen]; ok {
+		_, err = s.pool.Exec(ctx, `UPDATE visit_daily SET `+col+` = `+col+` + 1 WHERE day = $1`, day)
+	}
 	return isUnique, err
+}
+
+// Weeks returns the last n weeks of counters, newest first.
+func (s *VisitStore) Weeks(ctx context.Context, n int) ([]VisitWeek, error) {
+	rows, err := s.pool.Query(ctx, `
+		SELECT to_char(date_trunc('week', day), 'YYYY-MM-DD'),
+		       SUM(uniques)::bigint, SUM(hits)::bigint, SUM(seen_never)::bigint,
+		       SUM(seen_week)::bigint, SUM(seen_month)::bigint, SUM(seen_older)::bigint
+		FROM visit_daily GROUP BY 1 ORDER BY 1 DESC LIMIT $1`, n)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []VisitWeek{}
+	for rows.Next() {
+		var w VisitWeek
+		if err := rows.Scan(&w.WeekStart, &w.Visitors, &w.Visits, &w.New, &w.Week, &w.Month, &w.Older); err != nil {
+			return nil, err
+		}
+		out = append(out, w)
+	}
+	return out, rows.Err()
 }
 
 // Stats returns the aggregate visitor counts (numbers only, no personal data).

@@ -6,7 +6,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"net/http"
-	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -95,11 +94,7 @@ func routeOrPath(r *http.Request) string {
 }
 
 func auditClientIP(r *http.Request) string {
-	// RealIP middleware has already normalized RemoteAddr to the client IP.
-	if i := strings.LastIndex(r.RemoteAddr, ":"); i >= 0 {
-		return r.RemoteAddr[:i]
-	}
-	return r.RemoteAddr
+	return clientIP(r)
 }
 
 // hashIP returns a keyed hash of the IP (never the raw value). Empty in → empty out.

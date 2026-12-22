@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"net"
 	"net/http"
 
@@ -10,7 +11,7 @@ import (
 
 // VisitHandler exposes a privacy-preserving visitor counter. Visits are recorded
 // as a salted one-way digest (see store.VisitStore) — no IP, user agent, or
-// cookie is ever stored, so no consent banner or personal-data handling applies.
+// identifier is ever stored.
 type VisitHandler struct {
 	visits *store.VisitStore
 }
@@ -24,7 +25,12 @@ func NewVisitHandler(visits *store.VisitStore) *VisitHandler {
 // them without a second request. Counting is best-effort: a failure never
 // surfaces an error to the page.
 func (h *VisitHandler) Record(w http.ResponseWriter, r *http.Request) {
-	if _, err := h.visits.Record(r.Context(), clientIP(r), r.UserAgent()); err != nil {
+	// The body is optional: the apps and older pages send none.
+	var in struct {
+		Seen store.SeenBefore `json:"seen"`
+	}
+	_ = json.NewDecoder(r.Body).Decode(&in)
+	if _, err := h.visits.Record(r.Context(), clientIP(r), r.UserAgent(), in.Seen); err != nil {
 		httputil.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
 		return
 	}
@@ -46,7 +52,18 @@ func (h *VisitHandler) Stats(w http.ResponseWriter, r *http.Request) {
 	httputil.WriteJSON(w, http.StatusOK, stats)
 }
 
-// clientIP returns the caller's IP. chi's RealIP middleware normalises
+// Weeks handles GET /api/v1/admin/visits — the counters by week, including how
+// many devices came back. Admin only.
+func (h *VisitHandler) Weeks(w http.ResponseWriter, r *http.Request) {
+	weeks, err := h.visits.Weeks(r.Context(), 26)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not load visits")
+		return
+	}
+	httputil.WriteJSON(w, http.StatusOK, weeks)
+}
+
+// clientIP returns the caller's IP. The visitorAddress middleware normalises
 // RemoteAddr to a bare IP; otherwise it is host:port, which we split. The IP is
 // used only to derive the salted digest and is never stored.
 func clientIP(r *http.Request) string {

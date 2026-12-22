@@ -12,6 +12,7 @@ export const Endpoints = {
   adminListPetitionLinks: { method: 'GET', path: '/admin/petitions/{id}/links' },
   adminListPetitions: { method: 'GET', path: '/admin/petitions' },
   adminListProductFeedback: { method: 'GET', path: '/admin/feedback' },
+  adminListVisitWeeks: { method: 'GET', path: '/admin/visits' },
   adminMarkOfficerRefreshReviewed: { method: 'POST', path: '/admin/officer-updates/{id}/reviewed' },
   adminMergePetition: { method: 'POST', path: '/admin/petitions/{id}/merge' },
   adminMovePetitionToReport: { method: 'POST', path: '/admin/petitions/{id}/move-to-report' },

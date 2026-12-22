@@ -5,6 +5,7 @@ import (
 	"errors"
 	"log"
 	"log/slog"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -1593,6 +1594,18 @@ func buildPushDispatcher(cfg config.PushConfig) *push.Dispatcher {
 
 // requestLogger emits one structured log line per request — at Error level for 5xx
 // so server failures stand out — including the chi request id for correlation.
+// visitorAddress sets RemoteAddr to the visitor's address from X-Real-IP, which
+// nginx always overwrites. chi's RealIP is not used: it prefers True-Client-IP,
+// which a caller can send themselves to get a fresh rate limit on each request.
+func visitorAddress(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if ip := net.ParseIP(r.Header.Get("X-Real-IP")); ip != nil {
+			r.RemoteAddr = ip.String()
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
 func requestLogger(logger *slog.Logger) func(http.Handler) http.Handler {
 	return func(next http.Handler) http.Handler {
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -1856,7 +1869,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID)
-	r.Use(middleware.RealIP)
+	r.Use(visitorAddress)
 	r.Use(middleware.Recoverer)
 	r.Use(requestLogger(logger))
 	// Operational metrics: record every request under its matched route pattern.
@@ -1983,6 +1996,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Post("/admin/social/feedback/review", socialHandler.ReviewFeedback)
 			// Admin-access audit log (review privileged actions).
 			r.Get("/admin/audit-log", auditHandler.List)
+			r.Get("/admin/visits", visitHandler.Weeks)
 			r.Get("/users", usersHandler.List)
 			// Admin provisioning: create a user with a generated temp password,
 			// rename one, or reset a password (each temp password returned once).

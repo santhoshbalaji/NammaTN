@@ -12,6 +12,7 @@ enum APIEndpoints {
     static let adminListPetitionLinks = (method: "GET", path: "/admin/petitions/{id}/links")
     static let adminListPetitions = (method: "GET", path: "/admin/petitions")
     static let adminListProductFeedback = (method: "GET", path: "/admin/feedback")
+    static let adminListVisitWeeks = (method: "GET", path: "/admin/visits")
     static let adminMarkOfficerRefreshReviewed = (method: "POST", path: "/admin/officer-updates/{id}/reviewed")
     static let adminMergePetition = (method: "POST", path: "/admin/petitions/{id}/merge")
     static let adminMovePetitionToReport = (method: "POST", path: "/admin/petitions/{id}/move-to-report")

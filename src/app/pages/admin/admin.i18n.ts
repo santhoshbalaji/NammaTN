@@ -9,6 +9,21 @@ import { I18nService } from '../../core/i18n/i18n.service';
  * are also needed outside the admin console belong in `TA` instead.
  */
 export const ADMIN_TA: Readonly<Record<string, string>> = {
+  // ── visitors ──
+  'Visitors': 'பார்வையாளர்கள்',
+  'Website visitors by week, and how many had been here before. Only totals are kept, never who visited.':
+    'வார வாரியாக இணையதளப் பார்வையாளர்கள், அவர்களில் எத்தனை பேர் முன்பே வந்தவர்கள் என்பது. மொத்த எண்ணிக்கை மட்டுமே சேமிக்கப்படுகிறது; யார் வந்தார்கள் என்பது ஒருபோதும் இல்லை.',
+  'Could not load the visitor counts.': 'பார்வையாளர் எண்ணிக்கையை ஏற்ற முடியவில்லை.',
+  'No visits counted yet.': 'இன்னும் எந்த வருகையும் கணக்கிடப்படவில்லை.',
+  'Before 23 December 2026 visitors were undercounted, and returning visitors were not counted at all. The Android and iPhone apps are not included.':
+    '23 டிசம்பர் 2026-க்கு முன் பார்வையாளர்கள் குறைவாகக் கணக்கிடப்பட்டனர்; மீண்டும் வந்தவர்கள் கணக்கிடப்படவே இல்லை. Android, iPhone செயலிகள் இதில் சேர்க்கப்படவில்லை.',
+  'Visitors by week': 'வார வாரியாகப் பார்வையாளர்கள்',
+  'Week from': 'வாரத் தொடக்கம்',
+  'Daily visitors, added up': 'தினசரிப் பார்வையாளர்கள் (கூட்டுத்தொகை)',
+  'Visits': 'வருகைகள்',
+  'First visit': 'முதல் வருகை',
+  'Came back': 'மீண்டும் வந்தவர்கள்',
+  'Share who came back': 'மீண்டும் வந்தவர்களின் பங்கு',
   // ── petitions ──
   // held for review
   'Held for review': 'சரிபார்ப்புக்காக நிறுத்தி வைக்கப்பட்டவை',

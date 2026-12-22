@@ -2240,6 +2240,20 @@ export interface UserProfile {
   acNumber?: number;
 }
 
+export interface VisitRequest {
+  seen?: string; // (one of: never, week, month, older)
+}
+
+export interface VisitWeek {
+  weekStart: string;
+  visitors: number;
+  visits: number;
+  new: number;
+  returnedWithinWeek: number;
+  returnedWithinMonth: number;
+  returnedLater: number;
+}
+
 export interface VoteRequest {
   vote: string; // (one of: confirm, dispute)
 }
