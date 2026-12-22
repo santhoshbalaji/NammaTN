@@ -69,41 +69,6 @@ func TestValidManualMineralAsset(t *testing.T) {
 	}
 }
 
-// TestCuratedMineralAssetSeedIntegrity pins the DGM District Survey Reports
-// starter seed: every row is uniquely keyed (source_ref), carries a valid
-// kind/mineral, a plausible Tamil Nadu coordinate, a Tamil name, and — per
-// the data-honesty guardrail (docs/nrd-hrm-departmental-portals.md §7) —
-// never carries a real lessee name or a revenue figure (there is no revenue
-// field on the seed struct at all, and lessee_masked is stamped uniformly by
-// SeedCuratedMineralAssets, not sourced from this table).
-func TestCuratedMineralAssetSeedIntegrity(t *testing.T) {
-	if len(curatedMineralAssets) == 0 {
-		t.Fatal("curatedMineralAssets is empty")
-	}
-	refs := map[string]bool{}
-	for _, m := range curatedMineralAssets {
-		if refs[m.SourceRef] {
-			t.Errorf("duplicate source_ref %q", m.SourceRef)
-		}
-		refs[m.SourceRef] = true
-		if m.Name == "" || m.NameLocal == "" {
-			t.Errorf("%s: missing name or Tamil name", m.SourceRef)
-		}
-		if !validMineralKinds[m.Kind] {
-			t.Errorf("%s: invalid kind %q", m.SourceRef, m.Kind)
-		}
-		if m.Mineral != "" && !validMinerals[m.Mineral] {
-			t.Errorf("%s: invalid mineral %q", m.SourceRef, m.Mineral)
-		}
-		if m.Status != "" && !validMineralStatuses[m.Status] {
-			t.Errorf("%s: invalid status %q", m.SourceRef, m.Status)
-		}
-		if m.Lat < 8.0 || m.Lat > 13.6 || m.Lng < 76.2 || m.Lng > 80.4 {
-			t.Errorf("%s: coordinate (%f,%f) outside Tamil Nadu", m.SourceRef, m.Lat, m.Lng)
-		}
-	}
-}
-
 // TestMineralAssetOwnerSlugIsRealDepartment confirms the canonical owner
 // (natural-resources) is a real, seeded department — the interlink layer
 // must never point at a department that doesn't exist.
@@ -113,12 +78,12 @@ func TestMineralAssetOwnerSlugIsRealDepartment(t *testing.T) {
 	}
 }
 
-// TestMineralAssetsSeedLifecycleAndInterlink exercises the store end-to-end
-// against a real database: idempotent seeding, manual create/update/status
+// TestMineralAssetsLifecycleAndInterlink exercises the store end-to-end
+// against a real database: sample rows hidden, manual create/update/status
 // transitions, jurisdiction resolution, and that a mineral asset surfaces as
 // an OWNED asset from GET /departments/natural-resources/assets (X1 interlink,
 // docs/nrd-hrm-departmental-portals.md §3.1).
-func TestMineralAssetsSeedLifecycleAndInterlink(t *testing.T) {
+func TestMineralAssetsLifecycleAndInterlink(t *testing.T) {
 	pool := testPool(t)
 	ctx := context.Background()
 	s := NewMineralAssetStore(pool)
@@ -126,42 +91,35 @@ func TestMineralAssetsSeedLifecycleAndInterlink(t *testing.T) {
 		t.Fatalf("ensure schema: %v", err)
 	}
 	t.Cleanup(func() {
-		_, _ = pool.Exec(ctx, `DELETE FROM mineral_assets WHERE source IN ('manual', $1) AND name LIKE 'mineral-asset test%'`, mineralAssetSeedSource)
+		_, _ = pool.Exec(ctx, `DELETE FROM mineral_assets WHERE source IN ('manual', $1) AND name LIKE 'mineral-asset test%'`, sampleMineralAssetSource)
 	})
 
-	// Seed is idempotent: the curated set persists across test/boot runs (it is
-	// real seed data, not test-only), so the first call here may insert
-	// len(curatedMineralAssets) (fresh database) or 0 (already seeded by an
-	// earlier run) — either is valid. What must hold is: a second call in THIS
-	// run inserts no new rows, and the total row count matches the seed exactly.
-	if _, err := s.SeedCuratedMineralAssets(ctx); err != nil {
-		t.Fatalf("seed: %v", err)
+	// A sample row left by an older build is hidden everywhere, but kept.
+	var sampleID int
+	if err := pool.QueryRow(ctx, `
+		INSERT INTO mineral_assets (name, kind, mineral, source, source_ref, geom, curated)
+		VALUES ('mineral-asset test sample', 'quarry', 'gravel', $1, 'test:'||gen_random_uuid()::text,
+		        ST_SetSRID(ST_MakePoint(78.1, 11.2), 4326), TRUE)
+		RETURNING id`, sampleMineralAssetSource).Scan(&sampleID); err != nil {
+		t.Fatalf("insert sample: %v", err)
 	}
-	n2, err := s.SeedCuratedMineralAssets(ctx)
+	if n, err := s.RetireSampleMineralAssets(ctx); err != nil || n < 1 {
+		t.Fatalf("retire samples: n=%d err=%v", n, err)
+	}
+	if n, err := s.RetireSampleMineralAssets(ctx); err != nil || n != 0 {
+		t.Fatalf("second retire: n=%d err=%v, want 0 (idempotent)", n, err)
+	}
+	if d, err := s.AssetByID(ctx, sampleID); err != nil || d != nil {
+		t.Errorf("hidden sample still served by id: %+v %v", d, err)
+	}
+	samplePts, err := s.ListPoints(ctx, MineralAssetPointFilter{})
 	if err != nil {
-		t.Fatalf("re-seed: %v", err)
-	}
-	if n2 != 0 {
-		t.Fatalf("re-seed inserted %d new rows, want 0 (idempotent)", n2)
-	}
-	var total int
-	if err := pool.QueryRow(ctx,
-		`SELECT count(*) FROM mineral_assets WHERE source = $1`, mineralAssetSeedSource).Scan(&total); err != nil {
 		t.Fatal(err)
 	}
-	if total != len(curatedMineralAssets) {
-		t.Fatalf("total seeded rows = %d, want %d", total, len(curatedMineralAssets))
-	}
-
-	// Every seeded row is owned by natural-resources.
-	var mismatched int
-	if err := pool.QueryRow(ctx,
-		`SELECT count(*) FROM mineral_assets WHERE source = $1 AND department_slug <> 'natural-resources'`,
-		mineralAssetSeedSource).Scan(&mismatched); err != nil {
-		t.Fatal(err)
-	}
-	if mismatched != 0 {
-		t.Errorf("%d seeded rows not owned by natural-resources", mismatched)
+	for _, p := range samplePts {
+		if p.ID == sampleID {
+			t.Error("hidden sample still on the map")
+		}
 	}
 
 	// Manual create + lifecycle.
@@ -174,6 +132,10 @@ func TestMineralAssetsSeedLifecycleAndInterlink(t *testing.T) {
 	}
 	if msg != "" {
 		t.Fatalf("create rejected: %s", msg)
+	}
+	// Hiding samples never touches a row an official entered.
+	if n, err := s.RetireSampleMineralAssets(ctx); err != nil || n != 0 {
+		t.Fatalf("retire after manual create: n=%d err=%v, want 0", n, err)
 	}
 	detail, err := s.AssetByID(ctx, id)
 	if err != nil || detail == nil {

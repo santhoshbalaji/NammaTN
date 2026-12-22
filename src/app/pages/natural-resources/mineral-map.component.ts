@@ -21,7 +21,7 @@ import { injectMapI18n } from '../../ui/map/map.i18n';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-tn-point-map [flush]="flush()" [points]="mapPoints()" [legend]="legend()" [fitTo]="near() ? [near()!] : null" [here]="near()" [maxZoom]="14"
-      [countLabel]="i18n.t('quarries & leases on the map')" [note]="i18n.t('No mineral assets match these filters.')"
+      [countLabel]="i18n.t('quarries & leases on the map')" [note]="registerEmpty() ? i18n.t('No quarries or leases are listed here yet') : i18n.t('No mineral assets match these filters.')"
       [ariaLabel]="i18n.t('Map of Tamil Nadu showing quarries and mineral leases; markers are coloured by legal status and highlighted when citizen complaints are open')"
       (pointClick)="assetClick.emit($any($event.data))" />
   `,
@@ -34,6 +34,8 @@ export class MineralMapComponent {
   readonly points = input<MineralAssetPoint[]>([]);
   /** Near me: frame the citizen's surroundings (null = whole state). */
   readonly near = input<{ latitude: number; longitude: number } | null>(null);
+  /** The register itself is empty: no status legend, and the note says so. */
+  readonly registerEmpty = input(false);
   readonly flush = input(false, { transform: booleanAttribute });
   /** Emits the clicked asset. */
   readonly assetClick = output<MineralAssetPoint>();
@@ -60,7 +62,7 @@ export class MineralMapComponent {
     }),
   );
 
-  readonly legend = computed<MapLegendGroup[]>(() => [
+  readonly legend = computed<MapLegendGroup[]>(() => this.registerEmpty() ? [] : [
     {
       title: this.i18n.t('Legal status'),
       rows: [

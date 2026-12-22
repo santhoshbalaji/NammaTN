@@ -62,8 +62,8 @@ function toApiDate(d: string): string | undefined {
  * Natural Resources "Mineral assets" registry tab (N2 extension, mirrors the
  * PWD "Water assets" tab exactly) — the curated quarry/lease/DMF-work
  * registry (docs/nrd-hrm-departmental-portals.md §5, §8). TNGIS has no
- * geology/mining layer, so every row here is either the curated DGM District
- * Survey Report starter seed or an official's own entry — there is no sync.
+ * geology/mining layer, so every row here is an official's own entry — there
+ * is no sync and no seed data.
  *
  * Officials can add assets, curate existing rows and transition lifecycle
  * status in dialogs (POST/PUT /portal/mineral-assets — 403 for others).

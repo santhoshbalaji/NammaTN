@@ -12,6 +12,9 @@ import { I18nService } from '../../core/i18n/i18n.service';
  */
 export const MAP_TA: Readonly<Record<string, string>> = {
   "Streets": "தெருக்கள்",
+  "No quarries or leases are listed here yet": "இங்கு இதுவரை குவாரிகளோ குத்தகைகளோ பட்டியலிடப்படவில்லை",
+  "We list a quarry or lease only when its details come from the official record. This does not mean there is no mining. The Department of Geology and Mining publishes district survey reports.": "அதிகாரப்பூர்வப் பதிவிலிருந்து விவரங்கள் கிடைத்தால் மட்டுமே ஒரு குவாரியையோ குத்தகையையோ பட்டியலிடுகிறோம். சுரங்கப் பணிகளே இல்லை என்பது இதன் பொருள் அல்ல. புவியியல் மற்றும் சுரங்கத் துறை மாவட்ட வாரியாக ஆய்வு அறிக்கைகளை வெளியிடுகிறது.",
+  "Official survey reports": "அதிகாரப்பூர்வ ஆய்வு அறிக்கைகள்",
   "All minerals": "அனைத்து கனிமங்கள்",
   "Any protection": "எந்தப் பாதுகாப்பும்",
   "Protection": "பாதுகாப்பு",

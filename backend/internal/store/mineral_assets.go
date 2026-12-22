@@ -15,9 +15,9 @@ import (
 // quarries, mineral leases and DMF (District Mineral Foundation) works. Unlike
 // water_assets / road_assets, the TNGIS WFS has NO geology/mining layer
 // (verified — docs/nrd-hrm-departmental-portals.md §10.2), so this is a
-// CURATED-ONLY store: officials add/correct rows through the portal, and a
-// small starter seed is hand-extracted from DGM District Survey Reports. There
-// is no TNGIS sync for mineral assets and none is planned.
+// CURATED-ONLY store: officials add/correct rows through the portal. It starts
+// empty (see RetireSampleMineralAssets). There is no TNGIS sync for mineral
+// assets and none is planned.
 type MineralAssetStore struct {
 	pool *pgxpool.Pool
 }
@@ -518,75 +518,25 @@ func (s *MineralAssetStore) ResolveMineralAssetJurisdiction(ctx context.Context)
 	return jr, nil
 }
 
-// ---- Curated starter seed (DGM District Survey Reports) ----
+// ---- Retired sample records ----
 
-// mineralAssetSeed is one hand-extracted row for the curated starter set.
-type mineralAssetSeed struct {
-	SourceRef string
-	Name      string
-	NameLocal string
-	Kind      string
-	Mineral   string
-	Status    string
-	Lat, Lng  float64
-}
+// sampleMineralAssetSource tags the 8 starter rows older builds seeded to
+// prove the registry end-to-end. They were never real register entries: the
+// names are area-level ("Salem granite lease cluster"), the points are town
+// centroids and every row said "active" with no lease dates, so the public
+// page stated as fact something no official record supports.
+const sampleMineralAssetSource = "curated: DGM District Survey Reports"
 
-// curatedMineralAssets is a DELIBERATELY LIMITED starter set of quarries /
-// leases / DMF works spread across a handful of districts, hand-extracted
-// from DGM District Survey Reports (tnmines.tn.gov.in/district-survey-reports.php).
-// It is NOT a replica of the full DSR annexures — those list hundreds of
-// leases per district as PDF tables; this seed exists to prove the registry
-// end-to-end and give officials real rows to correct/extend from the portal.
-// No lessee names (PII — lessee_masked is a generic placeholder) and no
-// revenue/royalty figures (drift-prone — docs/nrd-hrm-departmental-portals.md §7;
-// there is no revenue column on this table at all). Coordinates are
-// approximate town/taluk centroids, not surveyed lease boundaries.
-var curatedMineralAssets = []mineralAssetSeed{
-	{SourceRef: "dsr-madurai-1", Name: "Melur rough-stone quarry cluster", NameLocal: "மேலூர் கருங்கல் குவாரி தொகுதி", Kind: "quarry", Mineral: "rough_stone", Status: "active", Lat: 10.0407, Lng: 78.3406},
-	{SourceRef: "dsr-madurai-2", Name: "Melur DMF work: check-dam desilting", NameLocal: "மேலூர் மாவட்ட கனிம நிதி பணி", Kind: "dmf_work", Mineral: "other", Status: "active", Lat: 10.0500, Lng: 78.3500},
-	{SourceRef: "dsr-karur-1", Name: "Cauvery riverbed sand reach, Karur", NameLocal: "காவிரி ஆற்று மணல் பகுதி, கரூர்", Kind: "lease", Mineral: "river_sand", Status: "active", Lat: 10.9601, Lng: 78.0766},
-	{SourceRef: "dsr-tiruchi-1", Name: "Cauvery riverbed sand reach, Tiruchirappalli", NameLocal: "காவிரி ஆற்று மணல் பகுதி, திருச்சிராப்பள்ளி", Kind: "lease", Mineral: "river_sand", Status: "active", Lat: 10.7905, Lng: 78.7047},
-	{SourceRef: "dsr-salem-1", Name: "Salem granite lease cluster", NameLocal: "சேலம் கிரானைட் குத்தகை தொகுதி", Kind: "lease", Mineral: "granite", Status: "active", Lat: 11.6643, Lng: 78.1460},
-	{SourceRef: "dsr-vellore-1", Name: "Vellore rough-stone quarry", NameLocal: "வேலூர் கருங்கல் குவாரி", Kind: "quarry", Mineral: "rough_stone", Status: "active", Lat: 12.9165, Lng: 79.1325},
-	{SourceRef: "dsr-tirunelveli-1", Name: "Thamirabarani riverbed sand reach", NameLocal: "தாமிரபரணி ஆற்று மணல் பகுதி", Kind: "lease", Mineral: "river_sand", Status: "active", Lat: 8.7139, Lng: 77.7567},
-	{SourceRef: "dsr-namakkal-1", Name: "Namakkal gravel quarry", NameLocal: "நாமக்கல் சரளை குவாரி", Kind: "quarry", Mineral: "gravel", Status: "active", Lat: 11.2189, Lng: 78.1677},
-}
-
-// mineralAssetSeedSource is the curated-provenance tag stamped on every seed
-// row's `source` column (dam-storage-levels pattern: curated + resync-proof).
-const mineralAssetSeedSource = "curated: DGM District Survey Reports"
-
-// SeedCuratedMineralAssets upserts the embedded starter set. Idempotent
-// (ON CONFLICT DO NOTHING) and cheap — safe to run on every boot like the
-// minor-port seed. There is no sync to race against for this store (TNGIS has
-// no geology/mining layer), so curated rows are simply the only rows.
-// Returns the number of NEWLY inserted rows.
-func (s *MineralAssetStore) SeedCuratedMineralAssets(ctx context.Context) (int, error) {
-	n := 0
-	for _, m := range curatedMineralAssets {
-		ct, err := s.pool.Exec(ctx, `
-			INSERT INTO mineral_assets
-				(name, name_local, kind, mineral, status, lessee_masked, source, source_ref,
-				 geom, curated, active, updated_at, department_slug, as_of)
-			VALUES ($1, $2, $3, $4, $5, 'M/s ***', $6, $7,
-			        ST_SetSRID(ST_MakePoint($8, $9), 4326), TRUE, TRUE, now(), $10, DATE '2019-01-01')
-			ON CONFLICT (source, source_ref) DO NOTHING`,
-			m.Name, m.NameLocal, m.Kind, m.Mineral, m.Status, mineralAssetSeedSource, m.SourceRef,
-			m.Lng, m.Lat, mineralAssetOwnerSlug)
-		if err != nil {
-			return n, fmt.Errorf("seed mineral asset %s: %w", m.SourceRef, err)
-		}
-		if ct.RowsAffected() > 0 {
-			n++
-		}
+// RetireSampleMineralAssets hides the sample rows (soft delete: the rows stay
+// in the table, but every public and portal read filters on active). Rows
+// officials enter carry source 'manual' and are never touched. Idempotent,
+// run on every boot. Returns the number of rows hidden by this call.
+func (s *MineralAssetStore) RetireSampleMineralAssets(ctx context.Context) (int, error) {
+	ct, err := s.pool.Exec(ctx,
+		`UPDATE mineral_assets SET active = FALSE, updated_at = now() WHERE source = $1 AND active`,
+		sampleMineralAssetSource)
+	if err != nil {
+		return 0, err
 	}
-	// Backfill as_of on rows seeded before the column existed (ON CONFLICT above
-	// never touches an existing row). The DSRs were published in 2019 — stamping
-	// that vintage is what lets the UI flag the register as stale (plan §04).
-	if _, err := s.pool.Exec(ctx,
-		`UPDATE mineral_assets SET as_of = DATE '2019-01-01' WHERE source = $1 AND as_of IS NULL`,
-		mineralAssetSeedSource); err != nil {
-		return n, fmt.Errorf("backfill mineral asset as_of: %w", err)
-	}
-	return n, nil
+	return int(ct.RowsAffected()), nil
 }

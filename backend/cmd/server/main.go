@@ -921,22 +921,16 @@ func main() {
 
 	// Natural Resources mineral-asset registry (N2, docs/nrd-hrm-departmental-
 	// portals.md §8): quarries/leases/DMF works. No TNGIS geology/mining layer
-	// exists (verified §10.2) — curated-only, hand-extracted from DGM District
-	// Survey Reports. Boot ensures schema, seeds the small starter set (every
-	// boot, idempotent) and resolves jurisdiction.
+	// exists (verified §10.2), so rows come only from officials in the portal.
+	// Boot ensures schema and hides the sample rows older builds seeded.
 	mineralAssets := store.NewMineralAssetStore(pool)
 	if err := mineralAssets.EnsureSchema(ctx); err != nil {
 		log.Fatalf("ensure mineral assets schema: %v", err)
 	}
-	if n, err := mineralAssets.SeedCuratedMineralAssets(ctx); err != nil {
-		log.Printf("seed curated mineral assets: %v", err)
+	if n, err := mineralAssets.RetireSampleMineralAssets(ctx); err != nil {
+		log.Printf("retire sample mineral assets: %v", err)
 	} else if n > 0 {
-		if jr, err := mineralAssets.ResolveMineralAssetJurisdiction(ctx); err != nil {
-			log.Printf("resolve mineral asset jurisdiction: %v", err)
-		} else {
-			log.Printf("seeded %d mineral assets; jurisdiction: %d spatial, %d fallback, %d unresolved",
-				n, jr.Updated, jr.FallbackResolved, jr.Unresolved)
-		}
+		log.Printf("hid %d sample mineral assets", n)
 	}
 	mineralAssetHandler := handler.NewMineralAssetHandler(mineralAssets)
 	mineralAssetHandler.AttachOfficials(officials)

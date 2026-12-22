@@ -283,7 +283,7 @@ export class MineralAssetDetailComponent implements OnInit {
         this.cdr.markForCheck();
       },
       error: (e: { status?: number }) => {
-        this.error.set(this.i18n.t('Could not load this mineral asset.'));
+        this.error.set(this.i18n.t(e?.status === 404 ? 'This quarry or lease was not found.' : 'Could not load this mineral asset.'));
         this.loading.set(false);
         if (e?.status === 404) this.meta.noindex(); // missing/deactivated; transient errors stay indexable
         this.cdr.markForCheck();

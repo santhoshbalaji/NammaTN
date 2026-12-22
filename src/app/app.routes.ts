@@ -229,7 +229,7 @@ export const routes: Routes = [
 
       // ── Mines & minerals — quarries/leases, illegal-mining reports, budget, schemes, officers. ──
       // Static path before :id (a quarry/lease detail — lease validity, complaint count, status trace).
-      { path: 'natural-resources', title: 'Mines & minerals', data: { description: 'Quarries, mining leases and minerals in Tamil Nadu — public mining register records and citizen complaints about illegal mining, on NammaTN.' }, loadComponent: () => import('./pages/natural-resources/natural-resources.component').then((m) => m.NaturalResourcesComponent) },
+      { path: 'natural-resources', title: 'Mines & minerals', data: { description: 'Report illegal mining in Tamil Nadu in confidence, and see public mining complaints by district, the department’s budget, schemes and officers, on NammaTN.' }, loadComponent: () => import('./pages/natural-resources/natural-resources.component').then((m) => m.NaturalResourcesComponent) },
       { path: 'natural-resources/assets/:id', title: 'Quarry / lease', loadComponent: () => import('./pages/natural-resources/mineral-asset-detail.component').then((m) => m.MineralAssetDetailComponent) },
 
       // Energy — public power-sector transparency (grid KPIs, generation mix,

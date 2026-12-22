@@ -74,6 +74,13 @@ type StatusFilter = 'all' | 'active' | 'expired' | 'suspended';
         {{ i18n.t('it is not opened for public community voting.') }}
       </ui-notice>
 
+      @if (registerEmpty()) {
+        <!-- Nothing listed yet: zeros and filters would read as "no quarries exist". -->
+        <ui-notice class="mp-notice" [title]="i18n.t('No quarries or leases are listed here yet')">
+          {{ i18n.t('We list a quarry or lease only when its details come from the official record. This does not mean there is no mining. The Department of Geology and Mining publishes district survey reports.') }}
+          <a actions hlmBtn variant="outline" size="sm" [href]="surveyReportsUrl" target="_blank" rel="noopener noreferrer">{{ i18n.t('Official survey reports') }} ↗</a>
+        </ui-notice>
+      } @else {
       <!-- Accountability at a glance — tap a number to filter the map + list. -->
       <div class="mp-kpis" role="group" [attr.aria-label]="i18n.t('Filter by status')">
         @if (!assetsLoading()) {
@@ -159,6 +166,7 @@ type StatusFilter = 'all' | 'active' | 'expired' | 'suspended';
         }
       </ui-async>
       <p class="nr-muted nr-foot">{{ i18n.t('Tap a number to filter. An expired-but-active lease is a signal to verify — not, on its own, proof of illegal mining.') }}</p>
+      }
 
       <!-- X1 interlink: water bodies / river reaches Natural Resources regulates (owned by Water Resources). -->
       @if (linkedAssets().length > 0) {
@@ -264,7 +272,7 @@ type StatusFilter = 'all' | 'active' | 'expired' | 'suspended';
       <!-- Rail: the GIS map, then where mining is being reported (the Hotspots pattern). -->
       <ng-container mpMap>
         @defer (when isBrowser) {
-          <app-mineral-map #mmap flush [points]="filteredAssets()" [near]="nearPoint()" (assetClick)="openAsset($event)" />
+          <app-mineral-map #mmap flush [points]="filteredAssets()" [registerEmpty]="registerEmpty()" [near]="nearPoint()" (assetClick)="openAsset($event)" />
         } @placeholder {
           <div class="mp-map-defer" aria-hidden="true"></div>
         }
@@ -334,6 +342,9 @@ export class NaturalResourcesComponent implements OnInit {
   readonly assetsError = signal('');
   readonly mineralAssets = signal<MineralAssetPoint[]>([]);
   readonly linkedAssets = signal<DepartmentAsset[]>([]);
+  /** Loaded fine and the register holds nothing (not: the filters match nothing, or the load failed). */
+  readonly registerEmpty = computed(() => !this.assetsLoading() && !this.assetsError() && this.mineralAssets().length === 0);
+  readonly surveyReportsUrl = 'https://tnmines.tn.gov.in/district-survey-reports.php';
   readonly kindFilter = computed<KindFilter>(() => {
     const k = this.list.get('kind');
     return k === 'quarry' || k === 'lease' || k === 'dmf_work' ? k : 'all';
