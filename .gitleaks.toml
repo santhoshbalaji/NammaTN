@@ -27,6 +27,8 @@ regexes = [
   '''ef4da5a3fc2e10b90c09a0a94a9baeaedc0341d5''',
   '''217a876b249c3c585a54fd6f73e6b58c4f5c4238''',
   '''nammatn-categories-v1''',
+  # The example auth secret printed in RFC 8291, section 5 (webpush_test.go).
+  '''^BTBZMqHH6r4Tts7J_aSIgg$''',
 ]
 paths = [
   '''^android-native/app/build/.*''',
