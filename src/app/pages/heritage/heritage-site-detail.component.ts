@@ -50,6 +50,8 @@ export class HeritageSiteDetailComponent implements OnInit {
 
   loading = signal(true);
   notFound = signal(false);
+  /** The request failed for another reason than a missing site (offline, busy server): retryable. */
+  readonly failed = signal(false);
   site = signal<HeritageSite | null>(null);
   nearby = signal<Issue[]>([]);
   nearbyLoaded = signal(false);
@@ -57,8 +59,8 @@ export class HeritageSiteDetailComponent implements OnInit {
   /** District identity (GI-registered products) for the "from this district" card. */
   identity = signal<HeritageDistrictIdentity | null>(null);
 
-  /** Page state for ui-async: a missing site is the empty state (with a way back), not a retryable error. */
-  readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.notFound() || !this.site() ? 'empty' : 'ready'));
+  /** Page state for ui-async: a missing site is the empty state (with a way back); any other failure can be retried. */
+  readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.failed() ? 'error' : this.notFound() || !this.site() ? 'empty' : 'ready'));
 
   /** True when any "plan your visit" row is curated for this site. */
   readonly hasVisitInfo = computed(() => {
@@ -119,7 +121,12 @@ export class HeritageSiteDetailComponent implements OnInit {
     });
   }
 
+  reload(): void {
+    this.load(this.route.snapshot.paramMap.get('slug') ?? '');
+  }
+
   private load(slug: string): void {
+    this.failed.set(false);
     this.loading.set(true);
     this.notFound.set(false);
     this.nearbyLoaded.set(false);
@@ -144,7 +151,8 @@ export class HeritageSiteDetailComponent implements OnInit {
         }
       },
       error: (e: { status?: number }) => {
-        this.notFound.set(true);
+        if (e?.status === 404) this.notFound.set(true);
+        else this.failed.set(true);
         this.loading.set(false);
         if (e?.status === 404) this.meta.noindex();
       },

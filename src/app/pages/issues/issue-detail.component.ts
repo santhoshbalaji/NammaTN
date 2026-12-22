@@ -110,7 +110,7 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
       @if (pageState() !== 'ready') {
         <!-- Loading / not found: the page still has its one h1. -->
         @if (portalBase) { <h2 class="sr-only">{{ i18n.t('Issue') }}</h2> } @else { <h1 class="sr-only">{{ i18n.t('Issue') }}</h1> }
-        <ui-async [state]="pageState()" [skeletonRows]="4" [emptyText]="i18n.t('This issue could not be found.')" />
+        <ui-async [state]="pageState()" [skeletonRows]="4" [emptyText]="i18n.t('This issue could not be found.')" (retry)="loadIssue(issueId)" />
       } @else if (issue(); as i) {
         <article hlmCard class="detail panel">
           <header class="detail-head">
@@ -1171,8 +1171,10 @@ export class IssueDetailComponent implements OnInit {
   readonly issue = signal<IssueDetail | null>(null);
   readonly loading = signal(true);
   readonly notFound = signal(false);
+  /** Loading failed for another reason than a missing or hidden report: retryable. */
+  readonly failed = signal(false);
   /** The page region: skeleton while loading, the not-found box, else the report. */
-  readonly pageState = computed<AsyncState>(() => (this.loading() ? 'loading' : this.notFound() || !this.issue() ? 'empty' : 'ready'));
+  readonly pageState = computed<AsyncState>(() => (this.loading() ? 'loading' : this.failed() ? 'error' : this.notFound() || !this.issue() ? 'empty' : 'ready'));
   readonly busy = signal(false);
   readonly error = signal('');
 
@@ -1241,6 +1243,15 @@ export class IssueDetailComponent implements OnInit {
       return;
     }
     this.departmentSvc.catalog().subscribe({ next: (d) => this.departments.set(d), error: () => {} });
+    this.issueId = id;
+    this.loadIssue(id);
+  }
+
+  issueId = 0;
+
+  loadIssue(id: number): void {
+    this.failed.set(false);
+    this.loading.set(true);
     this.api.get(id).subscribe({
       next: (d) => {
         this.issue.set(d);
@@ -1251,11 +1262,15 @@ export class IssueDetailComponent implements OnInit {
         if (!this.portalBase) this.loadPublicAccountability(d);
       },
       error: (e: { status?: number }) => {
-        this.notFound.set(true);
-        this.loading.set(false);
         // Missing, hidden or non-public reports must not be indexed; a transient
         // error must never noindex a real report while Googlebot renders it.
-        if (e?.status === 404 || e?.status === 403 || e?.status === 410) this.meta.noindex();
+        if (e?.status === 404 || e?.status === 403 || e?.status === 410) {
+          this.notFound.set(true);
+          this.meta.noindex();
+        } else {
+          this.failed.set(true);
+        }
+        this.loading.set(false);
       }
     });
   }

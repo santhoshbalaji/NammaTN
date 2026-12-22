@@ -22,6 +22,7 @@ import { DetailPageComponent } from '../../ui/detail/detail-page.component';
 import { injectDetailI18n } from '../../ui/detail/detail.i18n';
 import { DisplayCasePipe, distinctParts } from '../../ui/display-text';
 import { ListCardComponent } from '../../ui/list-card.component';
+import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
@@ -53,6 +54,7 @@ const TYPE_BADGE: Partial<Record<HospitalType, BadgeVariants['variant']>> = {
     DetailPageComponent,
     DisplayCasePipe,
     ListCardComponent,
+    NoticeComponent,
     PageHeaderComponent,
     PanelComponent,
     StatTileComponent,
@@ -111,11 +113,23 @@ export class HospitalDetailComponent implements OnInit {
     })),
     { initialValue: 'overview' as const },
   );
-  readonly tabItems = computed<UiTab[]>(() => [
-    { key: 'overview', label: this.i18n.t('Overview'), queryParams: { tab: null } },
-    { key: 'facilities', label: this.i18n.t('Facilities'), queryParams: { tab: 'facilities' } },
-    { key: 'staff', label: this.i18n.t('Staff'), queryParams: { tab: 'staff' } },
-  ]);
+  /** Facilities and Staff appear once the hospital has recorded some (or when linked to directly). */
+  readonly tabItems = computed<UiTab[]>(() => {
+    const d = this.detail();
+    const items: UiTab[] = [{ key: 'overview', label: this.i18n.t('Overview'), queryParams: { tab: null } }];
+    if (d?.facilities.length || this.tab() === 'facilities') items.push({ key: 'facilities', label: this.i18n.t('Facilities'), queryParams: { tab: 'facilities' } });
+    if (d?.staff.length || this.tab() === 'staff') items.push({ key: 'staff', label: this.i18n.t('Staff'), queryParams: { tab: 'staff' } });
+    return items;
+  });
+
+  /**
+   * The official facility list has no beds, timings or emergency data, so an
+   * unset value means "unknown": only recorded values are shown, never "No".
+   */
+  readonly hasKpis = computed(() => {
+    const d = this.detail();
+    return !!d && (d.bedsTotal > 0 || d.bedsAvailable != null || d.is24h || d.isEmergency || d.accreditation.length > 0);
+  });
 
   private id = 0;
 

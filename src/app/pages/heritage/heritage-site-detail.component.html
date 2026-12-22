@@ -1,7 +1,7 @@
 <ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Heritage site')">
   <ui-breadcrumb [items]="crumbs()" />
 
-  <ui-async class="dt-content" [state]="state()" skeleton="cards" [skeletonRows]="3" [emptyText]="i18n.t('This heritage site could not be found.')">
+  <ui-async class="dt-content" [state]="state()" skeleton="cards" [skeletonRows]="3" [emptyText]="i18n.t('This heritage site could not be found.')" (retry)="reload()">
     <a emptyActions hlmBtn variant="outline" size="sm" routerLink="/heritage">{{ i18n.t('Browse all sites') }}</a>
     @if (site(); as s) {
       <!-- ── Header ──────────────────────────────────────────── -->

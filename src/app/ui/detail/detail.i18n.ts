@@ -21,6 +21,8 @@ export const DETAIL_TA: Readonly<Record<string, string>> = {
   // Detail pages
   'About this site': 'இந்தத் தலம் பற்றி',
   'Address not yet on record for this hospital.': 'இந்த மருத்துவமனையின் முகவரி இன்னும் பதிவில் இல்லை.',
+  'Beds, timings and emergency services are not published for this hospital': 'இந்த மருத்துவமனையின் படுக்கைகள், நேரம், அவசர சேவை விவரங்கள் வெளியிடப்படவில்லை',
+  'The official facility list gives only its name, type and location. In an emergency, call 108.': 'அதிகாரப்பூர்வ மருத்துவமனைப் பட்டியல் பெயர், வகை, இருப்பிடத்தை மட்டுமே தருகிறது. அவசரத்தில் 108 ஐ அழையுங்கள்.',
   'Demographics from the Census of India 2011.': 'மக்கள்தொகை விவரங்கள்: இந்திய மக்கள்தொகைக் கணக்கெடுப்பு 2011.',
   'Department sections': 'துறைப் பகுதிகள்',
   'Incoming lines are not published for this substation.': 'இந்தத் துணை மின்நிலையத்தின் உள்வரும் இணைப்புகள் வெளியிடப்படவில்லை.',

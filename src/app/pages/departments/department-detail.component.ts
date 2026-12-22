@@ -127,8 +127,8 @@ const emptyForm = (): EditorForm => ({
         { label: dept()?.name ?? '' }]" />
 
       @if (loading() || notFound() || !dept()) {
-        <ui-async [state]="loading() ? 'loading' : 'empty'" [skeletonRows]="4"
-          [emptyText]="i18n.t('This department could not be found.')">
+        <ui-async [state]="loading() ? 'loading' : failed() ? 'error' : 'empty'" [skeletonRows]="4"
+          [emptyText]="i18n.t('This department could not be found.')" (retry)="retryLoad()">
           <a emptyActions hlmBtn variant="outline" size="sm" routerLink="/government/departments">{{ i18n.t('Departments') }}</a>
         </ui-async>
       } @else if (dept(); as d) {
@@ -516,6 +516,8 @@ export class DepartmentDetailComponent implements OnInit {
   readonly pickerTarget = signal<MapOfficerRequest | null>(null);
   readonly loading = signal(true);
   readonly notFound = signal(false);
+  /** Loading failed for another reason than a missing department (offline, busy server): retryable. */
+  readonly failed = signal(false);
   /** X2 workforce ownership: AIS (derived) + curated cadre strength for this department. */
   readonly workforce = signal<DepartmentWorkforce | null>(null);
 
@@ -654,13 +656,20 @@ export class DepartmentDetailComponent implements OnInit {
         this.deptService.catalogItem(this.slug).subscribe({
           next: (d) => { this.dept.set(d); this.loading.set(false); this.setMeta(d); },
           error: (e: { status?: number }) => {
-            this.notFound.set(true);
+            if (e?.status === 404) this.notFound.set(true);
+            else this.failed.set(true);
             this.loading.set(false);
             if (e?.status === 404) this.meta.noindex();
           }
         });
       }
     });
+  }
+
+  retryLoad(): void {
+    this.failed.set(false);
+    this.loading.set(true);
+    this.loadDept();
   }
 
   /** Per-department Open Graph/Twitter tags for shared department links. */
