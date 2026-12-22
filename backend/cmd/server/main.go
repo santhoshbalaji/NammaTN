@@ -846,6 +846,12 @@ func main() {
 		log.Fatalf("ensure local bodies schema: %v", err)
 	}
 	jurisdictionHandler.AttachLocalBodies(localBodies)
+	// "Who runs my ward now?" — councillors, officers in charge, village panchayats.
+	wards := store.NewWardStore(pool)
+	if err := wards.EnsureSchema(ctx); err != nil {
+		log.Fatalf("ensure wards schema: %v", err)
+	}
+	wardHandler := handler.NewWardHandler(wards)
 	if n, err := localBodies.SeedCorporations(ctx); err != nil {
 		log.Printf("seed corporations: %v", err)
 	} else {
@@ -889,6 +895,9 @@ func main() {
 			log.Printf("backfill issue local bodies: %v", err)
 		} else if n > 0 {
 			log.Printf("backfilled executing local body for %d issue(s)", n)
+		}
+		if err := wards.Reconcile(bg); err != nil {
+			log.Printf("reconcile wards: %v", err)
 		}
 	}()
 
@@ -1542,6 +1551,7 @@ func main() {
 		metrics:              metricsRegistry,
 		scheme:               schemeHandler,
 		heritage:             heritageHandler,
+		wards:                wardHandler,
 		home:                 homeHandler,
 	})
 
@@ -1743,6 +1753,7 @@ type routerDeps struct {
 	metrics              *metrics.Registry
 	scheme               *handler.SchemeHandler
 	heritage             *handler.HeritageHandler
+	wards                *handler.WardHandler
 	home                 *handler.HomeHandler
 }
 
@@ -1823,6 +1834,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	metricsRegistry := deps.metrics
 	schemeHandler := deps.scheme
 	heritageHandler := deps.heritage
+	wardHandler := deps.wards
 
 	authLimiter := ratelimit.New(15, time.Minute)
 	issueLimiter := ratelimit.New(20, time.Hour)
@@ -2671,6 +2683,12 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Get("/heritage/tours/fares", heritageHandler.TourFares)
 			r.With(conditionLimiter.Middleware).Post("/heritage/sites/{slug}/condition", heritageHandler.RecordCondition)
 			r.Get("/heritage/districts/{districtID}", heritageHandler.DistrictIdentity)
+
+			// Who runs my ward now: councillors, and officers in charge.
+			r.Get("/wards", wardHandler.Overview)
+			r.Get("/wards/search", wardHandler.Search)
+			r.Post("/wards/locate", wardHandler.Locate)
+			r.Get("/wards/places/{slug}", wardHandler.Place)
 
 			// Government schemes — public directory seeded from the Budget Citizen's Guide.
 			r.Get("/schemes", schemeHandler.List)

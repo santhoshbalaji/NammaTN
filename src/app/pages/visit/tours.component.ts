@@ -141,7 +141,7 @@ export class ToursComponent implements OnInit {
   readonly state = signal<AsyncState>('loading');
   readonly data = signal<TourList | null>(null);
   readonly fares = signal<TourFares | null>(null);
-  readonly list = urlListState({ for: '', days: '', from: '', by: '' }, { pageSize: 12 });
+  readonly list = urlListState({ for: '', days: '', from: '', by: '' }, { pageSize: 12, keepScroll: true });
   readonly tabs = computed(() => visitTabs(this.i18n, this.list.filters()));
 
   readonly cities = computed(() => {

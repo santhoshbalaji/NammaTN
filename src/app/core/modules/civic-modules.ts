@@ -11,6 +11,7 @@ import {
   LucideWaves,
   LucideRoute,
   LucideCompass,
+  LucideHouse,
   LucideLandPlot,
   LucideZap,
   LucideBriefcase,
@@ -188,6 +189,17 @@ export const CIVIC_MODULES: CivicModule[] = [
     blurb: 'All 38 districts, local offices & map',
     group: 'Geography',
     placeAware: true,
+    status: 'live'
+  },
+  {
+    id: 'my-ward',
+    label: 'Who runs my ward now?',
+    labelTa: 'என் வார்டு இப்போது யார் பொறுப்பில்?',
+    icon: LucideHouse,
+    route: '/my-ward',
+    blurb: 'Councillors by ward, and officers in charge of towns & villages',
+    group: 'Governance',
+    placeAware: false,
     status: 'live'
   },
   {

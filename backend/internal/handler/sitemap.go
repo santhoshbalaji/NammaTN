@@ -14,6 +14,7 @@ import (
 
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
+	"nammatn/backend/internal/warddata"
 )
 
 // SitemapHandler serves the crawlable index of every public record page —
@@ -59,7 +60,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
@@ -72,7 +73,7 @@ var sitemapStatic = []string{
 type sitemapEntry struct{ path, lastmod string }
 
 // sitemapSections is the fixed list of child sitemaps, in index order.
-var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines"}
+var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards"}
 
 // sitemapRecords lists simple per-record sections: a path prefix and a query
 // returning each record's URL key (id or slug).
@@ -246,6 +247,13 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 					}
 				}
 			}
+		}
+	case "wards":
+		for _, b := range warddata.Bodies() {
+			add(seoWardHubPath+"/"+b.Slug, "")
+		}
+		for _, u := range warddata.Unions() {
+			add(seoWardHubPath+"/"+u.Slug, "")
 		}
 	case "issues":
 		// Public issues the head fragment indexes (thin ones are left out),

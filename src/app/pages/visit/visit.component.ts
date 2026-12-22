@@ -202,7 +202,7 @@ export class VisitComponent implements OnInit {
   readonly state = signal<AsyncState>('loading');
   readonly guide = signal<VisitGuide | null>(null);
   readonly allDays = signal(false);
-  readonly list = urlListState({ for: '', days: '', from: '' });
+  readonly list = urlListState({ for: '', days: '', from: '' }, { keepScroll: true });
   readonly here = signal<LatLng | null>(null);
   readonly locating = signal(false);
 
@@ -280,6 +280,7 @@ export class VisitComponent implements OnInit {
       title: this.i18n.t('Visit Tamil Nadu: temple timings, trips and festival dates'),
       description: this.i18n.t('Opening hours, pilgrim circuits, day trips, festival dates and girivalam times for Tamil Nadu, with how to reach each place and what visitors say about it.'),
       url: '/visit',
+      image: '/visit-photos/navagraha-temples.jpg',
     });
     this.load();
   }

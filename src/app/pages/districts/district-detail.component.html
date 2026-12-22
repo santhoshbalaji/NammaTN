@@ -372,6 +372,7 @@
         @if (representatives(); as reps) {
           @if (reps.assembly.length || reps.parliamentary.length) {
             <ui-panel [title]="i18n.t('Elected representatives')" [level]="2">
+              <a actions hlmBtn variant="link" size="sm" class="more-link" routerLink="/my-ward" [queryParams]="{ in: d.name }">{{ i18n.t('Who runs my ward now?') }}</a>
 
               @if (reps.assembly.length) {
                 <div class="kv">

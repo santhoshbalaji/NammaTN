@@ -6946,6 +6946,132 @@
         }
       }
     },
+    "/api/v1/wards": {
+      "get": {
+        "operationId": "getWards",
+        "tags": [
+          "wards"
+        ],
+        "summary": "Who runs towns and villages now, with every town and panchayat union by district",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wards/locate": {
+      "post": {
+        "operationId": "postWardsLocate",
+        "tags": [
+          "wards"
+        ],
+        "summary": "The town and ward, or village panchayat, at a point",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveLocationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wards/places/{slug}": {
+      "get": {
+        "operationId": "getWardPlace",
+        "tags": [
+          "wards"
+        ],
+        "summary": "A town or panchayat union with who holds office in it",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/wards/search": {
+      "get": {
+        "operationId": "getWardsSearch",
+        "tags": [
+          "wards"
+        ],
+        "summary": "Find a town, panchayat union or village panchayat by name",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/water-assets/points": {
       "get": {
         "operationId": "getWaterAssetsPoints",

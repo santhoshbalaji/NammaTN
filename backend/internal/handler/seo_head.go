@@ -239,6 +239,12 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if path == seoToursPath {
 			seoAddTours(h.base, p, l)
 		}
+		if path == seoVisitPath && filters == "" {
+			seoAddTrips(h.base, p, l)
+		}
+		if path == seoWardHubPath && filters == "" {
+			seoWardHubBody(p, l)
+		}
 		return p, nil
 	}
 	if title, ok := seoNoIndexRoutes[path]; ok {
@@ -331,6 +337,11 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		}
 		p := seoTripPage(h.base, trip, l)
 		return &p, nil
+	case len(seg) == 2 && seg[0] == "my-ward" && seg[1] != "":
+		if p := seoWardPage(seg[1], istNow()[:10], l); p != nil {
+			return p, nil
+		}
+		return seoNotFound(), nil
 	case len(seg) == 2 && seg[0] == "departments" && seg[1] != "":
 		rec, err := h.src.Department(ctx, seg[1])
 		if err != nil || rec == nil {

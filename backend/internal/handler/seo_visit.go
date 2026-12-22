@@ -14,6 +14,8 @@ import (
 const (
 	seoVisitTitle       = "Visit Tamil Nadu: temple timings, trips and festival dates"
 	seoVisitDescription = "Opening hours, pilgrim circuits, day trips, festival dates and girivalam times for Tamil Nadu, with how to reach each place and what visitors say about it."
+	seoVisitPath        = "/visit"
+	seoVisitImage       = "/visit-photos/navagraha-temples.jpg"
 	seoToursPath        = "/visit/tours"
 	seoToursTitle       = "Government tours in Tamil Nadu: TTDC, TNSTC and IRCTC"
 	seoToursDescription = "Tour packages within Tamil Nadu sold by TTDC, TNSTC and IRCTC, with today’s fares, days and starting city, and the official page to book each one."
@@ -91,6 +93,19 @@ func seoTripPage(base string, t heritagedata.Trip, l seoI18n) seoPage {
 	}
 	page.Body = body
 	return page
+}
+
+// seoAddTrips writes every trip with its page into /visit, and gives the page a
+// photo for when it is shared.
+func seoAddTrips(base string, page *seoPage, l seoI18n) {
+	body := &seoPlaceBodyData{Title: l.t("Visit Tamil Nadu"), Text: []string{page.Description}, Hub: seoLink{seoHref(seoToursPath, l), l.t("Government tours in Tamil Nadu")}}
+	items := []ldObject{}
+	for i, t := range heritagedata.Trips {
+		body.Stops = append(body.Stops, seoStop{seoHref("/visit/"+t.Slug, l), l.text(t.Title), l.text(t.Summary)})
+		items = append(items, ldObject{"@type": "ListItem", "position": i + 1, "name": l.text(t.Title), "url": base + "/visit/" + t.Slug})
+	}
+	page.JSONLD = ldObject{"@context": "https://schema.org", "@type": "ItemList", "name": body.Title, "url": base + page.Path, "itemListElement": items}
+	page.Body, page.Image = body, seoVisitImage
 }
 
 // seoAddTours writes every government tour with its official page into /visit/tours.

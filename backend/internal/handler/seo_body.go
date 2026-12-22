@@ -49,7 +49,8 @@ func seoHasBody(requestURI string) bool {
 	// The issue list is prerendered, so only a single report has a body.
 	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
 		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
-		strings.HasPrefix(u.Path, "/heritage/") || strings.HasPrefix(u.Path, "/visit/")
+		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
+		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/")
 }
 
 // seoBodyTA mirrors the app's Tamil for the body's own strings

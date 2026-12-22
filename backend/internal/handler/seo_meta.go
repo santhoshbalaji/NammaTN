@@ -139,6 +139,15 @@ var seoTA = map[string]string{
 	"Heritage of Tamil Nadu":           "தமிழ்நாட்டின் மரபு",
 	seoVisitTitle:                      "தமிழ்நாடு சுற்றுலா: கோயில் நேரம், பயணங்கள், விழா நாட்கள்",
 	seoVisitDescription:                "தமிழ்நாட்டுக் கோயில்கள் திறக்கும் நேரம், புனிதப் பயணங்கள், ஒருநாள் சுற்றுலா, விழா நாட்கள், கிரிவல நேரம் — செல்லும் வழியும் பார்வையாளர் கருத்தும்.",
+	"Who runs my ward now?":            "என் வார்டு இப்போது யார் பொறுப்பில்?",
+	seoWardHubTitle:                    "என் வார்டு இப்போது யார் பொறுப்பில்? கவுன்சிலர்கள் பட்டியல்",
+	seoWardHubDescription:              "தமிழ்நாட்டின் 650 நகரங்கள், 12,500 கிராம ஊராட்சிகளில் உங்கள் வார்டு கவுன்சிலர் அல்லது பொறுப்பு அலுவலர் யார், எப்போது வரை என்பதைப் பாருங்கள்.",
+	seoWardTownTitle:                   "{place}: வார்டு கவுன்சிலர்கள், பொறுப்பில் யார்",
+	seoWardNewTownTitle:                "{place}: இப்போது பொறுப்பில் யார்",
+	seoWardUnionTitle:                  "{place}: ஊராட்சிகள் இப்போது யார் பொறுப்பில்",
+	seoWardTownDesc:                    "{place}, {district} மாவட்டம்: {n} வார்டுகளின் கவுன்சிலர்கள், அவர்களின் கட்சி, இப்போது பொறுப்பில் இருப்பவர், எப்போது வரை.",
+	seoWardNewTownDesc:                 "{place}, {district} மாவட்டம்: இப்போது பொறுப்பில் இருப்பவர் யார், கவுன்சிலர்கள் எப்போது வருவார்கள்.",
+	seoWardUnionDesc:                   "{place}, {district} மாவட்டம்: {n} கிராம ஊராட்சிகளை இப்போது நடத்தும் அலுவலர் யார், எப்போது வரை.",
 	seoToursTitle:                      "தமிழ்நாடு அரசு சுற்றுலாக்கள்: TTDC, TNSTC, IRCTC",
 	seoToursDescription:                "TTDC, TNSTC, IRCTC வழங்கும் தமிழ்நாட்டுச் சுற்றுலாத் திட்டங்கள் — இன்றைய கட்டணம், நாட்கள், புறப்படும் ஊர், பதிவு செய்யும் அதிகாரப்பூர்வப் பக்கம்.",
 	"Government tours in Tamil Nadu":   "தமிழ்நாட்டில் அரசு சுற்றுலாக்கள்",
@@ -807,6 +816,11 @@ var seoHubs = map[string]seoHub{
 	"/visit": {
 		seoVisitTitle,
 		seoVisitDescription,
+		false,
+	},
+	seoWardHubPath: {
+		seoWardHubTitle,
+		seoWardHubDescription,
 		false,
 	},
 	seoToursPath: {

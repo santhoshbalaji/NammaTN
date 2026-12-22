@@ -5,6 +5,7 @@ import type { Petition } from '../petitions/petition.service';
 import type { PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
 import type { PublicAssemblyRow, PublicDepartmentRow, PublicMinisterRow } from '../public-dashboards/public-dashboard.models';
 import type { WaterAssetDetail } from '../water-assets/water-asset.models';
+import type { PlaceKind, WardPlace } from '../wards/ward.models';
 import type { SubstationDetail } from '../../pages/energy-portal/energy-portal.models';
 import type { PageMeta } from './meta.service';
 
@@ -345,6 +346,35 @@ export function tripMeta(t: Trip, i18n: MetaI18n): PageMeta {
     description: clip(pickName(i18n, t.summary.en, t.summary.ta)),
     url: `/visit/${t.slug}`,
     image: `/visit-photos/${t.slug}.jpg`,
+    type: 'article',
+  };
+}
+
+const WARD_KIND: Record<PlaceKind, readonly [string, string]> = {
+  corporation: ['Corporation', 'மாநகராட்சி'],
+  municipality: ['Municipality', 'நகராட்சி'],
+  town_panchayat: ['Town Panchayat', 'பேரூராட்சி'],
+  panchayat_union: ['Panchayat Union', 'ஊராட்சி ஒன்றியம்'],
+};
+
+/** A town or union by its full name: "Ambur Municipality". */
+export function wardPlaceName(p: Pick<WardPlace, 'name' | 'nameLocal' | 'kind'>, i18n: MetaI18n): string {
+  return `${pickName(i18n, p.name, p.nameLocal)} ${pickName(i18n, ...WARD_KIND[p.kind])}`;
+}
+
+/** `/my-ward/:slug` — who runs a town or panchayat union. Mirrors seoWardPage in seo_wards.go. */
+export function wardPlaceMeta(p: WardPlace, i18n: MetaI18n): PageMeta {
+  const union = p.kind === 'panchayat_union';
+  const params = { place: wardPlaceName(p, i18n), district: pickName(i18n, p.district, p.districtLocal), n: (union ? p.panchayats : p.wards)?.length ?? 0 };
+  const description = union
+    ? 'Who is in charge of the {n} village panchayats of {place}, {district} district, now that the elected terms are over, and until when.'
+    : params.n
+      ? 'The {n} ward councillors of {place}, {district} district, with their parties, and who is in charge of the town now and until when.'
+      : 'Who is in charge of {place}, {district} district, now, and who your councillor will be once wards elect one.';
+  return {
+    title: clipTitle(i18n.tf(union ? '{place}: who runs the villages now' : params.n ? '{place}: ward councillors and who is in charge' : '{place}: who is in charge now', params), 66),
+    description: clip(i18n.tf(description, params)),
+    url: `/my-ward/${p.slug}`,
     type: 'article',
   };
 }

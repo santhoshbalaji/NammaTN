@@ -35,6 +35,8 @@ export interface ListQueryOptions {
    */
   pageKey?: string;
   sizeKey?: string;
+  /** Keep the scroll position when the list changes: for a list below other content. */
+  keepScroll?: boolean;
 }
 
 /** Default reserved query keys (see `pageKey` / `sizeKey`). Filter names must not use them. */
@@ -165,6 +167,7 @@ export function urlListState<F extends Record<string, string>>(defaults: F, opts
       queryParams: toQueryParams(next, defaults, opts),
       queryParamsHandling: 'merge',
       replaceUrl: replace,
+      ...(opts.keepScroll ? { scroll: 'manual' as const } : {}),
     });
   };
 

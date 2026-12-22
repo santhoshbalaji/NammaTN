@@ -226,6 +226,10 @@ export const routes: Routes = [
       { path: 'visit/plan', title: 'My plan', data: { robots: 'noindex' }, loadComponent: () => import('./pages/visit/plan.component').then((m) => m.PlanComponent) },
       { path: 'visit/:slug', title: 'Visit Tamil Nadu', loadComponent: () => import('./pages/visit/trip.component').then((m) => m.TripComponent) },
 
+      // ── Who runs my ward now? — councillors, and officers in charge of towns and villages. ──
+      { path: 'my-ward', title: 'Who runs my ward now? Councillors of every town in Tamil Nadu', data: { description: 'Find your ward councillor, or the officer in charge, in 650 towns and 12,500 village panchayats of Tamil Nadu, and see until when they are in charge.' }, loadComponent: () => import('./pages/my-ward/my-ward.component').then((m) => m.MyWardComponent) },
+      { path: 'my-ward/:slug', title: 'Who runs my ward now?', loadComponent: () => import('./pages/my-ward/ward-place.component').then((m) => m.WardPlaceComponent) },
+
       // ── Water bodies & dams — reservoirs, tanks & rivers with citizen reports. ──
       { path: 'water-resources', title: 'Water bodies & dams', data: { description: 'Reservoirs, dams and tanks of Tamil Nadu on a map — location, custodian and citizen-reported issues such as encroachment, on NammaTN.' }, loadComponent: () => import('./pages/water-resources/water-resources.component').then((m) => m.WaterResourcesComponent) },
       { path: 'water-resources/:id', title: 'Waterbody', loadComponent: () => import('./pages/water-resources/water-asset-detail.component').then((m) => m.WaterAssetDetailComponent) },

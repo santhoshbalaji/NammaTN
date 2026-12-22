@@ -178,7 +178,6 @@ func (s *LocalBodyStore) SeedCorporations(ctx context.Context) (int, error) {
 				district_id = COALESCE(EXCLUDED.district_id, local_bodies.district_id),
 				-- Keep the TNGIS polygon-derived centroid once we have a boundary.
 				centroid    = CASE WHEN local_bodies.geom IS NULL THEN EXCLUDED.centroid ELSE local_bodies.centroid END,
-				active      = TRUE,
 				updated_at  = now()`,
 			c.Name, c.NameLocal, districtID, c.SourceRef, c.Lng, c.Lat); err != nil {
 			return 0, fmt.Errorf("seed corporation %s: %w", c.SourceRef, err)
