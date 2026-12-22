@@ -1570,7 +1570,32 @@
    "page": "19",
    "group": "law_and_order",
    "summary": "Runs the official Tamil Nadu Police social media accounts.",
-   "sort": 72
+   "sort": 72,
+   "posts": [
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "sanctioned": 1,
+     "page": "19"
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "sanctioned": 1,
+     "page": "19"
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "sanctioned": 3,
+     "page": "19"
+    },
+    {
+     "title": "Other ranks",
+     "sanctioned": 14,
+     "page": "19"
+    }
+   ]
   },
   {
    "slug": "intelligence",
@@ -1592,6 +1617,42 @@
     "seen": "2026-12-21",
     "note": "Listed in the Tamil Nadu Government HOD directory (Home, Prohibition and Excise: Police). The directory does not publish when the officer took up the post; seen is the date NammaTN last read it.",
     "date_not_published": true
+   },
+   "posts": [
+    {
+     "title": "Additional Director General of Police, Intelligence",
+     "rank": "ADGP",
+     "sanctioned": 1,
+     "page": "34"
+    },
+    {
+     "title": "Inspector General of Police, Intelligence",
+     "rank": "IGP",
+     "sanctioned": 1,
+     "page": "34"
+    },
+    {
+     "title": "Inspector General of Police, Intelligence (Internal Security)",
+     "rank": "IGP",
+     "sanctioned": 1,
+     "page": "35"
+    },
+    {
+     "title": "Deputy Inspector General of Police, CID, Intelligence",
+     "rank": "DIG",
+     "sanctioned": 1,
+     "page": "35"
+    },
+    {
+     "title": "Deputy Inspector General of Police, Intelligence (Security)",
+     "rank": "DIG",
+     "sanctioned": 1,
+     "page": "36"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
    }
   },
   {
@@ -1606,7 +1667,25 @@
    "digigov_org_ids": [
     "70027318"
    ],
-   "sort": 74
+   "sort": 74,
+   "posts": [
+    {
+     "title": "Superintendent of Police, Special Branch CID",
+     "rank": "SP",
+     "sanctioned": 1,
+     "page": "37"
+    },
+    {
+     "title": "Superintendent of Police-II, Special Branch CID",
+     "rank": "SP",
+     "sanctioned": 1,
+     "page": "37"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   }
   },
   {
    "slug": "security-branch-cid",
@@ -1623,7 +1702,24 @@
      "page": "73"
     }
    ],
-   "sort": 75
+   "sort": 75,
+   "posts": [
+    {
+     "title": "Deputy Inspector General of Police",
+     "rank": "DIG",
+     "page": "73"
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "73"
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "73"
+    }
+   ]
   },
   {
    "slug": "q-branch-cid",
@@ -1834,7 +1930,29 @@
     "70026916",
     "70026920"
    ],
-   "sort": 79
+   "sort": 79,
+   "posts": [
+    {
+     "title": "Deputy Inspector General of Police",
+     "rank": "DIG",
+     "page": "69"
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "page": "69"
+    },
+    {
+     "title": "Additional Superintendent of Police",
+     "rank": "Addl. SP",
+     "page": "69"
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "page": "69"
+    }
+   ]
   },
   {
    "slug": "cb-cid",
@@ -2134,7 +2252,19 @@
    "digigov_org_ids": [
     "70003055"
    ],
-   "sort": 87
+   "sort": 87,
+   "posts": [
+    {
+     "title": "Superintendent of Police, NIB CID",
+     "rank": "SP",
+     "sanctioned": 1,
+     "page": "37"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   }
   },
   {
    "slug": "antf",
@@ -2159,7 +2289,50 @@
      "page": "161"
     }
    ],
-   "sort": 88
+   "sort": 88,
+   "posts": [
+    {
+     "title": "Additional Director General of Police",
+     "rank": "ADGP",
+     "sanctioned": 1,
+     "page": "162"
+    },
+    {
+     "title": "Inspector General of Police",
+     "rank": "IGP",
+     "sanctioned": 1,
+     "page": "162"
+    },
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "sanctioned": 2,
+     "page": "162"
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "sanctioned": 15,
+     "page": "162"
+    },
+    {
+     "title": "Inspector of Police",
+     "rank": "Insp.",
+     "sanctioned": 79,
+     "page": "162"
+    },
+    {
+     "title": "Sub-Inspector of Police",
+     "rank": "SI",
+     "sanctioned": 325,
+     "page": "162"
+    },
+    {
+     "title": "Other police personnel",
+     "sanctioned": 1625,
+     "page": "162"
+    }
+   ]
   },
   {
    "slug": "prohibition-enforcement",
@@ -2452,7 +2625,21 @@
    "digigov_org_ids": [
     "70002134"
    ],
-   "sort": 99
+   "sort": 99,
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "sanctioned": 1,
+     "page": "145"
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "sanctioned": 4,
+     "page": "145-146"
+    }
+   ]
   },
   {
    "slug": "railway-tiruchirappalli",
@@ -2489,7 +2676,21 @@
    "digigov_org_ids": [
     "70002135"
    ],
-   "sort": 100
+   "sort": 100,
+   "posts": [
+    {
+     "title": "Superintendent of Police",
+     "rank": "SP",
+     "sanctioned": 1,
+     "page": "146"
+    },
+    {
+     "title": "Deputy Superintendent of Police",
+     "rank": "DSP",
+     "sanctioned": 3,
+     "page": "146"
+    }
+   ]
   },
   {
    "slug": "stf",
@@ -2993,6 +3194,8 @@
    "kind": "sub_wing",
    "parent": "scrb",
    "page": "110",
+   "head_rank": "SP",
+   "head_title": "Superintendent of Police, State Crime Records Bureau",
    "group": "other_units",
    "summary": "The Statistical Cell is part of the State Crime Records Bureau. The Superintendent of Police of the bureau monitors its work.",
    "sort": 114
@@ -3005,7 +3208,19 @@
    "page": "185",
    "group": "other_units",
    "summary": "The Police Radio Branch, established in 1948, now known as Technical Services.",
-   "sort": 115
+   "sort": 115,
+   "posts": [
+    {
+     "title": "Inspector General of Police, Technical Services",
+     "rank": "IGP",
+     "sanctioned": 1,
+     "page": "34"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   }
   },
   {
    "slug": "ptc-hq",
@@ -3093,7 +3308,24 @@
    "group": "board_corporation",
    "abbr": "TNUSRB",
    "summary": "Established in 1991; recruits for Police, Prisons and Fire & Rescue Services.",
-   "sort": 118
+   "sort": 118,
+   "posts": [
+    {
+     "title": "Chairman, Tamil Nadu Uniformed Services Recruitment Board",
+     "sanctioned": 1,
+     "page": "34"
+    },
+    {
+     "title": "Inspector General of Police / Member Secretary",
+     "rank": "IGP",
+     "sanctioned": 1,
+     "page": "35"
+    }
+   ],
+   "posts_reference": {
+    "label": "Tamil Nadu Government Gazette, 11 June 2025",
+    "url": "https://stationeryprinting.tn.gov.in/gazette/2025/23_III_1a_2025.pdf#page=2"
+   }
   },
   {
    "slug": "tnphc",

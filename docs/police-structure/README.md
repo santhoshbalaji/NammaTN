@@ -51,6 +51,8 @@ idempotent upsert by slug, ids stable) into:
   `chart_group`, `facts` JSONB, `revenue_district_id`, `source_page`, `note_year`).
 - `police_org_posts` — sanctioned posts per node.
 - `police_strength` — rank → sanctioned count, per note year.
+- `police_unit_posts` — every post an office's public contact block lists
+  (see "Full structure of posts").
 - `police_units.org_unit_id` — live DigiGov office → node.
 - `police_stations.org_unit_id`, `official_org_id`, `org_match_method` — station → its police district / commissionerate.
 
@@ -85,8 +87,10 @@ Police Head Quarters branches.
      one official entry. Stores the official station org ID.
   2. `official_list_spelling` — same, folding transliteration variants
      (PATTY/PATTI, OO/U, EE/I, TH/T, doubled letters); still exactly one entry.
-  3. `officer_roster` — all officers linked to the station belong to offices of one node.
-  4. `revenue_district` — law-and-order / AWPS / traffic / outpost stations in a
+  3. `contact_page` — the station's name is listed under exactly one office's
+     public block covering its revenue district.
+  4. `officer_roster` — all officers linked to the station belong to offices of one node.
+  5. `revenue_district` — law-and-order / AWPS / traffic / outpost stations in a
      revenue district that no commissionerate shares. Chennai, Chengalpattu,
      Kanchipuram and Thiruvallur are excluded as a safeguard (Greater
      Chennai / Tambaram / Avadi may cover parts of them).
@@ -99,6 +103,10 @@ Police Head Quarters branches.
   public blocks".
 
 ## Match counts (prod-equivalent data, 17 Nov 2026)
+
+On 22 Dec 2026, with `contact_page` added: 1,379 of 1,602 stations mapped
+(official_list 840, official_list_spelling 152, contact_page 141,
+officer_roster 27, revenue_district 219). The table is the earlier run.
 
 | | Mapped | Total |
 |---|---|---|
@@ -200,22 +208,47 @@ to its block and exact designations. The node page shows the head and the other
 officers, dated with the sync time. If the portal renames a post, the node goes
 back to "officer not published" until the map is updated.
 
+## Full structure of posts
+
+A post is part of the structure whether or not anyone holds it. The public
+Contact Us block of each district and city lists its command posts, its
+sub-divisions with the DSP / ACP in charge, and the stations under each, and
+marks vacant posts. `livecontacts.ParsePolicePosts` reads all of it (no phone
+or email); the police sync stores it in `police_unit_posts`, and
+`policedata.BuildUnitHierarchy` arranges it on read. An empty read keeps the
+last list.
+
+The pages show the officer's name, "Vacant" (the page says so) or "Not named"
+(the page leaves the name blank). They appear on the unit and office pages
+("Full structure of posts"), as sub-divisions under each district in the tree,
+and as the sub-division step in a station's chain of command.
+
+- 22 Dec 2026: 86 blocks, 2,612 posts, 148 vacant, 1,808 station rows. The
+  sub-division count differs slightly from the note's 277, because each
+  office keeps its own page.
+- Officer table and station headings sometimes spell one sub-division two ways.
+  `divisionAliases` holds the reviewed pairs; nothing is matched by similarity.
+- Tiruppur City heads its stations by Deputy Commissioner (North / South), not
+  by sub-division. They show under their own heading and are not counted as
+  sub-divisions.
+- Wings without a block of their own show the posts other official blocks list
+  for them (`public_posts.go`), else the posts in the Policy Note or Gazette.
+
 ## What's missing
 
-- **Sub-divisions (277) and circles**: the note gives only the count and no
-  station → sub-division mapping, so they are not in the tree.
-- **Heads still unnamed** (22 Dec 2026): Tirupathur district (the portal lists
-  no Superintendent), Enforcement Bureau CID, ANTF, ATS, 'Q' Branch CID, SB-CID,
-  Singappen STF, TNDRF, Finger Print Bureau, the training centre and Avadi's two
-  Law and Order districts. No official page names a current holder.
+- **Circles**: no official source lists them.
+- **Heads still unnamed** (22 Dec 2026): Social Media Centre, SB-CID, 'Q'
+  Branch CID, ATS, Enforcement Bureau CID, ANTF, Singappen STF, TNDRF, the
+  TSP battalions as a group, and the Finger Print Bureau. No official page
+  names a current holder. TN Commando School's SP post is listed as vacant.
 - **Greater Chennai / Tambaram / Avadi station lists**: `getPSListFromDistrict`
   returns none, so most Chennai-area stations are unmapped.
 - **Head ranks not stated in the note**: Crime against Women and Children Wing
   (state level), Government Railway Police, Civil Defence & Home Guards,
   Technical Services, TNUSRB, Police Head Quarters and its four branches,
   Avadi's two Law and Order districts. The branch pages cite separate official
-  sources for their head posts. Internal structure of the six IGP/DIG-level
-  commissionerates is not published either.
+  sources for their head posts. The six IGP/DIG-level commissionerates'
+  structure comes from their contact blocks, not the note.
 - **Charts**: Charts I and II were fully readable; nothing is missing from
   them. Chart I shows only Law & Order and Police Head Quarters under the
   DGP/HoPF; finer reporting lines inside wings come from the text.

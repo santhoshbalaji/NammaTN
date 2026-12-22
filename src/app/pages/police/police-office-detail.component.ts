@@ -21,20 +21,22 @@ import { NoticeComponent } from '../../ui/notice.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
 import { injectPoliceStructureI18n } from './police-structure.i18n';
 import { PoliceChainComponent } from './police-chain.component';
+import { PoliceHierarchyComponent } from './police-hierarchy.component';
 
 /**
  * /police/offices/:id — one police office (district / city / special unit) on
  * `ui-detail-page`: breadcrumb, header (coverage meta line, abbreviation + type
  * badges, its stations, the red "Report an issue here" for its district), the
  * KPI strip, the officer roster as person cards (numbers fetched live from the
- * TN Police directory) and the right rail (head of office, its stations).
+ * TN Police directory), the full structure of posts (filled and vacant, with
+ * sub-divisions and their stations) and the right rail (head of office, its stations).
  */
 @Component({
   selector: 'app-police-office-detail',
   imports: [
     RouterLink, LucideChevronRight, LucideMapPin, LucideMegaphone, LucideUsers, LiveContactComponent, LiveSourceComponent,
     HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DisplayCasePipe, ListCardComponent,
-    NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent,
+    NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
   ],
   template: `
     <ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Police office')">
@@ -118,6 +120,9 @@ import { PoliceChainComponent } from './police-chain.component';
                 }
                 <app-live-source foot [set]="contacts()" />
               </ui-panel>
+
+              <!-- Every post its contact page lists, vacant ones too -->
+              @if (u.hierarchy; as h) { <app-police-hierarchy [data]="h" /> }
             </div>
 
             <aside class="dt-rail" [attr.aria-label]="i18n.t('Head of office')">

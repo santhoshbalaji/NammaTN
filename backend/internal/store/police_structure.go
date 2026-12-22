@@ -67,8 +67,21 @@ func (s *PoliceStore) EnsureStructureSchema(ctx context.Context) error {
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS org_unit_id INTEGER REFERENCES police_org_units (id) ON DELETE SET NULL;
 		-- The station's ID in the official police.tn.gov.in station list, when matched by name.
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS official_org_id TEXT;
-		-- How org_unit_id was set: 'official_list' | 'official_list_spelling' | 'officer_roster' | 'revenue_district' | ''.
+		-- How org_unit_id was set: 'official_list' | 'official_list_spelling' | 'contact_page' | 'officer_roster' | 'revenue_district' | ''.
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS org_match_method TEXT NOT NULL DEFAULT '';
+		-- Every post an office's public Contact Us block lists, vacant ones included (police_unit_posts.go).
+		CREATE TABLE IF NOT EXISTS police_unit_posts (
+			unit_id      INTEGER NOT NULL REFERENCES police_units (id) ON DELETE CASCADE,
+			sort         INTEGER NOT NULL,
+			post         TEXT NOT NULL,
+			place        TEXT NOT NULL DEFAULT '',
+			sub_division TEXT NOT NULL DEFAULT '', -- station rows: the heading they are listed under
+			holder       TEXT NOT NULL DEFAULT '', -- '' when vacant or not named
+			is_station   BOOLEAN NOT NULL DEFAULT false,
+			vacant       BOOLEAN NOT NULL DEFAULT false,
+			updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+			PRIMARY KEY (unit_id, sort)
+		);
 		CREATE INDEX IF NOT EXISTS idx_police_units_org    ON police_units (org_unit_id);
 		CREATE INDEX IF NOT EXISTS idx_police_stations_org ON police_stations (org_unit_id);`)
 	return err
@@ -193,9 +206,12 @@ var territorialKinds = map[string]bool{"district": true, "commissionerate": true
 //     covering its revenue district; the official station org ID is kept.
 //     A second pass (official_list_spelling) folds transliteration variants
 //     (PATTY/PATTI, OO/U, TH/T) and still requires a single entry.
-//  2. officer_roster — officers linked to the station all belong to offices of
+//  2. contact_page — exactly one district or city Contact Us block covering its
+//     revenue district lists a station of that name (the official station lists
+//     of Chennai, Tambaram and Avadi are empty).
+//  3. officer_roster — officers linked to the station all belong to offices of
 //     one police district / commissionerate.
-//  3. revenue_district — a law-and-order / AWPS / traffic / outpost station in a
+//  4. revenue_district — a law-and-order / AWPS / traffic / outpost station in a
 //     revenue district no commissionerate shares, under that district's police.
 //
 // Anything else stays NULL. Re-runnable (resets the mapping first).
@@ -398,7 +414,12 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		}
 	}
 
-	// 2) Officer roster: every officer linked to the station sits in offices of one territorial node.
+	// 2) Contact Us blocks: one office covering the revenue district lists the station.
+	if err := mapStationsByContactPage(ctx, tx, st, districtIDs); err != nil {
+		return res, err
+	}
+
+	// 3) Officer roster: every officer linked to the station sits in offices of one territorial node.
 	if _, err := tx.Exec(ctx, `
 		WITH votes AS (
 			SELECT po.police_station_id AS sid, min(u.org_unit_id) AS node, count(DISTINCT u.org_unit_id) AS n
@@ -413,7 +434,7 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		return res, err
 	}
 
-	// 3) Revenue district, where no commissionerate shares it.
+	// 4) Revenue district, where no commissionerate shares it.
 	shared := map[int]bool{}
 	for _, name := range st.SharedRevenueDistricts {
 		if id, ok := districtIDs[NormalizeName(name)]; ok {
@@ -465,6 +486,84 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 	}
 	mrows.Close()
 	return res, tx.Commit(ctx)
+}
+
+// mapStationsByContactPage maps the still unmapped stations whose name is listed
+// by exactly one territorial office's public block covering their revenue district.
+func mapStationsByContactPage(ctx context.Context, tx pgx.Tx, st policedata.OrgStructure, districtIDs map[string]int) error {
+	covers := map[string][]int{} // structure slug → revenue districts
+	for _, u := range st.Units {
+		if u.Kind != "district" && u.Kind != "commissionerate" {
+			continue
+		}
+		for _, rd := range u.RevenueDistricts {
+			if id, ok := districtIDs[NormalizeName(rd)]; ok {
+				covers[u.Slug] = append(covers[u.Slug], id)
+			}
+		}
+	}
+	rows, err := tx.Query(ctx, `
+		SELECT o.id, o.slug, p.place FROM police_unit_posts p
+		JOIN police_units u ON u.id = p.unit_id AND u.duplicate_of IS NULL
+		JOIN police_org_units o ON o.id = u.org_unit_id
+		WHERE p.is_station`)
+	if err != nil {
+		return err
+	}
+	nodes := map[int]map[string]map[int]bool{} // revenue district → station key → nodes
+	for rows.Next() {
+		var node int
+		var slug, place string
+		if err := rows.Scan(&node, &slug, &place); err != nil {
+			rows.Close()
+			return err
+		}
+		k, _ := policedata.PostStationKeys(place)
+		if k == "" {
+			continue
+		}
+		for _, did := range covers[slug] {
+			if nodes[did] == nil {
+				nodes[did] = map[string]map[int]bool{}
+			}
+			if nodes[did][k] == nil {
+				nodes[did][k] = map[int]bool{}
+			}
+			nodes[did][k][node] = true
+		}
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	rows, err = tx.Query(ctx, `SELECT id, name, district_id FROM police_stations
+		WHERE org_unit_id IS NULL AND district_id IS NOT NULL AND station_type <> 'railway'`)
+	if err != nil {
+		return err
+	}
+	var ids, to []int
+	for rows.Next() {
+		var id, did int
+		var name string
+		if err := rows.Scan(&id, &name, &did); err != nil {
+			rows.Close()
+			return err
+		}
+		k, _ := policedata.PostStationKeys(name)
+		if ns := nodes[did][k]; len(ns) == 1 {
+			for n := range ns {
+				ids, to = append(ids, id), append(to, n)
+			}
+		}
+	}
+	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
+	_, err = tx.Exec(ctx, `
+		UPDATE police_stations ps SET org_unit_id = m.node, org_match_method = 'contact_page'
+		FROM unnest($1::int[], $2::int[]) AS m(id, node) WHERE ps.id = m.id`, ids, to)
+	return err
 }
 
 // ---- Read model ----
@@ -572,6 +671,44 @@ type OrgUnit struct {
 	OfficerCount int                  `json:"officerCount"`       // officers on record in those offices
 	OfficeID     *int                 `json:"officeId,omitempty"` // the main mapped office (most officers), for /police/offices/:id
 	Head         *OrgHead             `json:"head,omitempty"`
+	HeadVacant   bool                 `json:"headVacant,omitempty"` // the public page lists the head post as vacant
+	// SubDivisions are a district's or city's sub-divisions (not its special wings).
+	SubDivisions []OrgSubDivision `json:"subDivisions,omitempty"`
+}
+
+// OrgSubDivision is a sub-division in the statewide tree.
+type OrgSubDivision struct {
+	Name         string `json:"name"`
+	RankAbbr     string `json:"rankAbbr,omitempty"` // DSP, ACP; "" when the page lists no officer for it
+	Officer      string `json:"officer,omitempty"`
+	Vacant       bool   `json:"vacant,omitempty"`
+	StationCount int    `json:"stationCount"`
+}
+
+func subDivisions(h policedata.UnitHierarchy) []OrgSubDivision {
+	var out []OrgSubDivision
+	for _, d := range h.Divisions {
+		if d.Special {
+			continue
+		}
+		sd := OrgSubDivision{Name: d.Name, StationCount: len(d.Stations)}
+		if len(d.Officers) > 0 {
+			if d.Officers[0].RankAbbr == "DCP" {
+				continue // a Deputy Commissioner's half of a city, not a sub-division
+			}
+			sd.RankAbbr, sd.Vacant = d.Officers[0].RankAbbr, true
+			var names []string
+			for _, o := range d.Officers {
+				sd.Vacant = sd.Vacant && o.Vacant
+				if o.Name != "" {
+					names = append(names, o.Name)
+				}
+			}
+			sd.Officer = strings.Join(names, ", ")
+		}
+		out = append(out, sd)
+	}
+	return out
 }
 
 // OrgPostRow is a sanctioned post in a node.
@@ -597,12 +734,18 @@ type OrgUnitDetail struct {
 	Children []OrgUnit    `json:"children"` // direct children, in order
 	Posts    []OrgPostRow `json:"posts"`
 	Offices  []OrgOffice  `json:"offices"`
-	Officers []OrgOfficer `json:"officers"` // wings, HQ branches, zones and ranges: who the public pages list
+	Officers []OrgOfficer `json:"officers"` // wings, HQ branches, zones and ranges: the posts the public pages list
+	// Hierarchy is a police district's, city's or railway district's whole
+	// chain of posts, down to its stations.
+	Hierarchy *UnitHierarchy `json:"hierarchy,omitempty"`
 }
 
-// OrgOfficer is an officer the public Contact Us pages list for a node.
+// OrgOfficer is a post the public Contact Us pages list for a node, with its
+// holder. Name is "" when the post is vacant or the page names nobody.
 type OrgOfficer struct {
 	Name        string    `json:"name"`
+	Vacant      bool      `json:"vacant,omitempty"`
+	Place       string    `json:"-"`
 	Designation string    `json:"designation"`
 	UnitID      int       `json:"unitId"`
 	AsOf        time.Time `json:"asOf"`
@@ -670,6 +813,10 @@ func (s *PoliceStore) ListOrgUnits(ctx context.Context) ([]OrgUnit, error) {
 	if err != nil {
 		return nil, err
 	}
+	chains, err := s.territorialHierarchies(ctx)
+	if err != nil {
+		return nil, err
+	}
 	for i := range out {
 		if pub, ok := public[out[i].Slug]; ok {
 			if pub.head != nil {
@@ -678,10 +825,22 @@ func (s *PoliceStore) ListOrgUnits(ctx context.Context) ([]OrgUnit, error) {
 			if out[i].OfficeID == nil && len(pub.officers) > 0 {
 				id := pub.officers[0].UnitID
 				out[i].OfficeID, out[i].OfficeCount = &id, 1
-				out[i].OfficerCount = len(pub.officers)
+				for _, o := range pub.officers {
+					if o.Name != "" {
+						out[i].OfficerCount++
+					}
+				}
 			}
+			out[i].HeadVacant = pub.headVacant
 		}
 		out[i].Head = preferHead(heads[out[i].ID], curatedHead(holders[out[i].Slug], out[i].HeadRank))
+		if out[i].OfficeID != nil && territorialKinds[out[i].Kind] {
+			if h, ok := chains[*out[i].OfficeID]; ok {
+				out[i].HeadVacant = h.HeadVacant()
+				out[i].SubDivisions = subDivisions(h)
+			}
+		}
+		out[i].HeadVacant = out[i].HeadVacant && out[i].Head == nil
 	}
 	return out, nil
 }
@@ -745,21 +904,30 @@ func (s *PoliceStore) orgHeads(ctx context.Context, units []OrgUnit) (map[int]*O
 	return out, nil
 }
 
-// nodeOfficers are the officers the public pages list for one node.
+// nodeOfficers are the posts the public pages list for one node.
 type nodeOfficers struct {
-	head     *OrgHead
-	officers []OrgOfficer
+	head       *OrgHead
+	headVacant bool
+	officers   []OrgOfficer
 }
 
 // publicOfficers matches the public Contact Us blocks to structure nodes by
 // exact block name and designation (policedata.StructurePublicPosts). A head
 // needs exactly one real person in the head post.
 func (s *PoliceStore) publicOfficers(ctx context.Context) (map[string]nodeOfficers, error) {
+	// Every post of the block, vacant ones included; the roster alone until the
+	// first sync has stored a block's posts.
 	rows, err := s.pool.Query(ctx, `
-		SELECT u.name, u.id, u.updated_at, po.name, po.designation
-		FROM police_officers po JOIN police_units u ON u.id = po.unit_id
-		WHERE u.public_section_code IS NOT NULL AND u.duplicate_of IS NULL AND u.unit_type = 'Special Unit'
-		ORDER BY u.id, po.rank_order, po.sort_order, po.id`)
+		SELECT name, id, updated_at, holder, post, place, vacant FROM (
+			SELECT u.name, u.id, p.updated_at, p.holder, p.post, p.place, p.vacant, 0 AS rank_order, p.sort
+			FROM police_unit_posts p JOIN police_units u ON u.id = p.unit_id
+			WHERE u.public_section_code IS NOT NULL AND u.duplicate_of IS NULL AND NOT p.is_station
+			UNION ALL
+			SELECT u.name, u.id, u.updated_at, po.name, po.designation, '', false, po.rank_order, po.sort_order
+			FROM police_officers po JOIN police_units u ON u.id = po.unit_id
+			WHERE u.public_section_code IS NOT NULL AND u.duplicate_of IS NULL AND u.unit_type = 'Special Unit'
+			  AND NOT EXISTS (SELECT 1 FROM police_unit_posts p WHERE p.unit_id = u.id)
+		) x ORDER BY id, rank_order, sort`)
 	if err != nil {
 		return nil, err
 	}
@@ -768,10 +936,10 @@ func (s *PoliceStore) publicOfficers(ctx context.Context) (map[string]nodeOffice
 	for rows.Next() {
 		var block string
 		var o OrgOfficer
-		if err := rows.Scan(&block, &o.UnitID, &o.AsOf, &o.Name, &o.Designation); err != nil {
+		if err := rows.Scan(&block, &o.UnitID, &o.AsOf, &o.Name, &o.Designation, &o.Place, &o.Vacant); err != nil {
 			return nil, err
 		}
-		if isPlaceholderOfficer(o.Name) {
+		if o.Name != "" && isPlaceholderOfficer(o.Name) {
 			continue
 		}
 		k := policedata.PublicPostKey(block)
@@ -799,6 +967,9 @@ func matchPublicPosts(p policedata.PublicPosts, block []OrgOfficer) nodeOfficers
 	var n nodeOfficers
 	var heads, rest []OrgOfficer
 	for _, o := range block {
+		if p.Place != "" && !strings.EqualFold(o.Place, p.Place) {
+			continue
+		}
 		switch k := policedata.PublicPostKey(o.Designation); {
 		case head != "" && k == head:
 			heads = append(heads, o)
@@ -807,7 +978,8 @@ func matchPublicPosts(p policedata.PublicPosts, block []OrgOfficer) nodeOfficers
 		}
 	}
 	n.officers = append(heads, rest...)
-	if len(heads) == 1 {
+	n.headVacant = len(heads) == 1 && heads[0].Vacant
+	if len(heads) == 1 && heads[0].Name != "" {
 		h := heads[0]
 		n.head = &OrgHead{Name: h.Name, Designation: h.Designation, RankAbbr: policedata.RankAbbr(h.Designation),
 			UnitID: h.UnitID, AsOf: h.AsOf, Source: "https://www.police.tn.gov.in"}
@@ -887,6 +1059,11 @@ func (s *PoliceStore) OrgUnitDetailFrom(ctx context.Context, all []OrgUnit, slug
 	}
 	if pub, ok := public[slug]; ok {
 		d.Officers = pub.officers
+	}
+	if territorialKinds[d.Kind] && d.OfficeID != nil {
+		if d.Hierarchy, err = s.unitHierarchy(ctx, *d.OfficeID); err != nil {
+			return nil, err
+		}
 	}
 	return d, nil
 }

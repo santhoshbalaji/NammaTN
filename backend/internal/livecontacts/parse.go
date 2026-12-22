@@ -132,10 +132,16 @@ func CleanPoliceName(s string) string {
 	return s
 }
 
+// nilWordRe matches NIL as a word: "Akshay Anil Wakhare" and "Sunil" are people.
+var nilWordRe = regexp.MustCompile(`(?i)\bnil\b`)
+
 // IsVacantName reports a vacancy/placeholder incumbent for an unfilled post.
 func IsVacantName(name string) bool {
+	if ppVacantRe.MatchString(strings.TrimSpace(name)) || nilWordRe.MatchString(name) {
+		return true // "Vaccant", "Vacatn", "NIL"
+	}
 	u := strings.ToUpper(name)
-	for _, k := range []string{"VACANT", "NOT FILLED", "NOTFILLED", "NOMINATED", "NIL", "NOT YET", "AWAITED", "NO INCUMBENT"} {
+	for _, k := range []string{"VACANT", "NOT FILLED", "NOTFILLED", "NOMINATED", "NOT YET", "AWAITED", "NO INCUMBENT"} {
 		if strings.Contains(u, k) {
 			return true
 		}

@@ -1,5 +1,6 @@
 import type {
-  PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgUnit, PoliceStructure as GeneratedPoliceStructure,
+  PoliceHierarchy, PoliceHierarchyDivision, PoliceHierarchyLevel, PoliceHierarchyPost, PoliceHierarchyStation, PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgSubDivision,
+  PoliceOrgUnit, PoliceStructure as GeneratedPoliceStructure,
   PoliceStructureNode as GeneratedPoliceStructureNode, PoliceStructureSource,
 } from '../api/generated/models';
 
@@ -43,6 +44,8 @@ export interface PoliceUnit {
   /** Set on a hidden second portal organisation with the same name: the office it duplicates. */
   duplicateOf?: number;
   hiddenReason?: string;
+  /** Every post its public contact page lists, filled or vacant, by rank and sub-division. */
+  hierarchy?: PoliceHierarchy;
   officers: PoliceOfficer[];
   updatedAt: string;
 }
@@ -108,10 +111,23 @@ export interface PoliceStationDetail extends PoliceStationRecord {
   contacts: PoliceOfficer[];
   /** Its police district / commissionerate in the official structure, when mapped. */
   orgUnitSlug?: string;
-  /** How that link was made: official_list | official_list_spelling | officer_roster | revenue_district. */
+  /** How that link was made: official_list | official_list_spelling | contact_page | officer_roster | revenue_district. */
   orgMatchMethod?: string;
   /** The station's ID in the official police.tn.gov.in station list. */
   officialOrgId?: string;
+  /** The sub-division its office's public contact page lists it under. */
+  subDivision?: PoliceStationSubDivision;
+}
+
+export interface PoliceStationSubDivision {
+  name: string;
+  /** True for a special wing (cyber crime, district crime branch …), not a territorial sub-division. */
+  special?: boolean;
+  officers: PoliceHierarchyPost[];
+  /** The station's own row on the page: its officer in charge, or vacant. */
+  station: PoliceHierarchyStation;
+  unitId: number;
+  asOf: string;
 }
 
 export interface StationSyncResult {
@@ -298,7 +314,10 @@ export interface PoliceResponsiveness {
 
 // ── Official organisational structure (GET /police/structure[/{slug}]) ──
 // The generated models type the inline arrays loosely; these narrow them.
-export type { PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgUnit, PoliceStructureSource };
+export type {
+  PoliceHierarchy, PoliceHierarchyDivision, PoliceHierarchyLevel, PoliceHierarchyPost, PoliceHierarchyStation,
+  PoliceOrgFact, PoliceOrgHead, PoliceOrgOfficer, PoliceOrgSubDivision, PoliceOrgUnit, PoliceStructureSource,
+};
 
 export interface PoliceRankStrength { rank: string; abbr: string; sanctioned: number }
 export interface PoliceStationCount { key: string; label: string; count: number; page: string }

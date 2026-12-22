@@ -193,7 +193,7 @@ import { PoliceChainComponent } from './police-chain.component';
                 </a>
               </ui-panel>
 
-              <app-police-chain [slug]="d.orgUnitSlug" [leaf]="i18n.pick(d.name, d.nameLocal)" />
+              <app-police-chain [slug]="d.orgUnitSlug" [leaf]="i18n.pick(d.name, d.nameLocal)" [subDivision]="d.subDivision" />
             </aside>
           </div>
         }

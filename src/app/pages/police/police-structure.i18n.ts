@@ -49,18 +49,12 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
   'Chart I': 'வரைபடம் I',
   'Chart II': 'வரைபடம் II',
   'Zones, ranges and police districts': 'மண்டலங்கள், சரகங்கள் மற்றும் காவல் மாவட்டங்கள்',
-  'Open a zone to see its ranges, and a range to see its districts. Station counts are the stations on NammaTN mapped to each district.':
-    'ஒரு மண்டலத்தைத் திறந்தால் அதன் சரகங்கள், ஒரு சரகத்தைத் திறந்தால் அதன் மாவட்டங்கள் தெரியும். நிலைய எண்ணிக்கை என்பது ஒவ்வொரு மாவட்டத்துடனும் நம்ம TN இணைத்துள்ள நிலையங்கள்.',
   'Expand all': 'அனைத்தையும் விரி',
   'Collapse all': 'அனைத்தையும் சுருக்கு',
-  'Sub-divisions and circles are not shown: the note publishes only their number, not which stations they hold.':
-    'உட்கோட்டங்களும் வட்டங்களும் காட்டப்படவில்லை: குறிப்பு அவற்றின் எண்ணிக்கையை மட்டுமே வெளியிடுகிறது, எந்த நிலையங்கள் அவற்றின் கீழ் என்பதை அல்ல.',
   'Police commissionerates.': 'மாநகரக் காவல் ஆணையரகங்கள்.',
   'Nine cities are policed by a Commissioner of Police instead of a district SP. Greater Chennai, Tambaram and Avadi are led at DGP/ADGP level; the other six at IGP/DIG level.':
     'ஒன்பது நகரங்களில் மாவட்ட SP-க்குப் பதிலாக காவல் ஆணையர் காவல் பணியை நடத்துகிறார். பெருநகர சென்னை, தாம்பரம், ஆவடி DGP/ADGP நிலையிலும், மற்ற ஆறும் IGP/DIG நிலையிலும் வழிநடத்தப்படுகின்றன.',
   'Sanctioned posts': 'அனுமதிக்கப்பட்ட பணியிடங்கள்',
-  'The note lists this commissionerate but does not publish its internal structure.':
-    'குறிப்பு இந்த ஆணையரகத்தைப் பட்டியலிடுகிறது, ஆனால் அதன் உள் அமைப்பை வெளியிடவில்லை.',
   'Details': 'விவரங்கள்',
   'Wings and specialised units.': 'பிரிவுகளும் சிறப்புப் பிரிவுகளும்.',
   'Grouped as in Chart II of the note (Units in the Police Force). Each wing shows the rank of its head as published.':
@@ -184,9 +178,36 @@ export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
     'முந்தைய பெருநகர சென்னைக் காவல்துறை மூன்று ஆணையரகங்களாகப் பிரிக்கப்பட்டபோது உருவாக்கப்பட்டது.',
   'Formed when the Greater Chennai Police was split into three, with some stations added from Tiruvallur district.':
     'பெருநகர சென்னைக் காவல்துறை மூன்றாகப் பிரிக்கப்பட்டு, திருவள்ளூர் மாவட்டத்தின் சில நிலையங்களும் சேர்க்கப்பட்டு உருவாக்கப்பட்டது.',
+  // ── Full structure of posts (public contact pages) ──
+  'Open a zone to see its ranges, a range to see its districts, and a district to see its sub-divisions. Station counts are the stations on NammaTN mapped to each district.':
+    'ஒரு மண்டலத்தைத் திறந்தால் அதன் சரகங்களும், சரகத்தைத் திறந்தால் மாவட்டங்களும், மாவட்டத்தைத் திறந்தால் உட்கோட்டங்களும் தெரியும். நிலைய எண்ணிக்கை என்பது NammaTN-இல் ஒவ்வொரு மாவட்டத்துடனும் இணைக்கப்பட்ட நிலையங்கள்.',
+  'Sub-divisions, their officers and vacancies are as each district’s contact page on police.tn.gov.in lists them, so their number can differ from the note’s 277.':
+    'உட்கோட்டங்கள், அவற்றின் அதிகாரிகள், காலியிடங்கள் ஆகியவை police.tn.gov.in-இல் ஒவ்வொரு மாவட்டத்தின் தொடர்புப் பக்கம் பட்டியலிடும்படியே காட்டப்படுகின்றன; எனவே அவற்றின் எண்ணிக்கை குறிப்பின் 277-இலிருந்து மாறுபடலாம்.',
+  'Full structure of posts': 'பதவிகளின் முழு அமைப்பு',
+  'Posts in this unit': 'இந்தப் பிரிவின் பதவிகள்',
+  'Command posts': 'தலைமைப் பதவிகள்',
+  'Vacant': 'காலியிடம்',
+  'Not named': 'பெயர் குறிப்பிடப்படவில்லை',
+  'Officer': 'அதிகாரி',
+  'Stations by Deputy Commissioner': 'துணை ஆணையர் வாரியாக நிலையங்கள்',
+  'Officer in charge': 'பொறுப்பு அதிகாரி',
+  'No officer in charge listed': 'பொறுப்பு அதிகாரி பட்டியலிடப்படவில்லை',
+  'Sub-division': 'உட்கோட்டம்',
+  'Sub-divisions': 'உட்கோட்டங்கள்',
+  'Special wing': 'சிறப்புப் பிரிவு',
+  'Special wings': 'சிறப்புப் பிரிவுகள்',
+  'station': 'நிலையம்',
+  'stations': 'நிலையங்கள்',
+  'police stations': 'காவல் நிலையங்கள்',
+  'posts listed': 'பதவிகள் பட்டியலிடப்பட்டுள்ளன',
+  'vacant': 'காலி',
+  '{n} sub-divisions': '{n} உட்கோட்டங்கள்',
+  '{n} police stations': '{n} காவல் நிலையங்கள்',
+  'police.tn.gov.in lists this post as vacant.': 'இந்தப் பதவி காலியாக உள்ளதாக police.tn.gov.in குறிப்பிடுகிறது.',
+  'The official page lists no police station under this post.': 'இந்தப் பதவியின் கீழ் அதிகாரப்பூர்வ பக்கம் எந்தக் காவல் நிலையத்தையும் பட்டியலிடவில்லை.',
+  'Posts, vacancies and sub-divisions as the official contact page lists them. “Not named” means the page leaves the name blank.':
+    'பதவிகள், காலியிடங்கள், உட்கோட்டங்கள் ஆகியவை அதிகாரப்பூர்வ தொடர்புப் பக்கம் பட்டியலிடும்படியே காட்டப்படுகின்றன. “பெயர் குறிப்பிடப்படவில்லை” என்றால் அந்தப் பக்கம் பெயரைக் காலியாக விட்டுள்ளது.',
   // ── Officers the public contact pages list ──
-  'Name': 'பெயர்',
-  'Officers in this unit': 'இந்தப் பிரிவின் அதிகாரிகள்',
   'Designations are shown as police.tn.gov.in words them.': 'பதவிப் பெயர்கள் police.tn.gov.in குறிப்பிடும் வடிவிலேயே காட்டப்படுகின்றன.',
   'The officer police.tn.gov.in lists for this post on its public contact pages.': 'police.tn.gov.in-இன் பொதுத் தொடர்புப் பக்கங்களில் இந்தப் பதவிக்குப் பட்டியலிடப்பட்டுள்ள அதிகாரி.',
   'The senior-most officer police.tn.gov.in lists for this unit. The Policy Note gives a different rank for the head post.': 'இந்தப் பிரிவுக்கு police.tn.gov.in பட்டியலிடும் மிக மூத்த அதிகாரி. தலைமைப் பதவிக்குக் கொள்கை விளக்கக் குறிப்பு வேறொரு பதவிநிலையைக் குறிப்பிடுகிறது.',

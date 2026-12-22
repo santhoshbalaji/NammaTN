@@ -1877,6 +1877,49 @@ data class PoliceBreakdownRow(
 )
 
 @Serializable
+data class PoliceHierarchy(
+    val levels: List<PoliceHierarchyLevel>,
+    val divisions: List<PoliceHierarchyDivision>,
+    val postCount: Int,
+    val vacantCount: Int,
+    val stationCount: Int,
+    val unitId: Int,
+    val asOf: String
+)
+
+@Serializable
+data class PoliceHierarchyDivision(
+    val name: String,
+    val special: Boolean? = null,
+    val officers: List<PoliceHierarchyPost>,
+    val stations: List<PoliceHierarchyStation>
+)
+
+@Serializable
+data class PoliceHierarchyLevel(
+    val post: String,
+    val rankAbbr: String? = null,
+    val posts: List<PoliceHierarchyPost>
+)
+
+@Serializable
+data class PoliceHierarchyPost(
+    val post: String,
+    val rankAbbr: String? = null,
+    val place: String? = null,
+    val name: String? = null,
+    val vacant: Boolean? = null
+)
+
+@Serializable
+data class PoliceHierarchyStation(
+    val name: String,
+    val stationId: Int? = null,
+    val officer: String? = null,
+    val vacant: Boolean? = null
+)
+
+@Serializable
 data class PoliceInsights(
     val total: Int? = null,
     val byStatus: Map<String, JsonElement>? = null,
@@ -1914,6 +1957,7 @@ data class PoliceOrgHead(
 @Serializable
 data class PoliceOrgOfficer(
     val name: String,
+    val vacant: Boolean? = null,
     val designation: String,
     val unitId: Int,
     val asOf: String
@@ -1923,6 +1967,15 @@ data class PoliceOrgOfficer(
 data class PoliceOrgReference(
     val label: String,
     val url: String
+)
+
+@Serializable
+data class PoliceOrgSubDivision(
+    val name: String,
+    val rankAbbr: String? = null,
+    val officer: String? = null,
+    val vacant: Boolean? = null,
+    val stationCount: Int
 )
 
 @Serializable
@@ -1949,7 +2002,9 @@ data class PoliceOrgUnit(
     val officeCount: Int,
     val officerCount: Int,
     val officeId: Int? = null,
-    val head: PoliceOrgHead? = null
+    val head: PoliceOrgHead? = null,
+    val headVacant: Boolean? = null,
+    val subDivisions: List<PoliceOrgSubDivision>? = null
 )
 
 @Serializable
@@ -2012,9 +2067,12 @@ data class PoliceStructureNode(
     val officerCount: Int,
     val officeId: Int? = null,
     val head: PoliceOrgHead? = null,
+    val headVacant: Boolean? = null,
+    val subDivisions: List<PoliceOrgSubDivision>? = null,
     val chain: List<PoliceOrgUnit>,
     val children: List<PoliceOrgUnit>,
     val officers: List<PoliceOrgOfficer>? = null,
+    val hierarchy: PoliceHierarchy? = null,
     val references: List<PoliceOrgReference>? = null,
     val postsReference: PoliceOrgReference? = null,
     val posts: List<Map<String, JsonElement>>,

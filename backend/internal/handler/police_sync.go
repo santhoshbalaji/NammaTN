@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"strings"
 	"sync"
@@ -34,6 +35,7 @@ func (h *PoliceHandler) runPoliceSync(ctx context.Context) (map[string]any, int,
 	// 1) Read every block before writing anything.
 	type read struct {
 		officers []store.PoliceOfficerInput
+		posts    []policedata.UnitPost
 		ips      int
 		ok       bool
 	}
@@ -46,12 +48,12 @@ func (h *PoliceHandler) runPoliceSync(ctx context.Context) (map[string]any, int,
 		go func(i int, sec livecontacts.PoliceSection) {
 			defer wg.Done()
 			defer func() { <-sem }()
-			contacts, ok := h.public.PoliceSectionRoster(ctx, sec)
+			contacts, posts, ok := h.public.PoliceSectionPosts(ctx, sec)
 			if !ok {
 				return
 			}
 			officers, ips := publicRosterOfficers(contacts)
-			reads[i] = read{officers: officers, ips: ips, ok: true}
+			reads[i] = read{officers: officers, posts: unitPosts(posts), ips: ips, ok: true}
 		}(i, sec)
 	}
 	wg.Wait()
@@ -96,7 +98,7 @@ func (h *PoliceHandler) runPoliceSync(ctx context.Context) (map[string]any, int,
 
 	// 3) Officers: each unit's block exactly. A block that could not be read
 	// keeps the roster last read from it.
-	failed, unavailable := 0, 0
+	failed, unavailable, posts := 0, 0, 0
 	for i, sec := range sections {
 		if !reads[i].ok {
 			unavailable++
@@ -105,7 +107,12 @@ func (h *PoliceHandler) runPoliceSync(ctx context.Context) (map[string]any, int,
 		if _, err := h.police.ReplaceOfficers(ctx, applied.IDs[sec.Code], reads[i].officers); err != nil {
 			failed++
 		}
+		if err := h.police.ReplaceUnitPosts(ctx, applied.IDs[sec.Code], reads[i].posts); err != nil {
+			failed++
+		}
+		posts += len(reads[i].posts)
 	}
+	summary["posts"] = posts
 	summary["officers"] = totalOfficers
 	summary["ipsOfficers"] = ipsTotal
 	summary["unitsFromPublicPages"] = readOK
@@ -256,8 +263,22 @@ func (h *PoliceHandler) SyncAll(w http.ResponseWriter, r *http.Request) {
 	if mapping, err := h.police.ApplyStructureMapping(ctx); err == nil {
 		summary["structureMapping"] = mapping
 		h.structureCache.reset()
+	} else {
+		log.Printf("police structure mapping: %v", err)
 	}
 	httputil.WriteJSON(w, http.StatusOK, summary)
+}
+
+// unitPosts maps a block's posts to structure rows.
+func unitPosts(posts []livecontacts.PolicePost) []policedata.UnitPost {
+	out := make([]policedata.UnitPost, 0, len(posts))
+	for _, p := range posts {
+		out = append(out, policedata.UnitPost{
+			Post: p.Post, Place: p.Place, SubDivision: p.SubDivision, Holder: stripIPSSuffix(p.Holder),
+			Station: p.Station, Vacant: p.Vacant,
+		})
+	}
+	return out
 }
 
 // publicRosterOfficers maps public Contact Us rows to roster entries. RTI role
@@ -317,6 +338,9 @@ func (h *PoliceHandler) refreshRoster(ctx context.Context) (map[string]any, erro
 	}
 	if _, err := h.police.ApplyStructureMapping(ctx); err == nil {
 		h.structureCache.reset()
+	} else {
+		// The roster itself is saved; the mapping runs again on the next boot.
+		log.Printf("police structure mapping: %v", err)
 	}
 	return summary, nil
 }
@@ -324,8 +348,9 @@ func (h *PoliceHandler) refreshRoster(ctx context.Context) (map[string]any, erro
 // PublicRosterVersion records the one-time rebuild of the police units and
 // officers from the public Contact Us pages only
 // (RebuildRosterFromPublicPagesOnce). Bumped each time a DigiGov feed stopped
-// being a source, so every deployment drops what it had taken from it.
-const PublicRosterVersion = "police-units-public-pages-only-2026-11-25"
+// being a source, so every deployment drops what it had taken from it, and on
+// 2026-12-22 when the sync began to keep every post with its sub-division.
+const PublicRosterVersion = "police-unit-posts-2026-12-22"
 
 // RebuildRosterFromPublicPagesOnce re-syncs units and officers once, so a
 // deployment's police directory comes from the public pages without waiting
@@ -351,6 +376,9 @@ func (h *PoliceHandler) RebuildRosterFromPublicPagesOnce(ctx context.Context) (m
 	}
 	if _, err := h.police.ApplyStructureMapping(ctx); err == nil {
 		h.structureCache.reset()
+	} else {
+		// The roster itself is saved; the mapping runs again on the next boot.
+		log.Printf("police structure mapping: %v", err)
 	}
 	if n, _ := summary["unitsFromPublicPages"].(int); n == 0 {
 		return summary, errors.New("no unit was read from the public Contact Us pages")

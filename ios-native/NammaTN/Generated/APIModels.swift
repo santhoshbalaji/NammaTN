@@ -1749,6 +1749,44 @@ enum API {
         var resolvedRate: Double?
     }
 
+    struct PoliceHierarchy: Codable, Sendable {
+        var levels: [PoliceHierarchyLevel]
+        var divisions: [PoliceHierarchyDivision]
+        var postCount: Int
+        var vacantCount: Int
+        var stationCount: Int
+        var unitId: Int
+        var asOf: String
+    }
+
+    struct PoliceHierarchyDivision: Codable, Sendable {
+        var name: String
+        var special: Bool?
+        var officers: [PoliceHierarchyPost]
+        var stations: [PoliceHierarchyStation]
+    }
+
+    struct PoliceHierarchyLevel: Codable, Sendable {
+        var post: String
+        var rankAbbr: String?
+        var posts: [PoliceHierarchyPost]
+    }
+
+    struct PoliceHierarchyPost: Codable, Sendable {
+        var post: String
+        var rankAbbr: String?
+        var place: String?
+        var name: String?
+        var vacant: Bool?
+    }
+
+    struct PoliceHierarchyStation: Codable, Sendable {
+        var name: String
+        var stationId: Int?
+        var officer: String?
+        var vacant: Bool?
+    }
+
     struct PoliceInsights: Codable, Sendable {
         var total: Int?
         var byStatus: [String: AnyCodableValue]?
@@ -1783,6 +1821,7 @@ enum API {
 
     struct PoliceOrgOfficer: Codable, Sendable {
         var name: String
+        var vacant: Bool?
         var designation: String
         var unitId: Int
         var asOf: String
@@ -1791,6 +1830,14 @@ enum API {
     struct PoliceOrgReference: Codable, Sendable {
         var label: String
         var url: String
+    }
+
+    struct PoliceOrgSubDivision: Codable, Sendable {
+        var name: String
+        var rankAbbr: String?
+        var officer: String?
+        var vacant: Bool?
+        var stationCount: Int
     }
 
     struct PoliceOrgUnit: Codable, Sendable {
@@ -1817,6 +1864,8 @@ enum API {
         var officerCount: Int
         var officeId: Int?
         var head: PoliceOrgHead?
+        var headVacant: Bool?
+        var subDivisions: [PoliceOrgSubDivision]?
     }
 
     struct PoliceResponsiveness: Codable, Sendable {
@@ -1875,9 +1924,12 @@ enum API {
         var officerCount: Int
         var officeId: Int?
         var head: PoliceOrgHead?
+        var headVacant: Bool?
+        var subDivisions: [PoliceOrgSubDivision]?
         var chain: [PoliceOrgUnit]
         var children: [PoliceOrgUnit]
         var officers: [PoliceOrgOfficer]?
+        var hierarchy: PoliceHierarchy?
         var references: [PoliceOrgReference]?
         var postsReference: PoliceOrgReference?
         var posts: [[String: AnyCodableValue]]

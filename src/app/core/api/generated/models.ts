@@ -1717,6 +1717,44 @@ export interface PoliceBreakdownRow {
   resolvedRate?: number;
 }
 
+export interface PoliceHierarchy {
+  levels: PoliceHierarchyLevel[];
+  divisions: PoliceHierarchyDivision[];
+  postCount: number;
+  vacantCount: number;
+  stationCount: number;
+  unitId: number;
+  asOf: string;
+}
+
+export interface PoliceHierarchyDivision {
+  name: string;
+  special?: boolean;
+  officers: PoliceHierarchyPost[];
+  stations: PoliceHierarchyStation[];
+}
+
+export interface PoliceHierarchyLevel {
+  post: string;
+  rankAbbr?: string;
+  posts: PoliceHierarchyPost[];
+}
+
+export interface PoliceHierarchyPost {
+  post: string;
+  rankAbbr?: string;
+  place?: string;
+  name?: string;
+  vacant?: boolean;
+}
+
+export interface PoliceHierarchyStation {
+  name: string;
+  stationId?: number;
+  officer?: string;
+  vacant?: boolean;
+}
+
 export interface PoliceInsights {
   total?: number;
   byStatus?: Record<string, unknown>;
@@ -1751,6 +1789,7 @@ export interface PoliceOrgHead {
 
 export interface PoliceOrgOfficer {
   name: string;
+  vacant?: boolean;
   designation: string;
   unitId: number;
   asOf: string;
@@ -1759,6 +1798,14 @@ export interface PoliceOrgOfficer {
 export interface PoliceOrgReference {
   label: string;
   url: string;
+}
+
+export interface PoliceOrgSubDivision {
+  name: string;
+  rankAbbr?: string;
+  officer?: string;
+  vacant?: boolean;
+  stationCount: number;
 }
 
 export interface PoliceOrgUnit {
@@ -1785,6 +1832,8 @@ export interface PoliceOrgUnit {
   officerCount: number;
   officeId?: number;
   head?: PoliceOrgHead;
+  headVacant?: boolean;
+  subDivisions?: PoliceOrgSubDivision[];
 }
 
 export interface PoliceResponsiveness {
@@ -1843,9 +1892,12 @@ export interface PoliceStructureNode {
   officerCount: number;
   officeId?: number;
   head?: PoliceOrgHead;
+  headVacant?: boolean;
+  subDivisions?: PoliceOrgSubDivision[];
   chain: PoliceOrgUnit[];
   children: PoliceOrgUnit[];
   officers?: PoliceOrgOfficer[];
+  hierarchy?: PoliceHierarchy;
   references?: PoliceOrgReference[];
   postsReference?: PoliceOrgReference;
   posts: Record<string, unknown>[];

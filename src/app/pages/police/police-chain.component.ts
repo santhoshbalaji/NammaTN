@@ -4,7 +4,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of, switchMap } from 'rxjs';
 import { HlmBadge } from '@spartan-ng/helm/badge';
-import type { PoliceOrgUnit, PoliceStructureNode } from '../../core/police/police.models';
+import type { PoliceOrgUnit, PoliceStationSubDivision, PoliceStructureNode } from '../../core/police/police.models';
 import { PoliceService } from '../../core/police/police.service';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
 import { DisplayCasePipe } from '../../ui/display-text';
@@ -13,7 +13,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
 
 /**
  * "Chain of command" panel for a station, office or district: the record (a
- * station, optional) → its police district / commissionerate → range → zone
+ * station, optional) → its sub-division (optional) → its police district / commissionerate → range → zone
  * → the DGP / Head of Police Force, each step linked to its structure page,
  * with its head rank and — only when the official portal data has a
  * plausible holder — the officer's name. Fed by `/police/structure/{slug}`.
@@ -35,7 +35,22 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
       } @else if (node(); as n) {
         <ol class="pc-chain" [attr.aria-label]="i18n.t('Chain of command')">
           @if (leaf()) {
-            <li class="pc-step pc-step--leaf"><span class="pc-name">{{ leaf() | displayCase }}</span></li>
+            <li class="pc-step pc-step--leaf"><span class="pc-name">{{ leaf() | displayCase }}</span>
+              @if (leafStation(); as s) {
+                <p class="pc-head">{{ i18n.t('Officer in charge') }} · @if (s.officer) { {{ s.officer | displayCase }} } @else { <span class="pc-muted">{{ i18n.t(s.vacant ? 'Vacant' : 'Not named') }}</span> }</p>
+              }
+            </li>
+          }
+          @if (subDivision(); as d) {
+            <li class="pc-step">
+              <div class="pc-line">
+                <span class="pc-name">{{ d.name | displayCase }}</span>
+                <span class="pc-kind">{{ i18n.t(d.special ? 'Special wing' : 'Sub-division') }}</span>
+              </div>
+              @for (o of d.officers; track $index) {
+                <p class="pc-head">{{ o.rankAbbr || (o.post | displayCase) }} · @if (o.name) { {{ o.name | displayCase }} } @else { <span class="pc-muted">{{ i18n.t(o.vacant ? 'Vacant' : 'Not named') }}</span> }</p>
+              }
+            </li>
           }
           @for (s of steps(); track s.slug; let first = $first) {
             <li class="pc-step" [class.pc-step--current]="first && !leaf()">
@@ -48,7 +63,7 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                 <p class="pc-head">{{ h.rankAbbr || (h.designation | displayCase) }} · {{ h.name | displayCase }}
                   <span class="pc-asof">(@if (h.dateNotPublished) { {{ i18n.t('posting date not published') }} · {{ i18n.t('read on') }} } @else { {{ i18n.t('as of') }} } {{ h.asOf | date: 'd MMM y' }}@if (h.curated) { · {{ h.sourceLabel }} })</span></p>
               } @else if (s.headTitle) {
-                <p class="pc-head">{{ i18n.t(s.headTitle) }} · <span class="pc-muted">{{ i18n.t('officer not published') }}</span></p>
+                <p class="pc-head">{{ i18n.t(s.headTitle) }} · <span class="pc-muted">{{ i18n.t(s.headVacant ? 'Vacant' : 'officer not published') }}</span></p>
               }
             </li>
           }
@@ -100,6 +115,8 @@ export class PoliceChainComponent {
   readonly slug = input<string | null | undefined>(null);
   /** The record itself as the first step (e.g. the station's name). */
   readonly leaf = input('');
+  /** The sub-division the record sits in, between it and its district. */
+  readonly subDivision = input<PoliceStationSubDivision | null | undefined>(null);
   /** Panel title (English key; translated here). */
   readonly title = input('');
   readonly level = input<2 | 3 | 4>(2);
@@ -114,6 +131,9 @@ export class PoliceChainComponent {
   );
   protected readonly node = computed<PoliceStructureNode | null>(() => this.result()?.n ?? null);
   protected readonly failed = computed(() => !!this.result()?.err);
+
+  /** The station's own row on the contact page, when it names or vacates the post. */
+  protected readonly leafStation = computed(() => this.subDivision()?.station ?? null);
 
   /** The node first, then its chain from the nearest parent up to the State HQ. */
   protected readonly steps = computed<PoliceOrgUnit[]>(() => {

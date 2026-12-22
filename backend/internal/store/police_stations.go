@@ -49,6 +49,8 @@ type PoliceStationDetail struct {
 	OrgUnitSlug    string `json:"orgUnitSlug,omitempty"`
 	OrgMatchMethod string `json:"orgMatchMethod,omitempty"`
 	OfficialOrgID  string `json:"officialOrgId,omitempty"`
+	// SubDivision is the sub-division its public page lists it under.
+	SubDivision *StationSubDivision `json:"subDivision,omitempty"`
 }
 
 // StationFilter narrows a station list query.
@@ -363,6 +365,9 @@ func (s *PoliceStore) StationByID(ctx context.Context, id int) (*PoliceStationDe
 	}
 	detail := &PoliceStationDetail{PoliceStationRecord: rec, Officers: []PoliceOfficer{}, Contacts: []PoliceOfficer{}}
 	if detail.OrgUnitSlug, detail.OfficialOrgID, detail.OrgMatchMethod, err = s.stationOrg(ctx, rec.ID); err != nil {
+		return nil, err
+	}
+	if detail.SubDivision, err = s.stationSubDivision(ctx, rec.ID, rec.Name); err != nil {
 		return nil, err
 	}
 

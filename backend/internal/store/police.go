@@ -513,6 +513,7 @@ type PoliceUnit struct {
 	DuplicateOf       *int            `json:"duplicateOf,omitempty"`  // set on a hidden second portal organisation: the office it duplicates
 	HiddenReason      string          `json:"hiddenReason,omitempty"` // why it is hidden (official org IDs kept)
 	Officers          []PoliceOfficer `json:"officers"`
+	Hierarchy         *UnitHierarchy  `json:"hierarchy,omitempty"` // one office: its chain of posts, vacant ones included
 	UpdatedAt         time.Time       `json:"updatedAt"`
 }
 
@@ -522,8 +523,13 @@ func isPlaceholderOfficer(name string) bool {
 	if u == "" {
 		return true
 	}
-	for _, k := range []string{"NOMINATED", "VACANT", "VACCANT", "VACATN", "NOT FILLED", "NIL", "CONTROL ROOM"} {
+	for _, k := range []string{"NOMINATED", "VACANT", "VACCANT", "VACATN", "NOT FILLED", "CONTROL ROOM"} {
 		if strings.Contains(u, k) {
+			return true
+		}
+	}
+	for _, w := range strings.FieldsFunc(u, func(r rune) bool { return r < 'A' || r > 'Z' }) {
+		if w == "NIL" { // the word, not "ANIL" or "SUNIL"
 			return true
 		}
 	}
@@ -761,6 +767,9 @@ func (s *PoliceStore) UnitByID(ctx context.Context, id int) (*PoliceUnit, error)
 		enrichOfficer(&u.Officers[i])
 	}
 	u.Head = pickHead(u.UnitType, u.Officers)
+	if u.Hierarchy, err = s.unitHierarchy(ctx, id); err != nil {
+		return nil, err
+	}
 	one := []PoliceUnit{u}
 	if err := s.attachOrgSlugs(ctx, one); err != nil {
 		return nil, err

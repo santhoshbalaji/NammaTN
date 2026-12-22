@@ -155,15 +155,19 @@ func (s *Service) PoliceUnit(ctx context.Context, unitName string) Result {
 // fetchPoliceSection reads one public Contact Us block. An empty block is
 // (nil, nil): the page loaded and lists nobody.
 func (s *Service) fetchPoliceSection(ctx context.Context, sec PoliceSection) ([]Contact, error) {
-	body, err := s.postJSON(ctx, s.policeSectionURL, map[string]any{"appSectionCode": sec.Code, "placeHolderMap": nil, "langId": 1})
-	if err != nil {
-		return nil, err
-	}
-	page, err := policeSectionBody(body)
+	page, err := s.policeSectionPage(ctx, sec)
 	if err != nil {
 		return nil, err
 	}
 	return ParsePolicePublicPage(page), nil
+}
+
+func (s *Service) policeSectionPage(ctx context.Context, sec PoliceSection) (string, error) {
+	body, err := s.postJSON(ctx, s.policeSectionURL, map[string]any{"appSectionCode": sec.Code, "placeHolderMap": nil, "langId": 1})
+	if err != nil {
+		return "", err
+	}
+	return policeSectionBody(body)
 }
 
 // PoliceSectionRoster reads the officers a public Contact Us block lists, for

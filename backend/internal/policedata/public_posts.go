@@ -12,6 +12,7 @@ type PublicPosts struct {
 	Head    string   // designation of the node's head, "" when the block names none
 	Others  []string // other designations of the node; ignored when Whole
 	Whole   bool     // every officer in the block belongs to the node
+	Place   string   // only the posts with this charge ("Avadi": the DCP of that name)
 }
 
 const hqBlock = "Police Headquarters"
@@ -73,9 +74,23 @@ var structurePublicPosts = map[string]PublicPosts{
 	"nib-cid":           {Section: "Crime", Head: "SP NIB"},
 	"iprec":             {Section: "Crime", Head: "SP IPRE CELL"},
 	"tncf":              {Section: "Operations", Head: "SP, TN Commando Force"},
+	"tncs":              {Section: "Operations", Head: "SP, TN Commando School"},
+	"statistical-cell":  {Section: "State Crime Records Bureau", Head: "SP SCRB"},
+	"eb-cid":            {Section: "Crime", Others: []string{"ADGP Crime", "IGP Crime"}},
 	"ccw-cyber-arangam": {Section: "Cyber Crime Wing", Head: "SP Cyber Arangam"},
 	"pcw":               {Section: "State Crime Records Bureau", Head: "DSP, PCW"},
 	"mob":               {Section: "State Crime Records Bureau", Head: "DSP, MOB"},
+	"tsp-battalions": {Section: "Armed Police", Others: []string{
+		"Commandant, I Battalion", "Commandant II Battalion", "Commandant, III Battalion", "Commandant, IV Battalion",
+		"Commandant, V Battalion", "Commandant, VI Battalion", "Commandant, VII Battalion", "Commandant, VIII Battalion",
+		"Commandant, IX Battalion", "Commandant, X Battalion", "Commandant, XI Battalion", "Commandant, XII Battalion",
+		"Commandant, XIII Battalion", "Commandant, XIV Battalion", "Commandant, XV Battalion",
+	}},
+	"tsp-training-centre": {Section: "Armed Police", Head: "DIG, Small Arms"},
+
+	// Avadi's two Law and Order districts are its two territorial DCPs.
+	"cp-avadi-ld-avadi":     {Section: "AVADI CITY", Head: "DEPUTY COMMISSIONER OF POLICE", Place: "Avadi"},
+	"cp-avadi-ld-red-hills": {Section: "AVADI CITY", Head: "DEPUTY COMMISSIONER OF POLICE", Place: "Redhills"},
 }
 
 // StructurePublicPosts returns slug → the public officers of that node.

@@ -12949,6 +12949,17 @@
           },
           "head": {
             "$ref": "#/components/schemas/PoliceOrgHead"
+          },
+          "headVacant": {
+            "type": "boolean",
+            "description": "True when the public page lists the head post as vacant."
+          },
+          "subDivisions": {
+            "type": "array",
+            "description": "A police district's, city's or railway district's sub-divisions, from its public contact page.",
+            "items": {
+              "$ref": "#/components/schemas/PoliceOrgSubDivision"
+            }
           }
         }
       },
@@ -13116,7 +13127,12 @@
         ],
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Empty when the post is vacant or the page names nobody."
+          },
+          "vacant": {
+            "type": "boolean",
+            "description": "True when the public page itself lists the post as vacant."
           },
           "designation": {
             "type": "string",
@@ -13125,6 +13141,170 @@
           "unitId": {
             "type": "integer",
             "description": "The live office the officer is listed in."
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "PoliceOrgSubDivision": {
+        "type": "object",
+        "required": [
+          "name",
+          "stationCount"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "rankAbbr": {
+            "type": "string",
+            "description": "Rank in charge (DSP, ACP); absent when the page lists no officer for it."
+          },
+          "officer": {
+            "type": "string"
+          },
+          "vacant": {
+            "type": "boolean"
+          },
+          "stationCount": {
+            "type": "integer"
+          }
+        }
+      },
+      "PoliceHierarchyPost": {
+        "type": "object",
+        "required": [
+          "post"
+        ],
+        "properties": {
+          "post": {
+            "type": "string"
+          },
+          "rankAbbr": {
+            "type": "string"
+          },
+          "place": {
+            "type": "string",
+            "description": "The post's charge: a sub-division, a branch."
+          },
+          "name": {
+            "type": "string",
+            "description": "The holder; absent when vacant or not named."
+          },
+          "vacant": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PoliceHierarchyStation": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "stationId": {
+            "type": "integer",
+            "description": "The station's page on NammaTN, when it is on record."
+          },
+          "officer": {
+            "type": "string"
+          },
+          "vacant": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PoliceHierarchyDivision": {
+        "type": "object",
+        "required": [
+          "name",
+          "officers",
+          "stations"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "special": {
+            "type": "boolean",
+            "description": "A wing listed beside the sub-divisions (Prohibition Enforcement Wing, District Crime Branch …)."
+          },
+          "officers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoliceHierarchyPost"
+            }
+          },
+          "stations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoliceHierarchyStation"
+            }
+          }
+        }
+      },
+      "PoliceHierarchyLevel": {
+        "type": "object",
+        "required": [
+          "post",
+          "posts"
+        ],
+        "properties": {
+          "post": {
+            "type": "string"
+          },
+          "rankAbbr": {
+            "type": "string"
+          },
+          "posts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoliceHierarchyPost"
+            }
+          }
+        }
+      },
+      "PoliceHierarchy": {
+        "type": "object",
+        "description": "Every post a police office's public Contact Us block lists, vacant ones included: command posts by rank, then each sub-division with its officer in charge and stations.",
+        "required": [
+          "levels",
+          "divisions",
+          "postCount",
+          "vacantCount",
+          "stationCount",
+          "unitId",
+          "asOf"
+        ],
+        "properties": {
+          "levels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoliceHierarchyLevel"
+            }
+          },
+          "divisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PoliceHierarchyDivision"
+            }
+          },
+          "postCount": {
+            "type": "integer"
+          },
+          "vacantCount": {
+            "type": "integer"
+          },
+          "stationCount": {
+            "type": "integer"
+          },
+          "unitId": {
+            "type": "integer"
           },
           "asOf": {
             "type": "string",
@@ -13177,10 +13357,13 @@
               },
               "officers": {
                 "type": "array",
-                "description": "Officers the public police.tn.gov.in contact pages list for this unit (wings, Police Headquarters branches, zones and ranges), head first. Empty for police districts and commissionerates: see their office.",
+                "description": "Posts the public police.tn.gov.in contact pages list for this unit (wings, Police Headquarters branches, zones and ranges) with their holders, head first. Empty for police districts and commissionerates: see hierarchy.",
                 "items": {
                   "$ref": "#/components/schemas/PoliceOrgOfficer"
                 }
+              },
+              "hierarchy": {
+                "$ref": "#/components/schemas/PoliceHierarchy"
               },
               "references": {
                 "type": "array",

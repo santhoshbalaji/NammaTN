@@ -20,6 +20,7 @@ import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
 import { PoliceChainComponent } from './police-chain.component';
+import { PoliceHierarchyComponent } from './police-hierarchy.component';
 import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i18n';
 
 /**
@@ -29,15 +30,17 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
  * › Range › District), header with kind + head-rank badges and the source
  * page, KPI strip (mapped stations, live offices, officers on record, sub-
  * units), then panels: head of the unit (live holder only when plausible),
- * sanctioned posts, published figures, sub-units and the live offices; the
- * rail carries the chain of command.
+ * the full structure of posts its contact page lists (or, for a unit without
+ * a page of its own, the posts other official pages list for it), sanctioned
+ * posts, published figures, sub-units and the live offices; the rail carries
+ * the chain of command.
  */
 @Component({
   selector: 'app-police-structure-node',
   imports: [
     RouterLink, DecimalPipe, HlmBadge, HlmButton, DisplayCasePipe, AsyncComponent, SourceNoteComponent,
     DataTableComponent, DataTableCellDirective, BreadcrumbComponent, DetailPageComponent, ListCardComponent,
-    PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent,
+    PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -86,8 +89,9 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                     <ng-container meta><span>{{ i18n.t('Post') }}: {{ n.headTitle ? i18n.t(n.headTitle) : (h.designation | displayCase) }}</span></ng-container>
                   </ui-list-card>
                 } @else if (n.headTitle) {
-                  <p class="sn-text"><strong>{{ i18n.t(n.headTitle) }}</strong></p>
-                  <p class="sn-muted">{{ i18n.t('Officer not published: the official portal does not list a clear holder of this post.') }}</p>
+                  <p class="sn-text"><strong>{{ i18n.t(n.headTitle) }}</strong>
+                    @if (n.headVacant) { <span hlmBadge variant="pending">{{ i18n.t('Vacant') }}</span> }</p>
+                  <p class="sn-muted">{{ n.headVacant ? i18n.t('police.tn.gov.in lists this post as vacant.') : i18n.t('Officer not published: the official portal does not list a clear holder of this post.') }}</p>
                 } @else {
                   <p class="sn-muted">{{ i18n.t('The note does not state who heads this unit.') }}</p>
                 }
@@ -102,10 +106,15 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                 }
               </ui-panel>
 
-              @if (otherOfficers().length) {
-                <ui-panel [level]="2" [title]="i18n.t('Officers in this unit')" [count]="otherOfficers().length">
-                  <ui-data-table [columns]="officerColumns()" [rows]="otherOfficers()" [rowKey]="officerKey" [caption]="i18n.t('Officers in this unit')" [paginate]="otherOfficers().length > 20">
-                    <ng-template uiCell="name" let-row>{{ row.name | displayCase }}</ng-template>
+              @if (n.hierarchy; as h) {
+                <app-police-hierarchy [data]="h" />
+              } @else if (otherOfficers().length) {
+                <ui-panel [level]="2" [title]="i18n.t('Posts in this unit')" [count]="otherOfficers().length">
+                  <ui-data-table [columns]="officerColumns()" [rows]="otherOfficers()" [rowKey]="officerKey" [caption]="i18n.t('Posts in this unit')" [paginate]="otherOfficers().length > 20">
+                    <ng-template uiCell="name" let-row>
+                      @if (row.vacant) { <span hlmBadge variant="pending">{{ i18n.t('Vacant') }}</span> }
+                      @else { {{ row.name ? (row.name | displayCase) : i18n.t('Not named') }} }
+                    </ng-template>
                   </ui-data-table>
                   <ui-source-note foot compact [asOf]="otherOfficers()[0].asOf" [sources]="[{ label: 'police.tn.gov.in', href: 'https://www.police.tn.gov.in' }]"
                     [coverage]="i18n.t('Designations are shown as police.tn.gov.in words them.')" />
@@ -144,7 +153,8 @@ import { injectPoliceStructureI18n, policeKindLabel } from './police-structure.i
                           </ng-container>
                           <ng-container meta>
                             @if (c.head; as h) { <span>{{ h.rankAbbr }} · {{ h.name | displayCase }}</span> }
-                            @else if (c.headTitle) { <span>{{ i18n.t(c.headTitle) }} · {{ i18n.t('officer not published') }}</span> }
+                            @else if (c.headTitle) { <span>{{ i18n.t(c.headTitle) }} · {{ i18n.t(c.headVacant ? 'Vacant' : 'officer not published') }}</span> }
+                            @if (c.subDivisions?.length) { <span>{{ i18n.tf('{n} sub-divisions', { n: c.subDivisions.length }) }}</span> }
                           </ng-container>
                           @if (c.stationCount) {
                             <ng-container stats><span><strong>{{ c.stationCount }}</strong> {{ i18n.t('mapped stations') }}</span></ng-container>
@@ -260,8 +270,8 @@ export class PoliceStructureNodeComponent {
   protected readonly postKey = (p: PoliceOrgPost) => p.title;
 
   protected readonly officerColumns = computed<DataTableColumn<PoliceOrgOfficer>[]>(() => [
-    { key: 'name', header: this.i18n.t('Name') },
     { key: 'designation', header: this.i18n.t('Post') },
+    { key: 'name', header: this.i18n.t('Officer') },
   ]);
   protected readonly officerKey = (o: PoliceOrgOfficer) => `${o.designation}|${o.name}`;
 

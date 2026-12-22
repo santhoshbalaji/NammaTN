@@ -7,19 +7,22 @@ import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { MetaService } from '../../core/meta/meta.service';
 import { policeStructureMeta } from '../../core/meta/page-meta';
-import type { PoliceOrgUnit, PoliceRankStrength, PoliceStructure } from '../../core/police/police.models';
+import type { PoliceOrgSubDivision, PoliceOrgUnit, PoliceRankStrength, PoliceStructure } from '../../core/police/police.models';
 import { PoliceService } from '../../core/police/police.service';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { DashboardPageComponent } from '../../ui/dashboard/dashboard-page.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
 import { TabNavComponent, type UiTab } from '../../ui/dashboard/tab-nav.component';
 import { DataTableCellDirective, DataTableComponent, type DataTableColumn } from '../../ui/data-table.component';
-import { DisplayCasePipe } from '../../ui/display-text';
+import { DisplayCasePipe, displayCase } from '../../ui/display-text';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
 import { TreeComponent, TreeRowDirective, type UiTreeNode } from '../../ui/tree.component';
 import { injectPoliceStructureI18n, policeGroupLabel, policeKindLabel } from './police-structure.i18n';
+
+/** A tree row: a unit, or one sub-division of a district (`sub`, with the district's own fields). */
+type TreeUnit = PoliceOrgUnit & { sub?: PoliceOrgSubDivision };
 
 type View = 'territorial' | 'commissionerates' | 'wings' | 'ranks';
 const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ranks'];
@@ -28,8 +31,8 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
  * /police/structure — how Tamil Nadu Police is organised, from the Home
  * Department's Police Policy Note 2026-27 (data to 31 Jul 2026), on
  * `ui-dashboard-page`: header + source note, KPI strip, URL tabs (?view=):
- * Territorial (State HQ → 4 zones → 11 ranges → 37 police districts, a
- * disclosure tree), Commissionerates (9, with the published internals of
+ * Territorial (State HQ → 4 zones → 11 ranges → 37 police districts →
+ * sub-divisions, a disclosure tree), Commissionerates (9, with the published internals of
  * Greater Chennai, Tambaram and Avadi), Wings & specialised units (Chart II
  * groups) and Ranks & strength (sanctioned posts by rank). Every node links to
  * its page (/police/structure/:slug); the current head shows only when the
@@ -83,16 +86,30 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
               </ui-panel>
 
               <ui-panel [level]="2" [title]="i18n.t('Zones, ranges and police districts')"
-                [description]="i18n.t('Open a zone to see its ranges, and a range to see its districts. Station counts are the stations on NammaTN mapped to each district.')">
+                [description]="i18n.t('Open a zone to see its ranges, a range to see its districts, and a district to see its sub-divisions. Station counts are the stations on NammaTN mapped to each district.')">
                 <button actions hlmBtn variant="outline" size="sm" type="button" (click)="terrTree.expandAll()">{{ i18n.t('Expand all') }}</button>
                 <button actions hlmBtn variant="outline" size="sm" type="button" (click)="terrTree.collapseAll()">{{ i18n.t('Collapse all') }}</button>
                 <ui-tree #terrTree [nodes]="territorialTree()" [expanded]="openZones" [ariaLabel]="i18n.t('Zones, ranges and police districts')">
                   <ng-template uiTreeRow let-n>
-                    <ng-container [ngTemplateOutlet]="nodeRow" [ngTemplateOutletContext]="{ $implicit: n }" />
+                    @if (n.sub; as s) {
+                      <div class="ps-row">
+                        <div class="ps-row-main">
+                          <a class="ps-name" [routerLink]="['/police/structure', n.slug]">{{ s.name | displayCase }}</a>
+                          @if (s.rankAbbr) { <span hlmBadge variant="secondary">{{ s.rankAbbr }}</span> }
+                        </div>
+                        <p class="ps-meta">
+                          <span>{{ i18n.t('Sub-division') }}</span>
+                          @if (s.officer) { <span>{{ s.officer | displayCase }}</span> } @else { <span>{{ i18n.t(s.vacant ? 'Vacant' : 'Not named') }}</span> }
+                          @if (s.stationCount) { <span>{{ i18n.tf('{n} police stations', { n: s.stationCount }) }}</span> }
+                        </p>
+                      </div>
+                    } @else {
+                      <ng-container [ngTemplateOutlet]="nodeRow" [ngTemplateOutletContext]="{ $implicit: n }" />
+                    }
                   </ng-template>
                 </ui-tree>
-                <ui-source-note foot compact [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('pages') + ' 5–8, ' + i18n.t('Chart I') + ' (222)', href: d.source.url }]"
-                  [coverage]="i18n.t('Sub-divisions and circles are not shown: the note publishes only their number, not which stations they hold.')" />
+                <ui-source-note foot compact [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('pages') + ' 5–8, ' + i18n.t('Chart I') + ' (222)', href: d.source.url }, { label: 'police.tn.gov.in', href: d.source.liveSource }]"
+                  [coverage]="i18n.t('Sub-divisions, their officers and vacancies are as each district’s contact page on police.tn.gov.in lists them, so their number can differ from the note’s 277.')" />
               </ui-panel>
             }
             @case ('commissionerates') {
@@ -122,14 +139,14 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
                         <p class="ps-sub">{{ i18n.t('Law and Order districts') }}: {{ joinNames(kids) }}</p>
                       }
                     }
-                    @if (!c.facts.length && !(postsFor(c.slug) ?? []).length) {
-                      <p class="ps-muted">{{ i18n.t('The note lists this commissionerate but does not publish its internal structure.') }}</p>
+                    @if (c.subDivisions?.length) {
+                      <p class="ps-sub">{{ i18n.t('Sub-divisions') }} ({{ c.subDivisions.length }}): {{ subDivisionNames(c) }}</p>
                     }
                     <div class="ps-links">
                       <a hlmBtn variant="link" size="sm" [routerLink]="['/police/structure', c.slug]">{{ i18n.t('Details') }}</a>
                       @if (c.officeId) { <a hlmBtn variant="link" size="sm" [routerLink]="['/police/offices', c.officeId]">{{ i18n.t('Officers') }}</a> }
                     </div>
-                    <ui-source-note foot compact [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('page') + ' ' + c.sourcePage, href: d.source.url }]" />
+                    <ui-source-note foot compact [sources]="[{ label: i18n.t('Police Policy Note 2026-27') + ', ' + i18n.t('page') + ' ' + c.sourcePage, href: d.source.url }, { label: 'police.tn.gov.in', href: d.source.liveSource }]" />
                   </ui-panel>
                 }
               </div>
@@ -186,6 +203,7 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
           <span>{{ i18n.t(kindLabel(n.kind)) }}</span>
           @if (n.childCount && n.kind !== 'state_hq') { <span>{{ i18n.tf(childNoun(n), { n: n.childCount }) }}</span> }
           @if (n.stationCount) { <span>{{ i18n.tf('{n} mapped stations', { n: (n.stationCount | number) ?? '' }) }}</span> }
+          @if (n.subDivisions?.length) { <span>{{ i18n.tf('{n} sub-divisions', { n: n.subDivisions.length }) }}</span> }
           @if (n.officeId) { <a [routerLink]="['/police/offices', n.officeId]">{{ i18n.t('Office') }}</a> }
           @if (n.kind === 'district' && n.districtId) {
             <a routerLink="/police/stations" [queryParams]="{ districtId: n.districtId }">{{ i18n.t('Stations') }}</a>
@@ -201,7 +219,7 @@ const VIEWS: readonly View[] = ['territorial', 'commissionerates', 'wings', 'ran
           <span class="ps-muted">&#32;(@if (h.dateNotPublished) { {{ i18n.t('posting date not published') }} · {{ i18n.t('read on') }} } @else { {{ i18n.t('as of') }} } {{ h.asOf | date: 'd MMM y' }} ·
             @if (h.curated) { <a class="ps-src" [href]="h.source" target="_blank" rel="noopener">{{ h.sourceLabel || 'police.tn.gov.in' }}</a> } @else { police.tn.gov.in })</span></p>
       } @else if (n.headTitle) {
-        <p class="ps-head">{{ i18n.t(n.headTitle) }} · <span class="ps-muted">{{ i18n.t('officer not published') }}</span></p>
+        <p class="ps-head">{{ i18n.t(n.headTitle) }} · <span class="ps-muted">{{ i18n.t(n.headVacant ? 'Vacant' : 'officer not published') }}</span></p>
       }
     </ng-template>
   `,
@@ -271,13 +289,15 @@ export class PoliceStructureComponent {
   });
   private readonly postsBySlug = signal(new Map<string, { title: string; sanctioned?: number }[]>());
 
-  /** State HQ → zones → ranges → districts. */
-  protected readonly territorialTree = computed<UiTreeNode<PoliceOrgUnit>[]>(() => {
+  /** State HQ → zones → ranges → districts → sub-divisions. */
+  protected readonly territorialTree = computed<UiTreeNode<TreeUnit>[]>(() => {
     const root = this.nodes().find((n) => n.kind === 'state_hq');
     if (!root) return [];
-    const build = (n: PoliceOrgUnit): UiTreeNode<PoliceOrgUnit> => {
-      const kids = (this.childMap().get(n.slug) ?? []).filter((c) => ['zone', 'range', 'district'].includes(c.kind));
-      return { id: n.slug, label: n.name, data: n, children: kids.map(build) };
+    const build = (n: PoliceOrgUnit): UiTreeNode<TreeUnit> => {
+      const kids = (this.childMap().get(n.slug) ?? []).filter((c) => ['zone', 'range', 'district'].includes(c.kind)).map(build);
+      const subs = (n.subDivisions ?? []).map((sub): UiTreeNode<TreeUnit> => (
+        { id: `${n.slug}/${sub.name}`, label: displayCase(sub.name), data: { ...n, sub }, children: [] }));
+      return { id: n.slug, label: n.name, data: n, children: [...kids, ...subs] };
     };
     return [build(root)];
   });
@@ -330,6 +350,9 @@ export class PoliceStructureComponent {
   }
   protected joinNames(ns: PoliceOrgUnit[]): string {
     return ns.map((n) => n.name.replace(/ Law and Order District$/, '')).join(', ');
+  }
+  protected subDivisionNames(n: PoliceOrgUnit): string {
+    return (n.subDivisions ?? []).map((s) => displayCase(s.name)).join(', ');
   }
   protected factValue(v: unknown): string {
     return typeof v === 'number' ? v.toLocaleString('en-US') : this.i18n.t(String(v));
