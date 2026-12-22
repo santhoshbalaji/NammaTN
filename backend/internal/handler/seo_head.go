@@ -236,6 +236,9 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if path == seoPetitionHubPath && filters == "" {
 			h.addPetitionHub(ctx, p, l)
 		}
+		if path == seoToursPath {
+			seoAddTours(h.base, p, l)
+		}
 		return p, nil
 	}
 	if title, ok := seoNoIndexRoutes[path]; ok {

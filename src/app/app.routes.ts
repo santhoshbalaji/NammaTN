@@ -222,6 +222,8 @@ export const routes: Routes = [
 
       // ── Visit Tamil Nadu — festival dates, pilgrim circuits and day trips. ──
       { path: 'visit', title: 'Visit Tamil Nadu: temple timings, trips and festival dates', data: { description: 'Opening hours, pilgrim circuits, day trips, festival dates and girivalam times for Tamil Nadu, with how to reach each place and what visitors say about it.' }, loadComponent: () => import('./pages/visit/visit.component').then((m) => m.VisitComponent) },
+      { path: 'visit/tours', title: 'Government tours in Tamil Nadu: TTDC, TNSTC and IRCTC', data: { description: 'Tour packages within Tamil Nadu sold by TTDC, TNSTC and IRCTC, with today’s fares, days and starting city, and the official page to book each one.' }, loadComponent: () => import('./pages/visit/tours.component').then((m) => m.ToursComponent) },
+      { path: 'visit/plan', title: 'My plan', data: { robots: 'noindex' }, loadComponent: () => import('./pages/visit/plan.component').then((m) => m.PlanComponent) },
       { path: 'visit/:slug', title: 'Visit Tamil Nadu', loadComponent: () => import('./pages/visit/trip.component').then((m) => m.TripComponent) },
 
       // ── Water bodies & dams — reservoirs, tanks & rivers with citizen reports. ──

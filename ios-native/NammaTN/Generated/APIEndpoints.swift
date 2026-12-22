@@ -148,6 +148,8 @@ enum APIEndpoints {
     static let getHeritageSitesPoints = (method: "GET", path: "/heritage/sites/points")
     static let getHeritageSiteVisit = (method: "GET", path: "/heritage/sites/{slug}/visit")
     static let getHeritageSummary = (method: "GET", path: "/heritage/summary")
+    static let getHeritageTourFares = (method: "GET", path: "/heritage/tours/fares")
+    static let getHeritageTours = (method: "GET", path: "/heritage/tours")
     static let getHeritageTrip = (method: "GET", path: "/heritage/trips/{slug}")
     static let getHeritageTrips = (method: "GET", path: "/heritage/trips")
     static let getHome = (method: "GET", path: "/home")

@@ -2,6 +2,7 @@ package heritagedata
 
 import (
 	"net/url"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -95,7 +96,7 @@ func TestTripsAndCalendar(t *testing.T) {
 	}
 	seen := map[string]bool{}
 	for _, trip := range Trips {
-		if trip.Slug == "" || seen[trip.Slug] || (trip.Kind != "pilgrim" && trip.Kind != "day") || len(trip.Stops) == 0 {
+		if trip.Slug == "" || seen[trip.Slug] || (trip.Kind != "pilgrim" && trip.Kind != "day") || trip.Days == 0 || !known(trip.For) || len(trip.Stops) == 0 {
 			t.Errorf("trip %q is not complete", trip.Slug)
 		}
 		seen[trip.Slug] = true
@@ -136,5 +137,52 @@ func TestTripsAndCalendar(t *testing.T) {
 		if i > 0 && !strings.HasPrefix(m.Start, "2027-") {
 			t.Errorf("full moon %+v is not in 2027", m)
 		}
+	}
+}
+
+func known(interests []string) bool {
+	for _, x := range interests {
+		if !slices.Contains(Interests, x) {
+			return false
+		}
+	}
+	return len(interests) > 0
+}
+
+func TestTours(t *testing.T) {
+	seen := map[string]bool{}
+	for _, tour := range Tours {
+		id := tour.ID()
+		if seen[id] || tour.Days < 1 || !known(tour.For) || len(tour.From) == 0 || !strings.HasPrefix(tour.URL(), "https://www.") {
+			t.Errorf("tour %q is not complete", id)
+		}
+		seen[id] = true
+		for _, x := range []Text{tour.Title, tour.Route, tour.When} {
+			if x.En == "" || !hasTamil(x.Ta) {
+				t.Errorf("%s: a text is missing in one language: %+v", id, x)
+			}
+			if strings.Contains(x.En+x.Ta, "₹") {
+				t.Errorf("%s: fares are never stored", id)
+			}
+		}
+		for _, c := range tour.From {
+			if _, ok := TourCities[c]; !ok {
+				t.Errorf("%s: unknown city %q", id, c)
+			}
+		}
+		for i, p := range tour.Places {
+			if _, ok := SiteBySlug(p); !ok || slices.Contains(tour.Places[:i], p) {
+				t.Errorf("%s: unknown or repeated place %q", id, p)
+			}
+		}
+		if _, ok := TripBySlug(tour.Trip); tour.Trip != "" && !ok {
+			t.Errorf("%s: unknown trip %q", id, tour.Trip)
+		}
+		if _, err := time.Parse(time.DateOnly, tour.Until); tour.Until != "" && err != nil {
+			t.Errorf("%s: %v", id, err)
+		}
+	}
+	if len(ToursForTrip("navagraha-temples")) != 2 || len(ToursForPlace("palani-murugan-temple")) != 2 {
+		t.Error("tours are not found by trip or place")
 	}
 }

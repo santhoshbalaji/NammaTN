@@ -59,7 +59,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/visit", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",

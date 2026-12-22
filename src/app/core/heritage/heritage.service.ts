@@ -12,6 +12,8 @@ import {
   HeritageSummary,
   PlaceCondition,
   PlaceVisit,
+  TourFares,
+  TourList,
   Trip,
   VisitGuide,
 } from './heritage.models';
@@ -70,6 +72,16 @@ export class HeritageService {
   /** One trip with its stops in visiting order. */
   trip(slug: string): Observable<Trip> {
     return this.http.get<Trip>(`${this.base}/trips/${encodeURIComponent(slug)}`);
+  }
+
+  /** Tours of government operators within Tamil Nadu; `place` keeps those that stop there. */
+  tours(place = ''): Observable<TourList> {
+    return this.http.get<TourList>(`${this.base}/tours`, { params: place ? new HttpParams().set('place', place) : undefined });
+  }
+
+  /** What the operators charge now, read from their own sites. */
+  tourFares(): Observable<TourFares> {
+    return this.http.get<TourFares>(`${this.base}/tours/fares`);
   }
 
   /** Headline counts for the welcome tile and explorer header. */

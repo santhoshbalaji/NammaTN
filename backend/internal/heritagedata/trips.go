@@ -20,6 +20,8 @@ type TripStop struct {
 type Trip struct {
 	Slug    string
 	Kind    string // pilgrim | day
+	Days    int
+	For     []string // interests, see Interests
 	Title   Text
 	Summary Text
 	Stops   []TripStop
@@ -100,7 +102,7 @@ var Calendar = []CalendarDay{
 // Trips in display order.
 var Trips = []Trip{
 	{
-		Slug: "six-murugan-temples", Kind: "pilgrim",
+		Slug: "six-murugan-temples", Kind: "pilgrim", Days: 4, For: pilgrim,
 		Title:   Text{"The six Murugan temples (Arupadai Veedu)", "முருகனின் அறுபடை வீடுகள்"},
 		Summary: Text{"All six abodes of Murugan in their traditional order, with opening hours, the station to use and the distance between them.", "முருகனின் ஆறு படைவீடுகளும் மரபு வரிசைப்படி — திறந்திருக்கும் நேரம், இறங்க வேண்டிய இரயில் நிலையம், இடைப்பட்ட தூரம்."},
 		Stops: []TripStop{
@@ -118,7 +120,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "navagraha-temples", Kind: "pilgrim",
+		Slug: "navagraha-temples", Kind: "pilgrim", Days: 2, For: pilgrim,
 		Title:   Text{"The nine Navagraha temples near Kumbakonam", "கும்பகோணம் அருகே ஒன்பது நவக்கிரகத் தலங்கள்"},
 		Summary: Text{"The nine planet temples of the Kaveri delta in a sensible driving order, starting and ending near Kumbakonam.", "காவிரி டெல்டாவின் ஒன்பது நவக்கிரகத் தலங்களும், கும்பகோணம் பகுதியில் தொடங்கிச் செல்ல ஏற்ற வரிசையில்."},
 		Stops: []TripStop{
@@ -138,7 +140,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: GirivalamTrip, Kind: "pilgrim",
+		Slug: GirivalamTrip, Kind: "pilgrim", Days: 1, For: []string{"pilgrim", "trek"},
 		Title:   Text{"Girivalam 2027: full moon dates and times, Tiruvannamalai", "கிரிவலம் 2027: திருவண்ணாமலை பௌர்ணமி நாட்களும் நேரமும்"},
 		Summary: Text{"Full moon start and end times for every month of 2027, for the 14 km walk around the Arunachala hill.", "அருணாசல மலையைச் சுற்றும் 14 கி.மீ. கிரிவலத்திற்கு, 2027-இன் ஒவ்வொரு மாதப் பௌர்ணமியின் தொடக்க, முடிவு நேரங்கள்."},
 		Stops: []TripStop{
@@ -151,7 +153,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "pancha-bhoota-temples", Kind: "pilgrim",
+		Slug: "pancha-bhoota-temples", Kind: "pilgrim", Days: 3, For: pilgrim,
 		Title:   Text{"The five element Shiva temples (Pancha Bhoota)", "பஞ்சபூதத் தலங்கள்"},
 		Summary: Text{"Earth, water, fire and space in Tamil Nadu, and air just across the border in Andhra Pradesh.", "நிலம், நீர், நெருப்பு, ஆகாயம் தமிழ்நாட்டில்; காற்று ஆந்திர எல்லையைத் தாண்டி."},
 		Stops: []TripStop{
@@ -164,7 +166,7 @@ var Trips = []Trip{
 		Tips: []Text{{"Going north to south like this takes two to three days by road.", "இப்படி வடக்கிலிருந்து தெற்கே சாலை வழியே இரண்டு முதல் மூன்று நாட்கள் ஆகும்."}},
 	},
 	{
-		Slug: "chennai-one-day", Kind: "day",
+		Slug: "chennai-one-day", Kind: "day", Days: 1, For: []string{"city", "pilgrim", "sea", "heritage"},
 		Title:   Text{"One day in Chennai: temples, church, mosques and the beach", "சென்னையில் ஒரு நாள்: கோயில்கள், தேவாலயம், பள்ளிவாசல்கள், கடற்கரை"},
 		Summary: Text{"Places of worship of three faiths, the museum and Marina Beach, all within about 6 km.", "மூன்று சமய வழிபாட்டிடங்கள், அருங்காட்சியகம், மெரினா கடற்கரை — அனைத்தும் சுமார் 6 கி.மீ. பரப்புக்குள்."},
 		Stops: []TripStop{
@@ -177,7 +179,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "kanchipuram-day-trip", Kind: "day",
+		Slug: "kanchipuram-day-trip", Kind: "day", Days: 1, For: []string{"pilgrim", "heritage"},
 		Title:   Text{"Kanchipuram in one day", "ஒரே நாளில் காஞ்சிபுரம்"},
 		Summary: Text{"Five great temples in one town, 75 km from Chennai.", "சென்னையிலிருந்து 75 கி.மீ. தொலைவில், ஒரே ஊரில் ஐந்து பெருங்கோயில்கள்."},
 		Stops: []TripStop{
@@ -190,7 +192,7 @@ var Trips = []Trip{
 		Tips: []Text{{"Most temples here close from about 12:30 to 16:00. Use that time for a silk weaver's shop.", "இங்குள்ள பெரும்பாலான கோயில்கள் சுமார் 12:30 முதல் 16:00 வரை மூடப்படும். அந்த நேரத்தில் பட்டு நெசவுக் கடைகளைப் பார்க்கலாம்."}},
 	},
 	{
-		Slug: "mamallapuram-day-trip", Kind: "day",
+		Slug: "mamallapuram-day-trip", Kind: "day", Days: 1, For: []string{"heritage", "sea"},
 		Title:   Text{"Mamallapuram in one day", "ஒரே நாளில் மாமல்லபுரம்"},
 		Summary: Text{"The Pallava port town: carved chariots, the great relief and the temple on the shore.", "பல்லவர் துறைமுக நகர்: கல் ரதங்கள், அர்ச்சுனன் தபசு, கடற்கரைக் கோயில்."},
 		Stops: []TripStop{
@@ -201,7 +203,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "chola-temples", Kind: "day",
+		Slug: "chola-temples", Kind: "day", Days: 2, For: []string{"heritage", "pilgrim"},
 		Title:   Text{"The great Chola temples", "சோழர் பெருங்கோயில்கள்"},
 		Summary: Text{"The three UNESCO World Heritage temples of the Cholas, with Thanjavur palace and Kumbakonam on the way.", "சோழர்களின் மூன்று யுனெஸ்கோ உலகப் பாரம்பரியக் கோயில்கள்; வழியில் தஞ்சை அரண்மனையும் கும்பகோணமும்."},
 		Stops: []TripStop{
@@ -214,7 +216,7 @@ var Trips = []Trip{
 		Tips: []Text{{"One long day by car. With two days, stay in Kumbakonam.", "வாகனத்தில் ஒரு நீண்ட நாள். இரண்டு நாட்கள் இருந்தால் கும்பகோணத்தில் தங்குங்கள்."}},
 	},
 	{
-		Slug: "madurai-two-days", Kind: "day",
+		Slug: "madurai-two-days", Kind: "day", Days: 2, For: []string{"city", "pilgrim", "heritage"},
 		Title:   Text{"Madurai in two days", "இரண்டு நாட்களில் மதுரை"},
 		Summary: Text{"The old city on foot, then the hills around it: two Murugan temples and the Jain caves.", "முதலில் பழைய நகரம்; பின் சுற்றியுள்ள மலைகள்: இரண்டு முருகன் கோயில்களும் சமணக் குகைகளும்."},
 		Stops: []TripStop{
@@ -230,7 +232,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "rameswaram-two-days", Kind: "day",
+		Slug: "rameswaram-two-days", Kind: "day", Days: 2, For: pilgrimSea,
 		Title:   Text{"Rameswaram and Dhanushkodi", "இராமேசுவரமும் தனுஷ்கோடியும்"},
 		Summary: Text{"The island temple with its 22 wells, the sea bridge and the town the 1964 cyclone destroyed.", "22 தீர்த்தக் கிணறுகள் கொண்ட தீவுக் கோயில், கடல் பாலம், 1964 புயலில் அழிந்த ஊர்."},
 		Stops: []TripStop{
@@ -241,7 +243,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "kanyakumari-two-days", Kind: "day",
+		Slug: "kanyakumari-two-days", Kind: "day", Days: 2, For: []string{"sea", "heritage", "pilgrim"},
 		Title:   Text{"Kanyakumari and around", "கன்னியாகுமரியும் சுற்றுப்புறமும்"},
 		Summary: Text{"The southern tip, the memorials in the sea, a wooden palace and Jain rock carvings.", "இந்தியாவின் தென்முனை, கடல்நடு நினைவிடங்கள், மர அரண்மனை, சமணப் பாறைச் சிற்பங்கள்."},
 		Stops: []TripStop{
@@ -253,7 +255,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "coromandel-shrines", Kind: "day",
+		Slug: "coromandel-shrines", Kind: "day", Days: 2, For: pilgrimSea,
 		Title:   Text{"Velankanni, Nagore and the delta coast", "வேளாங்கண்ணி, நாகூர், டெல்டா கடற்கரை"},
 		Summary: Text{"A basilica, a dargah and a great temple within 45 km, then the old ports to the north.", "45 கி.மீ. தூரத்திற்குள் ஒரு பேராலயம், ஒரு தர்கா, ஒரு பெருங்கோயில்; பின் வடக்கே பழைய துறைமுகங்கள்."},
 		Stops: []TripStop{
@@ -265,7 +267,7 @@ var Trips = []Trip{
 		},
 	},
 	{
-		Slug: "jain-heritage", Kind: "day",
+		Slug: "jain-heritage", Kind: "day", Days: 4, For: []string{"heritage", "pilgrim", "trek"},
 		Title:   Text{"Jain Tamil Nadu", "சமணத் தமிழகம்"},
 		Summary: Text{"Living temples and old rock shrines of the Tamil Jains, from Gingee to Kanyakumari.", "செஞ்சி முதல் குமரி வரை, தமிழ்ச் சமணரின் இன்றைய கோயில்களும் பழைய பாறைக் குடைவரைகளும்."},
 		Stops: []TripStop{

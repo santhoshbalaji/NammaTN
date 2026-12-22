@@ -11643,6 +11643,63 @@
         ]
       }
     },
+    "/api/v1/heritage/tours": {
+      "get": {
+        "operationId": "getHeritageTours",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "Tours sold by government operators within Tamil Nadu",
+        "parameters": [
+          {
+            "name": "place",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/heritage/tours/fares": {
+      "get": {
+        "operationId": "getHeritageTourFares",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "Lowest fares the operators charge now, read from their sites",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/heritage/trips": {
       "get": {
         "operationId": "getHeritageTrips",

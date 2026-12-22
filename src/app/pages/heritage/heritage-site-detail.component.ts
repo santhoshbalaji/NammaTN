@@ -4,6 +4,8 @@ import {
   LucideArrowRight,
   LucideCircleCheck,
   LucideLandmark,
+  LucideListChecks,
+  LucideListPlus,
   LucideMapPin,
   LucideMegaphone,
   LucideMessageCircle,
@@ -13,7 +15,8 @@ import {
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HeritageService } from '../../core/heritage/heritage.service';
-import { HERITAGE_ERAS, HeritageDistrictIdentity, HeritageSite, PlaceVisit, eraMeta } from '../../core/heritage/heritage.models';
+import { TripPlanService } from '../../core/heritage/trip-plan.service';
+import { GovTour, HERITAGE_ERAS, HeritageDistrictIdentity, HeritageSite, PlaceVisit, eraMeta } from '../../core/heritage/heritage.models';
 import { Issue } from '../../core/issues/issue.models';
 import { MetaService } from '../../core/meta/meta.service';
 import { heritageMeta } from '../../core/meta/page-meta';
@@ -27,6 +30,8 @@ import { ListCardComponent } from '../../ui/list-card.component';
 import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
+import { ToastService } from '../../ui/toast.service';
+import { GovToursComponent } from '../visit/gov-tours.component';
 import { PlaceConditionComponent } from '../visit/place-condition.component';
 import { directionsUrl, shownKm, whatsappUrl } from '../visit/visit-format';
 import { injectVisitI18n } from '../visit/visit.i18n';
@@ -36,8 +41,8 @@ import { injectVisitI18n } from '../visit/visit.i18n';
   standalone: true,
   imports: [
     RouterLink, PageHeaderComponent, PanelComponent, NoticeComponent, ListCardComponent, AsyncComponent, BreadcrumbComponent,
-    DetailMapComponent, DetailPageComponent, SourceNoteComponent, PlaceConditionComponent, HlmBadge, HlmButton,
-    LucideArrowRight, LucideLandmark, LucideMapPin, LucideMegaphone, LucideMessageCircle, LucideNavigation,
+    DetailMapComponent, DetailPageComponent, SourceNoteComponent, GovToursComponent, PlaceConditionComponent, HlmBadge, HlmButton,
+    LucideArrowRight, LucideLandmark, LucideListChecks, LucideListPlus, LucideMapPin, LucideMegaphone, LucideMessageCircle, LucideNavigation,
   ],
   // Kebab-case icons passed by name to ui-notice.
   providers: [provideLucideIcons(LucideCircleCheck)],
@@ -49,6 +54,8 @@ export class HeritageSiteDetailComponent implements OnInit {
   private readonly service = inject(HeritageService);
   private readonly route = inject(ActivatedRoute);
   private readonly meta = inject(MetaService);
+  private readonly toast = inject(ToastService);
+  readonly plan = inject(TripPlanService);
   readonly i18n = injectVisitI18n();
 
   readonly eras = HERITAGE_ERAS;
@@ -67,6 +74,8 @@ export class HeritageSiteDetailComponent implements OnInit {
 
   /** Station, airport, help close by and visitors' answers. */
   readonly visit = signal<PlaceVisit | null>(null);
+  /** Government tours that stop here. */
+  readonly tours = signal<GovTour[]>([]);
 
   /** Page state for ui-async: a missing site is the empty state (with a way back); any other failure can be retried. */
   readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.failed() ? 'error' : this.notFound() || !this.site() ? 'empty' : 'ready'));
@@ -151,12 +160,14 @@ export class HeritageSiteDetailComponent implements OnInit {
     this.nearbyLoaded.set(false);
     this.identity.set(null);
     this.visit.set(null);
+    this.tours.set([]);
     this.service.get(slug).subscribe({
       next: (site) => {
         this.site.set(site);
         this.loading.set(false);
         this.meta.set(heritageMeta(site, this.i18n));
         this.service.visit(slug).subscribe({ next: (v) => this.visit.set(v), error: () => {} });
+        this.service.tours(slug).subscribe({ next: (t) => this.tours.set(t.tours), error: () => {} });
         this.loadNearby(slug);
         this.loadRelated(site);
         if (site.districtId) {
@@ -183,6 +194,11 @@ export class HeritageSiteDetailComponent implements OnInit {
       },
       error: () => this.nearbyLoaded.set(true),
     });
+  }
+
+  addToPlan(slug: string): void {
+    if (this.plan.add(slug)) this.toast.success(this.i18n.t('Added to your plan'));
+    else this.toast.info(this.i18n.t('A plan holds 10 places. Remove one first.'));
   }
 
   /** Up to 4 other sites of the same era (the "more from this era" strip). */

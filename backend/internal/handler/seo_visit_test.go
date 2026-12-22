@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -45,6 +46,16 @@ func TestTripPagesAndEndpoints(t *testing.T) {
 			}
 		}
 	}
+	for _, l := range []seoI18n{{}, {ta: true}} {
+		p, err := (&SEOHeadHandler{base: "https://nammatn.in"}).resolve(context.Background(), seoToursPath, "", l)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := renderSEOBody(p)
+		if err != nil || !strings.Contains(body, `href="https://www.ttdcbooking.com/tours/2"`) || len([]rune(p.Title)) > 66 || len([]rune(p.Description)) > 158 {
+			t.Errorf("tours page: %v %q %q", err, p.Title, p.Description)
+		}
+	}
 	h := NewHeritageHandler(nil, nil, nil)
 	w := httptest.NewRecorder()
 	h.Trips(w, httptest.NewRequest(http.MethodGet, "/", nil))
@@ -67,5 +78,27 @@ func TestCalendarDropsWhatIsOver(t *testing.T) {
 	}
 	if got := comingDays("2030-01-01T00:00"); got == nil || len(got) != 0 {
 		t.Errorf("past calendar %v", got)
+	}
+}
+
+func TestTourEndpoints(t *testing.T) {
+	h := NewHeritageHandler(nil, nil, nil)
+	get := func(query string) string {
+		w := httptest.NewRecorder()
+		h.Tours(w, httptest.NewRequest(http.MethodGet, "/"+query, nil))
+		return w.Body.String()
+	}
+	if all := get(""); !strings.Contains(all, `"id":"ttdc-2"`) || !strings.Contains(all, `"checkedOn":"20`) {
+		t.Errorf("tours: %.300s", all)
+	}
+	if one := get("?place=palani-murugan-temple"); !strings.Contains(one, `"id":"ttdc-2"`) || strings.Contains(one, `"id":"ttdc-8"`) {
+		t.Errorf("tours of a place: %.300s", one)
+	}
+	if none := get("?place=nowhere"); !strings.Contains(none, `"tours":[]`) {
+		t.Errorf("no tours: %.300s", none)
+	}
+	seasonal := []heritagedata.Tour{{Code: "a", Until: "2027-01-10"}, {Code: "b"}}
+	if len(shownTours(seasonal, "2027-01-10")) != 2 || len(shownTours(seasonal, "2027-01-11")) != 1 {
+		t.Error("a seasonal tour does not end with its season")
 	}
 }

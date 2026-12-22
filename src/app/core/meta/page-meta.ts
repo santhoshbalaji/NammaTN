@@ -344,6 +344,7 @@ export function tripMeta(t: Trip, i18n: MetaI18n): PageMeta {
     title: clipTitle(pickName(i18n, t.title.en, t.title.ta), 66),
     description: clip(pickName(i18n, t.summary.en, t.summary.ta)),
     url: `/visit/${t.slug}`,
+    image: `/visit-photos/${t.slug}.jpg`,
     type: 'article',
   };
 }

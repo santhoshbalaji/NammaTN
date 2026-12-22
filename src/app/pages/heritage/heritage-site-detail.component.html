@@ -37,6 +37,11 @@
         <div class="dt-main">
           <!-- What people come for: hours, the way there, help close by. -->
           <ui-panel [title]="i18n.t('Plan your visit')" [level]="2">
+            @if (plan.plan().includes(s.slug)) {
+              <a actions hlmBtn variant="outline" size="sm" routerLink="/visit/plan"><svg lucideListChecks class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('See my plan') }}</a>
+            } @else {
+              <button actions hlmBtn variant="outline" size="sm" type="button" (click)="addToPlan(s.slug)"><svg lucideListPlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Add to my plan') }}</button>
+            }
             @if (!hours()) {
               <p class="note">{{ i18n.t('We have not found the opening hours on an official page. Ask the place before you travel.') }}</p>
             }
@@ -65,6 +70,8 @@
           </ui-panel>
 
           @if (visit(); as v) { <app-place-condition [site]="s" [visit]="v" /> }
+
+          <app-gov-tours [heading]="i18n.t('Government tours that stop here')" [tours]="tours()" />
 
           <ui-panel [title]="i18n.t('About this site')" [level]="2">
             <p class="summary">{{ displaySummary(s) }}</p>

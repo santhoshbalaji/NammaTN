@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"context"
 	"math"
 	"net/http"
 	"time"
@@ -14,9 +15,46 @@ import (
 type tripSummary struct {
 	Slug    string            `json:"slug"`
 	Kind    string            `json:"kind"`
+	Days    int               `json:"days"`
+	For     []string          `json:"for"`
 	Title   heritagedata.Text `json:"title"`
 	Summary heritagedata.Text `json:"summary"`
 	Stops   int               `json:"stops"`
+	Points  [][2]float64      `json:"points"` // latitude and longitude of each stop we have a place for
+}
+
+// tour is one government tour as the page shows it; the fare comes separately.
+type tour struct {
+	ID       string            `json:"id"`
+	Operator string            `json:"operator"`
+	Title    heritagedata.Text `json:"title"`
+	Route    heritagedata.Text `json:"route"`
+	When     heritagedata.Text `json:"when"`
+	From     []tourCity        `json:"from"`
+	Days     int               `json:"days"`
+	For      []string          `json:"for"`
+	Trip     string            `json:"trip,omitempty"`
+	URL      string            `json:"url"`
+}
+
+type tourCity struct {
+	ID string `json:"id"`
+	heritagedata.Text
+}
+
+// shownTours leaves out seasonal tours that are over; today is YYYY-MM-DD.
+func shownTours(list []heritagedata.Tour, today string) []tour {
+	out := []tour{}
+	for _, t := range list {
+		if t.Until == "" || t.Until >= today {
+			from := make([]tourCity, len(t.From))
+			for i, id := range t.From {
+				from[i] = tourCity{id, heritagedata.TourCities[id]}
+			}
+			out = append(out, tour{t.ID(), t.Operator, t.Title, t.Route, t.When, from, t.Days, t.For, t.Trip, t.URL()})
+		}
+	}
+	return out
 }
 
 type tripStop struct {
@@ -32,7 +70,13 @@ type tripStop struct {
 }
 
 func summarise(t heritagedata.Trip) tripSummary {
-	return tripSummary{t.Slug, t.Kind, t.Title, t.Summary, len(t.Stops)}
+	points := [][2]float64{}
+	for _, s := range t.Stops {
+		if site, ok := heritagedata.SiteBySlug(s.Slug); ok {
+			points = append(points, [2]float64{site.Lat, site.Lng})
+		}
+	}
+	return tripSummary{t.Slug, t.Kind, t.Days, t.For, t.Title, t.Summary, len(t.Stops), points}
 }
 
 func tripStops(t heritagedata.Trip) []tripStop {
@@ -109,9 +153,32 @@ func (h *HeritageHandler) Trip(w http.ResponseWriter, r *http.Request) {
 	if tips == nil {
 		tips = []heritagedata.Text{}
 	}
-	out := map[string]any{"slug": t.Slug, "kind": t.Kind, "title": t.Title, "summary": t.Summary, "stops": tripStops(t), "tips": tips}
+	now := istNow()
+	out := map[string]any{
+		"slug": t.Slug, "kind": t.Kind, "days": t.Days, "for": t.For, "title": t.Title, "summary": t.Summary,
+		"stops": tripStops(t), "tips": tips, "tours": shownTours(heritagedata.ToursForTrip(t.Slug), now[:10]),
+	}
 	if t.Slug == heritagedata.GirivalamTrip {
-		out["fullMoons"] = comingFullMoons(istNow())
+		out["fullMoons"] = comingFullMoons(now)
 	}
 	httputil.WriteJSON(w, http.StatusOK, out)
+}
+
+// Tours returns the tours sold by government operators within Tamil Nadu;
+// ?place= keeps those that stop at one place.
+func (h *HeritageHandler) Tours(w http.ResponseWriter, r *http.Request) {
+	list := heritagedata.Tours
+	if place := r.URL.Query().Get("place"); place != "" {
+		list = heritagedata.ToursForPlace(place)
+	}
+	httputil.WriteJSON(w, http.StatusOK, map[string]any{
+		"tours": shownTours(list, istNow()[:10]), "checkedOn": heritagedata.ToursCheckedOn,
+	})
+}
+
+// TourFares returns what the operators charge now, read from their own sites.
+func (h *HeritageHandler) TourFares(w http.ResponseWriter, r *http.Request) {
+	ctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
+	defer cancel()
+	httputil.WriteJSON(w, http.StatusOK, h.fares.Get(ctx))
 }

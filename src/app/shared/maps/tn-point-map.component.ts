@@ -34,6 +34,10 @@ export interface MapPoint<T = unknown> {
   /** Fill token. */
   color: string;
   radius?: number;
+  /** Text in the pin (a stop number): draws a round badge instead of a dot. */
+  label?: string;
+  /** A labelled pin that stands out from the others. */
+  active?: boolean;
   /** Outline token (default: the white pin stroke). */
   ring?: string;
   ringWeight?: number;
@@ -68,7 +72,7 @@ export interface MapPoint<T = unknown> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'app-tn-point-map' },
   template: `
-    <ui-map-frame [size]="size()" [flush]="flush()" [count]="focusFirst() ? null : points().length" [countLabel]="countLabel()" [note]="focusFirst() ? '' : note()"
+    <ui-map-frame [size]="size()" [flush]="flush()" [count]="focusFirst() || hideCount() ? null : points().length" [countLabel]="countLabel()" [note]="focusFirst() ? '' : note()"
       [legend]="legend()" [(legendOpen)]="legendOpen" [basemaps]="basemaps()" [(basemap)]="basemap">
       <div #canvas class="ui-map-canvas" role="img" [attr.aria-label]="ariaLabel()"></div>
       @if (layers()) { <div uiMapLayers><ng-content select="[mapLayers]" /></div> }
@@ -89,10 +93,14 @@ export class TnPointMapComponent<T = unknown> implements AfterViewInit, OnDestro
   /** Optional polyline overlay (e.g. a district's rivers). */
   readonly lines = input<GeoJSON.FeatureCollection | null>(null);
   readonly linesColor = input('--water-2');
+  /** Dashed lines: a sequence of places, not a road. */
+  readonly linesDashed = input(false, { transform: booleanAttribute });
   readonly showLines = input(true);
   readonly legend = input<readonly MapLegendGroup[]>([]);
   readonly legendOpen = model(false);
   readonly countLabel = input('');
+  /** No point count: `note` says what the map shows. */
+  readonly hideCount = input(false, { transform: booleanAttribute });
   readonly note = input('');
   readonly ariaLabel = input('');
   readonly size = input<'fill' | 'section' | 'compact'>('fill');
@@ -271,7 +279,7 @@ export class TnPointMapComponent<T = unknown> implements AfterViewInit, OnDestro
           radius: r + 4, stroke: false, fillColor: tokenColor(p.halo), fillOpacity: 0.45, interactive: false,
         }));
       }
-      const m = L.circleMarker([p.lat, p.lng], {
+      const m = p.label ? this.labelPin(p) : L.circleMarker([p.lat, p.lng], {
         radius: r,
         color: p.ring ? tokenColor(p.ring) : stroke,
         weight: p.ringWeight ?? 1.6,
@@ -289,13 +297,22 @@ export class TnPointMapComponent<T = unknown> implements AfterViewInit, OnDestro
     }
   }
 
+  private labelPin(p: MapPoint<T>): L.Marker {
+    const size = p.active ? 30 : 24;
+    return L.marker([p.lat, p.lng], {
+      icon: L.divIcon({ className: `umap-num${p.active ? ' active' : ''}`, html: escMapText(p.label!), iconSize: [size, size] }),
+      keyboard: false,
+      zIndexOffset: p.active ? 500 : 0,
+    });
+  }
+
   private renderLines(fc: GeoJSON.FeatureCollection | null): void {
     if (!this.map) return;
     this.lineLayer?.remove();
     this.lineLayer = undefined;
     if (!fc?.features?.length) return;
     const color = tokenColor(this.linesColor());
-    this.lineLayer = L.geoJSON(fc, { style: () => ({ color, weight: 1.6, opacity: 0.85 }), interactive: false }).addTo(this.map);
+    this.lineLayer = L.geoJSON(fc, { style: () => ({ color, weight: this.linesDashed() ? 2.5 : 1.6, opacity: 0.85, dashArray: this.linesDashed() ? '2 7' : undefined }), interactive: false }).addTo(this.map);
     this.lineLayer.bringToBack();
     this.outline?.bringToBack();
     this.tiles?.bringToBack();

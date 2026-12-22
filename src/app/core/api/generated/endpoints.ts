@@ -148,6 +148,8 @@ export const Endpoints = {
   getHeritageSitesPoints: { method: 'GET', path: '/heritage/sites/points' },
   getHeritageSiteVisit: { method: 'GET', path: '/heritage/sites/{slug}/visit' },
   getHeritageSummary: { method: 'GET', path: '/heritage/summary' },
+  getHeritageTourFares: { method: 'GET', path: '/heritage/tours/fares' },
+  getHeritageTours: { method: 'GET', path: '/heritage/tours' },
   getHeritageTrip: { method: 'GET', path: '/heritage/trips/{slug}' },
   getHeritageTrips: { method: 'GET', path: '/heritage/trips' },
   getHome: { method: 'GET', path: '/home' },

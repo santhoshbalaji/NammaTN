@@ -18,6 +18,29 @@ export function fullMoonTimes(m: FullMoon, lang: Lang): string {
   return `${format(m.start, lang, MOMENT)} – ${format(m.end, lang, MOMENT)}`;
 }
 
+/** Day and short month for a calendar tile. */
+export function dayTile(date: string, lang: Lang): { day: string; month: string } {
+  return { day: String(Number(date.slice(8, 10))), month: format(date.slice(0, 10), lang, { month: 'short' }) };
+}
+
+/** Days from today in India until a date; negative once it has begun. */
+export function daysAway(date: string, now = new Date()): number {
+  const today = new Date(now.getTime() + 330 * 60000).toISOString().slice(0, 10);
+  return Math.round((Date.parse(date.slice(0, 10)) - Date.parse(today)) / 86400000);
+}
+
+/** When a fare was read, in the reader's words: "22 Dec, 9:05 pm". */
+export function readAt(iso: string, lang: Lang): string {
+  return new Intl.DateTimeFormat(lang === 'ta' ? 'ta-IN' : 'en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date(iso));
+}
+
+/** Google Maps route through all stops, from where the reader is; the last stop is the destination. */
+export function routeUrl(stops: readonly { lat: number; lng: number }[]): string {
+  const at = stops.slice(0, 10).map((s) => `${s.lat},${s.lng}`);
+  const last = at.pop();
+  return `https://www.google.com/maps/dir/?api=1&destination=${last}${at.length ? `&waypoints=${encodeURIComponent(at.join('|'))}` : ''}`;
+}
+
 /** Google Maps route from where the reader is. */
 export function directionsUrl(lat: number, lng: number): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
@@ -25,7 +48,7 @@ export function directionsUrl(lat: number, lng: number): string {
 
 /** Opens WhatsApp with the text ready to send; the reader picks the chat. */
 export function whatsappUrl(lines: string[], path: string, lang: Lang): string {
-  const url = `https://nammatn.in${path}${lang === 'ta' ? '?lang=ta' : ''}`;
+  const url = `https://nammatn.in${path}${lang === 'ta' ? (path.includes('?') ? '&' : '?') + 'lang=ta' : ''}`;
   return `https://wa.me/?text=${encodeURIComponent([...lines.filter(Boolean), url].join('\n'))}`;
 }
 

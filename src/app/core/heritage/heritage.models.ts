@@ -84,12 +84,52 @@ export interface LocalText {
   ta: string;
 }
 
+/** What a trip or tour is for; mirrors heritagedata.Interests. */
+export type Interest = 'pilgrim' | 'hills' | 'sea' | 'heritage' | 'city' | 'trek';
+
 export interface TripSummary {
   slug: string;
   kind: 'pilgrim' | 'day';
+  days: number;
+  for: Interest[];
   title: LocalText;
   summary: LocalText;
   stops: number;
+  /** [latitude, longitude] of the stops that have a place page. */
+  points: [number, number][];
+}
+
+export type TourOperator = 'ttdc' | 'tnstc' | 'irctc';
+
+/** A tour sold by a government operator; its fare comes from `TourFares`. */
+export interface GovTour {
+  id: string;
+  operator: TourOperator;
+  title: LocalText;
+  route: LocalText;
+  when: LocalText;
+  /** Starting cities. */
+  from: (LocalText & { id: string })[];
+  days: number;
+  for: Interest[];
+  /** Our own guide for the same route. */
+  trip?: string;
+  /** The operator's page for this tour. */
+  url: string;
+}
+
+export interface TourList {
+  tours: GovTour[];
+  /** When we last read the operators' lists, YYYY-MM-DD. */
+  checkedOn: string;
+}
+
+/** Fares read from the operators' sites today; an operator that did not answer is absent. */
+export interface TourFares {
+  fares: Record<string, number>;
+  /** Tours the operator no longer offers. */
+  gone: string[];
+  checkedAt: Partial<Record<TourOperator, string>>;
 }
 
 /** A festival or holiday; dates are YYYY-MM-DD. */
@@ -129,9 +169,11 @@ export interface TripStop {
   kmFromPrevious?: number;
 }
 
-export interface Trip extends Omit<TripSummary, 'stops'> {
+export interface Trip extends Omit<TripSummary, 'stops' | 'points'> {
   stops: TripStop[];
   tips: LocalText[];
+  /** Government tours on the same route. */
+  tours: GovTour[];
   fullMoons?: FullMoon[];
 }
 

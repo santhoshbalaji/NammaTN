@@ -9,6 +9,7 @@ import (
 
 	"nammatn/backend/internal/httputil"
 	"nammatn/backend/internal/store"
+	"nammatn/backend/internal/tourfares"
 )
 
 // HeritageHandler serves the public heritage layer: geocoded monuments, temples,
@@ -19,10 +20,11 @@ type HeritageHandler struct {
 	heritage *store.HeritageStore
 	issues   *store.IssueStore
 	visits   *store.VisitStore
+	fares    *tourfares.Service
 }
 
 func NewHeritageHandler(heritage *store.HeritageStore, issues *store.IssueStore, visits *store.VisitStore) *HeritageHandler {
-	return &HeritageHandler{heritage: heritage, issues: issues, visits: visits}
+	return &HeritageHandler{heritage: heritage, issues: issues, visits: visits, fares: tourfares.New()}
 }
 
 func heritageFilterFromQuery(r *http.Request) store.HeritageFilter {

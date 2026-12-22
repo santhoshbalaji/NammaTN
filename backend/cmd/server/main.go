@@ -2667,6 +2667,8 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Get("/heritage/sites/{slug}/visit", heritageHandler.Visit)
 			r.Get("/heritage/trips", heritageHandler.Trips)
 			r.Get("/heritage/trips/{slug}", heritageHandler.Trip)
+			r.Get("/heritage/tours", heritageHandler.Tours)
+			r.Get("/heritage/tours/fares", heritageHandler.TourFares)
 			r.With(conditionLimiter.Middleware).Post("/heritage/sites/{slug}/condition", heritageHandler.RecordCondition)
 			r.Get("/heritage/districts/{districtID}", heritageHandler.DistrictIdentity)
 

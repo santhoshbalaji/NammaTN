@@ -255,6 +255,14 @@ export class MapLayersDirective {}
     }
     ui-map-frame .leaflet-tooltip.umap-label::before { display: none; }
 
+    /* Numbered pins (the stops of a trip). */
+    ui-map-frame .umap-num {
+      display: grid; place-items: center; border-radius: var(--ds-radius-pill); border: 2px solid var(--map-pin-stroke);
+      background: var(--brand-fill); color: var(--text-inverse); box-shadow: var(--ds-shadow-xs);
+      font-size: var(--ds-text-micro); font-weight: 700; line-height: 1;
+    }
+    ui-map-frame .umap-num.active { font-size: var(--ds-text-meta); box-shadow: 0 0 0 4px var(--brand-soft), var(--ds-shadow-md); }
+
     /* ── Overlay chrome (count pill · Layers · Legend) ─────────────────── */
     ui-map-frame .umap-accent { color: var(--brand); width: 14px; height: 14px; flex-shrink: 0; }
     ui-map-frame .umap-caret { color: var(--text-muted); width: 14px; height: 14px; }

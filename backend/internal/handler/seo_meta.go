@@ -139,6 +139,10 @@ var seoTA = map[string]string{
 	"Heritage of Tamil Nadu":           "தமிழ்நாட்டின் மரபு",
 	seoVisitTitle:                      "தமிழ்நாடு சுற்றுலா: கோயில் நேரம், பயணங்கள், விழா நாட்கள்",
 	seoVisitDescription:                "தமிழ்நாட்டுக் கோயில்கள் திறக்கும் நேரம், புனிதப் பயணங்கள், ஒருநாள் சுற்றுலா, விழா நாட்கள், கிரிவல நேரம் — செல்லும் வழியும் பார்வையாளர் கருத்தும்.",
+	seoToursTitle:                      "தமிழ்நாடு அரசு சுற்றுலாக்கள்: TTDC, TNSTC, IRCTC",
+	seoToursDescription:                "TTDC, TNSTC, IRCTC வழங்கும் தமிழ்நாட்டுச் சுற்றுலாத் திட்டங்கள் — இன்றைய கட்டணம், நாட்கள், புறப்படும் ஊர், பதிவு செய்யும் அதிகாரப்பூர்வப் பக்கம்.",
+	"Government tours in Tamil Nadu":   "தமிழ்நாட்டில் அரசு சுற்றுலாக்கள்",
+	"My plan":                          "என் பயணத் திட்டம்",
 	"Visit Tamil Nadu":                 "தமிழ்நாட்டைக் காணுங்கள்",
 	"{name}: how to reach":             "{name}: செல்லும் வழி",
 	"{name}: timings and how to reach": "{name}: நேரமும் செல்லும் வழியும்",
@@ -805,6 +809,11 @@ var seoHubs = map[string]seoHub{
 		seoVisitDescription,
 		false,
 	},
+	seoToursPath: {
+		seoToursTitle,
+		seoToursDescription,
+		true,
+	},
 	"/heritage/timeline": {
 		"Tamil Nadu through time",
 		"Two thousand years in one scroll — the Sangam age, Pallavas, Cholas, Pandyas, Nayaks, the colonial centuries and modern Tamil Nadu, each linked to the monuments it left behind.",
@@ -848,6 +857,8 @@ var seoNoIndexRoutes = map[string]string{
 	"/design-system": "Design system",
 	// The petition start form (/makkal-arangam/new).
 	"/makkal-arangam/new": "Start a petition",
+	// The reader's own trip, kept on their device; a shared one is in ?p=.
+	"/visit/plan": "My plan",
 }
 
 // seoCanonicalParams mirrors CANONICAL_PARAMS (meta.service.ts) after lang:

@@ -14,6 +14,9 @@ import (
 const (
 	seoVisitTitle       = "Visit Tamil Nadu: temple timings, trips and festival dates"
 	seoVisitDescription = "Opening hours, pilgrim circuits, day trips, festival dates and girivalam times for Tamil Nadu, with how to reach each place and what visitors say about it."
+	seoToursPath        = "/visit/tours"
+	seoToursTitle       = "Government tours in Tamil Nadu: TTDC, TNSTC and IRCTC"
+	seoToursDescription = "Tour packages within Tamil Nadu sold by TTDC, TNSTC and IRCTC, with today’s fares, days and starting city, and the official page to book each one."
 )
 
 type seoFact struct{ Name, Value string }
@@ -61,7 +64,7 @@ func seoHeritagePage(base string, h *store.SEOHeritage, l seoI18n) seoPage {
 func seoTripPage(base string, t heritagedata.Trip, l seoI18n) seoPage {
 	page := seoPage{
 		Title: seoClip(l.text(t.Title), 66), Description: seoClip(l.text(t.Summary), 158),
-		Path: "/visit/" + t.Slug, Type: "article",
+		Path: "/visit/" + t.Slug, Type: "article", Image: "/visit-photos/" + t.Slug + ".jpg",
 	}
 	body := &seoPlaceBodyData{Title: l.text(t.Title), Text: []string{l.text(t.Summary)}, Hub: seoLink{seoHref("/visit", l), l.t("Visit Tamil Nadu")}}
 	items := []ldObject{}
@@ -88,4 +91,16 @@ func seoTripPage(base string, t heritagedata.Trip, l seoI18n) seoPage {
 	}
 	page.Body = body
 	return page
+}
+
+// seoAddTours writes every government tour with its official page into /visit/tours.
+func seoAddTours(base string, page *seoPage, l seoI18n) {
+	body := &seoPlaceBodyData{Title: l.t("Government tours in Tamil Nadu"), Text: []string{page.Description}, Hub: seoLink{seoHref("/visit", l), l.t("Visit Tamil Nadu")}}
+	items := []ldObject{}
+	for i, t := range shownTours(heritagedata.Tours, istNow()[:10]) {
+		body.Stops = append(body.Stops, seoStop{t.URL, l.text(t.Title), l.text(t.Route)})
+		items = append(items, ldObject{"@type": "ListItem", "position": i + 1, "name": l.text(t.Title), "url": t.URL})
+	}
+	page.JSONLD = ldObject{"@context": "https://schema.org", "@type": "ItemList", "name": body.Title, "url": base + page.Path, "itemListElement": items}
+	page.Body = body
 }
