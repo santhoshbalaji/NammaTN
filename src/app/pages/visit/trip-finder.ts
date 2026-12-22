@@ -60,6 +60,11 @@ export function pathKm(stops: readonly LatLng[]): number {
   return stops.slice(1).reduce((sum, s, i) => sum + distanceKm(stops[i], s), 0);
 }
 
+/** Two or more stops, all within 60 km of the first. */
+export function isCloseTogether(stops: readonly LatLng[]): boolean {
+  return stops.length > 1 && stops.every((s) => distanceKm(stops[0], s) < 60);
+}
+
 /** Keeps the first stop and always goes to the closest one left. */
 export function shorterOrder<T extends LatLng>(stops: readonly T[]): T[] {
   const left = stops.slice(1);

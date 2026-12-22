@@ -19,7 +19,7 @@ import { ToastService } from '../../ui/toast.service';
 import { RouteMapComponent } from './route-map.component';
 import { TripCardComponent } from './trip-card.component';
 import { TripFiltersComponent } from './trip-filters.component';
-import { CITIES, fits, nearestKm, type LatLng } from './trip-finder';
+import { CITIES, fits, isCloseTogether, nearestKm, type LatLng } from './trip-finder';
 import { TRIP_PHOTOS } from './trip-photos';
 import { calendarDates, dayTile, daysAway, fullMoonTimes } from './visit-format';
 import { injectVisitI18n, visitTabs } from './visit.i18n';
@@ -115,7 +115,7 @@ interface DateCard {
                 @if (shown(); as s) { <p class="map-title" aria-live="polite">{{ text(s.title) }}</p> }
                 <div class="map-box">
                   @defer (on viewport) {
-                    <app-route-map [stops]="stops()" [dots]="dots()" [zoom]="false" [count]="stopCount()" [ariaLabel]="i18n.t('Map of the trips; the chosen route is numbered')" (picked)="choose($event)" />
+                    <app-route-map [stops]="stops()" [dots]="dots()" [zoom]="close()" [count]="stopCount()" [ariaLabel]="i18n.t('Map of the trips; the chosen route is numbered')" (picked)="choose($event)" />
                   } @placeholder { <div class="map-wait" aria-hidden="true"></div> }
                 </div>
               </div>
@@ -245,6 +245,8 @@ export class VisitComponent implements OnInit {
     const t = this.shown();
     return (t?.points ?? []).map(([lat, lng], i) => ({ id: `${t!.slug}-${i}`, lat, lng, title: this.text(t!.title) }));
   });
+  /** Stops too near each other to tell apart on the map of the whole state. */
+  readonly close = computed(() => isCloseTogether(this.stops()));
   readonly stopCount = computed(() => {
     const n = this.shown()?.stops ?? 0;
     return n === 1 ? this.i18n.t('1 stop') : this.i18n.tf('{n} stops', { n });

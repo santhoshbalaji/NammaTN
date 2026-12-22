@@ -1,4 +1,4 @@
-import { fits, nearestKm, pathKm, shorterOrder } from './trip-finder';
+import { fits, isCloseTogether, nearestKm, pathKm, shorterOrder } from './trip-finder';
 
 const at = (lat: number, lng: number) => ({ lat, lng });
 
@@ -15,6 +15,12 @@ describe('trip finder', () => {
   it('measures to the closest stop', () => {
     expect(Math.round(nearestKm([[9.92, 78.12], [13.08, 80.27]], at(13.08, 80.27)))).toBe(0);
     expect(nearestKm([[9.92, 78.12]], at(13.08, 80.27))).toBeGreaterThan(400);
+  });
+
+  it('knows a one-town trip from one across the state', () => {
+    expect(isCloseTogether([at(13.03, 80.27), at(13.07, 80.26)])).toBe(true);
+    expect(isCloseTogether([at(13.03, 80.27), at(9.92, 78.12)])).toBe(false);
+    expect(isCloseTogether([at(12.23, 79.07)])).toBe(false);
   });
 
   it('shortens a zigzag, keeps the start and leaves a good order alone', () => {
