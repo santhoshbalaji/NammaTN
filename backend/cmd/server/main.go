@@ -1117,7 +1117,7 @@ func main() {
 	if err := heritage.SeedReconcile(ctx); err != nil {
 		log.Printf("seed heritage sites: %v", err)
 	}
-	heritageHandler := handler.NewHeritageHandler(heritage, issues)
+	heritageHandler := handler.NewHeritageHandler(heritage, issues, visits)
 
 	// Commitment status summary (builds on the progress/commitments store).
 	announcementsHandler := handler.NewAnnouncementsHandler(progress)
@@ -1829,6 +1829,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	voteLimiter := ratelimit.New(60, time.Minute)
 	anonLimiter := ratelimit.New(5, time.Hour)
 	visitLimiter := ratelimit.New(60, time.Minute)
+	conditionLimiter := ratelimit.New(60, time.Hour)
 	officialReplyLimiter := ratelimit.New(30, time.Minute)
 	clientLogLimiter := ratelimit.New(10, time.Minute)
 	feedbackLimiter := ratelimit.New(5, time.Hour)
@@ -2663,6 +2664,8 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Get("/heritage/summary", heritageHandler.Summary)
 			r.Get("/heritage/sites/{slug}", heritageHandler.Get)
 			r.Get("/heritage/sites/{slug}/nearby-issues", heritageHandler.NearbyIssues)
+			r.Get("/heritage/sites/{slug}/visit", heritageHandler.Visit)
+			r.With(conditionLimiter.Middleware).Post("/heritage/sites/{slug}/condition", heritageHandler.RecordCondition)
 			r.Get("/heritage/districts/{districtID}", heritageHandler.DistrictIdentity)
 
 			// Government schemes — public directory seeded from the Budget Citizen's Guide.

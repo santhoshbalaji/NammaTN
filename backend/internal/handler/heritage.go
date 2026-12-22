@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"encoding/json"
 	"net/http"
 	"strconv"
 
@@ -17,10 +18,11 @@ import (
 type HeritageHandler struct {
 	heritage *store.HeritageStore
 	issues   *store.IssueStore
+	visits   *store.VisitStore
 }
 
-func NewHeritageHandler(heritage *store.HeritageStore, issues *store.IssueStore) *HeritageHandler {
-	return &HeritageHandler{heritage: heritage, issues: issues}
+func NewHeritageHandler(heritage *store.HeritageStore, issues *store.IssueStore, visits *store.VisitStore) *HeritageHandler {
+	return &HeritageHandler{heritage: heritage, issues: issues, visits: visits}
 }
 
 func heritageFilterFromQuery(r *http.Request) store.HeritageFilter {
@@ -110,6 +112,70 @@ func (h *HeritageHandler) NearbyIssues(w http.ResponseWriter, r *http.Request) {
 		items = []store.Issue{}
 	}
 	httputil.WriteJSON(w, http.StatusOK, items)
+}
+
+// Visit returns what a visitor needs around one place: the railway station and
+// airport to use, the nearest government hospital and police station, and what
+// other visitors say about toilets, water and the like.
+func (h *HeritageHandler) Visit(w http.ResponseWriter, r *http.Request) {
+	site, ok := h.site(w, r)
+	if !ok {
+		return
+	}
+	out, err := h.heritage.Visit(r.Context(), site)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not load visit information")
+		return
+	}
+	httputil.WriteJSON(w, http.StatusOK, out)
+}
+
+// RecordCondition counts one visitor's answer about one facility of a place.
+// It stores totals only; a second answer from the same visitor on the same day
+// is not counted.
+func (h *HeritageHandler) RecordCondition(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Item string `json:"item"`
+		Good *bool  `json:"good"`
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1024)).Decode(&in); err != nil || in.Good == nil || !store.IsConditionItem(in.Item) {
+		httputil.WriteError(w, http.StatusBadRequest, "choose an item and say if it was good")
+		return
+	}
+	site, ok := h.site(w, r)
+	if !ok {
+		return
+	}
+	day, digest, err := h.visits.Digest(r.Context(), clientIP(r), r.UserAgent(), "condition", site.Slug, in.Item)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not save your answer")
+		return
+	}
+	counted, err := h.heritage.RecordCondition(r.Context(), site.ID, in.Item, *in.Good, day, digest)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not save your answer")
+		return
+	}
+	items, err := h.heritage.Condition(r.Context(), site.ID)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not load answers")
+		return
+	}
+	httputil.WriteJSON(w, http.StatusOK, map[string]any{"counted": counted, "condition": items})
+}
+
+// site loads the place named in the URL, or answers 404/500 and returns false.
+func (h *HeritageHandler) site(w http.ResponseWriter, r *http.Request) (*store.HeritageSite, bool) {
+	site, err := h.heritage.GetBySlug(r.Context(), chi.URLParam(r, "slug"))
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not load heritage site")
+		return nil, false
+	}
+	if site == nil {
+		httputil.WriteError(w, http.StatusNotFound, "heritage site not found")
+		return nil, false
+	}
+	return site, true
 }
 
 // DistrictIdentity returns one district's heritage strip: site count + GI-

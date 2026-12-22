@@ -57,7 +57,10 @@ func (s *HeritageStore) EnsureSchema(ctx context.Context) error {
 		ALTER TABLE heritage_sites ADD COLUMN IF NOT EXISTS visit_hours  TEXT NOT NULL DEFAULT '';
 		ALTER TABLE heritage_sites ADD COLUMN IF NOT EXISTS visit_entry  TEXT NOT NULL DEFAULT '';
 		ALTER TABLE heritage_sites ADD COLUMN IF NOT EXISTS visit_access TEXT NOT NULL DEFAULT '';`)
-	return err
+	if err != nil {
+		return err
+	}
+	return s.ensureConditionSchema(ctx)
 }
 
 // SeedReconcile upserts the curated catalog on every boot (keyed by slug), so
@@ -151,6 +154,12 @@ type HeritageSite struct {
 	VisitHours         string    `json:"visitHours,omitempty"`
 	VisitEntry         string    `json:"visitEntry,omitempty"`
 	VisitAccess        string    `json:"visitAccess,omitempty"`
+	VisitHoursLocal    string    `json:"visitHoursLocal,omitempty"`
+	VisitEntryLocal    string    `json:"visitEntryLocal,omitempty"`
+	VisitNote          string    `json:"visitNote,omitempty"`
+	VisitNoteLocal     string    `json:"visitNoteLocal,omitempty"`
+	VisitSourceURL     string    `json:"visitSourceUrl,omitempty"`
+	VisitCheckedOn     string    `json:"visitCheckedOn,omitempty"`
 	UpdatedAt          time.Time `json:"updatedAt"`
 }
 
@@ -275,6 +284,10 @@ func scanHeritageSite(row pgx.Row) (HeritageSite, error) {
 		&h.VisitHours, &h.VisitEntry, &h.VisitAccess, &h.UpdatedAt)
 	review := heritagedata.ReviewFor(h.Slug)
 	h.ReferenceSourceURL, h.ReferenceCheckedOn, h.ReferenceScope = review.SourceURL, review.CheckedOn, review.Scope
+	visit := heritagedata.VisitFor(h.Slug)
+	h.VisitHoursLocal, h.VisitEntryLocal = visit.HoursTa, visit.EntryTa
+	h.VisitNote, h.VisitNoteLocal = visit.Note, visit.NoteTa
+	h.VisitSourceURL, h.VisitCheckedOn = visit.SourceURL, visit.CheckedOn
 	return h, err
 }
 

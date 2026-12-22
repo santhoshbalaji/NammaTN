@@ -138,23 +138,35 @@ func (s *VisitStore) daySalt(ctx context.Context, day string) ([]byte, error) {
 	return salt, nil
 }
 
-// Record registers one visit and reports whether it was a new unique visitor for
-// the day. ip and userAgent are used ONLY to compute the salted one-way digest
-// and are never stored. seen is the browser's own answer; unknown values are
-// ignored.
-func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen SeenBefore) (bool, error) {
+// Digest returns today's date and the one-way digest of a visitor, to count one
+// person once a day. purpose keeps the digests of different counters apart.
+func (s *VisitStore) Digest(ctx context.Context, ip, userAgent string, purpose ...string) (string, []byte, error) {
 	day := time.Now().UTC().Format("2006-01-02")
 	salt, err := s.daySalt(ctx, day)
 	if err != nil {
-		return false, err
+		return "", nil, err
 	}
-
 	h := sha256.New()
 	h.Write(salt)
 	h.Write([]byte(ip))
 	h.Write([]byte{0}) // separator so ip+ua boundaries are unambiguous
 	h.Write([]byte(userAgent))
-	digest := h.Sum(nil)
+	for _, p := range purpose {
+		h.Write([]byte{0})
+		h.Write([]byte(p))
+	}
+	return day, h.Sum(nil), nil
+}
+
+// Record registers one visit and reports whether it was a new unique visitor for
+// the day. ip and userAgent are used ONLY to compute the salted one-way digest
+// and are never stored. seen is the browser's own answer; unknown values are
+// ignored.
+func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen SeenBefore) (bool, error) {
+	day, digest, err := s.Digest(ctx, ip, userAgent)
+	if err != nil {
+		return false, err
+	}
 
 	tag, err := s.pool.Exec(ctx,
 		`INSERT INTO visit_seen (day, visitor_hash) VALUES ($1, $2) ON CONFLICT DO NOTHING`,

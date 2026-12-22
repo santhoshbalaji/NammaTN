@@ -11546,6 +11546,103 @@
         ]
       }
     },
+    "/api/v1/heritage/sites/{slug}/visit": {
+      "get": {
+        "operationId": "getHeritageSiteVisit",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "Travel, nearby help and visitors' answers for one place",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/heritage/sites/{slug}/condition": {
+      "post": {
+        "operationId": "recordHeritageSiteCondition",
+        "tags": [
+          "heritage"
+        ],
+        "summary": "Count one visitor's answer about a facility of a place",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "item",
+                  "good"
+                ],
+                "properties": {
+                  "item": {
+                    "type": "string",
+                    "enum": [
+                      "toilets",
+                      "water",
+                      "clean",
+                      "access",
+                      "lights"
+                    ]
+                  },
+                  "good": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
     "/api/v1/heritage/districts/{districtId}": {
       "get": {
         "operationId": "getHeritageDistrictIdentity",
