@@ -239,6 +239,25 @@ func (s *PoliceStore) CorrectImplausibleRanks(ctx context.Context) (int, error) 
 	if _, err := s.pool.Exec(ctx, `UPDATE police_officers SET rank_order=4 WHERE rank_order=3 AND upper(designation) LIKE '%DEPUTY INSPECTOR GENERAL%'`); err != nil {
 		return 0, err
 	}
+	// Rows stored before RankOrder read abbreviated posts ("ADGP Operations").
+	unranked, err := s.pool.Query(ctx, `SELECT DISTINCT designation FROM police_officers WHERE rank_order = 99`)
+	if err != nil {
+		return 0, err
+	}
+	desigs, err := pgx.CollectRows(unranked, pgx.RowTo[string])
+	if err != nil {
+		return 0, err
+	}
+	for _, d := range desigs {
+		rank := policedata.RankOrder(d)
+		if rank == 99 {
+			continue
+		}
+		if _, err := s.pool.Exec(ctx, `UPDATE police_officers SET rank_order=$2, is_command=$3, updated_at=now()
+			WHERE rank_order=99 AND designation=$1`, d, rank, policedata.IsCommand(rank)); err != nil {
+			return 0, err
+		}
+	}
 	return len(fixes), nil
 }
 
@@ -519,6 +538,9 @@ func isPlaceholderOfficer(name string) bool {
 // quirks rather than the district head. officers must be command-rank, sorted
 // by rank_order ascending. Returns nil when nothing suitable exists.
 func pickHead(unitType string, officers []PoliceOfficer) *PoliceOfficer {
+	if unitType == "Special Unit" {
+		return pickWingHead(officers)
+	}
 	city := unitType == "City"
 	headPost := func(d string) bool {
 		u := strings.ToUpper(d)
@@ -562,6 +584,34 @@ func pickHead(unitType string, officers []PoliceOfficer) *PoliceOfficer {
 		}
 	}
 	return nil
+}
+
+// pickWingHead is the senior-most officer of a wing or headquarters office.
+// Two or more officers sharing the top rank (the DCRB lists one DSP per
+// district) means the page names no single head. A lone unranked officer heads
+// the office only as its "Director" (Forensic Laboratory).
+func pickWingHead(officers []PoliceOfficer) *PoliceOfficer {
+	var top *PoliceOfficer
+	tied := false
+	for i := range officers {
+		o := &officers[i]
+		if isPlaceholderOfficer(o.Name) {
+			continue
+		}
+		if o.RankOrder == 99 && !strings.EqualFold(strings.TrimSpace(o.Designation), "Director") {
+			continue
+		}
+		switch {
+		case top == nil || o.RankOrder < top.RankOrder:
+			top, tied = o, false
+		case o.RankOrder == top.RankOrder:
+			tied = true
+		}
+	}
+	if tied {
+		return nil
+	}
+	return top
 }
 
 // ListUnits returns every unit with its officers nested (command-first).

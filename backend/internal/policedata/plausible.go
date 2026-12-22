@@ -32,9 +32,11 @@ var postingRankPrefix = []struct{ prefix, designation string }{
 var seniorOffice = regexp.MustCompile(`\b(COP|JCOP|ADGP|IGP|DIG|DGP|JC|COMMISSIONER|ZONE|RANGE|HQ|HQRS|HEADQUARTERS?|DIRECTOR(ATE)?)\b|\bCITY$`)
 
 // PlausibleDesignation returns the designation to show for an officer and
-// whether it was corrected. Only senior ranks (DGP/ADGP/IGP/DIG) are checked.
+// whether it was corrected. Only senior ranks (DGP/ADGP/IGP/DIG) written out in
+// full are checked: that is how the old grid recorded them. Abbreviated posts
+// ("IGP Crime") come from the curated Contact Us pages.
 func PlausibleDesignation(designation, posting string) (string, bool) {
-	if RankOrder(designation) > 4 {
+	if _, short := shortRank(designation); short || RankOrder(designation) > 4 {
 		return designation, false
 	}
 	p := strings.ToUpper(strings.Join(strings.Fields(posting), " "))

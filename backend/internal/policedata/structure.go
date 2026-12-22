@@ -7,8 +7,13 @@ import "strings"
 // returns "" for an unrecognised designation. The official portal stores ALL-CAPS
 // full titles with an "OF POLICE" suffix.
 func RankAbbr(designation string) string {
+	if a, ok := shortRank(designation); ok {
+		return a.abbr
+	}
 	d := strings.ToUpper(designation)
 	switch {
+	case strings.Contains(d, "ASSISTANT INSPECTOR GENERAL"):
+		return "AIG"
 	case strings.Contains(d, "DIRECTOR GENERAL") && strings.Contains(d, "ADDITIONAL"):
 		return "ADGP"
 	case strings.Contains(d, "DIRECTOR GENERAL"):

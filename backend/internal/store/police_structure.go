@@ -499,7 +499,7 @@ func curatedHead(h *policedata.OrgHolder, headRank string) *OrgHead {
 	asOf, _ := time.Parse("2006-01-02", date)
 	abbr := policedata.RankAbbr(h.Title)
 	if abbr == "" {
-		abbr = leadingRankAbbr(h.Title)
+		abbr = policedata.RankAbbr(h.Title)
 	}
 	if abbr == "" {
 		abbr = headRank
@@ -507,22 +507,6 @@ func curatedHead(h *policedata.OrgHolder, headRank string) *OrgHead {
 	return &OrgHead{Name: h.Name, Designation: h.Title, RankAbbr: abbr, AsOf: asOf,
 		Source: h.SourceURL, SourceLabel: h.SourceLabel, Curated: true, Note: h.Note,
 		DateNotPublished: h.DateNotPublished}
-}
-
-// leadingRankAbbr reads the rank abbreviation that opens a designation, as the
-// official directories word posts ("ADGP, Welfare", "DIGP Vellore", "SP NIB").
-func leadingRankAbbr(title string) string {
-	first := strings.ToUpper(title)
-	if i := strings.IndexFunc(first, func(r rune) bool { return r < 'A' || r > 'Z' }); i >= 0 {
-		first = first[:i]
-	}
-	switch first {
-	case "DGP", "ADGP", "IGP", "DIG", "AIG", "SP", "ADSP", "DSP":
-		return first
-	case "DIGP":
-		return "DIG"
-	}
-	return ""
 }
 
 // headPersonKey folds a name for comparing two records of the same person
@@ -825,7 +809,7 @@ func matchPublicPosts(p policedata.PublicPosts, block []OrgOfficer) nodeOfficers
 	n.officers = append(heads, rest...)
 	if len(heads) == 1 {
 		h := heads[0]
-		n.head = &OrgHead{Name: h.Name, Designation: h.Designation, RankAbbr: leadingRankAbbr(h.Designation),
+		n.head = &OrgHead{Name: h.Name, Designation: h.Designation, RankAbbr: policedata.RankAbbr(h.Designation),
 			UnitID: h.UnitID, AsOf: h.AsOf, Source: "https://www.police.tn.gov.in"}
 	}
 	return n

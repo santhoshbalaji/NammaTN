@@ -91,7 +91,7 @@ import { PoliceChainComponent } from './police-chain.component';
                 <ui-async [state]="visibleOfficers().length ? 'ready' : 'empty'" [emptyText]="u.officerCount ? i18n.t('No command officers listed.') : i18n.t('police.tn.gov.in does not publish an officer list for this office. NammaTN lists officers only from the official Contact Us pages.')">
                   @for (g of rankGroups(); track g.key) {
                     <section class="po-group" [id]="g.anchor" [attr.aria-labelledby]="g.anchor + '-h'">
-                      <h3 class="po-group-h" [id]="g.anchor + '-h'">{{ g.title | displayCase }}@if (g.abbr) { <span class="po-abbr"> ({{ g.abbr }})</span> } · {{ g.officers.length }}</h3>
+                      <h3 class="po-group-h" [id]="g.anchor + '-h'">{{ g.title | displayCase }}@if (g.abbr && g.abbr !== g.title) { <span class="po-abbr"> ({{ g.abbr }})</span> } · {{ g.officers.length }}</h3>
                       <ul class="dt-list">
                         @for (o of g.officers; track o.id) {
                           <li>
@@ -217,7 +217,7 @@ export class PoliceOfficeDetailComponent implements OnInit {
       const key = (o.rankAbbr || o.designation || '').trim().toUpperCase();
       let g = groups.get(key);
       if (!g) {
-        g = { key, abbr: o.rankAbbr ?? '', title: o.designation || o.rankAbbr || '', anchor: rankAnchor(key), officers: [] };
+        g = { key, abbr: o.rankAbbr ?? '', title: RANK_TITLES[key] ?? (o.designation || o.rankAbbr || ''), anchor: rankAnchor(key), officers: [] };
         groups.set(key, g);
       }
       g.officers.push(o);
@@ -296,6 +296,23 @@ interface RankGroup {
   anchor: string;
   officers: PoliceOfficer[];
 }
+
+/**
+ * Group headings for ranks whose officers hold differently worded posts
+ * ("IGP Admin", "IGP Welfare" → one group). Keyed by RankGroup.key.
+ */
+const RANK_TITLES: Record<string, string> = {
+  DGP: 'Director General of Police',
+  ADGP: 'Additional Director General of Police',
+  IGP: 'Inspector General of Police',
+  DIG: 'Deputy Inspector General of Police',
+  AIG: 'Assistant Inspector General of Police',
+  SP: 'Superintendent of Police',
+  'ADDL. SP': 'Additional Superintendent of Police',
+  DSP: 'Deputy Superintendent of Police',
+  DCP: 'Deputy Commissioner of Police',
+  ACP: 'Assistant Commissioner of Police',
+};
 
 /** "ADDL. SP" → "rank-addl-sp": a stable in-page anchor for a rank. */
 function rankAnchor(key: string): string {
