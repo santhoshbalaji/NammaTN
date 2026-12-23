@@ -33,10 +33,17 @@ export class BrowserPushService {
     return this.isBrowser && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   }
 
+  /** Opened from its own icon, not in a browser tab. */
+  private get homeScreen(): boolean {
+    return (navigator as { standalone?: boolean }).standalone === true || !!window.matchMedia?.('(display-mode: standalone)').matches;
+  }
+
   /** The state to show for a use that is wanted, or not. */
   state(wanted: boolean): AlertState {
     if (!this.isBrowser) return 'none';
-    if (!this.possible) return this.iphone && !('PushManager' in window) ? 'install' : 'none';
+    // In a tab an iPhone refuses without asking, which would look like "blocked".
+    if (this.iphone && !this.homeScreen) return 'install';
+    if (!this.possible) return 'none';
     if (Notification.permission === 'denied') return 'blocked';
     return Notification.permission === 'granted' && wanted ? 'on' : 'off';
   }

@@ -65,7 +65,7 @@ import { ToastService } from '../../ui/toast.service';
                 @else { <p><strong>{{ i18n.t('Alerts are off.') }}</strong> {{ i18n.t('Turn them on to hear about holidays, filling dams, new officers and petitions. At most one a day.') }}</p> }
               }
               @case ('blocked') { <p>{{ i18n.t(iphone ? 'Alerts are blocked. If NammaTN is listed in your iPhone Settings under Notifications, allow it there. If not, remove NammaTN from the Home Screen, add it again from Safari, and tap Allow when asked.' : 'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</p> }
-              @case ('install') { <p>{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.') }}</p> }
+              @case ('install') { <p>{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen with Open as Web App on, and open NammaTN from its new icon.') }}</p> }
               @default { <p>{{ i18n.t('This browser cannot show alerts. Your districts are still saved here.') }}</p> }
             }
           </div>

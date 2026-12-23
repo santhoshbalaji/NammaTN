@@ -937,7 +937,7 @@ export const TA: Record<string, string> = {
   'The alerts could not be changed. Please try again.': 'அறிவிப்புகளை மாற்ற முடியவில்லை. மீண்டும் முயலவும்.',
   'Alerts are blocked. If NammaTN is listed in your iPhone Settings under Notifications, allow it there. If not, remove NammaTN from the Home Screen, add it again from Safari, and tap Allow when asked.': 'அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. ஐபோன் Settings-இல் Notifications பட்டியலில் NammaTN இருந்தால் அங்கே அனுமதியுங்கள். இல்லையெனில், முகப்புத் திரையிலிருந்து NammaTN-ஐ நீக்கி, Safari-யிலிருந்து மீண்டும் சேர்த்து, கேட்கும்போது Allow என்பதைத் தட்டுங்கள்.',
   'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.': 'இந்தத் தளத்தின் அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. இயக்க, உலாவி அமைப்புகளில் nammatn.in அறிவிப்புகளை அனுமதியுங்கள்.',
-  'To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.': 'iPhone-இல் அறிவிப்புகள் பெற, Share என்பதைத் தட்டி, Add to Home Screen தேர்ந்து, அங்கிருந்து நம்ம TN-ஐத் திறக்கவும்.',
+  'To get alerts on an iPhone, tap Share, then Add to Home Screen with Open as Web App on, and open NammaTN from its new icon.': 'iPhone-இல் அறிவிப்புகள் பெற, Share என்பதைத் தட்டி, Open as Web App இயக்கத்தில் இருக்க Add to Home Screen தேர்ந்து, புதிய ஐகானிலிருந்து NammaTN-ஐத் திறக்கவும்.',
 
   // ── Common actions / labels ───────────────────────────────────────────────
   'Search': 'தேடு',

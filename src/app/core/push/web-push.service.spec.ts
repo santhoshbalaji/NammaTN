@@ -5,6 +5,7 @@ import { SwPush } from '@angular/service-worker';
 import { BehaviorSubject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AreaService } from '../areas/area.service';
+import { BrowserPushService } from './browser-push.service';
 import { WebPushService } from './web-push.service';
 
 const sub = { toJSON: () => ({ endpoint: 'https://push.example/1', keys: { p256dh: 'p', auth: 'a' } }) } as unknown as PushSubscription;
@@ -105,6 +106,17 @@ describe('browser alerts', () => {
     expect(await done).toBe(true);
     expect(area.alerts()).toBe('on');
     expect(area.turningOn()).toBe(false);
+  });
+
+  it('sends an iPhone tab to the Home Screen, and lets the Home Screen app ask', () => {
+    const browser = TestBed.inject(BrowserPushService);
+    permission.permission = 'denied'; // what an iPhone tab says without having asked
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)', platform: 'iPhone', maxTouchPoints: 5 });
+    expect(browser.state(false)).toBe('install');
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)', platform: 'iPhone', maxTouchPoints: 5, standalone: true });
+    expect(browser.state(false)).toBe('blocked');
+    permission.permission = 'default';
+    expect(browser.state(false)).toBe('off');
   });
 
   it('stays off when refused, and says so when the push service fails', async () => {
