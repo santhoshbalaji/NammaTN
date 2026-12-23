@@ -17,6 +17,7 @@ import {
   LucideLandPlot,
   LucideZap,
   LucideBriefcase,
+  LucideHandCoins,
   LucideFactory,
   type LucideIcon
 } from '@lucide/angular';
@@ -222,6 +223,17 @@ export const CIVIC_MODULES: CivicModule[] = [
     icon: LucideBriefcase,
     route: '/jobs',
     blurb: 'Jobs open now in your district, TNPSC, TRB and UPSC',
+    group: 'Services',
+    placeAware: false,
+    status: 'live'
+  },
+  {
+    id: 'benefits',
+    label: 'Which benefits can I get?',
+    labelTa: 'எனக்கு எந்த அரசு உதவிகள் கிடைக்கும்?',
+    icon: LucideHandCoins,
+    route: '/benefits',
+    blurb: 'Pensions, scholarships, loans and how to apply',
     group: 'Services',
     placeAware: false,
     status: 'live'

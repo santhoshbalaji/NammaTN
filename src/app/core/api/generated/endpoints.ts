@@ -94,6 +94,7 @@ export const Endpoints = {
   getAssemblyConstituencies: { method: 'GET', path: '/assembly-constituencies' },
   getAssemblyConstituencyBoundaries: { method: 'GET', path: '/assembly-constituency-boundaries' },
   getAuthMe: { method: 'GET', path: '/auth/me' },
+  getBenefits: { method: 'GET', path: '/benefits' },
   getBudget: { method: 'GET', path: '/budget' },
   getBudgetAnalysis: { method: 'GET', path: '/budget/analysis' },
   getBudgetAppropriationAccounts: { method: 'GET', path: '/budget/appropriation-accounts' },

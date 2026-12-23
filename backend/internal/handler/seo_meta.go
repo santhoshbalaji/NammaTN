@@ -145,6 +145,15 @@ var seoTA = map[string]string{
 	seoJobHubDescription:                     "தமிழ்நாட்டில் இன்று விண்ணப்பிக்கக்கூடிய அரசு வேலைகள்: 38 மாவட்டங்கள், TNPSC, TRB, UPSC. கடைசி நாளும் அதிகாரப்பூர்வ அறிவிப்பும் உடன்.",
 	seoJobTitle:                              "{district} மாவட்ட அரசு வேலைவாய்ப்பு: கடைசி நாள், அறிவிப்பு",
 	seoJobDesc:                               "{district} மாவட்டத்தில் இப்போது விண்ணப்பிக்கக்கூடிய அரசு வேலைகள்: கடைசி நாள், அதிகாரப்பூர்வ அறிவிப்பு. TNPSC, TRB, UPSC தேர்வுகளும் உடன்.",
+	"Which benefits can I get?":              "எனக்கு எந்த அரசு உதவிகள் கிடைக்கும்?",
+	seoBenefitHubTitle:                       "தமிழக அரசுத் திட்டங்கள்: எனக்கு எந்த உதவி கிடைக்கும்?",
+	seoBenefitHubDescription:                 "சில கேள்விகளுக்குப் பதில் சொல்லுங்கள்; உங்களுக்குக் கிடைக்கக்கூடிய ஓய்வூதியம், கல்வி உதவித்தொகை, கடன், பிற அரசு உதவிகளைப் பாருங்கள். ஆவணங்கள், விண்ணப்பிக்கும் முறையுடன்.",
+	seoBenefitTitle:                          "{scheme}: யாருக்குக் கிடைக்கும், எப்படி விண்ணப்பிப்பது",
+	seoBenefitDesc:                           "{scheme}: {get}. யாருக்குக் கிடைக்கும், தேவையான ஆவணங்கள், விண்ணப்பிக்கும் முறை, அதிகாரப்பூர்வ ஆதாரம்.",
+	"Who can get it":                         "யாருக்குக் கிடைக்கும்",
+	"Papers":                                 "ஆவணங்கள்",
+	"How to apply":                           "எப்படி விண்ணப்பிப்பது",
+	"Where to ask":                           "எங்கே கேட்பது",
 	"Dam levels today":                       "இன்றைய அணை நீர்மட்டம்",
 	"My Area":                                "என் பகுதி",
 	"Dam levels in {name} district":          "{name} மாவட்ட அணைகளின் நீர்மட்டம்",
@@ -837,6 +846,11 @@ var seoHubs = map[string]seoHub{
 	seoWardHubPath: {
 		seoWardHubTitle,
 		seoWardHubDescription,
+		false,
+	},
+	seoBenefitHubPath: {
+		seoBenefitHubTitle,
+		seoBenefitHubDescription,
 		false,
 	},
 	seoJobHubPath: {

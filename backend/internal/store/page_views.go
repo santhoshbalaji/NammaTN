@@ -16,7 +16,7 @@ const maxPagesPerDay = 5000
 const pageMonthsKept = 25
 
 // publicSections are the first path segments whose pages are counted.
-var publicSections = segments(`about announcements assemblies budget contributions dams departments
+var publicSections = segments(`about announcements assemblies benefits budget contributions dams departments
 	design-system disclaimer districts energy explore feedback government heritage hospitals industries
 	issues jobs login makkal-arangam my-area my-ward natural-resources notifications open-data police privacy
 	profile report roads tamil-nadu terms visit water-resources welcome workforce`)

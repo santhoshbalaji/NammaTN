@@ -96,6 +96,7 @@ object ApiEndpoints {
     val getAssemblyConstituencies = ApiEndpoint("GET", "/assembly-constituencies")
     val getAssemblyConstituencyBoundaries = ApiEndpoint("GET", "/assembly-constituency-boundaries")
     val getAuthMe = ApiEndpoint("GET", "/auth/me")
+    val getBenefits = ApiEndpoint("GET", "/benefits")
     val getBudget = ApiEndpoint("GET", "/budget")
     val getBudgetAnalysis = ApiEndpoint("GET", "/budget/analysis")
     val getBudgetAppropriationAccounts = ApiEndpoint("GET", "/budget/appropriation-accounts")

@@ -94,6 +94,7 @@ enum APIEndpoints {
     static let getAssemblyConstituencies = (method: "GET", path: "/assembly-constituencies")
     static let getAssemblyConstituencyBoundaries = (method: "GET", path: "/assembly-constituency-boundaries")
     static let getAuthMe = (method: "GET", path: "/auth/me")
+    static let getBenefits = (method: "GET", path: "/benefits")
     static let getBudget = (method: "GET", path: "/budget")
     static let getBudgetAnalysis = (method: "GET", path: "/budget/analysis")
     static let getBudgetAppropriationAccounts = (method: "GET", path: "/budget/appropriation-accounts")

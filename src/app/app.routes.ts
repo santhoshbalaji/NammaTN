@@ -236,6 +236,10 @@ export const routes: Routes = [
       { path: 'jobs', title: 'Government jobs in Tamil Nadu open now: 38 districts and TNPSC', data: { description: 'Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC, TRB and UPSC. Checked every day.' }, loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
       { path: 'jobs/:district', title: 'Government jobs open now', loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
 
+      // ── Which government benefits a person may get; the answers stay in the browser. ──
+      { path: 'benefits', title: 'Tamil Nadu government schemes: which benefits can I get?', data: { description: 'Answer a few questions and see the pensions, scholarships, loans and other Tamil Nadu government help you may get, with the papers and how to apply.' }, loadComponent: () => import('./pages/benefits/benefits.component').then((m) => m.BenefitsComponent) },
+      { path: 'benefits/:slug', title: 'Who can get it, how to apply', loadComponent: () => import('./pages/benefits/benefit.component').then((m) => m.BenefitComponent) },
+
       { path: 'dams', title: 'Dam water levels in Tamil Nadu today: Mettur, Vaigai and 87 more', data: { description: 'Today’s water level and storage in 89 dams and lakes of Tamil Nadu, from the Government’s daily report, with the change since yesterday and last year.' }, loadComponent: () => import('./pages/dams/dams.component').then((m) => m.DamsComponent) },
       { path: 'dams/:slug', title: 'Dam levels today', loadComponent: () => import('./pages/dams/dam-detail.component').then((m) => m.DamDetailComponent) },
 

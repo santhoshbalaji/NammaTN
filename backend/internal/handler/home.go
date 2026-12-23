@@ -320,6 +320,7 @@ func homeModules() []homeModule {
 		{Key: "my-ward", Title: "Who runs my ward now?", TitleLocal: "என் வார்டு இப்போது யார் பொறுப்பில்?", Icon: "house", Route: "/my-ward", Enabled: true},
 		{Key: "my-area", Title: "My Area", TitleLocal: "என் பகுதி", Icon: "bell", Route: "/my-area", Enabled: true},
 		{Key: "jobs", Title: "Government jobs", TitleLocal: "அரசு வேலைகள்", Icon: "briefcase", Route: "/jobs", Enabled: true},
+		{Key: "benefits", Title: "Which benefits can I get?", TitleLocal: "எனக்கு எந்த அரசு உதவிகள் கிடைக்கும்?", Icon: "hand-coins", Route: "/benefits", Enabled: true},
 		{Key: "dams", Title: "Dam levels today", TitleLocal: "இன்றைய அணை நீர்மட்டம்", Icon: "droplets", Route: "/dams", Enabled: true},
 		{Key: "visit", Title: "Visit Tamil Nadu", TitleLocal: "தமிழ்நாட்டைக் காணுங்கள்", Icon: "compass", Route: "/visit", Enabled: true},
 		{Key: "heritage", Title: "Heritage & history", TitleLocal: "மரபு & வரலாறு", Icon: "landmark", Route: "/heritage", Enabled: true},

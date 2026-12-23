@@ -1,0 +1,70 @@
+import type { I18nService } from '../../core/i18n/i18n.service';
+import { injectAreaI18n } from '../../shared/area/area.i18n';
+
+/** Tamil strings of the benefits finder; loaded with it only. Questions and schemes come from the server in both languages. */
+const BENEFITS_TA: Readonly<Record<string, string>> = {
+  'Answer a few simple questions to see the pensions, scholarships, loans and other help you may get, and how to apply.': 'சில எளிய கேள்விகளுக்குப் பதில் சொல்லுங்கள். உங்களுக்குக் கிடைக்கக்கூடிய ஓய்வூதியம், கல்வி உதவித்தொகை, கடன், பிற உதவிகளையும் விண்ணப்பிக்கும் முறையையும் பாருங்கள்.',
+  'Your answers stay on this device': 'உங்கள் பதில்கள் இந்தக் கருவியிலேயே இருக்கும்',
+  'We never see them, and they are forgotten when you close this tab.': 'அவற்றை நாங்கள் பார்ப்பதில்லை; இந்தப் பக்கத்தை மூடியதும் அழிந்துவிடும்.',
+  'The schemes could not be loaded. Please try again in a few minutes.': 'திட்டங்களை ஏற்ற முடியவில்லை. சில நிமிடங்களில் மீண்டும் முயலுங்கள்.',
+  'Find help for one person': 'ஒருவருக்கான உதவியைக் கண்டறியுங்கள்',
+  'Answer for the person who needs help. For a child or a parent, answer as if you were them.': 'உதவி தேவைப்படுபவரின் விவரங்களைச் சொல்லுங்கள். குழந்தைக்கு அல்லது பெற்றோருக்கு என்றால், அவர்களுடைய விவரங்களைத் தாருங்கள்.',
+  'Start': 'தொடங்கு',
+  'It takes about a minute. You can skip any question.': 'சுமார் ஒரு நிமிடம் ஆகும். எந்தக் கேள்வியையும் தவிர்க்கலாம்.',
+  'Question {n} of {total}': 'கேள்வி {n} / {total}',
+  'Age in years': 'வயது (ஆண்டுகள்)',
+  'Enter an age from 0 to 120.': '0 முதல் 120 வரை ஒரு வயதை உள்ளிடுங்கள்.',
+  'Skip': 'தவிர்',
+  'Previous': 'முந்தையது',
+  'See my results': 'முடிவுகளைப் பார்',
+  'Your answers': 'உங்கள் பதில்கள்',
+  'Age {n}': 'வயது {n}',
+  'Skipped': 'தவிர்த்தவை',
+  'Start again': 'மீண்டும் தொடங்கு',
+  'Change this answer: {answer}': 'இந்தப் பதிலை மாற்று: {answer}',
+  'You may qualify': 'உங்களுக்குக் கிடைக்கலாம்',
+  'Check these': 'இவற்றைச் சரிபாருங்கள்',
+  'All schemes': 'எல்லாத் திட்டங்களும்',
+  'Which schemes to show': 'எந்தத் திட்டங்களைக் காட்ட வேண்டும்',
+  'Your answers meet the rules we asked about. Read what else is needed; the office decides.': 'நாங்கள் கேட்ட விதிகளுக்கு உங்கள் பதில்கள் பொருந்துகின்றன. வேறு என்ன தேவை என்பதைப் படியுங்கள்; அலுவலகமே முடிவு செய்யும்.',
+  'You skipped a question, or the official page leaves something open. Look at the reason on each.': 'நீங்கள் ஒரு கேள்வியைத் தவிர்த்திருக்கலாம், அல்லது அதிகாரப்பூர்வ பக்கத்தில் ஏதோ தெளிவாக இல்லை. ஒவ்வொன்றிலும் உள்ள காரணத்தைப் பாருங்கள்.',
+  'Kind of help': 'உதவியின் வகை',
+  'All kinds of help': 'எல்லா வகை உதவிகளும்',
+  'Search schemes': 'திட்டங்களைத் தேடு',
+  'Scheme or word: pension, sewing': 'திட்டம் அல்லது சொல்: ஓய்வூதியம், தையல்',
+  'schemes': 'திட்டங்கள்',
+  'No scheme matches here. Try another word, another kind or all schemes.': 'பொருந்தும் திட்டம் இல்லை. வேறு சொல், வேறு வகை அல்லது எல்லாத் திட்டங்களையும் பாருங்கள்.',
+  'Fits': 'பொருந்துகிறது',
+  'To check': 'சரிபார்க்க',
+  'Also needed': 'மேலும் தேவை',
+  'Is something missing or wrong?': 'ஏதாவது விடுபட்டதா, தவறா?',
+  'Tell us': 'எங்களிடம் சொல்லுங்கள்',
+  'We list {n} schemes, with rules from the departments’ own pages. NammaTN is not a government office and takes no applications. The office that gives the help decides.': '{n} திட்டங்களை, துறைகளின் சொந்தப் பக்கங்களில் உள்ள விதிகளுடன் தருகிறோம். நம்ம TN அரசு அலுவலகம் அல்ல; விண்ணப்பம் பெறாது. உதவி வழங்கும் அலுவலகமே முடிவு செய்யும்.',
+  'Rules checked': 'விதிகள் சரிபார்த்தது',
+  // One scheme
+  'We have no scheme at this address.': 'இந்த முகவரியில் திட்டம் எதுவும் இல்லை.',
+  'See all schemes': 'எல்லாத் திட்டங்களையும் பார்',
+  'What you get': 'என்ன கிடைக்கும்',
+  'By your answers, you may qualify.': 'உங்கள் பதில்களின்படி, உங்களுக்குக் கிடைக்கலாம்.',
+  'By your answers, some rules need checking.': 'உங்கள் பதில்களின்படி, சில விதிகளைச் சரிபார்க்க வேண்டும்.',
+  'By your answers, this does not fit you.': 'உங்கள் பதில்களின்படி, இது உங்களுக்குப் பொருந்தாது.',
+  'Can I get this?': 'எனக்கு இது கிடைக்குமா?',
+  'Answer the questions': 'கேள்விகளுக்குப் பதில் சொல்லுங்கள்',
+  'Not sure': 'உறுதியாகத் தெரியவில்லை',
+  'Does not fit': 'பொருந்தவில்லை',
+  'Everyone with the points below': 'கீழே உள்ளவை பொருந்தும் எல்லோருக்கும்',
+  'The office asks for these.': 'அலுவலகம் இவற்றைக் கேட்கும்.',
+  'The official page gives no list. Offices usually ask for these; check before you go.': 'அதிகாரப்பூர்வ பக்கத்தில் பட்டியல் இல்லை. பொதுவாக இவற்றைக் கேட்பார்கள்; செல்வதற்கு முன் உறுதி செய்யுங்கள்.',
+  'Income, community, widow and other certificates are issued through e-Sevai.': 'வருமானம், சாதி, விதவை உள்ளிட்ட சான்றிதழ்களை இ-சேவை மூலம் பெறலாம்.',
+  'Never pay anyone to get a benefit': 'அரசு உதவி பெற யாருக்கும் பணம் கொடுக்காதீர்கள்',
+  'Apply only at the office or website named here. If someone asks for a bribe, complain to the Directorate of Vigilance and Anti-Corruption: 1064.': 'இங்கே உள்ள அலுவலகத்தில் அல்லது இணையதளத்தில் மட்டும் விண்ணப்பியுங்கள். யாராவது லஞ்சம் கேட்டால், லஞ்ச ஒழிப்புத் துறைக்குப் புகார் செய்யுங்கள்: 1064.',
+  'Other help of this kind': 'இதே வகையில் பிற உதவிகள்',
+  'Send on WhatsApp': 'WhatsApp-இல் அனுப்பு',
+  'We compare the rules with these pages. NammaTN is not a government office; the office that gives the help decides.': 'விதிகளை இந்தப் பக்கங்களுடன் ஒப்பிட்டுச் சரிபார்க்கிறோம். நம்ம TN அரசு அலுவலகம் அல்ல; உதவி வழங்கும் அலுவலகமே முடிவு செய்யும்.',
+};
+
+export function injectBenefitsI18n(): I18nService {
+  const i18n = injectAreaI18n();
+  i18n.extend(BENEFITS_TA);
+  return i18n;
+}

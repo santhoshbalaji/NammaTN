@@ -14,6 +14,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"nammatn/backend/internal/benefitdata"
 	"nammatn/backend/internal/damdata"
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
@@ -67,7 +68,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/jobs", "/dams", "/my-area", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/jobs", "/benefits", "/dams", "/my-area", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
@@ -80,7 +81,7 @@ var sitemapStatic = []string{
 type sitemapEntry struct{ path, lastmod string }
 
 // sitemapSections is the fixed list of child sitemaps, in index order.
-var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards", "dams", "jobs"}
+var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards", "dams", "jobs", "benefits"}
 
 // sitemapRecords lists simple per-record sections: a path prefix and a query
 // returning each record's URL key (id or slug).
@@ -265,6 +266,10 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 	case "jobs":
 		for _, name := range slices.Sorted(maps.Keys(warddata.DistrictTa)) {
 			add(seoJobHubPath+"/"+warddata.DistrictSlug(name), "")
+		}
+	case "benefits":
+		for _, s := range benefitdata.Schemes() {
+			add(seoBenefitHubPath+"/"+s.Slug, benefitdata.Checked)
 		}
 	case "dams":
 		// The level changes every day, so the newest report is the change date.

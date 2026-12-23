@@ -409,6 +409,24 @@ export function jobsMeta(district: { slug: string; name: string } | null, i18n: 
   };
 }
 
+/** `/benefits` and `/benefits/:slug`. Mirrors seo_benefits.go. */
+export function benefitsMeta(scheme: { slug: string; name: string; get: string } | null, i18n: MetaI18n): PageMeta {
+  if (!scheme) {
+    return {
+      title: i18n.t('Tamil Nadu government schemes: which benefits can I get?'),
+      description: i18n.t('Answer a few questions and see the pensions, scholarships, loans and other Tamil Nadu government help you may get, with the papers and how to apply.'),
+      url: '/benefits',
+    };
+  }
+  const p = { scheme: scheme.name, get: scheme.get };
+  return {
+    title: clipTitle(i18n.tf('{scheme}: who can get it, how to apply', p), 66),
+    description: clip(i18n.tf('{scheme}: {get}. Who can get it in Tamil Nadu, the papers to keep ready, the steps to apply and the official source.', p)),
+    url: `/benefits/${scheme.slug}`,
+    type: 'article',
+  };
+}
+
 /** `/departments/:slug/budget` — the department's money (figures left out: one source of truth, the page). */
 export function departmentBudgetMeta(d: { slug: string; name: string }, i18n: MetaI18n): PageMeta {
   return {

@@ -92,6 +92,30 @@
         }
       }
     },
+    "/api/v1/benefits": {
+      "get": {
+        "operationId": "getBenefits",
+        "tags": [
+          "benefits"
+        ],
+        "summary": "The questions and schemes of the benefits finder; answers are compared in the browser",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/jobs": {
       "get": {
         "operationId": "getJobs",

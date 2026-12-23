@@ -1,0 +1,136 @@
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, Injector, PLATFORM_ID, afterNextRender, computed, inject, input, output, signal, viewChild } from '@angular/core';
+import { HlmButton } from '@spartan-ng/helm/button';
+import { HlmCard } from '@spartan-ng/helm/card';
+import { HlmCheckbox } from '@spartan-ng/helm/checkbox';
+import { HlmLabel } from '@spartan-ng/helm/label';
+import { HlmProgressImports } from '@spartan-ng/helm/progress';
+import { HlmRadio, HlmRadioGroup, HlmRadioIndicator } from '@spartan-ng/helm/radio-group';
+import { type Answers, NONE, asked, offered, tidy } from '../../core/benefits/benefit-match';
+import type { BenefitQuestion } from '../../core/benefits/benefits.models';
+import { BenefitsService } from '../../core/benefits/benefits.service';
+import { localText } from '../../shared/area/dam-text';
+import { InputDirective } from '../../ui/input.directive';
+import { injectBenefitsI18n } from './benefits.i18n';
+
+/** The finder's questions, one at a time. Each can be skipped; the answers go to `BenefitsService` only. */
+@Component({
+  selector: 'app-benefit-questions',
+  imports: [HlmButton, HlmCard, HlmCheckbox, HlmLabel, HlmProgressImports, HlmRadio, HlmRadioGroup, HlmRadioIndicator, InputDirective],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @if (question(); as q) {
+      <form hlmCard class="quiz" (submit)="$event.preventDefault(); next()">
+        <p class="count" id="bq-count">{{ i18n.tf('Question {n} of {total}', { n: at() + 1, total: shown().length }) }}</p>
+        <hlm-progress [value]="(100 * (at() + 1)) / shown().length" aria-labelledby="bq-count"><hlm-progress-indicator /></hlm-progress>
+        <h2 class="ask" id="bq-ask" tabindex="-1" #heading>{{ text(q.label) }}</h2>
+        @if (q.help) { <p class="help" id="bq-help">{{ text(q.help) }}</p> }
+        @switch (q.type) {
+          @case ('number') {
+            <label hlmLabel for="bq-age">{{ i18n.t('Age in years') }}</label>
+            <input hlmInput id="bq-age" class="age" type="text" inputmode="numeric" maxlength="3" autocomplete="off" [value]="picked()[0] ?? ''"
+              [attr.aria-invalid]="bad() || null" [attr.aria-describedby]="bad() ? 'bq-bad' : null" (input)="type($any($event.target).value)" />
+            @if (bad()) { <p class="bad" id="bq-bad" role="alert">{{ i18n.t('Enter an age from 0 to 120.') }}</p> }
+          }
+          @case ('one') {
+            <hlm-radio-group class="opts" [value]="picked()[0] ?? null" (valueChange)="choose($any($event))" aria-labelledby="bq-ask" [attr.aria-describedby]="q.help ? 'bq-help' : null">
+              @for (o of options(); track o) {
+                <label class="opt" [class.is-on]="picked().includes(o.value)"><hlm-radio [value]="o.value"><hlm-radio-indicator indicator /></hlm-radio><span>{{ text(o.label) }}</span></label>
+              }
+            </hlm-radio-group>
+          }
+          @default {
+            <div class="opts" role="group" aria-labelledby="bq-ask" [attr.aria-describedby]="q.help ? 'bq-help' : null">
+              @for (o of options(); track o) {
+                <div class="opt" [class.is-on]="picked().includes(o.value)">
+                  <hlm-checkbox [inputId]="'bq-' + o.value" [checked]="picked().includes(o.value)" (checkedChange)="toggle(o.value, $event)" />
+                  <label [attr.for]="'bq-' + o.value">{{ text(o.label) }}</label>
+                </div>
+              }
+            </div>
+          }
+        }
+        <div class="acts">
+          @if (at()) { <button hlmBtn variant="outline" type="button" (click)="go(at() - 1)">{{ i18n.t('Previous') }}</button> }
+          @if (picked().length) {
+            <button hlmBtn type="submit">{{ last() ? i18n.t('See my results') : i18n.t('Next') }}</button>
+          } @else {
+            <button hlmBtn variant="outline" type="submit">{{ last() ? i18n.t('See my results') : i18n.t('Skip') }}</button>
+          }
+        </div>
+      </form>
+    }
+  `,
+  styles: [`
+    :host { display: block; }
+    .quiz { gap: var(--ds-space-sm); padding: var(--ds-space-lg); }
+    .count { margin: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
+    .ask { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-section-title); font-weight: var(--ds-text-section-title-weight); line-height: 1.35; }
+    .ask:focus { outline: none; }
+    .help { margin: 0; color: var(--text-secondary); }
+    .age { max-width: 8rem; }
+    .bad { margin: 0; font-size: var(--ds-text-label); color: var(--status-critical-fg); }
+    .opts { display: grid; gap: var(--ds-space-xs); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+    .opt { display: flex; align-items: center; gap: var(--ds-space-xs); min-height: 2.75rem; padding: 0 var(--ds-space-sm); border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); background: var(--surface-card); cursor: pointer; line-height: 1.4; }
+    .opt > label, label.opt > span { flex: 1; min-width: 0; padding: var(--ds-space-xs) 0; overflow-wrap: anywhere; cursor: pointer; }
+    .opt:hover { background: var(--surface-hover); }
+    .opt.is-on { border-color: var(--border-brand); background: var(--surface-selected); }
+    .acts { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); margin-top: var(--ds-space-xs); }
+  `],
+})
+export class BenefitQuestionsComponent {
+  private readonly benefits = inject(BenefitsService);
+  private readonly injector = inject(Injector);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly i18n = injectBenefitsI18n();
+  readonly text = (t: { en: string; ta: string }) => localText(t, this.i18n);
+
+  readonly questions = input.required<readonly BenefitQuestion[]>();
+  /** The question to open first (changing one answer). */
+  readonly first = input('');
+  readonly done = output<void>();
+
+  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly moved = signal<string | null>(null);
+  readonly bad = signal(false);
+
+  readonly shown = computed(() => this.questions().filter((q) => asked(q, this.benefits.answers())));
+  readonly at = computed(() => Math.max(0, this.shown().findIndex((q) => q.key === (this.moved() ?? this.first()))));
+  readonly question = computed(() => this.shown()[this.at()]);
+  readonly options = computed(() => offered(this.question(), this.benefits.answers()));
+  readonly picked = computed(() => this.benefits.answers()[this.question().key] ?? []);
+  readonly last = computed(() => this.at() === this.shown().length - 1);
+
+  type(value: string): void {
+    const n = value.trim();
+    this.bad.set(!!n && !(/^\d{1,3}$/.test(n) && Number(n) <= 120));
+    this.keep(this.bad() || !n ? [] : [String(Number(n))]);
+  }
+
+  choose(value: string): void {
+    this.keep([value]);
+  }
+
+  /** "None of these" clears the others, and the others clear it. */
+  toggle(value: string, on: boolean): void {
+    const rest = this.picked().filter((v) => v !== value && on && (value === NONE ? false : v !== NONE));
+    this.keep(on ? [...rest, value] : this.picked().filter((v) => v !== value));
+  }
+
+  next(): void {
+    if (this.bad()) return;
+    if (this.last()) this.done.emit();
+    else this.go(this.at() + 1);
+  }
+
+  go(i: number): void {
+    this.bad.set(false);
+    this.moved.set(this.shown()[i].key);
+    if (this.isBrowser) afterNextRender(() => this.heading()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  private keep(values: readonly string[]): void {
+    const next: Answers = { ...this.benefits.answers(), [this.question().key]: values };
+    this.benefits.set(tidy(this.questions(), next));
+  }
+}
