@@ -41,7 +41,7 @@ import { injectJobsI18n } from './jobs.i18n';
   template: `
     <ui-directory-page>
       <ui-page-header class="dp-head" [title]="title()" [subtitle]="i18n.lang() === 'ta' || slug() ? '' : 'அரசு வேலைவாய்ப்பு'"
-        [description]="slug() ? i18n.t('Jobs from the district administration, and the exams open to everyone in Tamil Nadu.') : i18n.t('Last dates and official notices from 38 districts, TNPSC, TRB and UPSC, checked every day.')">
+        [description]="slug() ? i18n.t('Jobs from the district administration, and the exams open to everyone in Tamil Nadu.') : i18n.t('Last dates and official notices from 38 districts, TNPSC and TRB, checked every day.')">
         @if (slug()) { <a actions hlmBtn variant="outline" size="sm" routerLink="/jobs">{{ i18n.t('See all jobs') }}</a> }
       </ui-page-header>
 

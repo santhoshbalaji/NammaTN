@@ -9,7 +9,6 @@ import (
 // Groups of work, in the order they are offered.
 const (
 	GroupState     = "state"     // TNPSC, TRB
-	GroupUnion     = "union"     // UPSC
 	GroupHealth    = "health"    // hospitals and the District Health Societies
 	GroupWelfare   = "welfare"   // child protection, social welfare
 	GroupPanchayat = "panchayat" // rural development
@@ -33,7 +32,6 @@ var Groups = []Group{
 	{GroupForest, Text{"Forest", "வனத் துறை"}},
 	{GroupLaw, Text{"Law", "சட்டம்"}},
 	{GroupOther, Text{"Other district jobs", "பிற மாவட்ட வேலைகள்"}},
-	{GroupUnion, Text{"Union Government exams", "ஒன்றிய அரசுத் தேர்வுகள்"}},
 }
 
 var groupRules = []struct {

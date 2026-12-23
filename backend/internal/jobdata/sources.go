@@ -1,8 +1,9 @@
 // Package jobdata lists the government jobs open to people of Tamil Nadu, read
 // from the recruiting offices' own pages: the recruitment notices of the 38
-// district administrations, the TNPSC, the Teachers Recruitment Board and the
-// UPSC. Only facts are kept (post, office, dates, the link of the notice);
-// the notice itself stays with the office that wrote it.
+// district administrations, the TNPSC and the Teachers Recruitment Board. Only
+// facts are kept (post, office, dates, the link of the notice); the notice
+// itself stays with the office that wrote it. An office that refuses our
+// reader, like the UPSC, is a link in Sites.
 package jobdata
 
 import (
@@ -44,7 +45,6 @@ const (
 	keyTNPSC   = "tnpsc"
 	keyPlanner = "tnpsc-planner"
 	keyTRB     = "trb"
-	keyUPSC    = "upsc"
 )
 
 // Sources is every page that is read, the boards first.
@@ -56,8 +56,6 @@ var Sources = func() []*Source {
 		{Key: keyPlanner, Name: Text{"TNPSC yearly planner", "TNPSC ஆண்டுத் திட்டம்"}, URL: "https://www.tnpsc.gov.in/DynamicPortals/AnnualPlanner/AnnualPlanner.aspx", parse: parsePlanner},
 		{Key: keyTRB, Name: Text{"Teachers Recruitment Board (TRB)", "ஆசிரியர் தேர்வு வாரியம் (TRB)"}, URL: "https://www.trb.tn.gov.in/notification.php?language=LG-1&status=Active", parse: parseTRB,
 			hosts: []string{"trb.tn.gov.in"}},
-		{Key: keyUPSC, Name: Text{"Union Public Service Commission (UPSC)", "ஒன்றியப் பணியாளர் தேர்வாணையம் (UPSC)"}, URL: "https://www.upsc.gov.in/active-examinations/", parse: parseUPSC,
-			hosts: []string{"upsc.gov.in"}},
 	}
 	for _, s := range nicSites {
 		page := "recruitment"
@@ -96,6 +94,7 @@ type Site struct {
 var Sites = []Site{
 	{Text{"Police, fire and prison jobs (TNUSRB)", "காவல், தீயணைப்பு, சிறைத் துறை வேலைகள் (TNUSRB)"}, Text{"Constables, sub-inspectors, firemen and warders", "காவலர், உதவி ஆய்வாளர், தீயணைப்பாளர், சிறைக் காவலர்"}, "https://www.tnusrb.tn.gov.in"},
 	{Text{"Government hospital jobs (MRB)", "அரசு மருத்துவமனை வேலைகள் (MRB)"}, Text{"Doctors, nurses, pharmacists and technicians", "மருத்துவர், செவிலியர், மருந்தாளுநர், தொழில்நுட்பர்"}, "https://www.mrb.tn.gov.in"},
+	{Text{"Union Public Service Commission (UPSC)", "ஒன்றியப் பணியாளர் தேர்வாணையம் (UPSC)"}, Text{"Civil services, defence and other Union Government exams", "குடிமைப் பணிகள், பாதுகாப்புப் பணிகள், பிற ஒன்றிய அரசுத் தேர்வுகள்"}, "https://www.upsc.gov.in/active-examinations/"},
 	{Text{"Staff Selection Commission (SSC)", "பணியாளர் தேர்வு ஆணையம் (SSC)"}, Text{"Union Government office and constable jobs", "ஒன்றிய அரசு அலுவலக, காவலர் பணிகள்"}, "https://ssc.gov.in"},
 	{Text{"Railway jobs (RRB)", "ரயில்வே வேலைகள் (RRB)"}, Text{"Apply for railway recruitment", "ரயில்வே பணிகளுக்கு விண்ணப்பிக்க"}, "https://www.rrbapply.gov.in"},
 	{Text{"Bank jobs (IBPS)", "வங்கி வேலைகள் (IBPS)"}, Text{"Clerks and officers in public banks", "பொதுத்துறை வங்கிகளில் எழுத்தர், அதிகாரி"}, "https://www.ibps.in"},

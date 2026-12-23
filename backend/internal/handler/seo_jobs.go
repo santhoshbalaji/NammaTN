@@ -18,9 +18,9 @@ import (
 const (
 	seoJobHubPath        = "/jobs"
 	seoJobHubTitle       = "Government jobs in Tamil Nadu open now: 38 districts and TNPSC"
-	seoJobHubDescription = "Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC, TRB and UPSC. Checked every day."
+	seoJobHubDescription = "Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC and TRB. Checked every day."
 	seoJobTitle          = "Government jobs in {district} district: last dates, notices"
-	seoJobDesc           = "Government jobs open now in {district} district, with the last date and the official notice, and the TNPSC, TRB and UPSC exams open to all. Checked every day."
+	seoJobDesc           = "Government jobs open now in {district} district, with the last date and the official notice, and the TNPSC and TRB exams open to all. Checked every day."
 )
 
 type seoJobSource interface {

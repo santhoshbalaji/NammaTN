@@ -222,7 +222,7 @@ export const CIVIC_MODULES: CivicModule[] = [
     labelTa: 'அரசு வேலைகள்',
     icon: LucideBriefcase,
     route: '/jobs',
-    blurb: 'Jobs open now in your district, TNPSC, TRB and UPSC',
+    blurb: 'Jobs open now in your district, TNPSC and TRB',
     group: 'Services',
     placeAware: false,
     status: 'live'

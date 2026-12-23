@@ -3,7 +3,7 @@ import { injectAreaI18n } from '../../shared/area/area.i18n';
 
 /** Tamil strings of the government jobs page; loaded with it only. */
 const JOBS_TA: Readonly<Record<string, string>> = {
-  'Last dates and official notices from 38 districts, TNPSC, TRB and UPSC, checked every day.': '38 மாவட்டங்கள், TNPSC, TRB, UPSC வேலைகளின் கடைசி நாள், அதிகாரப்பூர்வ அறிவிப்பு. தினமும் சரிபார்க்கப்படுகிறது.',
+  'Last dates and official notices from 38 districts, TNPSC and TRB, checked every day.': '38 மாவட்டங்கள், TNPSC, TRB வேலைகளின் கடைசி நாள், அதிகாரப்பூர்வ அறிவிப்பு. தினமும் சரிபார்க்கப்படுகிறது.',
   'Jobs from the district administration, and the exams open to everyone in Tamil Nadu.': 'மாவட்ட நிர்வாகத்தின் வேலைகளும், தமிழ்நாட்டில் அனைவரும் எழுதக்கூடிய தேர்வுகளும்.',
   'We have no district at this address.': 'இந்த முகவரியில் மாவட்டம் எதுவும் இல்லை.',
   'See all jobs': 'எல்லா வேலைகளையும் பார்',

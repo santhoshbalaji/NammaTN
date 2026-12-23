@@ -172,16 +172,7 @@ func TestBoards(t *testing.T) {
 	if len(ns) != 14 || ns[0].Exam != "2026-12-20" || ns[0].Ahead(now) || !strings.HasPrefix(ns[0].URL, "https://www.trb.tn.gov.in/morenotification.php?id=02/2026") {
 		t.Errorf("%d %+v", len(ns), ns[0])
 	}
-	ns = parseFile(t, keyUPSC, "upsc.html")
-	for _, n := range ns {
-		if strings.Contains(n.Title, "LDCE") {
-			t.Errorf("%q is for people in the service", n.Title)
-		}
-	}
-	if n := ns[0]; n.LastDate != "2026-12-24" || n.LastTime != "18:00" || !n.Open("2026-12-24T17:59") || n.Open("2026-12-24T18:00") || n.Number != "04/2027" {
-		t.Errorf("%+v", n)
-	}
-	for _, key := range []string{keyTNPSC, keyPlanner, keyTRB, keyUPSC} {
+	for _, key := range []string{keyTNPSC, keyPlanner, keyTRB} {
 		if _, err := SourceByKey(key).Parse("<html>maintenance</html>"); err == nil {
 			t.Errorf("%s: an empty page must be an error", key)
 		}
