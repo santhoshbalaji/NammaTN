@@ -36,6 +36,7 @@ import (
 	"nammatn/backend/internal/hrmdata"
 	"nammatn/backend/internal/httputil"
 	"nammatn/backend/internal/industrysync"
+	"nammatn/backend/internal/jobdata"
 	"nammatn/backend/internal/livecontacts"
 	"nammatn/backend/internal/metrics"
 	"nammatn/backend/internal/push"
@@ -871,6 +872,14 @@ func main() {
 	go damdata.Sync(ctx, dams)
 	damHandler := handler.NewDamHandler(dams)
 
+	// Government jobs, read from the recruiting offices' own pages.
+	jobs := store.NewJobStore(pool)
+	if err := jobs.EnsureSchema(ctx); err != nil {
+		log.Fatalf("ensure jobs schema: %v", err)
+	}
+	go jobdata.Sync(ctx, jobs)
+	jobHandler := handler.NewJobHandler(jobs)
+
 	// "My Area": what is new in a district, following one, and the evening alert.
 	areaHandler := handler.NewAreaHandler(areas, damHandler, webPush)
 	go areaHandler.RunAlerts(ctx)
@@ -1503,6 +1512,7 @@ func main() {
 	sitemapHandler.SetDams(dams)
 	seoHeadHandler := handler.NewSEOHeadHandler(store.NewSEOStore(pool), publicDashboards, constituencies)
 	seoHeadHandler.SetDams(dams)
+	seoHeadHandler.SetJobs(jobs)
 
 	r := buildRouter(routerDeps{
 		cfg:                  cfg,
@@ -1580,6 +1590,7 @@ func main() {
 		heritage:             heritageHandler,
 		wards:                wardHandler,
 		dams:                 damHandler,
+		jobs:                 jobHandler,
 		areas:                areaHandler,
 		home:                 homeHandler,
 	})
@@ -1785,6 +1796,7 @@ type routerDeps struct {
 	heritage             *handler.HeritageHandler
 	wards                *handler.WardHandler
 	dams                 *handler.DamHandler
+	jobs                 *handler.JobHandler
 	areas                *handler.AreaHandler
 	home                 *handler.HomeHandler
 }
@@ -2733,6 +2745,9 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// Dam levels, from the Government's daily report.
 			r.Get("/dams", damHandler.List)
 			r.Get("/dams/{slug}", damHandler.Get)
+
+			// Government jobs open now and the exams ahead.
+			r.Get("/jobs", deps.jobs.List)
 
 			// My Area: a district's news, and following it without an account.
 			r.Get("/areas/{district}", areaHandler.Area)

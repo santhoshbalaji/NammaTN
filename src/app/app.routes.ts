@@ -232,6 +232,10 @@ export const routes: Routes = [
 
       // ── My Area — news of the districts the reader follows — and the daily dam levels. ──
       { path: 'my-area', title: 'My Area: dam levels, holidays and news of your district', data: { description: 'Follow your district in Tamil Nadu: dam levels, government holidays, new officers, petitions and citizen reports, with an alert when something is new.' }, loadComponent: () => import('./pages/my-area/my-area.component').then((m) => m.MyAreaComponent) },
+      // ── Government jobs open now, from the recruiting offices' own pages. ──
+      { path: 'jobs', title: 'Government jobs in Tamil Nadu open now: 38 districts and TNPSC', data: { description: 'Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC, TRB and UPSC. Checked every day.' }, loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
+      { path: 'jobs/:district', title: 'Government jobs open now', loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
+
       { path: 'dams', title: 'Dam water levels in Tamil Nadu today: Mettur, Vaigai and 87 more', data: { description: 'Today’s water level and storage in 89 dams and lakes of Tamil Nadu, from the Government’s daily report, with the change since yesterday and last year.' }, loadComponent: () => import('./pages/dams/dams.component').then((m) => m.DamsComponent) },
       { path: 'dams/:slug', title: 'Dam levels today', loadComponent: () => import('./pages/dams/dam-detail.component').then((m) => m.DamDetailComponent) },
 

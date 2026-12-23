@@ -392,6 +392,23 @@ export function damMeta(d: DamRow, i18n: MetaI18n): PageMeta {
   return { title: clipTitle(i18n.tf('{dam} water level today', { dam }), 66), description: clip(description), url: `/dams/${d.slug}`, type: 'article' };
 }
 
+/** `/jobs` and `/jobs/:district`. Mirrors seo_jobs.go. */
+export function jobsMeta(district: { slug: string; name: string } | null, i18n: MetaI18n): PageMeta {
+  if (!district) {
+    return {
+      title: i18n.t('Government jobs in Tamil Nadu open now: 38 districts and TNPSC'),
+      description: i18n.t('Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC, TRB and UPSC. Checked every day.'),
+      url: '/jobs',
+    };
+  }
+  const p = { district: district.name };
+  return {
+    title: clipTitle(i18n.tf('Government jobs in {district} district: last dates, notices', p), 66),
+    description: clip(i18n.tf('Government jobs open now in {district} district, with the last date and the official notice, and the TNPSC, TRB and UPSC exams open to all. Checked every day.', p)),
+    url: `/jobs/${district.slug}`,
+  };
+}
+
 /** `/departments/:slug/budget` — the department's money (figures left out: one source of truth, the page). */
 export function departmentBudgetMeta(d: { slug: string; name: string }, i18n: MetaI18n): PageMeta {
   return {

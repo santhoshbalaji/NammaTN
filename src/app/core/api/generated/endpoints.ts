@@ -185,6 +185,7 @@ export const Endpoints = {
   getIssuesSimilar: { method: 'GET', path: '/issues/similar' },
   getIssuesSummary: { method: 'GET', path: '/issues/summary' },
   getIssueXTracker: { method: 'GET', path: '/issues/{id}/x' },
+  getJobs: { method: 'GET', path: '/jobs' },
   getJurisdictionDistricts: { method: 'GET', path: '/jurisdiction/districts' },
   getJurisdictionDistrictsByDistrictidAssemblyConstituencies: { method: 'GET', path: '/jurisdiction/districts/{districtID}/assembly-constituencies' },
   getJurisdictionDistrictsByDistrictidOffices: { method: 'GET', path: '/jurisdiction/districts/{districtID}/offices' },

@@ -74,6 +74,7 @@ func (s seoStores) ListMinisters(ctx context.Context) ([]store.PublicMinisterRow
 type SEOHeadHandler struct {
 	src  seoSource
 	dams seoDamSource
+	jobs seoJobSource
 	base string
 	ttl  time.Duration
 
@@ -249,6 +250,9 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if path == seoDamHubPath && filters == "" {
 			seoDamHubBody(p, h.damDay(ctx), l)
 		}
+		if path == seoJobHubPath && filters == "" {
+			seoJobHubBody(p, h.jobBoard(ctx), l)
+		}
 		if path == seoAreaPath {
 			seoAreaBody(p, l)
 		}
@@ -347,6 +351,11 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		return &p, nil
 	case len(seg) == 2 && seg[0] == "my-ward" && seg[1] != "":
 		if p := seoWardPage(seg[1], istNow()[:10], l); p != nil {
+			return p, nil
+		}
+		return seoNotFound(), nil
+	case len(seg) == 2 && seg[0] == "jobs" && seg[1] != "":
+		if p := seoJobDistrictPage(seg[1], h.jobBoard(ctx), l); p != nil {
 			return p, nil
 		}
 		return seoNotFound(), nil

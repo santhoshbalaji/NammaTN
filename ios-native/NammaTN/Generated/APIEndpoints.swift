@@ -185,6 +185,7 @@ enum APIEndpoints {
     static let getIssuesSimilar = (method: "GET", path: "/issues/similar")
     static let getIssuesSummary = (method: "GET", path: "/issues/summary")
     static let getIssueXTracker = (method: "GET", path: "/issues/{id}/x")
+    static let getJobs = (method: "GET", path: "/jobs")
     static let getJurisdictionDistricts = (method: "GET", path: "/jurisdiction/districts")
     static let getJurisdictionDistrictsByDistrictidAssemblyConstituencies = (method: "GET", path: "/jurisdiction/districts/{districtID}/assembly-constituencies")
     static let getJurisdictionDistrictsByDistrictidOffices = (method: "GET", path: "/jurisdiction/districts/{districtID}/offices")

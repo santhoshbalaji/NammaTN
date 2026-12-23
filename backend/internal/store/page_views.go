@@ -18,7 +18,7 @@ const pageMonthsKept = 25
 // publicSections are the first path segments whose pages are counted.
 var publicSections = segments(`about announcements assemblies budget contributions dams departments
 	design-system disclaimer districts energy explore feedback government heritage hospitals industries
-	issues login makkal-arangam my-area my-ward natural-resources notifications open-data police privacy
+	issues jobs login makkal-arangam my-area my-ward natural-resources notifications open-data police privacy
 	profile report roads tamil-nadu terms visit water-resources welcome workforce`)
 
 // sectionOnly are public sections where the exact page is not recorded, because

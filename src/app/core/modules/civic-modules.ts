@@ -216,6 +216,17 @@ export const CIVIC_MODULES: CivicModule[] = [
     status: 'live'
   },
   {
+    id: 'jobs',
+    label: 'Government jobs',
+    labelTa: 'அரசு வேலைகள்',
+    icon: LucideBriefcase,
+    route: '/jobs',
+    blurb: 'Jobs open now in your district, TNPSC, TRB and UPSC',
+    group: 'Services',
+    placeAware: false,
+    status: 'live'
+  },
+  {
     id: 'dams',
     label: 'Dam levels today',
     labelTa: 'இன்றைய அணை நீர்மட்டம்',

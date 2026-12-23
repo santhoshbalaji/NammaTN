@@ -187,6 +187,7 @@ object ApiEndpoints {
     val getIssuesSimilar = ApiEndpoint("GET", "/issues/similar")
     val getIssuesSummary = ApiEndpoint("GET", "/issues/summary")
     val getIssueXTracker = ApiEndpoint("GET", "/issues/{id}/x")
+    val getJobs = ApiEndpoint("GET", "/jobs")
     val getJurisdictionDistricts = ApiEndpoint("GET", "/jurisdiction/districts")
     val getJurisdictionDistrictsByDistrictidAssemblyConstituencies = ApiEndpoint("GET", "/jurisdiction/districts/{districtID}/assembly-constituencies")
     val getJurisdictionDistrictsByDistrictidOffices = ApiEndpoint("GET", "/jurisdiction/districts/{districtID}/offices")

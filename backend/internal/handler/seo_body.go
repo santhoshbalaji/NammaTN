@@ -52,6 +52,7 @@ func seoHasBody(requestURI string) bool {
 		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
 		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/") ||
 		u.Path == seoDamHubPath || strings.HasPrefix(u.Path, seoDamHubPath+"/") ||
+		u.Path == seoJobHubPath || strings.HasPrefix(u.Path, seoJobHubPath+"/") ||
 		u.Path == seoAreaPath || strings.HasPrefix(u.Path, "/districts/")
 }
 

@@ -18,7 +18,7 @@ const SECTIONS: Readonly<Record<string, string>> = {
   '/': 'Home', '/welcome': 'Welcome page', '/police': 'Police', '/issues': 'Citizen issues', '/report': 'Report an issue',
   '/districts': 'Districts', '/tamil-nadu': 'District list and map', '/departments': 'Departments', '/government': 'Government',
   '/assemblies': 'Assembly constituencies', '/hospitals': 'Hospitals', '/heritage': 'Heritage', '/visit': 'Visit Tamil Nadu',
-  '/my-ward': 'Who runs my ward', '/my-area': 'My Area', '/dams': 'Dam levels', '/budget': 'Budget',
+  '/my-ward': 'Who runs my ward', '/my-area': 'My Area', '/dams': 'Dam levels', '/jobs': 'Government jobs', '/budget': 'Budget',
   '/announcements': 'Commitments & delivery', '/makkal-arangam': 'Makkal Arangam', '/water-resources': 'Water bodies & dams',
   '/roads': 'Roads & highways', '/natural-resources': 'Mines & minerals', '/energy': 'Power & energy',
   '/industries': 'Industries', '/workforce': 'Government workforce', '/explore': 'Explore', '/open-data': 'Open Data',

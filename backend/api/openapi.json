@@ -92,6 +92,30 @@
         }
       }
     },
+    "/api/v1/jobs": {
+      "get": {
+        "operationId": "getJobs",
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Government jobs open now, the exams ahead and when each source was last read",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/dams": {
       "get": {
         "operationId": "getDams",
