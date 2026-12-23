@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { SwPush } from '@angular/service-worker';
-import { firstValueFrom, take, timeout } from 'rxjs';
+import { firstValueFrom, from, take, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 
 /** on, off; blocked: the browser was told no; install: works once the site is on the Home Screen (iPhone); none: not possible here. */
@@ -28,26 +28,32 @@ export class BrowserPushService {
     return this.isBrowser && !!this.push?.isEnabled && 'PushManager' in window && 'Notification' in window;
   }
 
+  /** iPhone or iPad: alerts work from the Home Screen, and are allowed in the Settings app. */
+  get iphone(): boolean {
+    return this.isBrowser && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  }
+
   /** The state to show for a use that is wanted, or not. */
   state(wanted: boolean): AlertState {
     if (!this.isBrowser) return 'none';
-    if (!this.possible) {
-      const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      return iphone && !('PushManager' in window) ? 'install' : 'none';
-    }
+    if (!this.possible) return this.iphone && !('PushManager' in window) ? 'install' : 'none';
     if (Notification.permission === 'denied') return 'blocked';
     return Notification.permission === 'granted' && wanted ? 'on' : 'off';
   }
 
-  /** Subscribe, asking for permission when needed (then call it from a click). Null when refused. */
+  /**
+   * Subscribe, asking for permission when needed (then call it from a click).
+   * Null when refused; rejects when it was allowed but did not work.
+   */
   async subscribe(): Promise<PushSubscription | null> {
     if (!this.push || !this.possible) return null;
+    // Ask before anything that waits: an iPhone only shows the question within
+    // seconds of the tap, and refuses without a word after that.
+    if (Notification.permission === 'default') await Notification.requestPermission();
+    if (Notification.permission !== 'granted') return null;
     const { publicKey } = await firstValueFrom(this.http.get<{ publicKey: string }>(`${environment.apiUrl}/area-alerts/key`));
-    try {
-      return await this.push.requestSubscription({ serverPublicKey: publicKey });
-    } catch {
-      return null;
-    }
+    // It waits for the service worker, which starts up to 30 seconds after the first visit.
+    return firstValueFrom(from(this.push.requestSubscription({ serverPublicKey: publicKey })).pipe(timeout(45_000)));
   }
 
   /** The present subscription. Rejects when the service worker does not answer. */

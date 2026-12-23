@@ -14,10 +14,13 @@ describe('browser alerts', () => {
   let http: HttpTestingController;
   let push: WebPushService;
   const present = new BehaviorSubject<PushSubscription | null>(null);
-  const permission = { permission: 'default' as NotificationPermission };
+  const permission = {
+    permission: 'default' as NotificationPermission,
+    requestPermission: vi.fn(async () => (permission.permission = 'granted')),
+  };
   const sw = {
     isEnabled: true, subscription: present,
-    requestSubscription: vi.fn(async () => { permission.permission = 'granted'; present.next(sub); return sub; }),
+    requestSubscription: vi.fn(async () => { present.next(sub); return sub; }),
     unsubscribe: vi.fn(async () => { present.next(null); }),
   };
   const url = (end: string, method: string) => http.expectOne((r) => r.method === method && r.url.endsWith(end));
@@ -38,6 +41,7 @@ describe('browser alerts', () => {
   const turnOn = async (user = 'user-1') => {
     await push.sessionStarted(user);
     const done = push.enable();
+    await tick();
     url('/area-alerts/key', 'GET').flush({ publicKey: 'k' });
     await tick();
     url('/web-push', 'PUT').flush(null);
@@ -86,6 +90,36 @@ describe('browser alerts', () => {
     url('/web-push', 'PUT').flush(null);
     await back;
     expect(push.state()).toBe('on');
+  });
+
+  it('asks for permission before anything that waits, as an iPhone wants', async () => {
+    const area = TestBed.inject(AreaService);
+    const done = area.alertsOn();
+    expect(permission.requestPermission).toHaveBeenCalledTimes(1); // in the tap itself
+    http.expectNone((r) => r.url.endsWith('/area-alerts/key'));
+    expect(area.turningOn()).toBe(true);
+    await tick();
+    url('/area-alerts/key', 'GET').flush({ publicKey: 'k' });
+    await tick();
+    url('/area-alerts', 'PUT').flush(null);
+    expect(await done).toBe(true);
+    expect(area.alerts()).toBe('on');
+    expect(area.turningOn()).toBe(false);
+  });
+
+  it('stays off when refused, and says so when the push service fails', async () => {
+    const area = TestBed.inject(AreaService);
+    permission.requestPermission.mockImplementationOnce(async () => (permission.permission = 'denied'));
+    expect(await area.alertsOn()).toBe(false);
+    expect(area.alerts()).toBe('blocked');
+
+    permission.permission = 'granted';
+    sw.requestSubscription.mockRejectedValueOnce(new Error('push service'));
+    const failed = expect(area.alertsOn()).rejects.toThrow('push service');
+    url('/area-alerts/key', 'GET').flush({ publicKey: 'k' });
+    await failed;
+    expect(area.alerts()).toBe('off');
+    expect(area.turningOn()).toBe(false);
   });
 
   it('leaves district alerts alone', async () => {

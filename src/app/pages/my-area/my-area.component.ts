@@ -7,6 +7,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmCard } from '@spartan-ng/helm/card';
 import { catchError, map, of } from 'rxjs';
 import { AreaService } from '../../core/areas/area.service';
+import { BrowserPushService } from '../../core/push/browser-push.service';
 import type { FollowedDistrict } from '../../core/areas/area.models';
 import { DistrictsService } from '../../core/districts/districts.service';
 import { MetaService } from '../../core/meta/meta.service';
@@ -59,10 +60,11 @@ import { ToastService } from '../../ui/toast.service';
                 <p><strong>{{ i18n.t('Alerts are on.') }}</strong> {{ i18n.t('At most one a day, at about 6 in the evening, when something is new.') }}</p>
               }
               @case ('off') {
-                <ui-switch [checked]="false" [disabled]="busy()" [ariaLabel]="i18n.t('Alerts on this phone')" (checkedChange)="setAlerts(true)" />
-                <p><strong>{{ i18n.t('Alerts are off.') }}</strong> {{ i18n.t('Turn them on to hear about holidays, filling dams, new officers and petitions. At most one a day.') }}</p>
+                <ui-switch [checked]="false" [disabled]="busy() || areas.turningOn()" [ariaLabel]="i18n.t('Alerts on this phone')" (checkedChange)="setAlerts(true)" />
+                @if (areas.turningOn()) { <p role="status"><strong>{{ i18n.t('Turning alerts on…') }}</strong> {{ i18n.t('This can take a few seconds.') }}</p> }
+                @else { <p><strong>{{ i18n.t('Alerts are off.') }}</strong> {{ i18n.t('Turn them on to hear about holidays, filling dams, new officers and petitions. At most one a day.') }}</p> }
               }
-              @case ('blocked') { <p>{{ i18n.t('Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</p> }
+              @case ('blocked') { <p>{{ i18n.t(iphone ? 'Alerts are blocked. On your iPhone, open Settings, then Notifications, then NammaTN, and allow them.' : 'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</p> }
               @case ('install') { <p>{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.') }}</p> }
               @default { <p>{{ i18n.t('This browser cannot show alerts. Your districts are still saved here.') }}</p> }
             }
@@ -106,6 +108,7 @@ import { ToastService } from '../../ui/toast.service';
 })
 export class MyAreaComponent {
   readonly areas = inject(AreaService);
+  readonly iphone = inject(BrowserPushService).iphone;
   readonly wards = inject(WardService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -146,10 +149,10 @@ export class MyAreaComponent {
   async setAlerts(on: boolean): Promise<void> {
     this.busy.set(true);
     try {
-      if (on) await this.areas.alertsOn();
-      else await this.areas.alertsOff();
+      if (!on) await this.areas.alertsOff();
+      else if (!(await this.areas.alertsOn()) && this.areas.alerts() === 'off') this.toast.info(this.i18n.t('Alerts stay off. Your phone did not allow them.'));
     } catch {
-      this.toast.error(this.i18n.t('Something went wrong. Please try again.'));
+      this.toast.error(this.i18n.t(on ? 'Alerts could not be turned on. Please try again.' : 'Something went wrong. Please try again.'));
     } finally {
       this.busy.set(false);
     }

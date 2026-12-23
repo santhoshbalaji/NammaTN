@@ -5,6 +5,7 @@ import { LucideBell, LucideCheckCheck } from '@lucide/angular';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { NotificationService } from '../../core/notifications/notification.service';
+import { BrowserPushService } from '../../core/push/browser-push.service';
 import { WebPushService } from '../../core/push/web-push.service';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { ListCardComponent } from '../../ui/list-card.component';
@@ -54,7 +55,7 @@ const PAGE_SIZES = [20, 50, 100] as const;
             <button actions hlmBtn variant="outline" size="sm" type="button" [disabled]="busy()" (click)="setAlerts(false)">{{ i18n.t('Turn off') }}</button>
           </ui-notice>
         }
-        @case ('blocked') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t('Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</ui-notice> }
+        @case ('blocked') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t(iphone ? 'Alerts are blocked. On your iPhone, open Settings, then Notifications, then NammaTN, and allow them.' : 'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</ui-notice> }
         @case ('install') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.') }}</ui-notice> }
       }
 
@@ -98,6 +99,7 @@ const PAGE_SIZES = [20, 50, 100] as const;
 export class NotificationsComponent {
   readonly notifications = inject(NotificationService);
   readonly webPush = inject(WebPushService);
+  readonly iphone = inject(BrowserPushService).iphone;
   readonly i18n = injectStaffI18n();
   private readonly toast = inject(ToastService);
   readonly busy = signal(false);

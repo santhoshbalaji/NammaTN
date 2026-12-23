@@ -935,6 +935,7 @@ export const TA: Record<string, string> = {
   'Get these updates as alerts on this device, also when NammaTN is closed.': 'NammaTN மூடியிருக்கும்போதும், இந்தப் புதுப்பிப்புகளை இந்தச் சாதனத்தில் அறிவிப்புகளாகப் பெறுங்கள்.',
   'Alerts are on for this device. They stop when you sign out.': 'இந்தச் சாதனத்தில் அறிவிப்புகள் இயங்குகின்றன. நீங்கள் வெளியேறும்போது அவை நின்றுவிடும்.',
   'The alerts could not be changed. Please try again.': 'அறிவிப்புகளை மாற்ற முடியவில்லை. மீண்டும் முயலவும்.',
+  'Alerts are blocked. On your iPhone, open Settings, then Notifications, then NammaTN, and allow them.': 'அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. உங்கள் ஐபோனில் Settings, பிறகு Notifications, பிறகு NammaTN திறந்து அனுமதியுங்கள்.',
   'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.': 'இந்தத் தளத்தின் அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. இயக்க, உலாவி அமைப்புகளில் nammatn.in அறிவிப்புகளை அனுமதியுங்கள்.',
   'To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.': 'iPhone-இல் அறிவிப்புகள் பெற, Share என்பதைத் தட்டி, Add to Home Screen தேர்ந்து, அங்கிருந்து நம்ம TN-ஐத் திறக்கவும்.',
 

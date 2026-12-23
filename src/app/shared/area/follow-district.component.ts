@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { LucideBell, LucideBellRing } from '@lucide/angular';
+import { LucideBell, LucideBellRing, LucideCheck } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AreaService, MAX_FOLLOWS } from '../../core/areas/area.service';
 import type { FollowedDistrict } from '../../core/areas/area.models';
@@ -20,18 +20,21 @@ export function districtRef(name: string): FollowedDistrict {
  */
 @Component({
   selector: 'app-follow-district',
-  imports: [HlmButton, LucideBell, LucideBellRing],
+  imports: [HlmButton, LucideBell, LucideBellRing, LucideCheck],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'inline-flex' },
   template: `
-    <button hlmBtn class="h-auto min-h-9 max-md:min-h-11" [variant]="on() ? 'secondary' : variant()" [size]="size()" type="button" [disabled]="busy()" [attr.aria-pressed]="on()" (click)="toggle()">
-      @if (on()) { <svg lucideBellRing class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.tf('Following {name}', { name: name() }) }} }
-      @else { <svg lucideBell class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.tf('Follow {name}', { name: name() }) }} }
+    <button hlmBtn class="h-auto min-h-9 max-md:min-h-11" [variant]="on() ? 'secondary' : variant()" [size]="size()" type="button" [disabled]="busy() || areas.turningOn()" [attr.aria-pressed]="on()" (click)="toggle()">
+      @if (on()) {
+        <!-- The bell only rings when alerts really are on. -->
+        @if (areas.alerts() === 'on') { <svg lucideBellRing class="h-4 w-4" aria-hidden="true"></svg> } @else { <svg lucideCheck class="h-4 w-4" aria-hidden="true"></svg> }
+        {{ i18n.tf('Following {name}', { name: name() }) }}
+      } @else { <svg lucideBell class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.tf('Follow {name}', { name: name() }) }} }
     </button>
   `,
 })
 export class FollowDistrictComponent {
-  private readonly areas = inject(AreaService);
+  protected readonly areas = inject(AreaService);
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
   readonly i18n = injectAreaI18n();

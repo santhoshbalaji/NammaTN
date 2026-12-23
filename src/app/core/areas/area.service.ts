@@ -30,6 +30,8 @@ export class AreaService {
   readonly following = this.list.asReadonly();
   readonly full = computed(() => this.list().length >= MAX_FOLLOWS);
   readonly alerts = signal<AlertState>(this.readAlerts());
+  /** Alerts are being turned on: it can take some seconds, and unfollowing meanwhile would undo it. */
+  readonly turningOn = signal(false);
 
   news(district: string): Observable<AreaNews> {
     return this.http.get<AreaNews>(`${this.api}/areas/${encodeURIComponent(district)}`);
@@ -66,12 +68,20 @@ export class AreaService {
     }
   }
 
-  /** Ask the browser and turn alerts on. Call from a click: browsers want one. */
+  /** Ask the browser and turn alerts on. Call from a click: browsers want one. False when refused. */
   async alertsOn(): Promise<boolean> {
-    const sub = await this.push.subscribe();
-    if (sub) await this.send(sub);
-    this.setFlag(!!sub);
-    return !!sub;
+    this.turningOn.set(true);
+    try {
+      const sub = await this.push.subscribe();
+      if (sub) await this.send(sub);
+      this.setFlag(!!sub);
+      return !!sub;
+    } catch (e) {
+      this.setFlag(false);
+      throw e;
+    } finally {
+      this.turningOn.set(false);
+    }
   }
 
   async alertsOff(): Promise<void> {
