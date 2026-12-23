@@ -48,7 +48,10 @@ export class MonthTrendComponent {
   /** Optional value formatter for the tooltip and y-axis (e.g. ₹ crore); counts by default. */
   readonly format = input<((v: number) => string) | null>(null);
 
-  readonly ariaLabel = computed(() => 'Monthly trend: ' + this.series().map((s) => s.label).join(' vs '));
+  /** Names the chart for screen readers; points may also be days or weeks. */
+  readonly label = input('Monthly trend');
+
+  readonly ariaLabel = computed(() => `${this.label()}: ` + this.series().map((s) => s.label).join(' vs '));
 
   readonly option = computed<EChartsOption>(() => {
     this.theme.resolved(); // establish a reactive dependency on theme changes

@@ -1442,6 +1442,40 @@ enum API {
         var createdAt: String?
     }
 
+    struct PageCount: Codable, Sendable {
+        var path: String
+        var views: Int
+        var visitors: Int
+        var entries: Int
+        var tamil: Int
+    }
+
+    struct PageDay: Codable, Sendable {
+        var day: String
+        var views: Int
+        var visitors: Int
+    }
+
+    struct PageReport: Codable, Sendable {
+        var days: Int
+        var since: String
+        var views: Int
+        var tamil: Int
+        var weekUnique: Int
+        var monthUnique: Int
+        var daily: [PageDay]
+        var sections: [PageCount]
+        var pages: [PageCount]
+        var sources: [VisitCount]
+        var devices: [VisitCount]
+    }
+
+    struct PageView: Codable, Sendable {
+        var path: String
+        var tamil: Bool?
+        var entry: Bool?
+    }
+
     struct Petition: Codable, Sendable {
         var id: Int
         var title: String
@@ -2279,13 +2313,22 @@ enum API {
         var acNumber: Int?
     }
 
+    struct VisitCount: Codable, Sendable {
+        var name: String
+        var visits: Int
+    }
+
     struct VisitRequest: Codable, Sendable {
         var seen: String?  // (one of: never, week, month, older)
+        var weekFirst: Bool?
+        var monthFirst: Bool?
+        var source: String?  // (one of: search, ai, social, other, direct)
     }
 
     struct VisitWeek: Codable, Sendable {
         var weekStart: String
         var visitors: Int
+        var unique: Int
         var visits: Int
         var new: Int
         var returnedWithinWeek: Int

@@ -1,8 +1,13 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { beforeEach, describe, expect, it } from 'vitest';
-import { LAST_VISIT_KEY, seenBefore, VisitorsService } from './visitors.service';
+import { Component } from '@angular/core';
+import { provideRouter, Router } from '@angular/router';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { firstVisits, LAST_VISIT_KEY, seenBefore, visitSource, VisitorsService } from './visitors.service';
+
+@Component({ template: '' })
+class EmptyComponent {}
 
 describe('visitors service', () => {
   beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
@@ -19,12 +24,69 @@ describe('visitors service', () => {
     expect(on('2026-11-21')).toBe('older');
   });
 
+  it('knows the first visit of a week and of a month', () => {
+    const on = (last: string | null, today: string) => firstVisits(last, today);
+    expect(on(null, '2026-12-23')).toEqual({ weekFirst: true, monthFirst: true });
+    expect(on('2026-12-21', '2026-12-27')).toEqual({ weekFirst: false, monthFirst: false }); // Monday to Sunday
+    expect(on('2026-12-27', '2026-12-28')).toEqual({ weekFirst: true, monthFirst: false });
+    expect(on('2026-12-31', '2027-01-01')).toEqual({ weekFirst: false, monthFirst: true });
+  });
+
+  it('names the kind of place a visit came from', () => {
+    const from = (r: string) => visitSource(r, 'nammatn.in');
+    expect(from('')).toBe('direct');
+    expect(from('https://www.google.co.in/')).toBe('search');
+    expect(from('android-app://com.google.android.googlequicksearchbox/')).toBe('search');
+    expect(from('https://gemini.google.com/app')).toBe('ai');
+    expect(from('https://l.facebook.com/')).toBe('social');
+    expect(from('https://notx.com/')).toBe('other');
+    expect(from('https://nammatn.in/dams')).toBeNull();
+  });
+
   it('sends only the coarse answer and keeps only a date', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     localStorage.setItem(LAST_VISIT_KEY, '2020-01-01');
     TestBed.inject(VisitorsService).init();
     const req = TestBed.inject(HttpTestingController).expectOne((r) => r.url.endsWith('/stats/visit'));
-    expect(req.request.body).toEqual({ seen: 'older' });
+    expect(req.request.body).toEqual({ seen: 'older', weekFirst: true, monthFirst: true, source: 'direct' });
     expect(localStorage.getItem(LAST_VISIT_KEY)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  describe('page views', () => {
+    const sent: { path: string; entry: boolean; tamil: boolean }[] = [];
+    let options: RequestInit | undefined;
+    const start = async () => {
+      sent.length = 0;
+      vi.stubGlobal('fetch', vi.fn((_url: string, init: RequestInit) => {
+        options = init;
+        sent.push(JSON.parse(init.body as string));
+        return Promise.resolve(new Response());
+      }));
+      TestBed.configureTestingModule({
+        providers: [provideHttpClient(), provideHttpClientTesting(),
+          provideRouter([{ path: 'dams/:slug', component: EmptyComponent }, { path: 'issues', component: EmptyComponent }, { path: '**', component: EmptyComponent }])],
+      });
+      const s = TestBed.inject(VisitorsService);
+      s.init();
+      s.countPages();
+      for (const url of ['/issues?search=my%20name', '/issues?search=other#top', '/dams/mettur-dam', '/no-such-page']) {
+        await TestBed.inject(Router).navigateByUrl(url);
+      }
+    };
+    afterEach(() => { vi.unstubAllGlobals(); });
+
+    it('sends the page without its search, once, and without cookies', async () => {
+      await start();
+      expect(sent).toEqual([{ path: '/issues', tamil: false, entry: true }, { path: '/dams/mettur-dam', tamil: false, entry: false }]);
+      expect(options?.credentials).toBe('omit');
+    });
+
+    it('counts nothing for a browser that asks not to be tracked', async () => {
+      vi.stubGlobal('navigator', { doNotTrack: '1' });
+      await start();
+      expect(sent).toEqual([]);
+      TestBed.inject(HttpTestingController).expectNone((r) => r.url.endsWith('/stats/visit'));
+      expect(localStorage.getItem(LAST_VISIT_KEY)).toBeNull();
+    });
   });
 });

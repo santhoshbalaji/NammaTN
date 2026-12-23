@@ -1410,6 +1410,40 @@ export interface Notification {
   createdAt?: string;
 }
 
+export interface PageCount {
+  path: string;
+  views: number;
+  visitors: number;
+  entries: number;
+  tamil: number;
+}
+
+export interface PageDay {
+  day: string;
+  views: number;
+  visitors: number;
+}
+
+export interface PageReport {
+  days: number;
+  since: string;
+  views: number;
+  tamil: number;
+  weekUnique: number;
+  monthUnique: number;
+  daily: PageDay[];
+  sections: PageCount[];
+  pages: PageCount[];
+  sources: VisitCount[];
+  devices: VisitCount[];
+}
+
+export interface PageView {
+  path: string;
+  tamil?: boolean;
+  entry?: boolean;
+}
+
 export interface Petition {
   id: number;
   title: string;
@@ -2247,13 +2281,22 @@ export interface UserProfile {
   acNumber?: number;
 }
 
+export interface VisitCount {
+  name: string;
+  visits: number;
+}
+
 export interface VisitRequest {
   seen?: string; // (one of: never, week, month, older)
+  weekFirst?: boolean;
+  monthFirst?: boolean;
+  source?: string; // (one of: search, ai, social, other, direct)
 }
 
 export interface VisitWeek {
   weekStart: string;
   visitors: number;
+  unique: number;
   visits: number;
   new: number;
   returnedWithinWeek: number;

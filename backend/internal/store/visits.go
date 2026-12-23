@@ -27,10 +27,26 @@ var visitSeenColumn = map[SeenBefore]string{
 	SeenNever: "seen_never", SeenWeek: "seen_week", SeenMonth: "seen_month", SeenOlder: "seen_older",
 }
 
+// visitSources are the places a visit can come from. The browser works this out
+// from the address it came from and sends only the kind, never the address.
+var visitSources = map[string]bool{"search": true, "ai": true, "social": true, "other": true, "direct": true}
+
+// visitZone makes a counted day a day in Tamil Nadu, as in the browser.
+var visitZone = time.FixedZone("IST", 5*3600+1800)
+
+// Visit is what a browser says about itself at the start of a visit.
+type Visit struct {
+	Seen       SeenBefore `json:"seen"`
+	WeekFirst  bool       `json:"weekFirst"`  // first visit since Monday
+	MonthFirst bool       `json:"monthFirst"` // first visit since the 1st
+	Source     string     `json:"source"`
+}
+
 // VisitWeek is one Monday-to-Sunday week of the visit counters, for staff.
 type VisitWeek struct {
 	WeekStart string `json:"weekStart"`
 	Visitors  int64  `json:"visitors"` // sum of daily uniques
+	Unique    int64  `json:"unique"`   // different browsers in the week; 0 before it was counted
 	Visits    int64  `json:"visits"`
 	New       int64  `json:"new"`
 	Week      int64  `json:"returnedWithinWeek"`
@@ -51,7 +67,7 @@ type VisitStats struct {
 // Privacy model — the cookieless "salted hash" approach used by privacy-first
 // analytics (e.g. Plausible/Fathom): for each visit we compute
 //
-//	SHA-256(daily_salt || ip || user_agent)
+//	SHA-256(daily_salt || network || user_agent)
 //
 // and store only that one-way digest, purely to de-duplicate visitors within a
 // single day. The salt is random per day; the per-visitor digests are pruned
@@ -62,7 +78,12 @@ type VisitStats struct {
 //
 // Whether people come back is counted separately (see SeenBefore): the browser
 // keeps only the date of its own last visit and sends a coarse answer, never the
-// date and nothing that tells two devices apart.
+// date and nothing that tells two devices apart. Weekly and monthly uniques work
+// the same way: the browser says "my first visit this week", so they are exact
+// without any identifier.
+//
+// Page views (page_views.go) are plain totals per page. No row, digest or log
+// here links a visitor to an account or to the other pages they looked at.
 type VisitStore struct {
 	pool *pgxpool.Pool
 
@@ -102,7 +123,10 @@ func (s *VisitStore) EnsureSchema(ctx context.Context) error {
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_week  BIGINT NOT NULL DEFAULT 0;
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_month BIGINT NOT NULL DEFAULT 0;
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_older BIGINT NOT NULL DEFAULT 0;`)
-	return err
+	if err != nil {
+		return err
+	}
+	return s.ensurePageSchema(ctx)
 }
 
 // daySalt returns today's random salt, generating + persisting it on first use
@@ -135,20 +159,23 @@ func (s *VisitStore) daySalt(ctx context.Context, day string) ([]byte, error) {
 	// for de-dup). Best-effort — a failed prune must not break counting.
 	_, _ = s.pool.Exec(ctx, `DELETE FROM visit_seen WHERE day < $1`, day)
 	_, _ = s.pool.Exec(ctx, `DELETE FROM visit_salts WHERE day < $1`, day)
+	for _, table := range []string{"page_daily", "visit_facts"} {
+		_, _ = s.pool.Exec(ctx, `DELETE FROM `+table+` WHERE day < $1::date - make_interval(months => $2)`, day, pageMonthsKept)
+	}
 	return salt, nil
 }
 
 // Digest returns today's date and the one-way digest of a visitor, to count one
 // person once a day. purpose keeps the digests of different counters apart.
 func (s *VisitStore) Digest(ctx context.Context, ip, userAgent string, purpose ...string) (string, []byte, error) {
-	day := time.Now().UTC().Format("2006-01-02")
+	day := time.Now().In(visitZone).Format(time.DateOnly)
 	salt, err := s.daySalt(ctx, day)
 	if err != nil {
 		return "", nil, err
 	}
 	h := sha256.New()
 	h.Write(salt)
-	h.Write([]byte(ip))
+	h.Write([]byte(network(ip)))
 	h.Write([]byte{0}) // separator so ip+ua boundaries are unambiguous
 	h.Write([]byte(userAgent))
 	for _, p := range purpose {
@@ -160,9 +187,9 @@ func (s *VisitStore) Digest(ctx context.Context, ip, userAgent string, purpose .
 
 // Record registers one visit and reports whether it was a new unique visitor for
 // the day. ip and userAgent are used ONLY to compute the salted one-way digest
-// and are never stored. seen is the browser's own answer; unknown values are
-// ignored.
-func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen SeenBefore) (bool, error) {
+// and are never stored, except as "phone", "tablet" or "computer". v is the
+// browser's own answer; unknown values are ignored.
+func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, v Visit) (bool, error) {
 	day, digest, err := s.Digest(ctx, ip, userAgent)
 	if err != nil {
 		return false, err
@@ -181,16 +208,31 @@ func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen Seen
 		uniqInc = 1
 	}
 	_, err = s.pool.Exec(ctx, `
-		INSERT INTO visit_daily (day, uniques, hits) VALUES ($1, $2, 1)
+		INSERT INTO visit_daily (day, uniques, hits, week_first, month_first) VALUES ($1, $2, 1, $3, $4)
 		ON CONFLICT (day) DO UPDATE
-			SET uniques = visit_daily.uniques + EXCLUDED.uniques,
-			    hits    = visit_daily.hits + 1`,
-		day, uniqInc)
+			SET uniques     = visit_daily.uniques + EXCLUDED.uniques,
+			    hits        = visit_daily.hits + 1,
+			    week_first  = visit_daily.week_first + EXCLUDED.week_first,
+			    month_first = visit_daily.month_first + EXCLUDED.month_first`,
+		day, uniqInc, one(v.WeekFirst), one(v.MonthFirst))
 	if err != nil {
 		return isUnique, err
 	}
-	if col, ok := visitSeenColumn[seen]; ok {
-		_, err = s.pool.Exec(ctx, `UPDATE visit_daily SET `+col+` = `+col+` + 1 WHERE day = $1`, day)
+	if col, ok := visitSeenColumn[v.Seen]; ok {
+		if _, err = s.pool.Exec(ctx, `UPDATE visit_daily SET `+col+` = `+col+` + 1 WHERE day = $1`, day); err != nil {
+			return isUnique, err
+		}
+	}
+	facts := [][2]string{{"device", deviceKind(userAgent)}}
+	if visitSources[v.Source] {
+		facts = append(facts, [2]string{"source", v.Source})
+	}
+	for _, f := range facts {
+		if _, err = s.pool.Exec(ctx, `
+			INSERT INTO visit_facts (day, fact, value, visits) VALUES ($1, $2, $3, 1)
+			ON CONFLICT (day, fact, value) DO UPDATE SET visits = visit_facts.visits + 1`, day, f[0], f[1]); err != nil {
+			break
+		}
 	}
 	return isUnique, err
 }
@@ -199,7 +241,7 @@ func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, seen Seen
 func (s *VisitStore) Weeks(ctx context.Context, n int) ([]VisitWeek, error) {
 	rows, err := s.pool.Query(ctx, `
 		SELECT to_char(date_trunc('week', day), 'YYYY-MM-DD'),
-		       SUM(uniques)::bigint, SUM(hits)::bigint, SUM(seen_never)::bigint,
+		       SUM(uniques)::bigint, SUM(week_first)::bigint, SUM(hits)::bigint, SUM(seen_never)::bigint,
 		       SUM(seen_week)::bigint, SUM(seen_month)::bigint, SUM(seen_older)::bigint
 		FROM visit_daily GROUP BY 1 ORDER BY 1 DESC LIMIT $1`, n)
 	if err != nil {
@@ -209,7 +251,7 @@ func (s *VisitStore) Weeks(ctx context.Context, n int) ([]VisitWeek, error) {
 	out := []VisitWeek{}
 	for rows.Next() {
 		var w VisitWeek
-		if err := rows.Scan(&w.WeekStart, &w.Visitors, &w.Visits, &w.New, &w.Week, &w.Month, &w.Older); err != nil {
+		if err := rows.Scan(&w.WeekStart, &w.Visitors, &w.Unique, &w.Visits, &w.New, &w.Week, &w.Month, &w.Older); err != nil {
 			return nil, err
 		}
 		out = append(out, w)
@@ -219,7 +261,7 @@ func (s *VisitStore) Weeks(ctx context.Context, n int) ([]VisitWeek, error) {
 
 // Stats returns the aggregate visitor counts (numbers only, no personal data).
 func (s *VisitStore) Stats(ctx context.Context) (VisitStats, error) {
-	day := time.Now().UTC().Format("2006-01-02")
+	day := time.Now().In(visitZone).Format(time.DateOnly)
 	var st VisitStats
 	err := s.pool.QueryRow(ctx, `
 		SELECT COALESCE(SUM(uniques), 0)::bigint,

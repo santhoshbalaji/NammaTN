@@ -1537,6 +1537,44 @@ data class Notification(
 )
 
 @Serializable
+data class PageCount(
+    val path: String,
+    val views: Int,
+    val visitors: Int,
+    val entries: Int,
+    val tamil: Int
+)
+
+@Serializable
+data class PageDay(
+    val day: String,
+    val views: Int,
+    val visitors: Int
+)
+
+@Serializable
+data class PageReport(
+    val days: Int,
+    val since: String,
+    val views: Int,
+    val tamil: Int,
+    val weekUnique: Int,
+    val monthUnique: Int,
+    val daily: List<PageDay>,
+    val sections: List<PageCount>,
+    val pages: List<PageCount>,
+    val sources: List<VisitCount>,
+    val devices: List<VisitCount>
+)
+
+@Serializable
+data class PageView(
+    val path: String,
+    val tamil: Boolean? = null,
+    val entry: Boolean? = null
+)
+
+@Serializable
 data class Petition(
     val id: Int,
     val title: String,
@@ -2457,14 +2495,24 @@ data class UserProfile(
 )
 
 @Serializable
+data class VisitCount(
+    val name: String,
+    val visits: Int
+)
+
+@Serializable
 data class VisitRequest(
-    val seen: String? = null  // (one of: never, week, month, older)
+    val seen: String? = null,  // (one of: never, week, month, older)
+    val weekFirst: Boolean? = null,
+    val monthFirst: Boolean? = null,
+    val source: String? = null  // (one of: search, ai, social, other, direct)
 )
 
 @Serializable
 data class VisitWeek(
     val weekStart: String,
     val visitors: Int,
+    val unique: Int,
     val visits: Int,
     val new: Int,
     val returnedWithinWeek: Int,

@@ -1,7 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { catchError, of } from 'rxjs';
+import { NavigationEnd, Router } from '@angular/router';
+import { catchError, filter, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { I18nService } from '../i18n/i18n.service';
 
 export interface VisitorStats {
   totalVisitors: number; // cumulative daily-unique visitors
@@ -23,6 +25,44 @@ export function seenBefore(last: string | null, today: string): SeenBefore | nul
   return days <= 7 ? 'week' : days <= 30 ? 'month' : 'older';
 }
 
+/** Monday of the week a YYYY-MM-DD date is in, as a day number. */
+const week = (day: string): number => Math.floor((Date.parse(day) / 86_400_000 + 3) / 7);
+
+/** Whether this is the browser's first visit of the week and of the month. */
+export function firstVisits(last: string | null, today: string): { weekFirst: boolean; monthFirst: boolean } {
+  const known = last !== null && !Number.isNaN(Date.parse(last));
+  return {
+    weekFirst: !known || week(last) !== week(today),
+    monthFirst: !known || last.slice(0, 7) !== today.slice(0, 7),
+  };
+}
+
+export type VisitSource = 'search' | 'ai' | 'social' | 'other' | 'direct';
+
+const SOURCES: readonly [VisitSource, RegExp][] = [
+  ['ai', /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/],
+  ['search', /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org|brave\.com|yandex\.[a-z.]+|googlequicksearchbox)$/],
+  ['social', /(^|\.)(facebook\.com|instagram\.com|threads\.(net|com)|t\.co|x\.com|twitter\.com|youtube\.com|whatsapp\.com|t\.me|telegram\.org|telegram|linkedin\.com|reddit\.com|sharechat\.com)$/],
+];
+
+/** The kind of place a visit came from, or null for a new tab opened from this site. */
+export function visitSource(referrer: string, host: string): VisitSource | null {
+  let from = '';
+  try {
+    from = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    return 'direct';
+  }
+  if (from === host) return null;
+  return SOURCES.find(([, re]) => re.test(from))?.[0] ?? 'other';
+}
+
+/** "Do not track" and Global Privacy Control: the visitor is not counted at all. */
+function optedOut(): boolean {
+  const n = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return n.globalPrivacyControl === true || n.doNotTrack === '1';
+}
+
 /** Today in India, so a "day" matches the visitor's own. */
 const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
@@ -34,12 +74,20 @@ const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: '
  * session (guarded by sessionStorage) and exposes the public aggregate counts as
  * a signal. To count returning visitors the browser keeps the date of its last
  * visit and sends only a coarse answer (never / week / month / older).
+ *
+ * It also counts views of public pages: the page's address without its search or
+ * filters, and whether it was read in Tamil. That request carries no cookies, so
+ * it cannot be tied to an account, and the server keeps totals per page only.
+ * Browsers that ask not to be tracked are left out of all counts.
  * Every failure is swallowed — the counter must never disrupt the app.
  */
 @Injectable({ providedIn: 'root' })
 export class VisitorsService {
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
+  private readonly i18n = inject(I18nService);
   private readonly base = `${environment.apiUrl}/stats`;
+  private entry = false;
 
   private readonly _stats = signal<VisitorStats | null>(null);
   readonly stats = this._stats.asReadonly();
@@ -53,20 +101,23 @@ export class VisitorsService {
       /* storage blocked (private mode) — fall through and just record */
     }
 
-    if (counted) {
+    if (counted || optedOut()) {
       this.refresh();
       return;
     }
 
+    // Marked before the answer comes back, so a quick reload is not a second visit.
+    try {
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      /* ignore */
+    }
+    const source = visitSource(document.referrer, location.hostname);
+    this.entry = source !== null;
     this.http
-      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, this.answer())
+      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, { ...this.answer(), ...(source ? { source } : {}) })
       .pipe(catchError(() => of(null)))
       .subscribe((res) => {
-        try {
-          sessionStorage.setItem(SESSION_KEY, '1');
-        } catch {
-          /* ignore */
-        }
         if (res && typeof (res as VisitorStats).totalVisitors === 'number') {
           this._stats.set(res as VisitorStats);
         } else {
@@ -75,12 +126,34 @@ export class VisitorsService {
       });
   }
 
-  private answer(): { seen?: SeenBefore } {
+  /** Count each public page that is opened. Call once, after init(). */
+  countPages(): void {
+    if (optedOut()) return;
+    let last = '';
+    const count = () => {
+      const path = this.router.url.split(/[?#]/)[0];
+      let route = this.router.routerState.snapshot.root;
+      while (route.firstChild) route = route.firstChild;
+      // A new search or filter on the same page is not another view.
+      if (path === last || route.routeConfig?.path === '**') return;
+      last = path;
+      const body = JSON.stringify({ path, tamil: this.i18n.lang() === 'ta', entry: this.entry });
+      this.entry = false;
+      void fetch(`${this.base}/page`, {
+        method: 'POST', body, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      }).catch(() => {});
+    };
+    if (this.router.navigated) count();
+    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(count);
+  }
+
+  private answer(): { seen?: SeenBefore; weekFirst?: boolean; monthFirst?: boolean } {
     try {
       const day = today();
-      const seen = seenBefore(localStorage.getItem(LAST_VISIT_KEY), day);
+      const last = localStorage.getItem(LAST_VISIT_KEY);
+      const seen = seenBefore(last, day);
       localStorage.setItem(LAST_VISIT_KEY, day);
-      return seen ? { seen } : {};
+      return seen ? { seen, ...firstVisits(last, day) } : {};
     } catch {
       return {}; // storage blocked: count the visit, say nothing about earlier ones
     }

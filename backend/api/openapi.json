@@ -1142,6 +1142,19 @@
         }
       }
     },
+    "/api/v1/admin/page-views": {
+      "get": {
+        "operationId": "adminGetPageViews",
+        "tags": ["admin"],
+        "summary": "Page views by page, section, source and device",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "days", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 366, "default": 28 } }],
+        "responses": {
+          "200": { "description": "OK", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PageReport" } } } },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
     "/api/v1/admin/feedback/{id}": {
       "patch": {
         "operationId": "adminUpdateProductFeedback",
@@ -6318,6 +6331,18 @@
               }
             }
           }
+        }
+      }
+    },
+    "/api/v1/stats/page": {
+      "post": {
+        "operationId": "postStatsPage",
+        "tags": ["stats"],
+        "summary": "Count one view of a public page",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/PageView" } } } },
+        "responses": {
+          "204": { "description": "OK" },
+          "default": { "$ref": "#/components/responses/Error" }
         }
       }
     },
@@ -16033,14 +16058,71 @@
       },
       "VisitRequest": {
         "type": "object",
-        "properties": { "seen": { "type": "string", "enum": ["never", "week", "month", "older"] } }
+        "properties": {
+          "seen": { "type": "string", "enum": ["never", "week", "month", "older"] },
+          "weekFirst": { "type": "boolean" },
+          "monthFirst": { "type": "boolean" },
+          "source": { "type": "string", "enum": ["search", "ai", "social", "other", "direct"] }
+        }
+      },
+      "PageView": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "tamil": { "type": "boolean" },
+          "entry": { "type": "boolean" }
+        }
+      },
+      "PageCount": {
+        "type": "object",
+        "required": ["path", "views", "visitors", "entries", "tamil"],
+        "properties": {
+          "path": { "type": "string" },
+          "views": { "type": "integer", "format": "int64" },
+          "visitors": { "type": "integer", "format": "int64" },
+          "entries": { "type": "integer", "format": "int64" },
+          "tamil": { "type": "integer", "format": "int64" }
+        }
+      },
+      "VisitCount": {
+        "type": "object",
+        "required": ["name", "visits"],
+        "properties": { "name": { "type": "string" }, "visits": { "type": "integer", "format": "int64" } }
+      },
+      "PageDay": {
+        "type": "object",
+        "required": ["day", "views", "visitors"],
+        "properties": {
+          "day": { "type": "string", "format": "date" },
+          "views": { "type": "integer", "format": "int64" },
+          "visitors": { "type": "integer", "format": "int64" }
+        }
+      },
+      "PageReport": {
+        "type": "object",
+        "required": ["days", "since", "views", "tamil", "weekUnique", "monthUnique", "daily", "sections", "pages", "sources", "devices"],
+        "properties": {
+          "days": { "type": "integer" },
+          "since": { "type": "string" },
+          "views": { "type": "integer", "format": "int64" },
+          "tamil": { "type": "integer", "format": "int64" },
+          "weekUnique": { "type": "integer", "format": "int64" },
+          "monthUnique": { "type": "integer", "format": "int64" },
+          "daily": { "type": "array", "items": { "$ref": "#/components/schemas/PageDay" } },
+          "sections": { "type": "array", "items": { "$ref": "#/components/schemas/PageCount" } },
+          "pages": { "type": "array", "items": { "$ref": "#/components/schemas/PageCount" } },
+          "sources": { "type": "array", "items": { "$ref": "#/components/schemas/VisitCount" } },
+          "devices": { "type": "array", "items": { "$ref": "#/components/schemas/VisitCount" } }
+        }
       },
       "VisitWeek": {
         "type": "object",
-        "required": ["weekStart", "visitors", "visits", "new", "returnedWithinWeek", "returnedWithinMonth", "returnedLater"],
+        "required": ["weekStart", "visitors", "unique", "visits", "new", "returnedWithinWeek", "returnedWithinMonth", "returnedLater"],
         "properties": {
           "weekStart": { "type": "string", "format": "date" },
           "visitors": { "type": "integer", "format": "int64" },
+          "unique": { "type": "integer", "format": "int64" },
           "visits": { "type": "integer", "format": "int64" },
           "new": { "type": "integer", "format": "int64" },
           "returnedWithinWeek": { "type": "integer", "format": "int64" },

@@ -2,8 +2,10 @@ package handler
 
 import (
 	"encoding/json"
+	"log"
 	"net"
 	"net/http"
+	"strconv"
 
 	"nammatn/backend/internal/httputil"
 	"nammatn/backend/internal/store"
@@ -25,14 +27,14 @@ func NewVisitHandler(visits *store.VisitStore) *VisitHandler {
 // them without a second request. Counting is best-effort: a failure never
 // surfaces an error to the page.
 func (h *VisitHandler) Record(w http.ResponseWriter, r *http.Request) {
-	// The body is optional: the apps and older pages send none.
-	var in struct {
-		Seen store.SeenBefore `json:"seen"`
-	}
-	_ = json.NewDecoder(r.Body).Decode(&in)
-	if _, err := h.visits.Record(r.Context(), clientIP(r), r.UserAgent(), in.Seen); err != nil {
-		httputil.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
-		return
+	if !store.Automated(r.UserAgent()) {
+		// The body is optional: older pages send none.
+		var in store.Visit
+		_ = json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10)).Decode(&in)
+		if _, err := h.visits.Record(r.Context(), clientIP(r), r.UserAgent(), in); err != nil {
+			httputil.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
+			return
+		}
 	}
 	stats, err := h.visits.Stats(r.Context())
 	if err != nil {
@@ -40,6 +42,37 @@ func (h *VisitHandler) Record(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httputil.WriteJSON(w, http.StatusOK, stats)
+}
+
+// RecordPage handles POST /api/v1/stats/page: one view of a public page. The
+// browser sends it without cookies, so it cannot be tied to an account.
+func (h *VisitHandler) RecordPage(w http.ResponseWriter, r *http.Request) {
+	var in store.PageView
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10)).Decode(&in); err != nil {
+		httputil.WriteError(w, http.StatusBadRequest, "invalid request body")
+		return
+	}
+	if !store.Automated(r.UserAgent()) {
+		if err := h.visits.RecordPage(r.Context(), clientIP(r), r.UserAgent(), in); err != nil {
+			log.Printf("page view not counted: %v", err)
+		}
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// Pages handles GET /api/v1/admin/page-views?days=7|28|90 — totals by page,
+// section, source and device. Admin only.
+func (h *VisitHandler) Pages(w http.ResponseWriter, r *http.Request) {
+	days, err := strconv.Atoi(r.URL.Query().Get("days"))
+	if err != nil || days < 1 || days > 366 {
+		days = 28
+	}
+	report, err := h.visits.Pages(r.Context(), days)
+	if err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not load the page views")
+		return
+	}
+	httputil.WriteJSON(w, http.StatusOK, report)
 }
 
 // Stats handles GET /api/v1/stats/visitors — public aggregate counts (no PII).

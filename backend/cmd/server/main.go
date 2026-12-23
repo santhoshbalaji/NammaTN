@@ -1874,6 +1874,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	voteLimiter := ratelimit.New(60, time.Minute)
 	anonLimiter := ratelimit.New(5, time.Hour)
 	visitLimiter := ratelimit.New(60, time.Minute)
+	pageLimiter := ratelimit.New(180, time.Minute)
 	conditionLimiter := ratelimit.New(60, time.Hour)
 	officialReplyLimiter := ratelimit.New(30, time.Minute)
 	clientLogLimiter := ratelimit.New(10, time.Minute)
@@ -2044,6 +2045,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// Admin-access audit log (review privileged actions).
 			r.Get("/admin/audit-log", auditHandler.List)
 			r.Get("/admin/visits", visitHandler.Weeks)
+			r.Get("/admin/page-views", visitHandler.Pages)
 			r.Get("/admin/area-follows", areaHandler.Counts)
 			r.Get("/users", usersHandler.List)
 			// Admin provisioning: create a user with a generated temp password,
@@ -2604,6 +2606,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// Privacy-preserving visitor counter (no PII): record a visit (called
 			// once per browser session) and read the public aggregate counts.
 			r.With(visitLimiter.Middleware).Post("/stats/visit", visitHandler.Record)
+			r.With(pageLimiter.Middleware).Post("/stats/page", visitHandler.RecordPage)
 			// Frontend error reports → server log (rate-limited; no auth — errors
 			// from anonymous citizens matter most).
 			r.With(clientLogLimiter.Middleware).Post("/logs/client", handler.NewClientLogHandler().Log)

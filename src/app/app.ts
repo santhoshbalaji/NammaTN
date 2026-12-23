@@ -39,6 +39,10 @@ export class App implements OnInit {
     // Privacy-preserving visit count: records once per browser session (no
     // cookie, no personal data) and loads the public tally for display. Skipped
     // under SSR/prerender — there is no session there to count.
-    if (this.isBrowser) this.visitors.init();
+    if (!this.isBrowser) return;
+    this.visitors.init();
+    // Views of public pages, as totals. An MLA's portal site has its own few
+    // pages under the same addresses, so it is left out.
+    if (!this.isPortalHost()) this.visitors.countPages();
   }
 }
