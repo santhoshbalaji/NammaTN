@@ -55,7 +55,7 @@ const PAGE_SIZES = [20, 50, 100] as const;
             <button actions hlmBtn variant="outline" size="sm" type="button" [disabled]="busy()" (click)="setAlerts(false)">{{ i18n.t('Turn off') }}</button>
           </ui-notice>
         }
-        @case ('blocked') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t(iphone ? 'Alerts are blocked. On your iPhone, open Settings, then Notifications, then NammaTN, and allow them.' : 'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</ui-notice> }
+        @case ('blocked') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t(iphone ? 'Alerts are blocked. If NammaTN is listed in your iPhone Settings under Notifications, allow it there. If not, remove NammaTN from the Home Screen, add it again from Safari, and tap Allow when asked.' : 'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</ui-notice> }
         @case ('install') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.') }}</ui-notice> }
       }
 
