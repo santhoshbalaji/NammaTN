@@ -24,7 +24,7 @@ var (
 	srcFarmers  = Link{t("Revenue Administration: farmers’ security scheme", "வருவாய் நிர்வாகம்: உழவர் பாதுகாப்புத் திட்டம்"), "https://cra.tn.gov.in/CM_UPT_t.php"}
 	srcBCPage   = Link{t("BC, MBC and Minorities Welfare: schemes", "BC, MBC, சிறுபான்மையினர் நலம்: திட்டங்கள்"), "https://bcmbcmw.tn.gov.in/welfschemes.htm"}
 	srcDAPage   = Link{t("Differently Abled Welfare: social security schemes", "மாற்றுத்திறனாளிகள் நலம்: சமூகப் பாதுகாப்புத் திட்டங்கள்"), "https://scd.tn.gov.in/social_sec_schemes.php"}
-	srcKMUT     = Link{t("Magalir Urimai scheme website", "மகளிர் உரிமைத் திட்ட இணையதளம்"), "https://kmut.tn.gov.in/about-kmut.html"}
+	srcKMUT     = Link{t("Magalir Urimai scheme website (its security certificate has expired, so your browser may warn you)", "மகளிர் உரிமைத் திட்ட இணையதளம் (அதன் பாதுகாப்புச் சான்றிதழ் காலாவதியாகிவிட்டது; உலாவி எச்சரிக்கலாம்)"), "https://kmut.tn.gov.in/about-kmut.html"}
 	srcPMKisan  = Link{t("PM-KISAN website", "PM-KISAN இணையதளம்"), "https://pmkisan.gov.in"}
 	srcBuilding = Link{t("Labour Department: Construction Workers Welfare Board", "தொழிலாளர் துறை: கட்டுமானத் தொழிலாளர் நல வாரியம்"), "https://labour.tn.gov.in/tncons"}
 	srcSWPage   = Link{t("Social Welfare Department website", "சமூக நலத் துறை இணையதளம்"), "https://tnsocialwelfare.tn.gov.in/en"}
@@ -158,7 +158,7 @@ var schemes = []Scheme{
 		Also:    []Text{t("You are the woman who heads the family on the ration card. One person per card.", "குடும்ப அட்டையின்படி குடும்பத் தலைவியாக இருக்க வேண்டும். ஓர் அட்டைக்கு ஒருவர் மட்டும்."), t("The family has less than 5 acres of wet land or 10 acres of dry land, and uses less than 3,600 units of electricity a year.", "குடும்பத்துக்கு 5 ஏக்கருக்குக் குறைவான நன்செய் அல்லது 10 ஏக்கருக்குக் குறைவான புன்செய் நிலம்; ஆண்டுக்கு 3,600 யூனிட்டுக்குக் குறைவான மின்சாரப் பயன்பாடு."), t("No one in the family is a government employee or pensioner, pays income tax, or owns a car, jeep or tractor.", "குடும்பத்தில் யாரும் அரசு ஊழியர், ஓய்வூதியர், வருமான வரி செலுத்துபவர் அல்லது கார், ஜீப், டிராக்டர் வைத்திருப்பவராக இருக்கக் கூடாது.")},
 		Unclear: help("The official website does not say whether new applications are taken now. Ask at an e-Sevai centre.", "புதிய விண்ணப்பங்கள் இப்போது ஏற்கப்படுகின்றனவா என்று அதிகாரப்பூர்வ இணையதளத்தில் இல்லை. இ-சேவை மையத்தில் கேளுங்கள்."),
 		Docs:    []Text{dAadhaar, dRation, dBank, t("Electricity bill", "மின் கட்டண ரசீது")}, Steps: []Text{t("Ask at an e-Sevai centre whether you can apply now.", "இப்போது விண்ணப்பிக்க முடியுமா என்று இ-சேவை மையத்தில் கேளுங்கள்."), t("If you applied and were refused, appeal through an e-Sevai centre within 30 days of the message.", "விண்ணப்பம் நிராகரிக்கப்பட்டிருந்தால், குறுஞ்செய்தி வந்த 30 நாட்களுக்குள் இ-சேவை மையம் வழியாக மேல்முறையீடு செய்யுங்கள்.")},
-		Office: t("e-Sevai centre; appeals go to the Revenue Divisional Officer", "இ-சேவை மையம்; மேல்முறையீடு வருவாய் கோட்டாட்சியருக்கு"), Apply: &Link{t("Magalir Urimai website", "மகளிர் உரிமைத் திட்ட இணையதளம்"), "https://kmut.tn.gov.in"}, Sources: []Link{srcKMUT},
+		Office: t("e-Sevai centre; appeals go to the Revenue Divisional Officer", "இ-சேவை மையம்; மேல்முறையீடு வருவாய் கோட்டாட்சியருக்கு"), Sources: []Link{srcKMUT},
 	},
 	{
 		Slug: "family-benefit", Kind: "monthly", Name: t("Help when the main earner dies", "வருவாய் ஈட்டுபவர் இறந்தால் உதவி"),
