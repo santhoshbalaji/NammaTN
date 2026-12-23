@@ -1454,6 +1454,7 @@ enum API {
         var day: String
         var views: Int
         var visitors: Int
+        var signedIn: Int?
     }
 
     struct PageReport: Codable, Sendable {
@@ -2323,6 +2324,7 @@ enum API {
         var weekFirst: Bool?
         var monthFirst: Bool?
         var source: String?  // (one of: search, ai, social, other, direct)
+        var signedIn: Bool?
     }
 
     struct VisitWeek: Codable, Sendable {

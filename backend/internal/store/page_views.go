@@ -163,11 +163,13 @@ type PageCount struct {
 	Tamil    int64  `json:"tamil"`
 }
 
-// PageDay is one day of page views and visitors.
+// PageDay is one day of page views and visitors. SignedIn is how many of the
+// visitors were signed in; nil for days before that was counted.
 type PageDay struct {
 	Day      string `json:"day"`
 	Views    int64  `json:"views"`
 	Visitors int64  `json:"visitors"`
+	SignedIn *int64 `json:"signedIn,omitempty"`
 }
 
 // PageReport is what visitors looked at over a period, for staff.
@@ -202,16 +204,17 @@ func (s *VisitStore) Pages(ctx context.Context, n int) (*PageReport, error) {
 	}
 
 	rows, err := s.pool.Query(ctx, `
-		SELECT to_char(p.day, 'YYYY-MM-DD'), SUM(p.views)::bigint, COALESCE(max(v.uniques), 0)::bigint
+		SELECT to_char(p.day, 'YYYY-MM-DD'), SUM(p.views)::bigint, COALESCE(max(v.uniques), 0)::bigint,
+		       CASE WHEN p.day >= $2::date THEN COALESCE(max(v.signed_in), 0)::bigint END
 		FROM page_daily p LEFT JOIN visit_daily v ON v.day = p.day
-		WHERE p.day >= $1::date GROUP BY p.day ORDER BY p.day`, from)
+		WHERE p.day >= $1::date GROUP BY p.day ORDER BY p.day`, from, signedInSince)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var d PageDay
-		if err := rows.Scan(&d.Day, &d.Views, &d.Visitors); err != nil {
+		if err := rows.Scan(&d.Day, &d.Views, &d.Visitors, &d.SignedIn); err != nil {
 			return nil, err
 		}
 		out.Daily = append(out.Daily, d)

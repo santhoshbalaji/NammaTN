@@ -40,6 +40,7 @@ type Visit struct {
 	WeekFirst  bool       `json:"weekFirst"`  // first visit since Monday
 	MonthFirst bool       `json:"monthFirst"` // first visit since the 1st
 	Source     string     `json:"source"`
+	SignedIn   bool       `json:"signedIn"` // signed in when the visit began; never says who
 }
 
 // VisitWeek is one Monday-to-Sunday week of the visit counters, for staff.
@@ -122,7 +123,9 @@ func (s *VisitStore) EnsureSchema(ctx context.Context) error {
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_never BIGINT NOT NULL DEFAULT 0;
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_week  BIGINT NOT NULL DEFAULT 0;
 		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_month BIGINT NOT NULL DEFAULT 0;
-		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_older BIGINT NOT NULL DEFAULT 0;`)
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS seen_older BIGINT NOT NULL DEFAULT 0;
+		-- Visitors of the day who were signed in on a visit: a total, not who.
+		ALTER TABLE visit_daily ADD COLUMN IF NOT EXISTS signed_in  BIGINT NOT NULL DEFAULT 0;`)
 	if err != nil {
 		return err
 	}
@@ -223,6 +226,11 @@ func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, v Visit) 
 			return isUnique, err
 		}
 	}
+	if v.SignedIn {
+		if err = s.countSignedIn(ctx, ip, userAgent); err != nil {
+			return isUnique, err
+		}
+	}
 	facts := [][2]string{{"device", deviceKind(userAgent)}}
 	if visitSources[v.Source] {
 		facts = append(facts, [2]string{"source", v.Source})
@@ -235,6 +243,23 @@ func (s *VisitStore) Record(ctx context.Context, ip, userAgent string, v Visit) 
 		}
 	}
 	return isUnique, err
+}
+
+// signedInSince is the first whole day on which visits said whether the visitor
+// was signed in. Earlier days have no split.
+var signedInSince = "2026-12-24"
+
+// countSignedIn counts a visitor once a day as signed in. Its digest has its own
+// purpose, so it cannot be matched to the visitor's other digests.
+func (s *VisitStore) countSignedIn(ctx context.Context, ip, userAgent string) error {
+	day, digest, err := s.Digest(ctx, ip, userAgent, "signed-in")
+	if err != nil {
+		return err
+	}
+	_, err = s.pool.Exec(ctx, `
+		WITH new AS (INSERT INTO visit_seen (day, visitor_hash) VALUES ($1, $2) ON CONFLICT DO NOTHING RETURNING 1)
+		UPDATE visit_daily SET signed_in = signed_in + 1 WHERE day = $1 AND EXISTS (SELECT 1 FROM new)`, day, digest)
+	return err
 }
 
 // Weeks returns the last n weeks of counters, newest first.

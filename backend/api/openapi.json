@@ -16084,7 +16084,8 @@
           "seen": { "type": "string", "enum": ["never", "week", "month", "older"] },
           "weekFirst": { "type": "boolean" },
           "monthFirst": { "type": "boolean" },
-          "source": { "type": "string", "enum": ["search", "ai", "social", "other", "direct"] }
+          "source": { "type": "string", "enum": ["search", "ai", "social", "other", "direct"] },
+          "signedIn": { "type": "boolean" }
         }
       },
       "PageView": {
@@ -16118,7 +16119,8 @@
         "properties": {
           "day": { "type": "string", "format": "date" },
           "views": { "type": "integer", "format": "int64" },
-          "visitors": { "type": "integer", "format": "int64" }
+          "visitors": { "type": "integer", "format": "int64" },
+          "signedIn": { "type": "integer", "format": "int64", "description": "Visitors who were signed in; left out for days before 24 December 2026" }
         }
       },
       "PageReport": {

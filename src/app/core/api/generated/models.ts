@@ -1422,6 +1422,7 @@ export interface PageDay {
   day: string;
   views: number;
   visitors: number;
+  signedIn?: number;
 }
 
 export interface PageReport {
@@ -2291,6 +2292,7 @@ export interface VisitRequest {
   weekFirst?: boolean;
   monthFirst?: boolean;
   source?: string; // (one of: search, ai, social, other, direct)
+  signedIn?: boolean;
 }
 
 export interface VisitWeek {

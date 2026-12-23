@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { environment } from '../../../environments/environment';
-import type { PageCount, PageReport, VisitCount } from '../../core/api/generated/models';
+import type { PageCount, PageDay, PageReport, VisitCount } from '../../core/api/generated/models';
 import { BarListComponent, type BarListRow } from '../../shared/charts/bar-list.component';
 import { MonthTrendComponent, type MonthTrendSeries } from '../../shared/charts/month-trend.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
@@ -63,6 +63,11 @@ export const percent = (part: number, all: number): number | null => (all ? Math
               <app-month-trend [series]="trend()" [label]="i18n.t('Day by day')" />
             </ui-panel>
           }
+          <ui-panel [level]="2" [title]="i18n.t('Public and signed-in visitors')"
+            [description]="i18n.t('Signed in means they were already signed in when a visit began that day. Who they were is not recorded.')">
+            <ui-data-table [columns]="accountColumns()" [rows]="accountDays()" [rowKey]="byDay" [pageSize]="10" [pageSizes]="[10, 25, 50]"
+              [caption]="i18n.t('Public and signed-in visitors')" [emptyText]="i18n.t('Counted from 24 December 2026.')" />
+          </ui-panel>
           <div class="db-grid">
             <ui-panel [level]="2" [title]="i18n.t('Where visits came from')"><app-bar-list [rows]="sources()" /></ui-panel>
             <ui-panel [level]="2" [title]="i18n.t('Devices')"><app-bar-list [rows]="devices()" /></ui-panel>
@@ -88,6 +93,7 @@ export class AdminPageViewsComponent {
   readonly report = signal<PageReport | null>(null);
   readonly follows = signal<{ people: number; alerts: number } | null>(null);
   readonly state = signal<AsyncState>('loading');
+  readonly byDay = (d: PageDay): string => d.day;
   readonly byPath = (p: PageCount): string => p.path;
 
   readonly periods = computed<FilterChipOption[]>(() => [
@@ -102,7 +108,7 @@ export class AdminPageViewsComponent {
   });
   /** Without today, whose count is not finished and would look like a fall. */
   private readonly fullDays = computed(() => {
-    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+    const today = this.today();
     return (this.report()?.daily ?? []).filter((d) => d.day < today);
   });
   readonly trend = computed<MonthTrendSeries[]>(() => {
@@ -114,6 +120,14 @@ export class AdminPageViewsComponent {
       line(this.i18n.t('Visitors'), '--text-secondary', (d) => d.visitors),
     ];
   });
+  /** Days that say who was signed in, newest first; today is not finished. */
+  readonly accountDays = computed(() => (this.report()?.daily ?? []).filter((d) => d.signedIn != null).reverse());
+  readonly accountColumns = computed<DataTableColumn<PageDay>[]>(() => [
+    { key: 'day', header: this.i18n.t('Day'), value: (d) => (d.day === this.today() ? this.i18n.t('Today so far') : this.day(d.day)) },
+    { key: 'public', header: this.i18n.t('Public visitors'), align: 'end', value: (d) => this.num(Math.max(0, d.visitors - (d.signedIn ?? 0))) },
+    { key: 'signedIn', header: this.i18n.t('Signed-in visitors'), align: 'end', value: (d) => this.num(d.signedIn ?? 0) },
+    { key: 'share', header: this.i18n.t('Signed-in share'), align: 'end', value: (d) => this.share(d.signedIn ?? 0, d.visitors) },
+  ]);
   readonly sources = computed(() => this.bars(this.report()?.sources, SOURCES));
   readonly devices = computed(() => this.bars(this.report()?.devices, DEVICES));
 
@@ -162,6 +176,10 @@ export class AdminPageViewsComponent {
   share(part: number, all: number): string {
     const p = percent(part, all);
     return p === null ? '—' : `${p}%`;
+  }
+
+  private today(): string {
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
   }
 
   private day(iso: string): string {

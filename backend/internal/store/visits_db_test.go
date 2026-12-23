@@ -5,6 +5,7 @@ import (
 	"os"
 	"reflect"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -70,7 +71,8 @@ func TestPageViewTotals(t *testing.T) {
 	for _, v := range []Visit{
 		{Seen: SeenNever, WeekFirst: true, MonthFirst: true, Source: "search"},
 		{Seen: SeenWeek, WeekFirst: true, Source: "https://example.com/private"},
-		{Source: "social"},
+		{Source: "social", SignedIn: true},
+		{SignedIn: true}, // the same person again
 	} {
 		if _, err := s.Record(ctx, "203.0.113.7", phone, v); err != nil {
 			t.Fatal(err)
@@ -92,6 +94,11 @@ func TestPageViewTotals(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if r, err := s.Pages(ctx, 7); err != nil || time.Now().In(visitZone).Format(time.DateOnly) < signedInSince && r.Daily[0].SignedIn != nil {
+		t.Errorf("a day before the split has one: %+v, %v", r, err)
+	}
+	defer func(d string) { signedInSince = d }(signedInSince)
+	signedInSince = "2000-01-01"
 	r, err := s.Pages(ctx, 7)
 	if err != nil {
 		t.Fatal(err)
@@ -108,10 +115,10 @@ func TestPageViewTotals(t *testing.T) {
 	if want := []NamedCount{{"search", 1}, {"social", 1}}; !reflect.DeepEqual(r.Sources, want) {
 		t.Errorf("sources = %+v, want %+v", r.Sources, want)
 	}
-	if want := []NamedCount{{"phone", 3}}; !reflect.DeepEqual(r.Devices, want) {
+	if want := []NamedCount{{"phone", 4}}; !reflect.DeepEqual(r.Devices, want) {
 		t.Errorf("devices = %+v, want %+v", r.Devices, want)
 	}
-	if len(r.Daily) != 1 || r.Daily[0].Views != 5 || r.Daily[0].Visitors != 1 {
+	if len(r.Daily) != 1 || r.Daily[0].Views != 5 || r.Daily[0].Visitors != 1 || r.Daily[0].SignedIn == nil || *r.Daily[0].SignedIn != 1 {
 		t.Errorf("daily = %+v", r.Daily)
 	}
 

@@ -3,6 +3,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { catchError, filter, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { AuthService } from '../auth/auth.service';
 import { I18nService } from '../i18n/i18n.service';
 
 export interface VisitorStats {
@@ -75,6 +76,9 @@ const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: '
  * a signal. To count returning visitors the browser keeps the date of its last
  * visit and sends only a coarse answer (never / week / month / older).
  *
+ * A visit also says whether the visitor was signed in when it began (the session
+ * is known before the app starts), never who it was.
+ *
  * It also counts views of public pages: the page's address without its search or
  * filters, and whether it was read in Tamil. That request carries no cookies, so
  * it cannot be tied to an account, and the server keeps totals per page only.
@@ -86,6 +90,7 @@ export class VisitorsService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
+  private readonly auth = inject(AuthService);
   private readonly base = `${environment.apiUrl}/stats`;
   private entry = false;
 
@@ -115,7 +120,7 @@ export class VisitorsService {
     const source = visitSource(document.referrer, location.hostname);
     this.entry = source !== null;
     this.http
-      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, { ...this.answer(), ...(source ? { source } : {}) })
+      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, { ...this.answer(), ...(source ? { source } : {}), ...(this.auth.isAuthenticated() ? { signedIn: true } : {}) })
       .pipe(catchError(() => of(null)))
       .subscribe((res) => {
         if (res && typeof (res as VisitorStats).totalVisitors === 'number') {

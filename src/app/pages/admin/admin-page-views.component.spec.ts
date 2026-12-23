@@ -12,7 +12,7 @@ import { AdminPageViewsComponent, percent } from './admin-page-views.component';
 
 const report = (days: number, views: number): PageReport => ({
   days, since: '2026-12-23', views, tamil: 20, weekUnique: 1234, monthUnique: 2345,
-  daily: [{ day: '2026-12-23', views, visitors: 50 }],
+  daily: [{ day: '2026-12-23', views, visitors: 50 }, { day: '2026-12-24', views, visitors: 745, signedIn: 25 }],
   sections: [{ path: '/police', views: 60, visitors: 40, entries: 30, tamil: 5 }, { path: '/dams', views: 40, visitors: 30, entries: 10, tamil: 15 }],
   pages: [{ path: '/dams/mettur-dam', views: 40, visitors: 30, entries: 10, tamil: 15 }],
   sources: [{ name: 'search', visits: 9 }], devices: [{ name: 'phone', visits: 9 }],
@@ -47,6 +47,9 @@ describe('admin page views', () => {
     expect(el.querySelector('.db-kpis')?.textContent).toContain('12');
     const rows = [...el.querySelectorAll('tbody tr')].map((r) => r.textContent ?? '');
     expect(rows.some((r) => r.includes('Dam levels') && r.includes('38%'))).toBe(true);
+    const days = f.componentInstance.accountDays();
+    expect(days.map((d) => d.day)).toEqual(['2026-12-24']); // the day before has no split
+    expect(rows.some((r) => r.includes('720') && r.includes('25') && r.includes('3%'))).toBe(true);
     expect(el.querySelector('a[href="/dams/mettur-dam"]')).not.toBeNull();
   });
 

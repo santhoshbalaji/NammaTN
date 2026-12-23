@@ -1549,7 +1549,8 @@ data class PageCount(
 data class PageDay(
     val day: String,
     val views: Int,
-    val visitors: Int
+    val visitors: Int,
+    val signedIn: Int? = null
 )
 
 @Serializable
@@ -2505,7 +2506,8 @@ data class VisitRequest(
     val seen: String? = null,  // (one of: never, week, month, older)
     val weekFirst: Boolean? = null,
     val monthFirst: Boolean? = null,
-    val source: String? = null  // (one of: search, ai, social, other, direct)
+    val source: String? = null,  // (one of: search, ai, social, other, direct)
+    val signedIn: Boolean? = null
 )
 
 @Serializable

@@ -1,3 +1,4 @@
+import { AuthService } from '../auth/auth.service';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -50,6 +51,14 @@ describe('visitors service', () => {
     const req = TestBed.inject(HttpTestingController).expectOne((r) => r.url.endsWith('/stats/visit'));
     expect(req.request.body).toEqual({ seen: 'older', weekFirst: true, monthFirst: true, source: 'direct' });
     expect(localStorage.getItem(LAST_VISIT_KEY)).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
+  it('says that the visitor is signed in, and nothing about who', () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), { provide: AuthService, useValue: { isAuthenticated: () => true, user: () => ({ id: 'u1' }) } }] });
+    localStorage.setItem(LAST_VISIT_KEY, '2020-01-01');
+    TestBed.inject(VisitorsService).init();
+    const req = TestBed.inject(HttpTestingController).expectOne((r) => r.url.endsWith('/stats/visit'));
+    expect(req.request.body).toEqual({ seen: 'older', weekFirst: true, monthFirst: true, source: 'direct', signedIn: true });
   });
 
   describe('page views', () => {
