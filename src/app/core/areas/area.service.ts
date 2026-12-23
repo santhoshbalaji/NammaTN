@@ -1,21 +1,17 @@
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
-import { SwPush } from '@angular/service-worker';
-import { Observable, firstValueFrom, take, timeout } from 'rxjs';
+import { Observable, firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { I18nService } from '../i18n/i18n.service';
+import { AREA_ALERTS, BrowserPushService, type AlertState } from '../push/browser-push.service';
 import type { AreaNews, DamDetail, DamList, FollowedDistrict } from './area.models';
 
 const LIST_KEY = 'tn_my_areas';
 const FOLLOWER_KEY = 'tn_area_key';
-const ALERTS_KEY = 'tn_area_alerts';
 
 /** Mirrors store.MaxFollows. */
 export const MAX_FOLLOWS = 5;
-
-/** on, off; blocked: the browser was told no; install: works once the site is on the Home Screen (iPhone); none: not possible here. */
-export type AlertState = 'on' | 'off' | 'blocked' | 'install' | 'none';
 
 /**
  * "My Area": a district's news, the dam levels, and the districts this browser
@@ -26,7 +22,7 @@ export type AlertState = 'on' | 'off' | 'blocked' | 'install' | 'none';
 export class AreaService {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
-  private readonly push = inject(SwPush);
+  private readonly push = inject(BrowserPushService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly api = environment.apiUrl;
 
@@ -66,37 +62,29 @@ export class AreaService {
     if (!left.length) {
       this.setFlag(false);
       this.store(FOLLOWER_KEY, null);
-      await this.push.unsubscribe().catch(() => undefined);
+      await this.push.release(AREA_ALERTS);
     }
   }
 
   /** Ask the browser and turn alerts on. Call from a click: browsers want one. */
   async alertsOn(): Promise<boolean> {
-    if (!this.canPush()) return false;
-    const { publicKey } = await firstValueFrom(this.http.get<{ publicKey: string }>(`${this.api}/area-alerts/key`));
-    let sub: PushSubscription;
-    try {
-      sub = await this.push.requestSubscription({ serverPublicKey: publicKey });
-    } catch {
-      this.alerts.set(this.readAlerts());
-      return false;
-    }
-    await this.send(sub);
-    this.setFlag(true);
-    return true;
+    const sub = await this.push.subscribe();
+    if (sub) await this.send(sub);
+    this.setFlag(!!sub);
+    return !!sub;
   }
 
   async alertsOff(): Promise<void> {
     await firstValueFrom(this.http.put(`${this.api}/area-alerts`, { follower: this.key(), lang: this.i18n.lang() }));
     this.setFlag(false);
-    await this.push.unsubscribe().catch(() => undefined);
+    await this.push.release(AREA_ALERTS);
   }
 
   /** Browsers can replace their push address: send the present one again, with the present language. */
   async refreshAlerts(): Promise<void> {
     if (this.alerts() !== 'on') return;
     try {
-      const sub = await firstValueFrom(this.push.subscription.pipe(take(1), timeout(5000)));
+      const sub = (await this.push.current()) ?? (await this.push.subscribe());
       if (sub) await this.send(sub);
       else this.setFlag(false);
     } catch {
@@ -105,28 +93,15 @@ export class AreaService {
   }
 
   private async send(sub: PushSubscription): Promise<void> {
-    const { endpoint, keys } = sub.toJSON();
-    await firstValueFrom(this.http.put(`${this.api}/area-alerts`, {
-      follower: this.key(), lang: this.i18n.lang(), subscription: { endpoint, p256dh: keys?.['p256dh'], auth: keys?.['auth'] },
-    }));
-  }
-
-  private canPush(): boolean {
-    return this.isBrowser && this.push.isEnabled && 'PushManager' in window && 'Notification' in window;
+    await firstValueFrom(this.http.put(`${this.api}/area-alerts`, { follower: this.key(), lang: this.i18n.lang(), subscription: this.push.body(sub) }));
   }
 
   private readAlerts(): AlertState {
-    if (!this.isBrowser) return 'none';
-    if (!this.canPush()) {
-      const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      return iphone && !('PushManager' in window) ? 'install' : 'none';
-    }
-    if (Notification.permission === 'denied') return 'blocked';
-    return Notification.permission === 'granted' && this.load(ALERTS_KEY) === '1' ? 'on' : 'off';
+    return this.push.state(this.push.wanted(AREA_ALERTS) === '1');
   }
 
   private setFlag(on: boolean): void {
-    this.store(ALERTS_KEY, on ? '1' : null);
+    this.push.want(AREA_ALERTS, on ? '1' : null);
     this.alerts.set(this.readAlerts());
   }
 

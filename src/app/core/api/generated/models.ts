@@ -542,7 +542,7 @@ export interface DepartmentWorks {
 }
 
 export interface DeviceRegistration {
-  platform: string; // (one of: ios, android, web)
+  platform: string; // (one of: ios, android)
   token: string;
   locale?: string; // (one of: en, ta)
 }
@@ -2424,6 +2424,11 @@ export interface WDCYear {
   centralToSlnaRs: number;
   stateToSlnaRs: number;
   expenditureLakh?: number | null;
+}
+
+export interface WebPushRequest {
+  subscription: Record<string, unknown>;
+  locale?: string; // (one of: en, ta)
 }
 
 export interface WorkAmounts {

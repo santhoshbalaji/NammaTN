@@ -29,8 +29,6 @@ const AREA_TA: Readonly<Record<string, string>> = {
   'Alerts on this phone': 'இந்தக் கருவியில் அறிவிப்புகள்',
   'At most one a day, at about 6 in the evening, when something is new.': 'புதிதாக ஏதாவது இருந்தால், மாலை சுமார் 6 மணிக்கு, நாளொன்றுக்கு அதிகபட்சம் ஒன்று.',
   'Turn them on to hear about holidays, filling dams, new officers and petitions. At most one a day.': 'விடுமுறை, நிரம்பும் அணைகள், புதிய அலுவலர்கள், மனுக்கள் பற்றி அறிய இயக்குங்கள். நாளொன்றுக்கு அதிகபட்சம் ஒன்று.',
-  'Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.': 'இந்தத் தளத்தின் அறிவிப்புகள் தடுக்கப்பட்டுள்ளன. இயக்க, உலாவி அமைப்புகளில் nammatn.in அறிவிப்புகளை அனுமதியுங்கள்.',
-  'To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.': 'iPhone-இல் அறிவிப்புகள் பெற, Share என்பதைத் தட்டி, Add to Home Screen தேர்ந்து, அங்கிருந்து நம்ம TN-ஐத் திறக்கவும்.',
   'This browser cannot show alerts. Your districts are still saved here.': 'இந்த உலாவியால் அறிவிப்புகளைக் காட்ட முடியாது. உங்கள் மாவட்டங்கள் இங்கே சேமிக்கப்பட்டுள்ளன.',
   'Something went wrong. Please try again.': 'ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.',
   // My Area

@@ -14,7 +14,7 @@ import (
 //  1. Fan-out queue — notifyIssue/notifyReporter hand a job to an in-process
 //     channel drained by a small worker pool, so a civic action never blocks on
 //     the (batched) notification write.
-//  2. Push pool + scanner — new rows are mirrored to APNs/FCM by a bounded pool,
+//  2. Push pool + scanner — new rows are mirrored to APNs, FCM and Web Push by a bounded pool,
 //     and a durable scanner re-drives 'pending' rows (retry/backoff + recovery
 //     after a restart), so a transient provider failure or a mid-fan-out crash
 //     never silently drops a push.
@@ -213,6 +213,8 @@ func (s *NotificationStore) deliverPush(job pushJob) {
 			if err := s.devices.Prune(ctx, res.Token); err != nil {
 				log.Printf("push: prune token: %v", err)
 			}
+		case res.Permanent:
+			log.Printf("push: refused: %v", res.Err)
 		case res.Err != nil && !res.OK:
 			transient = true
 		}

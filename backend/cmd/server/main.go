@@ -523,18 +523,26 @@ func main() {
 	// types, representatives, and the module registry (see internal/handler/home.go).
 	homeHandler := handler.NewHomeHandler(issues, users, reputation, constituencies)
 
-	// Push device registry + APNs/FCM fan-out. The dispatcher is inert unless
-	// push credentials are configured. When wired, a newly created in-app
-	// notification is also delivered to the recipient's devices.
+	// Browser alerts use the site's own key, kept with the "My Area" tables.
+	areas := store.NewAreaStore(pool)
+	if err := areas.EnsureSchema(ctx); err != nil {
+		log.Fatalf("ensure areas schema: %v", err)
+	}
+	pushKey, err := areas.PushKey(ctx)
+	if err != nil {
+		log.Fatalf("web push key: %v", err)
+	}
+	webPush := webpush.NewClient(pushKey)
+
+	// Push device registry + fan-out: a newly created in-app notification is also
+	// delivered to the recipient's devices. Browsers always work; APNs and FCM
+	// need credentials.
 	devices := store.NewDeviceStore(pool)
 	if err := devices.EnsureSchema(ctx); err != nil {
 		log.Fatalf("ensure devices schema: %v", err)
 	}
-	pushDispatcher := buildPushDispatcher(cfg.Push)
+	pushDispatcher := buildPushDispatcher(cfg.Push, push.NewWeb(webPush))
 	notifications.SetPush(devices, pushDispatcher)
-	if pushDispatcher.Enabled() {
-		log.Println("push: APNs/FCM fan-out enabled")
-	}
 	// Live unread-badge fan-out over SSE (replaces per-client polling). The store
 	// pings the hub when a new notification lands; the hub pushes the fresh count
 	// to that user's open /notifications/stream connections.
@@ -864,15 +872,7 @@ func main() {
 	damHandler := handler.NewDamHandler(dams)
 
 	// "My Area": what is new in a district, following one, and the evening alert.
-	areas := store.NewAreaStore(pool)
-	if err := areas.EnsureSchema(ctx); err != nil {
-		log.Fatalf("ensure areas schema: %v", err)
-	}
-	pushKey, err := areas.PushKey(ctx)
-	if err != nil {
-		log.Fatalf("web push key: %v", err)
-	}
-	areaHandler := handler.NewAreaHandler(areas, damHandler, webpush.NewClient(pushKey))
+	areaHandler := handler.NewAreaHandler(areas, damHandler, webPush)
 	go areaHandler.RunAlerts(ctx)
 	if n, err := localBodies.SeedCorporations(ctx); err != nil {
 		log.Printf("seed corporations: %v", err)
@@ -1610,7 +1610,7 @@ func main() {
 // credential yields a disabled (no-op) sender for that transport; a malformed
 // credential is logged and treated as disabled rather than crashing the server,
 // so a bad key never takes the whole API down.
-func buildPushDispatcher(cfg config.PushConfig) *push.Dispatcher {
+func buildPushDispatcher(cfg config.PushConfig, web push.Sender) *push.Dispatcher {
 	apns, err := push.NewAPNs(push.APNsConfig{
 		KeyP8:      cfg.APNsKeyP8,
 		KeyID:      cfg.APNsKeyID,
@@ -1628,7 +1628,8 @@ func buildPushDispatcher(cfg config.PushConfig) *push.Dispatcher {
 	if err != nil {
 		log.Printf("push: FCM disabled: %v", err)
 	}
-	return push.NewDispatcher(apns, fcm)
+	log.Printf("push: browsers on, APNs %t, FCM %t", apns != nil && apns.Enabled(), fcm != nil && fcm.Enabled())
+	return push.NewDispatcher(apns, fcm, web)
 }
 
 // requestLogger emits one structured log line per request — at Error level for 5xx
@@ -2545,6 +2546,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// grants notification permission, unregister it on logout.
 			r.Post("/devices", deviceHandler.Register)
 			r.Delete("/devices", deviceHandler.Unregister)
+			r.Put("/web-push", deviceHandler.RegisterWeb)
 
 			// Reputation & badges (own).
 			r.Get("/users/me/reputation", engagementHandler.MyReputation)
@@ -2736,6 +2738,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Get("/areas/{district}", areaHandler.Area)
 			r.Get("/area-alerts/key", areaHandler.AlertsKey)
 			r.With(followLimiter.Middleware).Put("/area-alerts", areaHandler.SetAlerts)
+			r.With(followLimiter.Middleware).Delete("/web-push", deviceHandler.UnregisterWeb)
 			r.With(followLimiter.Middleware).Post("/area-follows", areaHandler.Follow)
 			r.With(followLimiter.Middleware).Delete("/area-follows", areaHandler.Unfollow)
 

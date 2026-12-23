@@ -23,7 +23,7 @@ func (f *fakeSender) Send(_ context.Context, tokens []Token, _ Message) []Result
 }
 
 func TestDispatcherDisabledWhenNoSenders(t *testing.T) {
-	d := NewDispatcher(disabled{}, disabled{})
+	d := NewDispatcher(disabled{}, disabled{}, nil)
 	if d.Enabled() {
 		t.Fatal("dispatcher should be disabled when both senders are disabled")
 	}
@@ -35,7 +35,8 @@ func TestDispatcherDisabledWhenNoSenders(t *testing.T) {
 func TestDispatcherRoutesByPlatform(t *testing.T) {
 	apns := &fakeSender{enabled: true}
 	fcm := &fakeSender{enabled: true}
-	d := NewDispatcher(apns, fcm)
+	web := &fakeSender{enabled: true}
+	d := NewDispatcher(apns, fcm, web)
 	if !d.Enabled() {
 		t.Fatal("dispatcher should be enabled when a sender is enabled")
 	}
@@ -43,25 +44,28 @@ func TestDispatcherRoutesByPlatform(t *testing.T) {
 		{Platform: PlatformIOS, Token: "ios-1"},
 		{Platform: PlatformAndroid, Token: "and-1"},
 		{Platform: PlatformIOS, Token: "ios-2"},
-		{Platform: PlatformWeb, Token: "web-1"}, // Web Push → FCM, alongside Android
+		{Platform: PlatformWeb, Token: "web-1"},
 	}
 	results := d.Send(context.Background(), tokens, Message{Title: "t", Body: "b"})
 	if len(apns.got) != 2 || apns.got[0].Token != "ios-1" || apns.got[1].Token != "ios-2" {
 		t.Fatalf("apns should get the two ios tokens in order, got %v", apns.got)
 	}
-	// Android + Web both deliver over FCM v1 (it handles browser tokens too).
-	if len(fcm.got) != 2 || fcm.got[0].Token != "and-1" || fcm.got[1].Token != "web-1" {
-		t.Fatalf("fcm should get the android + web tokens in order, got %v", fcm.got)
+	if len(fcm.got) != 1 || fcm.got[0].Token != "and-1" {
+		t.Fatalf("fcm should get the android token, got %v", fcm.got)
+	}
+	if len(web.got) != 1 || web.got[0].Token != "web-1" {
+		t.Fatalf("web push should get the browser, got %v", web.got)
 	}
 	if len(results) != 4 {
-		t.Fatalf("want 4 results (2 ios + 2 fcm), got %d", len(results))
+		t.Fatalf("want 4 results, got %d", len(results))
 	}
 }
 
 func TestDispatcherSkipsDisabledTransport(t *testing.T) {
 	apns := &fakeSender{enabled: false} // configured-but-disabled
 	fcm := &fakeSender{enabled: true}
-	d := NewDispatcher(apns, fcm)
+	web := &fakeSender{enabled: true}
+	d := NewDispatcher(apns, fcm, web)
 	d.Send(context.Background(), []Token{{Platform: PlatformIOS, Token: "ios-1"}}, Message{})
 	if len(apns.got) != 0 {
 		t.Fatalf("disabled apns must not be called, got %v", apns.got)

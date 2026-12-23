@@ -165,16 +165,6 @@ func (s *fcmSender) sendOne(ctx context.Context, endpoint, access, deviceToken s
 			"notification": map[string]string{"title": msg.Title, "body": msg.Body},
 			"data":         msg.Data,
 			"android":      map[string]any{"priority": "HIGH"},
-			// Web Push options. FCM applies this block only to browser tokens
-			// (ignored for Android); the service worker shows the alert and routes
-			// the click via data.issueId. Icon matches the PWA manifest.
-			"webpush": map[string]any{
-				"notification": map[string]any{
-					"title": msg.Title,
-					"body":  msg.Body,
-					"icon":  "/assets/logo/icon-192.png?v=cs1",
-				},
-			},
 		},
 	}
 	b, _ := json.Marshal(payload)

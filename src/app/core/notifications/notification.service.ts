@@ -1,7 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { WebPushService } from '../push/web-push.service';
 import { AppNotification } from './notification.models';
 
 /**
@@ -11,6 +12,7 @@ import { AppNotification } from './notification.models';
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
   private readonly http = inject(HttpClient);
+  private readonly webPush = inject(WebPushService);
   private readonly base = `${environment.apiUrl}/notifications`;
 
   readonly unreadCount = signal(0);
@@ -44,8 +46,16 @@ export class NotificationService {
   private visHandler: (() => void) | null = null;
   private readonly streamUrl = `${environment.apiUrl}/notifications/stream`;
 
-  /** Ask the browser for permission to show desktop notifications. */
+  /** Alerts can be turned on here: as push, or as pop-ups while a tab is open. */
+  readonly canTurnOnAlerts = computed(() =>
+    this.webPush.state() === 'off' || (this.webPush.state() === 'none' && this.permission() === 'default'));
+
+  /** Turn on push alerts; a browser without them gets pop-ups while a tab is open. */
   requestPermission(): void {
+    if (this.webPush.state() !== 'none') {
+      void this.webPush.enable();
+      return;
+    }
     if (typeof Notification === 'undefined') {
       this.permission.set('unsupported');
       return;
@@ -75,6 +85,9 @@ export class NotificationService {
   /** Fire a native browser notification for each unread item newer than the last
    *  one we alerted on. */
   private notifyNew(): void {
+    // Where push works it is the one way to be alerted: on, it already told the
+    // reader; off, they do not want to be.
+    if (this.webPush.state() !== 'none') return;
     this.http
       .get<AppNotification[]>(this.base, { params: new HttpParams().set('unread', 'true').set('limit', 5) })
       .subscribe({

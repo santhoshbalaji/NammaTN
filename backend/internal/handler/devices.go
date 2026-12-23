@@ -7,7 +7,9 @@ import (
 
 	"nammatn/backend/internal/auth"
 	"nammatn/backend/internal/httputil"
+	"nammatn/backend/internal/push"
 	"nammatn/backend/internal/store"
+	"nammatn/backend/internal/webpush"
 )
 
 // DeviceHandler manages the push device-token registry: the apps register their
@@ -17,11 +19,59 @@ type DeviceHandler struct {
 	devices *store.DeviceStore
 }
 
+type webPushRequest struct {
+	Subscription webpush.Subscription `json:"subscription"`
+	Locale       string               `json:"locale,omitempty"`
+}
+
+func readWebPush(w http.ResponseWriter, r *http.Request) (*webPushRequest, bool) {
+	var req webPushRequest
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&req); err != nil || !req.Subscription.Valid() {
+		httputil.WriteErrorCode(w, http.StatusBadRequest, httputil.CodeValidation, "this browser's alerts are not supported")
+		return nil, false
+	}
+	return &req, true
+}
+
+// RegisterWeb sends the caller's notifications to this browser too. A browser
+// belongs to one account: the last one to ask.
+func (h *DeviceHandler) RegisterWeb(w http.ResponseWriter, r *http.Request) {
+	claims, ok := auth.ClaimsFromContext(r.Context())
+	if !ok {
+		httputil.WriteErrorCode(w, http.StatusUnauthorized, httputil.CodeUnauthorized, "sign in required")
+		return
+	}
+	req, ok := readWebPush(w, r)
+	if !ok {
+		return
+	}
+	if err := h.devices.Register(r.Context(), claims.UserID, string(push.PlatformWeb), push.WebToken(req.Subscription), "", deviceLocale(req.Locale, r.Header.Get("Accept-Language"))); err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not turn the alerts on")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// UnregisterWeb stops account notifications on this browser. No sign-in is
+// needed: the session is often gone by then, and only this browser knows its
+// subscription's secret.
+func (h *DeviceHandler) UnregisterWeb(w http.ResponseWriter, r *http.Request) {
+	req, ok := readWebPush(w, r)
+	if !ok {
+		return
+	}
+	if err := h.devices.Prune(r.Context(), push.WebToken(req.Subscription)); err != nil {
+		httputil.WriteError(w, http.StatusInternalServerError, "could not turn the alerts off")
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 func NewDeviceHandler(devices *store.DeviceStore) *DeviceHandler {
 	return &DeviceHandler{devices: devices}
 }
 
-var validDevicePlatforms = map[string]bool{"ios": true, "android": true, "web": true}
+var validDevicePlatforms = map[string]bool{"ios": true, "android": true}
 
 type deviceRequest struct {
 	Platform string `json:"platform"`
@@ -60,7 +110,7 @@ func (h *DeviceHandler) Register(w http.ResponseWriter, r *http.Request) {
 	req.Platform = strings.ToLower(strings.TrimSpace(req.Platform))
 	req.Token = strings.TrimSpace(req.Token)
 	if !validDevicePlatforms[req.Platform] {
-		httputil.WriteErrorCode(w, http.StatusBadRequest, httputil.CodeValidation, "platform must be ios, android, or web")
+		httputil.WriteErrorCode(w, http.StatusBadRequest, httputil.CodeValidation, "platform must be ios or android")
 		return
 	}
 	if req.Token == "" {

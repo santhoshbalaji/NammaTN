@@ -38,6 +38,11 @@ type Subscription struct {
 // ErrGone: the browser dropped the subscription; forget it.
 var ErrGone = errors.New("web push: subscription is gone")
 
+// StatusError is the push service's answer when it did not take a message.
+type StatusError int
+
+func (e StatusError) Error() string { return fmt.Sprintf("web push: status %d", int(e)) }
+
 // hosts are the push services of the browsers. The server posts to an address
 // a visitor sends us, so nothing else may be used.
 var hosts = []string{"fcm.googleapis.com", "updates.push.services.mozilla.com", "web.push.apple.com", ".notify.windows.com"}
@@ -237,7 +242,7 @@ func (c *Client) Send(ctx context.Context, sub Subscription, payload []byte, ttl
 	case resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusGone:
 		return ErrGone
 	case resp.StatusCode >= 300:
-		return fmt.Errorf("web push: status %d", resp.StatusCode)
+		return StatusError(resp.StatusCode)
 	}
 	return nil
 }

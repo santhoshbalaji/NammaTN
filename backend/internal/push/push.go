@@ -1,5 +1,5 @@
 // Package push delivers background notifications to registered mobile devices
-// over APNs (iOS) and FCM (Android). It is the server half of the
+// over APNs (iOS), FCM (Android) and Web Push (browsers). It is the server half of the
 // report→get-notified re-engagement loop: when the in-app notification store
 // inserts a new alert, it asks a Dispatcher to fan the same alert out to the
 // recipient's devices.
@@ -18,7 +18,7 @@ type Platform string
 const (
 	PlatformIOS     Platform = "ios"
 	PlatformAndroid Platform = "android"
-	PlatformWeb     Platform = "web" // reserved for Web Push (VAPID); not sent yet
+	PlatformWeb     Platform = "web" // Token is a WebToken
 )
 
 // Token is a single device's push address plus the transport it belongs to.
@@ -45,6 +45,8 @@ type Result struct {
 	OK      bool
 	Invalid bool // permanently invalid → delete from the registry
 	Err     error
+	// Permanent: this message was refused for good; trying again cannot help.
+	Permanent bool
 }
 
 // Sender delivers to the tokens of a single platform.
@@ -65,12 +67,13 @@ type Sender interface {
 type Dispatcher struct {
 	apns Sender
 	fcm  Sender
+	web  Sender
 }
 
-// NewDispatcher builds a Dispatcher from the two platform senders. Either may be
+// NewDispatcher builds a Dispatcher from the platform senders. Any may be
 // a disabled (no-op) sender; the Dispatcher tolerates nil too.
-func NewDispatcher(apns, fcm Sender) *Dispatcher {
-	return &Dispatcher{apns: apns, fcm: fcm}
+func NewDispatcher(apns, fcm, web Sender) *Dispatcher {
+	return &Dispatcher{apns: apns, fcm: fcm, web: web}
 }
 
 // Enabled reports whether at least one underlying transport is configured.
@@ -78,7 +81,7 @@ func (d *Dispatcher) Enabled() bool {
 	if d == nil {
 		return false
 	}
-	return (d.apns != nil && d.apns.Enabled()) || (d.fcm != nil && d.fcm.Enabled())
+	return (d.apns != nil && d.apns.Enabled()) || (d.fcm != nil && d.fcm.Enabled()) || (d.web != nil && d.web.Enabled())
 }
 
 // Send splits tokens by platform and delivers each group through its transport.
@@ -89,15 +92,15 @@ func (d *Dispatcher) Send(ctx context.Context, tokens []Token, msg Message) []Re
 	if d == nil || len(tokens) == 0 {
 		return nil
 	}
-	// FCM v1 delivers to both Android and Web Push (browser) registration tokens,
-	// so they share the FCM transport; iOS goes over APNs.
-	var ios, fcm []Token
+	var ios, fcm, web []Token
 	for _, t := range tokens {
 		switch t.Platform {
 		case PlatformIOS:
 			ios = append(ios, t)
-		case PlatformAndroid, PlatformWeb:
+		case PlatformAndroid:
 			fcm = append(fcm, t)
+		case PlatformWeb:
+			web = append(web, t)
 		}
 	}
 	var out []Result
@@ -106,6 +109,9 @@ func (d *Dispatcher) Send(ctx context.Context, tokens []Token, msg Message) []Re
 	}
 	if len(fcm) > 0 && d.fcm != nil && d.fcm.Enabled() {
 		out = append(out, d.fcm.Send(ctx, fcm, msg)...)
+	}
+	if len(web) > 0 && d.web != nil && d.web.Enabled() {
+		out = append(out, d.web.Send(ctx, web, msg)...)
 	}
 	return out
 }

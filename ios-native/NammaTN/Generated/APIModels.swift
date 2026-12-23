@@ -574,7 +574,7 @@ enum API {
     }
 
     struct DeviceRegistration: Codable, Sendable {
-        var platform: String  // (one of: ios, android, web)
+        var platform: String  // (one of: ios, android)
         var token: String
         var locale: String?  // (one of: en, ta)
     }
@@ -2456,6 +2456,11 @@ enum API {
         var centralToSlnaRs: Int
         var stateToSlnaRs: Int
         var expenditureLakh: Double?
+    }
+
+    struct WebPushRequest: Codable, Sendable {
+        var subscription: [String: AnyCodableValue]
+        var locale: String?  // (one of: en, ta)
     }
 
     struct WorkAmounts: Codable, Sendable {

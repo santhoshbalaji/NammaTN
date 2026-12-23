@@ -596,7 +596,7 @@ data class DepartmentWorks(
 
 @Serializable
 data class DeviceRegistration(
-    val platform: String,  // (one of: ios, android, web)
+    val platform: String,  // (one of: ios, android)
     val token: String,
     val locale: String? = null  // (one of: en, ta)
 )
@@ -2652,6 +2652,12 @@ data class WDCYear(
     val centralToSlnaRs: Int,
     val stateToSlnaRs: Int,
     val expenditureLakh: Double? = null
+)
+
+@Serializable
+data class WebPushRequest(
+    val subscription: Map<String, JsonElement>,
+    val locale: String? = null  // (one of: en, ta)
 )
 
 @Serializable

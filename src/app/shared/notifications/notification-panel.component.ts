@@ -21,9 +21,9 @@ import { I18nService } from '../../core/i18n/i18n.service';
         }
       </header>
 
-      @if (notifications.permission() === 'default') {
+      @if (notifications.canTurnOnAlerts()) {
         <button hlmBtn variant="secondary" size="sm" type="button" class="np-enable" (click)="notifications.requestPermission()">
-          <svg lucideBell class="h-3.5 w-3.5" aria-hidden="true"></svg> {{ i18n.t('Turn on desktop alerts') }}
+          <svg lucideBell class="h-3.5 w-3.5" aria-hidden="true"></svg> {{ i18n.t('Turn on alerts') }}
         </button>
       }
 

@@ -80,7 +80,7 @@ export class AuthService {
     return this.http.post<{ ok: boolean }>(`${environment.apiUrl}/auth/logout`, {}).pipe(
       catchError(() => of({ ok: true })),
       tap(() => {
-        this.setSession(null);
+        this.setSession(null, true);
         // After logout the user is anonymous — return them to the public landing.
         void this.router.navigate(['/welcome']);
       }),
@@ -149,7 +149,7 @@ export class AuthService {
    * anonymous.
    */
   clearLocalSession(): void {
-    this.setSession(null);
+    this.setSession(null, true);
   }
 
   /**
@@ -169,17 +169,15 @@ export class AuthService {
     return !!fromCookie || !!localStorage.getItem(SESSION_HINT_KEY);
   }
 
-  private setSession(user: User | null): void {
+  private setSession(user: User | null, leaving = false): void {
     this.userSignal.set(user);
     if (!this.isBrowser) return; // no localStorage / push under SSR
     if (user) {
       localStorage.setItem(SESSION_HINT_KEY, '1');
-      // Re-register this browser for web push if the user already granted it
-      // (no prompt). Inert until a Firebase web config + VAPID key are set.
-      void this.webPush.syncIfGranted();
+      void this.webPush.sessionStarted(user.id);
     } else {
       localStorage.removeItem(SESSION_HINT_KEY);
-      void this.webPush.unregister();
+      void this.webPush.sessionEnded(leaving);
     }
   }
 }

@@ -1,123 +1,97 @@
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { I18nService } from '../i18n/i18n.service';
+import { ACCOUNT_ALERTS, BrowserPushService, type AlertState } from './browser-push.service';
 
 /**
- * Web push via Firebase Cloud Messaging. Browser-only and fully inert until a
- * Firebase web config + VAPID key are present in the environment (the same
- * "no creds → no-op" stance as the backend and native push). The Firebase SDK is
- * lazy-imported inside the browser guard so it never enters the SSR/server bundle.
+ * A signed-in person's notifications as browser alerts, also when the site is
+ * closed. The choice is kept in the browser with the account it was made for,
+ * so signing out stops the alerts, the same person gets them back on signing
+ * in, and someone else on a shared computer does not.
  *
- * Wiring: AuthService.setSession() calls syncIfGranted() on login/restore (a
- * silent re-register when permission was already granted) and unregister() on
- * logout. The notifications page's "Enable" button calls enable(), which prompts
- * for permission on a real user gesture (browsers require one).
+ * AuthService reports the session; the notifications page and the bell call
+ * enable() and disable().
  */
 @Injectable({ providedIn: 'root' })
 export class WebPushService {
   private readonly http = inject(HttpClient);
   private readonly i18n = inject(I18nService);
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private token: string | null = null;
+  private readonly browser = inject(BrowserPushService);
+  private readonly url = `${environment.apiUrl}/web-push`;
+  private userId: string | null = null;
+  private saved = '';
 
-  /** Current notification permission, or 'unsupported' where push is unavailable. */
-  readonly permission = signal<NotificationPermission | 'unsupported'>('default');
+  readonly state = signal<AlertState>('none');
 
-  /** True only when push can actually run here: browser + push APIs + a config. */
-  configured(): boolean {
-    return (
-      this.isBrowser &&
-      !!environment.firebase?.apiKey &&
-      !!environment.firebaseVapidKey &&
-      'serviceWorker' in navigator &&
-      'Notification' in window &&
-      'PushManager' in window
-    );
-  }
-
-  /** Reflect the browser's current permission into the signal (no prompt). */
-  refreshPermission(): void {
-    if (this.isBrowser && 'Notification' in window) {
-      this.permission.set(Notification.permission);
-    }
-  }
-
-  /** Silent re-register for users who already granted permission (no prompt). */
-  async syncIfGranted(): Promise<void> {
-    if (!this.configured()) return;
-    this.permission.set(Notification.permission);
-    if (Notification.permission === 'granted') {
-      await this.register();
-    }
-  }
-
-  /** Prompt for permission (must be a user gesture) then register. Returns granted. */
-  async enable(): Promise<boolean> {
-    if (!this.configured()) return false;
-    const perm = await Notification.requestPermission();
-    this.permission.set(perm);
-    if (perm !== 'granted') return false;
-    return this.register();
-  }
-
-  private async register(): Promise<boolean> {
+  /** Someone is signed in: send this browser's present address, if they want alerts here. */
+  async sessionStarted(userId: string): Promise<void> {
+    this.userId = userId;
+    this.show();
+    if (this.state() !== 'on') return;
     try {
-      const [{ initializeApp, getApps }, messagingMod] = await Promise.all([
-        import('firebase/app'),
-        import('firebase/messaging'),
-      ]);
-      const { getMessaging, getToken, onMessage, isSupported } = messagingMod;
-      if (!(await isSupported())) {
-        this.permission.set('unsupported');
-        return false;
-      }
-      const app = getApps().length ? getApps()[0] : initializeApp(environment.firebase);
-      const messaging = getMessaging(app);
-      // Dedicated scope so the FCM worker coexists with the Angular PWA worker
-      // (ngsw-worker.js at '/'). The config rides along as a query param so the
-      // static SW file carries no keys and needs no build-time substitution.
-      const swReg = await navigator.serviceWorker.register(
-        `/firebase-messaging-sw.js?config=${encodeURIComponent(JSON.stringify(environment.firebase))}`,
-        { scope: '/firebase-cloud-messaging-push-scope' },
-      );
-      const token = await getToken(messaging, {
-        vapidKey: environment.firebaseVapidKey,
-        serviceWorkerRegistration: swReg,
-      });
-      if (!token) return false;
-      this.token = token;
-      // Foreground messages don't trigger the SW — surface them ourselves.
-      onMessage(messaging, (payload) => {
-        const n = payload.notification;
-        if (n?.title && Notification.permission === 'granted') {
-          new Notification(n.title, { body: n.body ?? '', icon: '/assets/logo/icon-192.png?v=cs1' });
-        }
-      });
-      await firstValueFrom(
-        this.http.post(`${environment.apiUrl}/devices`, { platform: 'web', token, locale: this.i18n.lang() }),
-      );
+      // Permission is there already, so a lost subscription comes back quietly.
+      const sub = (await this.browser.current()) ?? (await this.browser.subscribe());
+      if (sub) await this.save(sub);
+    } catch {
+      /* offline or slow: tried again on the next visit */
+    }
+  }
+
+  /** Nobody is signed in any more. `leaving`: they signed out, so alerts must stop even if the server cannot be told. */
+  async sessionEnded(leaving: boolean): Promise<void> {
+    this.userId = null;
+    this.saved = '';
+    this.state.set('none');
+    if (!this.browser.wanted(ACCOUNT_ALERTS)) return;
+    try {
+      await this.forget();
+    } catch {
+      if (leaving) await this.browser.drop();
+    }
+  }
+
+  /** Ask the browser and turn alerts on. Call from a click. */
+  async enable(): Promise<boolean> {
+    const user = this.userId;
+    if (!user) return false;
+    try {
+      const sub = await this.browser.subscribe();
+      if (!sub || user !== this.userId) return false;
+      await this.save(sub);
+      this.browser.want(ACCOUNT_ALERTS, user);
       return true;
     } catch {
-      // Permission denied mid-flight, unsupported browser, or a transient network
-      // error — leave push off rather than surfacing an error to the user.
       return false;
+    } finally {
+      this.show();
     }
   }
 
-  /** Remove this browser's token from the backend (logout / disable). */
-  async unregister(): Promise<void> {
-    if (!this.isBrowser || !this.token) return;
-    const token = this.token;
-    this.token = null;
-    try {
-      await firstValueFrom(
-        this.http.request('delete', `${environment.apiUrl}/devices`, { body: { token } }),
-      );
-    } catch {
-      /* best-effort; the backend also prunes tokens the provider rejects */
-    }
+  /** Rejects when the server could not be told. */
+  async disable(): Promise<void> {
+    await this.forget();
+    this.saved = '';
+    this.browser.want(ACCOUNT_ALERTS, null);
+    this.show();
+    await this.browser.release(ACCOUNT_ALERTS);
+  }
+
+  private show(): void {
+    this.state.set(this.userId ? this.browser.state(this.browser.wanted(ACCOUNT_ALERTS) === this.userId) : 'none');
+  }
+
+  private async save(sub: PushSubscription): Promise<void> {
+    const body = { subscription: this.browser.body(sub), locale: this.i18n.lang() };
+    const key = `${this.userId} ${JSON.stringify(body)}`;
+    if (key === this.saved) return; // the session is refreshed often
+    await firstValueFrom(this.http.put(this.url, body));
+    this.saved = key;
+  }
+
+  private async forget(): Promise<void> {
+    const sub = await this.browser.current();
+    if (sub) await firstValueFrom(this.http.delete(this.url, { body: { subscription: this.browser.body(sub) } }));
   }
 }

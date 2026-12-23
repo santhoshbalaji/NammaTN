@@ -12,6 +12,7 @@ import { urlListState } from '../../ui/list-query';
 import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { DirectoryPageComponent } from '../../ui/directory-page.component';
+import { ToastService } from '../../ui/toast.service';
 import { PagerComponent } from '../../ui/pager.component';
 
 const PAGE_SIZES = [20, 50, 100] as const;
@@ -38,17 +39,23 @@ const PAGE_SIZES = [20, 50, 100] as const;
         }
       </ui-page-header>
 
-      <!-- Web push opt-in. Hidden unless a Firebase web config is set (configured())
-           and permission hasn't been granted yet — so no broken button ships early. -->
-      @if (webPush.configured() && webPush.permission() !== 'granted') {
-        <ui-notice class="dp-notice" tone="muted">
-          {{ i18n.t('Turn on push notifications in this browser') }}
-          <button actions hlmBtn size="sm" type="button" (click)="enablePush()">
-            <svg lucideBell class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Turn on') }}
-          </button>
-        </ui-notice>
-      } @else if (webPush.permission() === 'granted') {
-        <ui-notice class="dp-notice" tone="resolved">{{ i18n.t('Push notifications are on for this browser.') }}</ui-notice>
+      @switch (webPush.state()) {
+        @case ('off') {
+          <ui-notice class="dp-notice" tone="muted">
+            {{ i18n.t('Get these updates as alerts on this device, also when NammaTN is closed.') }}
+            <button actions hlmBtn size="sm" type="button" [disabled]="busy()" (click)="setAlerts(true)">
+              <svg lucideBell class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Turn on alerts') }}
+            </button>
+          </ui-notice>
+        }
+        @case ('on') {
+          <ui-notice class="dp-notice" tone="resolved">
+            {{ i18n.t('Alerts are on for this device. They stop when you sign out.') }}
+            <button actions hlmBtn variant="outline" size="sm" type="button" [disabled]="busy()" (click)="setAlerts(false)">{{ i18n.t('Turn off') }}</button>
+          </ui-notice>
+        }
+        @case ('blocked') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t('Alerts are blocked for this site. Allow notifications for nammatn.in in your browser settings to turn them on.') }}</ui-notice> }
+        @case ('install') { <ui-notice class="dp-notice" tone="muted">{{ i18n.t('To get alerts on an iPhone, tap Share, then Add to Home Screen, and open NammaTN from there.') }}</ui-notice> }
       }
 
       <ui-async [state]="state()" skeleton="cards" [skeletonRows]="4"
@@ -92,6 +99,8 @@ export class NotificationsComponent {
   readonly notifications = inject(NotificationService);
   readonly webPush = inject(WebPushService);
   readonly i18n = injectStaffI18n();
+  private readonly toast = inject(ToastService);
+  readonly busy = signal(false);
 
   readonly list = urlListState({}, { pageSize: PAGE_SIZES[0], pageSizes: PAGE_SIZES });
   readonly pageSizes = PAGE_SIZES;
@@ -117,7 +126,6 @@ export class NotificationsComponent {
       this.list.pageSize();
       this.load();
     });
-    this.webPush.refreshPermission();
   }
 
   /** A petition that was hidden or combined: the body says why, so show all of it. */
@@ -133,7 +141,15 @@ export class NotificationsComponent {
     });
   }
 
-  async enablePush(): Promise<void> {
-    await this.webPush.enable();
+  async setAlerts(on: boolean): Promise<void> {
+    this.busy.set(true);
+    try {
+      if (!on) await this.webPush.disable();
+      else if (!(await this.webPush.enable()) && this.webPush.state() === 'off') throw new Error('not turned on');
+    } catch {
+      this.toast.error(this.i18n.t('The alerts could not be changed. Please try again.'));
+    } finally {
+      this.busy.set(false);
+    }
   }
 }

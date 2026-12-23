@@ -6673,6 +6673,28 @@
         }
       }
     },
+    "/api/v1/web-push": {
+      "put": {
+        "operationId": "putWebPush",
+        "tags": ["engagement"],
+        "summary": "Send the caller's notifications to this browser too",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WebPushRequest" } } } },
+        "responses": {
+          "204": { "description": "OK" },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWebPush",
+        "tags": ["engagement"],
+        "summary": "Stop account notifications on this browser; no sign-in needed",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/WebPushRequest" } } } },
+        "responses": {
+          "204": { "description": "OK" },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
     "/api/v1/open-data/issues.csv": {
       "get": {
         "operationId": "getOpenDataIssuesCsv",
@@ -16860,6 +16882,18 @@
           }
         }
       },
+      "WebPushRequest": {
+        "type": "object",
+        "required": ["subscription"],
+        "properties": {
+          "subscription": {
+            "type": "object",
+            "required": ["endpoint", "p256dh", "auth"],
+            "properties": { "endpoint": { "type": "string" }, "p256dh": { "type": "string" }, "auth": { "type": "string" } }
+          },
+          "locale": { "type": "string", "enum": ["en", "ta"] }
+        }
+      },
       "DeviceRegistration": {
         "type": "object",
         "required": [
@@ -16871,8 +16905,7 @@
             "type": "string",
             "enum": [
               "ios",
-              "android",
-              "web"
+              "android"
             ]
           },
           "token": {
