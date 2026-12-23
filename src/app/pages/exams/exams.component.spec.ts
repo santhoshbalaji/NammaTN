@@ -1,0 +1,123 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { BenefitsService } from '../../core/benefits/benefits.service';
+import type { Exam, ExamBook } from '../../core/exams/exams.models';
+import { I18nService } from '../../core/i18n/i18n.service';
+import { ExamComponent } from './exam.component';
+import { ExamsComponent } from './exams.component';
+
+const t = (en: string, ta = en) => ({ en, ta });
+const exam = (over: Partial<Exam>): Exam => ({
+  slug: 'x', kind: 'state', name: t('X'), posts: t('Posts'), age: { min: 18, others: 32, bc: 34, sc: 37, text: t('18 to 32, more for some') }, needs: [], stages: [t('Written exam')],
+  apply: { label: t('Apply on the TNPSC website'), url: 'https://apply.tnpscexams.in/' }, notice: { label: t('Notice of 2025'), url: 'https://tnpsc.gov.in/n.pdf' }, noticeDay: '2025-04-25', open: [], ahead: [], ...over,
+});
+const job = { id: 'j', source: 'tnpsc', office: t('TNPSC'), group: 'state', title: 'Group IV', posts: [], url: 'https://tnpsc.gov.in/g4' };
+const BOOK: ExamBook = {
+  today: '2026-12-23', checked: '2026-12-23',
+  kinds: [{ key: 'state', name: t('State offices') }, { key: 'police', name: t('Police') }],
+  questions: [
+    { key: 'age', label: t('How old are you?'), type: 'number' },
+    { key: 'passed', label: t('What have you passed?'), type: 'one', options: [{ value: '10', label: t('Class 10') }, { value: 'degree', label: t('Degree') }] },
+    { key: 'community', label: t('Your community?'), type: 'one', options: [{ value: 'bc', label: t('BC') }, { value: 'other', label: t('Other') }] },
+  ],
+  exams: [
+    exam({ slug: 'group-4', name: t('Group IV', 'குரூப் IV'), needs: [{ q: 'passed', any: ['10', 'degree'], text: t('Class 10') }], ahead: [{ ...job, planned: true, posted: '2027-04-06', exam: '2027-07-11' }] }),
+    exam({ slug: 'group-1', name: t('Group I'), needs: [{ q: 'passed', any: ['degree'], text: t('A degree') }], open: [{ ...job, lastDate: '2027-01-06' }] }),
+    exam({ slug: 'constable', kind: 'police', name: t('Constable'), age: { min: 18, others: 26, bc: 28, sc: 31, text: t('18 to 26') } }),
+  ],
+};
+
+describe('which government jobs suit me', () => {
+  let http: HttpTestingController;
+  let harness: RouterTestingHarness;
+  const page = () => harness.routeNativeElement as HTMLElement;
+  const section = (key: string) => [...(page().querySelector(`[aria-labelledby="ex-${key}"]`)?.querySelectorAll('.ui-lc-title') ?? [])].map((e) => e.textContent!.trim());
+  const open = async (url: string) => {
+    harness = await RouterTestingHarness.create(url);
+    http.expectOne((r) => r.url.endsWith('/exams')).flush(BOOK);
+    await harness.fixture.whenStable();
+  };
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: 'exams', component: ExamsComponent }, { path: 'exams/:slug', component: ExamComponent }])],
+    });
+    http = TestBed.inject(HttpTestingController);
+  });
+  afterEach(() => http.verify());
+
+  it('lists every exam by kind, with its next date, before a question is answered', async () => {
+    await open('/exams');
+    expect(section('state')).toEqual(['Group IV', 'Group I']);
+    expect(section('police')).toEqual(['Constable']);
+    expect(page().textContent).toMatch(/Notice planned for 6 April 2027/);
+    expect(page().textContent).toMatch(/You can apply until 6 January 2027/);
+    expect(page().querySelector('app-rule-list')).toBeNull();
+  });
+
+  it('sorts by the answers and says why an exam does not fit', async () => {
+    TestBed.inject(BenefitsService).set({ age: ['30'], passed: ['10'], community: ['bc'], life: ['widow'] });
+    await open('/exams');
+    expect(section('may')).toEqual(['Group IV']);
+    expect(section('no')).toEqual(['Group I', 'Constable']);
+    const why = [...page().querySelectorAll('[aria-labelledby="ex-no"] [data-fit]')].map((e) => [e.getAttribute('data-fit'), e.textContent]);
+    expect(why.map((w) => w[0])).toEqual(['no', 'no']);
+    expect(why[0][1]).toContain('A degree');
+    expect(why[1][1]).toContain('18 to 26');
+  });
+
+  it('starts again without losing the answers of the benefits finder', async () => {
+    const answers = TestBed.inject(BenefitsService);
+    answers.set({ age: ['30'], life: ['widow'] });
+    await open('/exams');
+    [...page().querySelectorAll('button')].find((b) => b.textContent!.includes('Start again'))!.click();
+    await harness.fixture.whenStable();
+    expect(page().textContent).toContain('Question 1 of 3');
+    expect(answers.answers()).toEqual({ life: ['widow'] });
+  });
+
+  it('counts answers to other questions as none', async () => {
+    TestBed.inject(BenefitsService).set({ life: ['widow'] });
+    await open('/exams');
+    expect(section('state').length).toBe(2);
+  });
+
+  it('shows one exam with its rules, stages, dates and notice', async () => {
+    await open('/exams/group-1');
+    expect(page().querySelector('h1')!.textContent).toContain('Group I');
+    for (const s of ['18 to 32', 'A degree', 'Written exam', '25 April 2025', 'Notice of 2025', 'never sold']) expect(page().textContent).toContain(s);
+    expect([...page().querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(expect.arrayContaining(['https://apply.tnpscexams.in/', 'https://tnpsc.gov.in/g4', '/exams/group-4']));
+    expect(page().querySelector('.verdict')).toBeNull();
+    expect(document.title).toContain('Group I: age limit');
+  });
+
+  it('marks the rules by the answers', async () => {
+    TestBed.inject(BenefitsService).set({ age: ['30'], passed: ['10'], community: ['bc'] });
+    await open('/exams/group-1');
+    expect(page().querySelector('.verdict')!.textContent).toContain('does not fit you');
+    expect([...page().querySelectorAll('[data-fit]')].map((e) => e.getAttribute('data-fit'))).toEqual(['yes', 'no']);
+  });
+
+  it('says so when no date is announced, and keeps an unknown address out of search', async () => {
+    await open('/exams/constable');
+    expect(page().textContent).toContain('No date is announced now');
+    await harness.navigateByUrl('/exams/nothing');
+    await harness.fixture.whenStable();
+    expect(page().textContent).toContain('We have no exam at this address.');
+    expect(document.querySelector('meta[name="robots"]')!.getAttribute('content')).toContain('noindex');
+  });
+
+  it('reads in Tamil', async () => {
+    const i18n = TestBed.inject(I18nService);
+    i18n.toggle();
+    await vi.waitFor(() => expect(i18n.lang()).toBe('ta'));
+    await open('/exams');
+    expect(page().querySelector('h1')!.textContent).toContain('எனக்கு ஏற்ற அரசு வேலைகள் எவை?');
+    expect(section('state')[0]).toBe('குரூப் IV');
+    i18n.toggle();
+  });
+});

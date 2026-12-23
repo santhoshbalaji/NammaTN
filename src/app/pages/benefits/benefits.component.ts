@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { LucideCheck, LucideCircleHelp, LucideLock } from '@lucide/angular';
+import { LucideLock } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
-import { type Match, asked, matchAll } from '../../core/benefits/benefit-match';
-import type { BenefitBook, BenefitQuestion } from '../../core/benefits/benefits.models';
+import { type Match, matchAll } from '../../core/benefits/benefit-match';
+import type { BenefitBook } from '../../core/benefits/benefits.models';
 import { BenefitsService } from '../../core/benefits/benefits.service';
 import { MetaService } from '../../core/meta/meta.service';
 import { benefitsMeta } from '../../core/meta/page-meta';
@@ -20,8 +20,10 @@ import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PagerComponent } from '../../ui/pager.component';
 import { PanelComponent } from '../../ui/panel.component';
+import { AnswerSummaryComponent } from './answer-summary.component';
 import { BenefitQuestionsComponent } from './benefit-questions.component';
 import { injectBenefitsI18n } from './benefits.i18n';
+import { type Rule, RuleListComponent } from './rule-list.component';
 
 /**
  * `/benefits` — a few questions, then the schemes a person may qualify for,
@@ -32,7 +34,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
   selector: 'app-benefits',
   imports: [
     RouterLink, HlmButton, HlmToggleGroupImports, AsyncComponent, SourceNoteComponent, DirectoryPageComponent, DirectoryToolbarComponent, ResultCountComponent,
-    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, PanelComponent, BenefitQuestionsComponent, LucideCheck, LucideCircleHelp, LucideLock,
+    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, PanelComponent, AnswerSummaryComponent, BenefitQuestionsComponent, RuleListComponent, LucideLock,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -44,21 +46,8 @@ import { injectBenefitsI18n } from './benefits.i18n';
         @if (book(); as b) {
           @if (asking()) {
             <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="finish()" />
-          } @else if (benefits.answered()) {
-            <ui-panel class="top" [level]="2" [title]="i18n.t('Your answers')">
-              <button actions hlmBtn variant="outline" size="sm" type="button" (click)="restart()">{{ i18n.t('Start again') }}</button>
-              <ul class="mine">
-                @for (a of given(); track a.key) {
-                  <li><button hlmBtn variant="outline" size="sm" type="button" class="h-auto min-h-8 whitespace-normal py-1 text-left" [attr.aria-label]="i18n.tf('Change this answer: {answer}', { answer: a.text })" (click)="ask(a.key)">{{ a.text }}</button></li>
-                }
-              </ul>
-              @if (skipped().length) {
-                <p class="skipped">{{ i18n.t('Skipped') }}:</p>
-                <ul class="mine">
-                  @for (q of skipped(); track q.key) { <li><button hlmBtn variant="link" size="sm" type="button" class="h-auto whitespace-normal p-0 text-left" (click)="ask(q.key)">{{ text(q.label) }}</button></li> }
-                </ul>
-              }
-            </ui-panel>
+          } @else if (answered()) {
+            <app-answer-summary class="top" [questions]="b.questions" (change)="ask($event)" (restart)="restart()" />
           } @else {
             <ui-panel class="top" [level]="2" [title]="i18n.t('Find help for one person')" [description]="i18n.t('Answer for the person who needs help. For a child or a parent, answer as if you were them.')">
               <div class="start">
@@ -70,7 +59,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
           <p class="private"><svg lucideLock aria-hidden="true"></svg><span><strong>{{ i18n.t('Your answers stay on this device') }}.</strong> {{ i18n.t('We never see them, and they are forgotten when you close this tab.') }}</span></p>
 
           @if (!asking()) {
-            @if (benefits.answered()) {
+            @if (answered()) {
               <div hlmToggleGroup variant="segment" [spacing]="0" type="single" [nullable]="false" class="views" [value]="view()" (valueChange)="list.setFilters({ show: $any($event) === 'may' ? '' : $any($event), kind: '' })"
                 [attr.aria-label]="i18n.t('Which schemes to show')">
                 <button hlmToggleGroupItem type="button" class="h-auto min-h-9 min-w-0 flex-auto self-stretch whitespace-normal py-1 leading-snug max-sm:flex-1 max-sm:px-1.5" value="may">{{ i18n.t('You may qualify') }} ({{ found().may.length }})</button>
@@ -97,11 +86,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
               @for (m of page().items; track m.scheme.slug) {
                 <li><ui-list-card dense fullDescription chevron [title]="text(m.scheme.name)" [description]="text(m.scheme.get)" [link]="['/benefits', m.scheme.slug]">
                   @if (view() !== 'all') {
-                    <ul class="why">
-                      @for (n of m.open; track n) { <li data-fit="unsure"><svg lucideCircleHelp aria-hidden="true"></svg><span><span class="sr-only">{{ i18n.t('To check') }}: </span>{{ text(n.text) }}</span></li> }
-                      @if (m.scheme.unclear; as u) { <li data-fit="unsure"><svg lucideCircleHelp aria-hidden="true"></svg><span><span class="sr-only">{{ i18n.t('To check') }}: </span>{{ text(u) }}</span></li> }
-                      @for (n of m.met; track n) { <li data-fit="yes"><svg lucideCheck aria-hidden="true"></svg><span><span class="sr-only">{{ i18n.t('Fits') }}: </span>{{ text(n.text) }}</span></li> }
-                    </ul>
+                    <app-rule-list compact [rules]="rules(m)" />
                     @if (m.scheme.also?.length) { <p class="also"><strong>{{ i18n.t('Also needed') }}:</strong> {{ text(m.scheme.also![0]) }}@if (m.scheme.also!.length > 1) { (+{{ m.scheme.also!.length - 1 }}) }</p> }
                   }
                 </ui-list-card></li>
@@ -128,17 +113,11 @@ import { injectBenefitsI18n } from './benefits.i18n';
     .start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-sm); color: var(--text-secondary); }
     .private { display: flex; align-items: flex-start; gap: var(--ds-space-xs); margin: var(--ds-space-sm) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .private svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.15rem; }
-    .mine { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); }
-    .skipped { margin: var(--ds-space-sm) 0 var(--ds-space-2xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .views { margin-top: var(--ds-space-lg); max-width: 100%; }
     @media (max-width: 560px) { .views { display: flex; width: 100%; } }
     .all { margin-top: var(--ds-space-lg); }
     .lead { margin: var(--ds-space-sm) 0 0; font-size: var(--ds-text-label); color: var(--text-secondary); }
     .none { margin: var(--ds-space-lg) 0; color: var(--text-secondary); }
-    .why { list-style: none; margin: var(--ds-space-xs) 0 0; padding: 0; display: grid; gap: 0.2rem; font-size: var(--ds-text-meta); color: var(--text-secondary); }
-    .why li { display: flex; align-items: flex-start; gap: 0.35rem; }
-    .why svg { flex: none; width: 0.95rem; height: 0.95rem; margin-top: 0.15rem; color: var(--status-resolved-fg); }
-    .why [data-fit='unsure'] svg { color: var(--status-pending-fg); }
     .also { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .note { margin-top: var(--ds-space-lg); }
     .tell { margin: var(--ds-space-xs) 0 0; }
@@ -146,7 +125,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
   `],
 })
 export class BenefitsComponent implements OnInit {
-  readonly benefits = inject(BenefitsService);
+  private readonly benefits = inject(BenefitsService);
   private readonly meta = inject(MetaService);
   private readonly destroyRef = inject(DestroyRef);
   readonly i18n = injectBenefitsI18n();
@@ -159,10 +138,11 @@ export class BenefitsComponent implements OnInit {
   readonly first = signal('');
   readonly list = urlListState({ q: '', kind: '', show: '' }, { pageSize: 12, pageSizes: this.sizes, keepScroll: true });
 
+  readonly answered = computed(() => this.benefits.answered(this.book()?.questions ?? []));
   readonly found = computed(() => matchAll(this.book()?.schemes ?? [], this.benefits.answers(), this.book()?.questions ?? []));
   readonly view = computed(() => {
     const v = this.list.get('show');
-    if (!this.benefits.answered() || v === 'all') return 'all';
+    if (!this.answered() || v === 'all') return 'all';
     return v === 'check' ? 'check' : 'may';
   });
   private readonly searched = computed<Match[]>(() => {
@@ -187,12 +167,14 @@ export class BenefitsComponent implements OnInit {
     return pageSlice(this.searched().filter((m) => !kind || m.scheme.kind === kind), this.list.page(), this.list.pageSize());
   });
 
-  private readonly askable = computed(() => (this.book()?.questions ?? []).filter((q) => asked(q, this.benefits.answers())));
-  readonly given = computed(() => this.askable().flatMap((q) => {
-    const vals = this.benefits.answers()[q.key];
-    return vals?.length ? [{ key: q.key, text: this.answerText(q, vals) }] : [];
-  }));
-  readonly skipped = computed(() => this.askable().filter((q) => !this.benefits.answers()[q.key]?.length));
+  /** What to check first, then what fits. */
+  rules(m: Match): Rule[] {
+    return [
+      ...m.open.map((n) => ({ text: n.text, fit: 'unsure' as const })),
+      ...(m.scheme.unclear ? [{ text: m.scheme.unclear, fit: 'unsure' as const }] : []),
+      ...m.met.map((n) => ({ text: n.text, fit: 'yes' as const })),
+    ];
+  }
 
   ngOnInit(): void {
     this.meta.set(benefitsMeta(null, this.i18n));
@@ -218,14 +200,7 @@ export class BenefitsComponent implements OnInit {
   }
 
   restart(): void {
-    this.benefits.set({});
+    this.benefits.clear(this.book()?.questions ?? []);
     this.ask('');
-  }
-
-  private answerText(q: BenefitQuestion, vals: readonly string[]): string {
-    if (q.type === 'number') return this.i18n.tf('Age {n}', { n: vals[0] });
-    const names = vals.map((v) => q.options?.find((o) => o.value === v)?.label).filter((t) => !!t).map((t) => this.text(t!)).join('; ');
-    // "No" and "None of these" say nothing without their question.
-    return vals[0] === 'none' || q.key === 'disability' || q.key === 'income' || q.key === 'school' ? `${this.text(q.label)} ${names}` : names;
   }
 }

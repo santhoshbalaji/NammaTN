@@ -143,6 +143,7 @@ enum APIEndpoints {
     static let getEnergySubstation = (method: "GET", path: "/energy/substations/{id}")
     static let getEnergySubstationsMostLoaded = (method: "GET", path: "/energy/substations/most-loaded")
     static let getEnergySubstationsPoints = (method: "GET", path: "/energy/substations/points")
+    static let getExams = (method: "GET", path: "/exams")
     static let getGeoRivers = (method: "GET", path: "/geo/rivers")
     static let getGovernmentOfficials = (method: "GET", path: "/government/officials")
     static let getGovernmentOfficialsById = (method: "GET", path: "/government/officials/{id}")

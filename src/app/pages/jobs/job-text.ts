@@ -45,10 +45,9 @@ export function leftText(today: string, j: JobRow, i18n: I18n): string {
   return n <= 0 ? i18n.t('Last day today') : n === 1 ? i18n.t('Ends tomorrow') : i18n.tf('{n} days left', { n });
 }
 
-/** Where the job is: a district, the State, or the country. */
+/** Where the job is: a district or the whole State. */
 export function placeText(j: JobRow, i18n: I18n): string {
-  if (j.district) return localText(j.district, i18n);
-  return i18n.t(j.group === 'union' ? 'All India' : 'All of Tamil Nadu');
+  return j.district ? localText(j.district, i18n) : i18n.t('All of Tamil Nadu');
 }
 
 /** "Notice planned for 5 April 2027" / "Exam on 10 January 2027 · In 18 days". */

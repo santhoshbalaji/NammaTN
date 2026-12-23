@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { LucideArrowUpRight, LucideCheck, LucideCircleHelp, LucideMessageCircle, LucideX } from '@lucide/angular';
+import { LucideArrowUpRight, LucideMessageCircle } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { map } from 'rxjs';
 import { fit, match } from '../../core/benefits/benefit-match';
@@ -20,13 +20,14 @@ import { PageComponent } from '../../ui/page.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { whatsappUrl } from '../visit/visit-format';
 import { injectBenefitsI18n } from './benefits.i18n';
+import { type Rule, RuleListComponent } from './rule-list.component';
 
 /** `/benefits/:slug` — one scheme: what it gives, who can get it, the papers, the steps, where to apply and the official source. */
 @Component({
   selector: 'app-benefit',
   imports: [
-    RouterLink, HlmButton, AsyncComponent, SourceNoteComponent, EmptyStateComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PageComponent, PanelComponent,
-    LucideArrowUpRight, LucideCheck, LucideCircleHelp, LucideMessageCircle, LucideX,
+    RouterLink, HlmButton, AsyncComponent, SourceNoteComponent, EmptyStateComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PageComponent, PanelComponent, RuleListComponent,
+    LucideArrowUpRight, LucideMessageCircle,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -35,7 +36,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
         @if (scheme(); as s) {
           <ui-page-header [eyebrow]="kind()" [title]="text(s.name)" [description]="text(s.get)">
             <div actions class="row">
-              @if (s.apply; as a) { <a hlmBtn [href]="a.url" target="_blank" rel="noopener">{{ text(a.label) }}<svg lucideArrowUpRight class="h-4 w-4" aria-hidden="true"></svg><span class="sr-only"> ({{ i18n.t('opens in a new tab') }})</span></a> }
+              @if (s.apply; as a) { <a hlmBtn class="h-auto min-h-9 max-w-full shrink whitespace-normal py-1.5 text-left" [href]="a.url" target="_blank" rel="noopener">{{ text(a.label) }}<svg lucideArrowUpRight class="h-4 w-4" aria-hidden="true"></svg><span class="sr-only"> ({{ i18n.t('opens in a new tab') }})</span></a> }
               <a hlmBtn variant="outline" [href]="share()" target="_blank" rel="noopener"><svg lucideMessageCircle class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Send on WhatsApp') }}</a>
             </div>
           </ui-page-header>
@@ -48,27 +49,11 @@ import { injectBenefitsI18n } from './benefits.i18n';
             }
 
             <ui-panel [level]="2" [title]="i18n.t('Who can get it')">
-              @if (benefits.answered()) {
+              @if (answered()) {
                 <p class="verdict" role="status">{{ verdictText() }}</p>
               }
-              @if (rules().length || s.also?.length || s.unclear) {
-                <ul class="rules">
-                  @for (r of rules(); track $index) {
-                    <li [attr.data-fit]="r.fit">
-                      @switch (r.fit) {
-                        @case ('yes') { <svg lucideCheck aria-hidden="true"></svg> }
-                        @case ('no') { <svg lucideX aria-hidden="true"></svg> }
-                        @case ('unsure') { <svg lucideCircleHelp aria-hidden="true"></svg> }
-                        @default { <span class="dot" aria-hidden="true"></span> }
-                      }
-                      <span>@if (r.said) { <span class="sr-only">{{ r.said }}: </span> }{{ text(r.text) }}</span>
-                    </li>
-                  }
-                  @for (x of s.also; track $index) { <li><span class="dot" aria-hidden="true"></span><span>{{ text(x) }}</span></li> }
-                  @if (s.unclear; as u) { <li data-fit="unsure"><svg lucideCircleHelp aria-hidden="true"></svg><span><span class="sr-only">{{ i18n.t('To check') }}: </span>{{ text(u) }}</span></li> }
-                </ul>
-              }
-              @if (!benefits.answered()) {
+              <app-rule-list [rules]="rules()" />
+              @if (!answered()) {
                 <div class="row"><a hlmBtn variant="outline" size="sm" routerLink="/benefits">{{ i18n.t('Can I get this?') }} {{ i18n.t('Answer the questions') }}</a></div>
               }
             </ui-panel>
@@ -115,14 +100,6 @@ import { injectBenefitsI18n } from './benefits.i18n';
     .list { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--ds-space-xs); list-style: disc; overflow-wrap: anywhere; }
     .steps { list-style: decimal; }
     .verdict { margin: 0; font-weight: 600; }
-    .rules { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ds-space-xs); }
-    .rules li { display: flex; align-items: flex-start; gap: var(--ds-space-xs); }
-    .rules li > svg, .dot { flex: none; width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; color: var(--text-muted); }
-    .rules [data-fit='yes'] > svg { color: var(--status-resolved-fg); }
-    .rules [data-fit='no'] > svg { color: var(--status-critical-fg); }
-    .rules [data-fit='unsure'] > svg { color: var(--status-pending-fg); }
-    .dot { display: grid; place-items: center; }
-    .dot::before { content: ''; width: 0.35rem; height: 0.35rem; border-radius: var(--ds-radius-pill); background: currentColor; }
     .small { margin: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .small a { color: var(--text-brand); font-weight: 600; }
     .where { margin: 0; }
@@ -132,7 +109,7 @@ import { injectBenefitsI18n } from './benefits.i18n';
   `],
 })
 export class BenefitComponent implements OnInit {
-  readonly benefits = inject(BenefitsService);
+  private readonly benefits = inject(BenefitsService);
   private readonly meta = inject(MetaService);
   private readonly destroyRef = inject(DestroyRef);
   readonly i18n = injectBenefitsI18n();
@@ -149,13 +126,15 @@ export class BenefitComponent implements OnInit {
     return s ? this.book()!.schemes.filter((x) => x.kind === s.kind && x.slug !== s.slug).slice(0, 4) : [];
   });
 
-  readonly rules = computed(() => {
+  readonly answered = computed(() => this.benefits.answered(this.book()?.questions ?? []));
+  readonly rules = computed<Rule[]>(() => {
+    const s = this.scheme();
     const questions = this.book()?.questions ?? [];
-    const said = { yes: this.i18n.t('Fits'), no: this.i18n.t('Does not fit'), unsure: this.i18n.t('To check') };
-    return (this.scheme()?.needs ?? []).map((n) => {
-      const f = this.benefits.answered() ? fit(n, this.benefits.answers(), questions) : null;
-      return { text: n.text, fit: f, said: f ? said[f] : '' };
-    });
+    return [
+      ...(s?.needs ?? []).map((n) => ({ text: n.text, fit: this.answered() ? fit(n, this.benefits.answers(), questions) : null })),
+      ...(s?.also ?? []).map((text) => ({ text, fit: null })),
+      ...(s?.unclear ? [{ text: s.unclear, fit: 'unsure' as const }] : []),
+    ];
   });
   readonly verdictText = computed(() => {
     const s = this.scheme();

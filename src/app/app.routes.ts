@@ -236,6 +236,10 @@ export const routes: Routes = [
       { path: 'jobs', title: 'Government jobs in Tamil Nadu open now: 38 districts and TNPSC', data: { description: 'Government jobs you can apply for today in Tamil Nadu, with the last date and the official notice: 38 districts, TNPSC and TRB. Checked every day.' }, loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
       { path: 'jobs/:district', title: 'Government jobs open now', loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
 
+      // ── The big recruitment exams and who may write them; the answers stay in the browser. ──
+      { path: 'exams', title: 'Which government jobs suit me? Age limit and qualification', data: { description: 'Answer a few questions and see the Tamil Nadu government exams you may write: TNPSC Group I, II and IV, police, teachers and nurses, with the rules.' }, loadComponent: () => import('./pages/exams/exams.component').then((m) => m.ExamsComponent) },
+      { path: 'exams/:slug', title: 'Age limit, qualification, stages', loadComponent: () => import('./pages/exams/exam.component').then((m) => m.ExamComponent) },
+
       // ── Which government benefits a person may get; the answers stay in the browser. ──
       { path: 'benefits', title: 'Tamil Nadu government schemes: which benefits can I get?', data: { description: 'Answer a few questions and see the pensions, scholarships, loans and other Tamil Nadu government help you may get, with the papers and how to apply.' }, loadComponent: () => import('./pages/benefits/benefits.component').then((m) => m.BenefitsComponent) },
       { path: 'benefits/:slug', title: 'Who can get it, how to apply', loadComponent: () => import('./pages/benefits/benefit.component').then((m) => m.BenefitComponent) },

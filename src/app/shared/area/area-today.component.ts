@@ -6,6 +6,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import type { Subscription } from 'rxjs';
 import type { AreaNews, Holiday } from '../../core/areas/area.models';
 import { AreaService } from '../../core/areas/area.service';
+import { jobName } from '../../pages/jobs/job-text';
 import { whatsappUrl } from '../../pages/visit/visit-format';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
@@ -19,7 +20,7 @@ const DAMS_SHOWN = 3;
 
 /**
  * What is new in one district: its dams, the next government holidays, posts
- * with new officers, petitions and citizen reports. Used on the district page
+ * with new officers, government jobs, petitions and citizen reports. Used on the district page
  * and on My Area.
  *
  *   <app-area-today slug="salem" />
@@ -79,6 +80,18 @@ const DAMS_SHOWN = 3;
               </ul>
               @if (n.officerTotal > 4) { <p class="sub">{{ i18n.tf('{n} posts have new officers in the last {days} days.', { n: n.officerTotal, days: n.officerDays }) }}</p> }
             </section>
+            <section aria-labelledby="at-jobs">
+              <h3 id="at-jobs">{{ i18n.t('Government jobs') }}</h3>
+              <ul>
+                @for (j of n.jobs; track j.id) {
+                  <li>
+                    <p class="row"><a class="clip" [href]="j.url" target="_blank" rel="noopener noreferrer">{{ jobName(j, i18n) }}<span class="sr-only"> ({{ i18n.t('opens in a new tab') }})</span></a></p>
+                    @if (j.lastDate) { <p class="sub">{{ i18n.tf('Last date: {day}', { day: dayText(j.lastDate, i18n) }) }}</p> }
+                  </li>
+                } @empty { <li class="sub">{{ i18n.t('The district’s offices list no open job now.') }}</li> }
+              </ul>
+              <a class="more" [routerLink]="['/jobs', n.district.slug]">{{ n.jobTotal > n.jobs.length ? i18n.tf('All {n} jobs of this district', { n: n.jobTotal }) : i18n.t('Jobs here and State exams') }}</a>
+            </section>
             <section aria-labelledby="at-pet">
               <h3 id="at-pet">{{ i18n.t('Petitions and reports') }}</h3>
               <ul>
@@ -128,6 +141,7 @@ export class AreaTodayComponent {
   readonly changeText = changeText;
   readonly pctText = pctText;
   readonly dayText = dayText;
+  readonly jobName = jobName;
   readonly text = (t: { en: string; ta: string }) => localText(t, this.i18n);
 
   readonly slug = input.required<string>();

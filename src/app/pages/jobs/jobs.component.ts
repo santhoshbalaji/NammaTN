@@ -11,6 +11,7 @@ import { JobsService } from '../../core/jobs/jobs.service';
 import { MetaService } from '../../core/meta/meta.service';
 import { jobsMeta } from '../../core/meta/page-meta';
 import { dayText, localText } from '../../shared/area/dam-text';
+import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
 import { DirectoryPageComponent, DirectoryToolbarComponent, ResultCountComponent } from '../../ui/directory-page.component';
@@ -25,6 +26,9 @@ import { StatTileComponent } from '../../ui/stat-tile.component';
 import { aheadText, clockText, daysLeft, jobName, jobSubtitle, lastDateText, leftText, matches, placeText, staleSources } from './job-text';
 import { injectJobsI18n } from './jobs.i18n';
 
+/** A district's slug is its name in small letters: "the-nilgiris". */
+const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
 /**
  * `/jobs` and `/jobs/:district` — the government jobs one can apply for now,
  * and the exams ahead, from the recruiting offices' own pages. On a district's
@@ -34,7 +38,7 @@ import { injectJobsI18n } from './jobs.i18n';
   selector: 'app-jobs',
   imports: [
     RouterLink, HlmBadge, HlmButton, HlmToggleGroupImports, AsyncComponent, SourceNoteComponent, DirectoryPageComponent, DirectoryToolbarComponent, ResultCountComponent,
-    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, SelectDirective, StatTileComponent,
+    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, SelectDirective, StatTileComponent, FollowDistrictComponent,
     LucideArrowUpRight, LucideCalendarClock, LucideFileText, LucideLandmark, LucideMapPin,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,7 +46,11 @@ import { injectJobsI18n } from './jobs.i18n';
     <ui-directory-page>
       <ui-page-header class="dp-head" [title]="title()" [subtitle]="i18n.lang() === 'ta' || slug() ? '' : 'அரசு வேலைவாய்ப்பு'"
         [description]="slug() ? i18n.t('Jobs from the district administration, and the exams open to everyone in Tamil Nadu.') : i18n.t('Last dates and official notices from 38 districts, TNPSC and TRB, checked every day.')">
-        @if (slug()) { <a actions hlmBtn variant="outline" size="sm" routerLink="/jobs">{{ i18n.t('See all jobs') }}</a> }
+        <div actions class="acts">
+          @if (followed(); as d) { <app-follow-district [district]="d" /> }
+          <a hlmBtn variant="outline" size="sm" routerLink="/exams">{{ i18n.t('Which jobs suit me?') }}</a>
+          @if (slug()) { <a hlmBtn variant="outline" size="sm" routerLink="/jobs">{{ i18n.t('See all jobs') }}</a> }
+        </div>
       </ui-page-header>
 
       <ui-async [state]="state()" skeleton="cards" [skeletonRows]="6" [emptyText]="i18n.t('We have no district at this address.')"
@@ -189,6 +197,8 @@ export class JobsComponent implements OnInit {
   readonly districts = computed(() =>
     (this.board()?.sources ?? []).flatMap((s) => (s.districtSlug ? [{ slug: s.districtSlug, label: this.districtName(s.districtSlug) }] : []))
       .sort((a, b) => a.label.localeCompare(b.label, this.i18n.lang())));
+  /** The district of the page, to follow it. */
+  readonly followed = computed(() => (this.slug() && this.state() === 'ready' ? districtRef(englishName(this.slug())) : null));
   readonly title = computed(() => {
     const slug = this.slug();
     return slug && this.state() !== 'empty' ? this.i18n.tf('Government jobs in {district} district', { district: this.districtName(slug) }) : this.i18n.t('Government jobs open now');
@@ -258,9 +268,8 @@ export class JobsComponent implements OnInit {
     void this.router.navigate(slug ? ['/jobs', slug] : ['/jobs'], { queryParamsHandling: 'merge', queryParams: { page: null } });
   }
 
-  /** A district's slug is its name in small letters: "the-nilgiris". */
   private districtName(slug: string): string {
-    return this.i18n.t(slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+    return this.i18n.t(englishName(slug));
   }
 
   private settle(): void {

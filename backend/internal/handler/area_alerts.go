@@ -4,18 +4,21 @@ package handler
 // when there is something new in a district it follows.
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
 	"math"
+	"slices"
 	"strings"
 	"sync"
 	"time"
 
 	"nammatn/backend/internal/damdata"
 	"nammatn/backend/internal/holidays"
+	"nammatn/backend/internal/jobdata"
 	"nammatn/backend/internal/store"
 	"nammatn/backend/internal/webpush"
 )
@@ -57,10 +60,15 @@ type areaNews struct {
 	officerN  int
 	petitions []store.AreaPetition
 	petitionN int
+	jobs      []*store.JobRow
 }
 
 func (n *areaNews) empty() bool {
-	return n == nil || len(n.fullDams) == 0 && n.officerN == 0 && n.petitionN == 0
+	return n == nil || len(n.fullDams) == 0 && n.officerN == 0 && n.petitionN == 0 && len(n.jobs) == 0
+}
+
+func (n *areaNews) onlyJobs() bool {
+	return len(n.jobs) > 0 && len(n.fullDams) == 0 && n.officerN == 0 && n.petitionN == 0
 }
 
 func (h *AreaHandler) news(ctx context.Context, slug string, dams *store.DamDay, now time.Time) (*areaNews, error) {
@@ -79,6 +87,13 @@ func (h *AreaHandler) news(ctx context.Context, slug string, dams *store.DamDay,
 	if n.petitions, n.petitionN, err = h.areas.Petitions(ctx, a.ID, since, until, 1); err != nil {
 		return nil, err
 	}
+	if h.jobs != nil {
+		board, err := h.jobs.Board(ctx)
+		if err != nil {
+			return nil, err
+		}
+		n.jobs = newJobs(board, slug, since, until, now)
+	}
 	if dams != nil {
 		for _, e := range damdata.OfDistrict(slug) {
 			if l := dams.Dams[e.Slug]; damJustFull(l, now.Format(time.DateOnly)) {
@@ -88,6 +103,33 @@ func (h *AreaHandler) news(ctx context.Context, slug string, dams *store.DamDay,
 		}
 	}
 	return n, nil
+}
+
+// jobNewsDays: an office's page can list notices we have not seen before that
+// are old; only those posted lately are news.
+const jobNewsDays = 7
+
+// newJobs are the district's jobs first seen between the two moments that can
+// still be applied for, the soonest last day first.
+func newJobs(b *store.JobBoard, slug string, since, until, now time.Time) []*store.JobRow {
+	if b == nil {
+		return nil
+	}
+	var out []*store.JobRow
+	oldest, at := since.AddDate(0, 0, -jobNewsDays).Format(time.DateOnly), now.Format("2006-01-02T15:04")
+	for i := range b.Notices {
+		n := &b.Notices[i]
+		s := jobdata.SourceByKey(n.Source)
+		if s == nil || s.District != slug || n.FirstSeen.Before(since) || !n.FirstSeen.Before(until) || n.Posted != "" && n.Posted < oldest || !n.Open(at) {
+			continue
+		}
+		out = append(out, n)
+	}
+	const never = "9999"
+	slices.SortStableFunc(out, func(a, b *store.JobRow) int {
+		return cmp.Compare(cmp.Or(a.LastDate, never), cmp.Or(b.LastDate, never))
+	})
+	return out
 }
 
 // damJustFull: today's report is the first in two weeks with the dam this full.
@@ -160,6 +202,18 @@ func (h *AreaHandler) sendAlerts(ctx context.Context, now time.Time) (int, error
 	return sent, nil
 }
 
+// jobShort names a job by its first posts, else by the notice's title.
+func jobShort(n *store.JobRow, pick func(en, ta string) string) string {
+	if len(n.Posts) == 0 {
+		return pick(n.Title, n.TitleTa)
+	}
+	names := make([]string, 0, 3)
+	for _, p := range n.Posts[:min(3, len(n.Posts))] {
+		names = append(names, pick(p.En, p.Ta))
+	}
+	return strings.Join(names, ", ")
+}
+
 // areaAlert writes one browser's alert in the form Angular's service worker
 // shows, or nil when there is nothing to say.
 func areaAlert(ta bool, holiday *holidays.Day, list []*areaNews) []byte {
@@ -197,6 +251,13 @@ func areaAlert(ta bool, holiday *holidays.Day, list []*areaNews) []byte {
 		case n.petitionN > 1:
 			parts = append(parts, pick(fmt.Sprintf("%d new petitions", n.petitionN), fmt.Sprintf("%d புதிய மனுக்கள்", n.petitionN)))
 		}
+		switch len(n.jobs) {
+		case 0:
+		case 1:
+			parts = append(parts, pick("new government job: ", "புதிய அரசு வேலை: ")+seoClip(jobShort(n.jobs[0], pick), 90))
+		default:
+			parts = append(parts, pick(fmt.Sprintf("%d new government jobs", len(n.jobs)), fmt.Sprintf("%d புதிய அரசு வேலைகள்", len(n.jobs))))
+		}
 		lines = append(lines, name(n.area)+": "+strings.Join(parts, "; "))
 	}
 	if holiday == nil && len(lines) == 0 {
@@ -226,6 +287,9 @@ func areaAlert(ta bool, holiday *holidays.Day, list []*areaNews) []byte {
 	link := "/my-area"
 	if len(list) == 1 {
 		link = "/my-area?district=" + list[0].area.Slug
+		if holiday == nil && list[0].onlyJobs() {
+			link = seoJobHubPath + "/" + list[0].area.Slug
+		}
 	}
 	raw, err := json.Marshal(map[string]any{"notification": map[string]any{
 		"title": title, "body": strings.Join(lines, "\n"), "icon": "/assets/logo/icon-192.png?v=cs1", "badge": "/assets/logo/icon-192.png?v=cs1",

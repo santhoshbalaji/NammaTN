@@ -253,6 +253,9 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if path == seoJobHubPath && filters == "" {
 			seoJobHubBody(p, h.jobBoard(ctx), l)
 		}
+		if path == seoExamHubPath && filters == "" {
+			seoExamHubBody(p, l)
+		}
 		if path == seoBenefitHubPath && filters == "" {
 			seoBenefitHubBody(p, l)
 		}
@@ -359,6 +362,11 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		return seoNotFound(), nil
 	case len(seg) == 2 && seg[0] == "jobs" && seg[1] != "":
 		if p := seoJobDistrictPage(seg[1], h.jobBoard(ctx), l); p != nil {
+			return p, nil
+		}
+		return seoNotFound(), nil
+	case len(seg) == 2 && seg[0] == "exams" && seg[1] != "":
+		if p := seoExamPage(seg[1], l); p != nil {
 			return p, nil
 		}
 		return seoNotFound(), nil

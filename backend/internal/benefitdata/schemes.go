@@ -409,7 +409,7 @@ var schemes = []Scheme{
 		Get:   t("15% to 35% of the project cost", "திட்டச் செலவில் 15% முதல் 35%"),
 		More:  []Text{t("For making things up to ₹50 lakh, or a service up to ₹20 lakh.", "உற்பத்திக்கு ₹50 லட்சம் வரை; சேவைக்கு ₹20 லட்சம் வரை."), t("General category: 15% in towns, 25% in villages. Special category: 25% and 35%.", "பொதுப் பிரிவு: நகரத்தில் 15%, கிராமத்தில் 25%. சிறப்புப் பிரிவு: 25%, 35%.")},
 		Needs: []Need{anyOf("doing", "jobless", "business"), age(18, 0)}, Also: []Text{t("You have passed class 8, if the project is above ₹10 lakh for making things or ₹5 lakh for a service.", "உற்பத்தி ₹10 லட்சத்துக்கு மேல் அல்லது சேவை ₹5 லட்சத்துக்கு மேல் என்றால் 8-ஆம் வகுப்பு தேர்ச்சி வேண்டும்.")},
-		Docs: []Text{dAadhaar, dMarks, dCommunity, dProject}, Steps: []Text{t("Apply on the PMEGP website. The District Industries Centre helps.", "PMEGP இணையதளத்தில் விண்ணப்பியுங்கள். மாவட்டத் தொழில் மையம் உதவும்."), stBank}, Office: ofDIC, Apply: &Link{t("PMEGP website", "PMEGP இணையதளம்"), "https://www.kviconline.gov.in"}, Sources: []Link{srcMSME},
+		Docs: []Text{dAadhaar, dMarks, dCommunity, dProject}, Steps: []Text{t("Apply on the PMEGP website. The District Industries Centre helps.", "PMEGP இணையதளத்தில் விண்ணப்பியுங்கள். மாவட்டத் தொழில் மையம் உதவும்."), stBank}, Office: ofDIC, Apply: &Link{t("PMEGP website", "PMEGP இணையதளம்"), "https://pmegp.msme.gov.in"}, Sources: []Link{srcMSME},
 	},
 	{
 		Slug: "needs", Kind: "business", Name: t("NEEDS: subsidy for first-time entrepreneurs", "NEEDS: முதல் தலைமுறைத் தொழில்முனைவோர் மானியம்"),

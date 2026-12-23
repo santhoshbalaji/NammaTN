@@ -882,6 +882,7 @@ func main() {
 
 	// "My Area": what is new in a district, following one, and the evening alert.
 	areaHandler := handler.NewAreaHandler(areas, damHandler, webPush)
+	areaHandler.SetJobs(jobs)
 	go areaHandler.RunAlerts(ctx)
 	if n, err := localBodies.SeedCorporations(ctx); err != nil {
 		log.Printf("seed corporations: %v", err)
@@ -2748,6 +2749,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 
 			// Government jobs open now and the exams ahead.
 			r.Get("/jobs", deps.jobs.List)
+			r.Get("/exams", deps.jobs.Exams)
 
 			// The benefits finder's questions and schemes; answers stay in the browser.
 			r.Get("/benefits", handler.Benefits)

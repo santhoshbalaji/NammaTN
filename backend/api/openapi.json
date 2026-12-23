@@ -116,6 +116,30 @@
         }
       }
     },
+    "/api/v1/exams": {
+      "get": {
+        "operationId": "getExams",
+        "tags": [
+          "jobs"
+        ],
+        "summary": "The recruitment exams with their rules and next dates; answers are compared in the browser",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/jobs": {
       "get": {
         "operationId": "getJobs",

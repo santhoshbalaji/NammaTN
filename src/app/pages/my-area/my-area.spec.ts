@@ -4,9 +4,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { SwPush } from '@angular/service-worker';
 import { NEVER } from 'rxjs';
-import type { DamRow } from '../../core/areas/area.models';
+import type { AreaNews, DamRow } from '../../core/areas/area.models';
 import { AreaService, MAX_FOLLOWS } from '../../core/areas/area.service';
 import { damMeta } from '../../core/meta/page-meta';
+import { AreaTodayComponent } from '../../shared/area/area-today.component';
 import { byStorage, changeText, dayText, daysAway, levelText, pctText, readsZero } from '../../shared/area/dam-text';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 
@@ -118,5 +119,36 @@ describe('following a district', () => {
     await f.componentInstance.toggle();
     http.expectNone((x) => x.url.endsWith('/area-follows'));
     expect(TestBed.inject(AreaService).following().length).toBe(MAX_FOLLOWS);
+  });
+});
+
+describe('the jobs of a district', () => {
+  const job = (id: string, en: string, lastDate?: string) => ({ id, source: 'district-salem', office: { en: 'Salem', ta: 'சேலம்' }, group: 'health', title: 'A notice', posts: [{ en, ta: en }], url: `https://salem.nic.in/${id}`, lastDate });
+  const news = (over: Partial<AreaNews>): AreaNews => ({
+    district: { id: 1, slug: 'salem', name: 'Salem', nameLocal: 'சேலம்' }, today: '2026-12-23', dams: [], holidays: [], holidayOrder: { name: 'G.O.', url: 'https://tn.gov.in/' },
+    petitions: [], petitionTotal: 0, jobs: [], jobTotal: 0, officers: [], officerTotal: 0, officerDays: 30, reports: { month: 0, open: 0, fixed: 0 }, ...over,
+  });
+  const show = async (n: AreaNews) => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
+    const f = TestBed.createComponent(AreaTodayComponent);
+    f.componentRef.setInput('slug', 'salem');
+    f.detectChanges();
+    TestBed.inject(HttpTestingController).expectOne((r) => r.url.includes('/areas/salem')).flush(n);
+    await f.whenStable();
+    return (f.nativeElement as HTMLElement).querySelector('[aria-labelledby="at-jobs"]')!;
+  };
+
+  it('shows the first ones with the last date, and the way to all', async () => {
+    const el = await show(news({ jobs: [job('a', 'Staff Nurse', '2027-01-05'), job('b', 'Case Worker')], jobTotal: 5 }));
+    expect(el.textContent).toContain('Staff Nurse');
+    expect(el.textContent).toMatch(/Last date: Tuesday,? 5 January/);
+    expect([...el.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['https://salem.nic.in/a', 'https://salem.nic.in/b', '/jobs/salem']);
+    expect(el.textContent).toContain('All 5 jobs of this district');
+  });
+
+  it('says so when there is none', async () => {
+    const el = await show(news({}));
+    expect(el.textContent).toContain('list no open job now');
+    expect(el.querySelector('a')!.getAttribute('href')).toBe('/jobs/salem');
   });
 });

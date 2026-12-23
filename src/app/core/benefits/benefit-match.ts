@@ -19,9 +19,9 @@ export function offered(q: BenefitQuestion, a: Answers): BenefitOption[] {
   return (q.options ?? []).filter((o) => !o.genders || !gender || o.genders.includes(gender));
 }
 
-/** Drops answers to questions that are no longer asked, or options no longer offered. */
+/** Drops answers to questions that are no longer asked, or options no longer offered. Answers to other questions stay. */
 export function tidy(questions: readonly BenefitQuestion[], a: Answers): Answers {
-  const out: Record<string, readonly string[]> = {};
+  const out: Record<string, readonly string[]> = Object.fromEntries(Object.entries(a).filter(([key]) => !questions.some((q) => q.key === key)));
   for (const q of questions) {
     if (!a[q.key]?.length || !asked(q, out)) continue;
     const kept = q.type === 'number' ? a[q.key] : a[q.key].filter((v) => offered(q, out).some((o) => o.value === v));

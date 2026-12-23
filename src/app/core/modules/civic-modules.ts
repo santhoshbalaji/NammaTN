@@ -17,6 +17,7 @@ import {
   LucideLandPlot,
   LucideZap,
   LucideBriefcase,
+  LucideGraduationCap,
   LucideHandCoins,
   LucideFactory,
   type LucideIcon
@@ -223,6 +224,17 @@ export const CIVIC_MODULES: CivicModule[] = [
     icon: LucideBriefcase,
     route: '/jobs',
     blurb: 'Jobs open now in your district, TNPSC and TRB',
+    group: 'Services',
+    placeAware: false,
+    status: 'live'
+  },
+  {
+    id: 'exams',
+    label: 'Which government jobs suit me?',
+    labelTa: 'எனக்கு ஏற்ற அரசு வேலைகள் எவை?',
+    icon: LucideGraduationCap,
+    route: '/exams',
+    blurb: 'Age limit, qualification and stages of the big exams',
     group: 'Services',
     placeAware: false,
     status: 'live'

@@ -143,6 +143,7 @@ export const Endpoints = {
   getEnergySubstation: { method: 'GET', path: '/energy/substations/{id}' },
   getEnergySubstationsMostLoaded: { method: 'GET', path: '/energy/substations/most-loaded' },
   getEnergySubstationsPoints: { method: 'GET', path: '/energy/substations/points' },
+  getExams: { method: 'GET', path: '/exams' },
   getGeoRivers: { method: 'GET', path: '/geo/rivers' },
   getGovernmentOfficials: { method: 'GET', path: '/government/officials' },
   getGovernmentOfficialsById: { method: 'GET', path: '/government/officials/{id}' },

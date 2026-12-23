@@ -409,6 +409,24 @@ export function jobsMeta(district: { slug: string; name: string } | null, i18n: 
   };
 }
 
+/** `/exams` and `/exams/:slug`. Mirrors seo_exams.go. */
+export function examsMeta(exam: { slug: string; name: string; posts: string } | null, i18n: MetaI18n): PageMeta {
+  if (!exam) {
+    return {
+      title: i18n.t('Which government jobs suit me? Age limit and qualification'),
+      description: i18n.t('Answer a few questions and see the Tamil Nadu government exams you may write: TNPSC Group I, II and IV, police, teachers and nurses, with the rules.'),
+      url: '/exams',
+    };
+  }
+  const p = { exam: exam.name, posts: exam.posts };
+  return {
+    title: clipTitle(i18n.tf('{exam}: age limit, qualification, stages', p), 66),
+    description: clip(i18n.tf('{exam}: {posts}. Age limit, qualification, stages and how to apply, from the official notice.', p)),
+    url: `/exams/${exam.slug}`,
+    type: 'article',
+  };
+}
+
 /** `/benefits` and `/benefits/:slug`. Mirrors seo_benefits.go. */
 export function benefitsMeta(scheme: { slug: string; name: string; get: string } | null, i18n: MetaI18n): PageMeta {
   if (!scheme) {

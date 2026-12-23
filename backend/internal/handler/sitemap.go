@@ -16,6 +16,7 @@ import (
 
 	"nammatn/backend/internal/benefitdata"
 	"nammatn/backend/internal/damdata"
+	"nammatn/backend/internal/examdata"
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
 	"nammatn/backend/internal/warddata"
@@ -68,7 +69,7 @@ var sitemapStatic = []string{
 	"/welcome", "/issues", "/report", "/open-data", "/explore",
 	"/government/departments", "/government/ministers", "/government/officers", "/government/police",
 	"/announcements", "/announcements/map",
-	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/jobs", "/benefits", "/dams", "/my-area", "/heritage", "/heritage/timeline", "/assemblies",
+	"/police/stations", "/police/structure", "/hospitals", "/visit", "/visit/tours", "/my-ward", "/jobs", "/exams", "/benefits", "/dams", "/my-area", "/heritage", "/heritage/timeline", "/assemblies",
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
@@ -81,7 +82,7 @@ var sitemapStatic = []string{
 type sitemapEntry struct{ path, lastmod string }
 
 // sitemapSections is the fixed list of child sitemaps, in index order.
-var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards", "dams", "jobs", "benefits"}
+var sitemapSections = []string{"pages", "issues", "petitions", "police", "hospitals", "water", "energy", "mines", "wards", "dams", "jobs", "exams", "benefits"}
 
 // sitemapRecords lists simple per-record sections: a path prefix and a query
 // returning each record's URL key (id or slug).
@@ -266,6 +267,10 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 	case "jobs":
 		for _, name := range slices.Sorted(maps.Keys(warddata.DistrictTa)) {
 			add(seoJobHubPath+"/"+warddata.DistrictSlug(name), "")
+		}
+	case "exams":
+		for _, e := range examdata.Exams() {
+			add(seoExamHubPath+"/"+e.Slug, examdata.Checked)
 		}
 	case "benefits":
 		for _, s := range benefitdata.Schemes() {

@@ -4,9 +4,11 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+	"time"
 
 	"nammatn/backend/internal/damdata"
 	"nammatn/backend/internal/holidays"
+	"nammatn/backend/internal/jobdata"
 	"nammatn/backend/internal/store"
 	"nammatn/backend/internal/webpush"
 )
@@ -36,6 +38,9 @@ func TestAreaAlertText(t *testing.T) {
 	erode := &store.Area{ID: 8, Slug: "erode", Name: "Erode", NameLocal: "ஈரோடு"}
 	full := &areaNews{area: salem, fullDams: []*damdata.Entry{damdata.BySlug("mettur-dam")}, pct: map[string]float64{"mettur-dam": 99.7}, officerN: 2}
 	quiet := &areaNews{area: erode}
+	nurse := &store.JobRow{Notice: jobdata.Notice{Posts: []jobdata.Text{{En: "Staff Nurse", Ta: "செவிலியர்"}}}}
+	oneJob := &areaNews{area: erode, jobs: []*store.JobRow{nurse}}
+	busy := &areaNews{area: erode, petitionN: 1, petitions: []store.AreaPetition{{Title: "Repair the bus stand"}}, jobs: []*store.JobRow{nurse, nurse}}
 	petition := &areaNews{area: erode, petitionN: 1, petitions: []store.AreaPetition{{Title: "Repair the bus stand"}}}
 	pongal, _ := holidays.On("2027-01-15")
 	ramzan, _ := holidays.On("2027-03-10")
@@ -52,6 +57,9 @@ func TestAreaAlertText(t *testing.T) {
 		{"one district", false, nil, []*areaNews{full}, "New in Salem", "Salem: Mettur Dam is 99% full; 2 posts have new officers", "/my-area?district=salem"},
 		{"one district, Tamil", true, nil, []*areaNews{full}, "புதிய செய்தி: சேலம்", "சேலம்: மேட்டூர் அணை 99% நிரம்பியுள்ளது; 2 பதவிகளுக்குப் புதிய அலுவலர்கள்", "/my-area?district=salem"},
 		{"two districts", false, nil, []*areaNews{quiet, full}, "New in your districts", "Salem: Mettur Dam is 99% full; 2 posts have new officers", "/my-area"},
+		{"one job", false, nil, []*areaNews{oneJob}, "New in Erode", "Erode: new government job: Staff Nurse", "/jobs/erode"},
+		{"one job, Tamil", true, nil, []*areaNews{oneJob}, "புதிய செய்தி: ஈரோடு", "ஈரோடு: புதிய அரசு வேலை: செவிலியர்", "/jobs/erode"},
+		{"jobs and a petition", false, nil, []*areaNews{busy}, "New in Erode", "Erode: new petition: Repair the bus stand; 2 new government jobs", "/my-area?district=erode"},
 		{"holiday only", false, &pongal, []*areaNews{quiet}, "Holiday tomorrow: Pongal", "Government offices are closed.", "/my-area?district=erode"},
 		{"moon", false, &ramzan, []*areaNews{quiet}, "Holiday tomorrow: Ramzan", "Government offices are closed. The day can move by one when the moon is sighted.", "/my-area?district=erode"},
 		{"banks", true, &banks, []*areaNews{quiet}, "நாளை வங்கிகள் மூடப்பட்டிருக்கும்", "அரசு அலுவலகங்கள் திறந்திருக்கும்.", "/my-area?district=erode"},
@@ -131,5 +139,35 @@ func TestSEODamPage(t *testing.T) {
 	}
 	if seoDamPage("no-such-dam", day, seoI18n{}) != nil {
 		t.Error("a page for an unknown dam")
+	}
+}
+
+func TestNewJobs(t *testing.T) {
+	now := time.Date(2026, 12, 24, 18, 5, 0, 0, istZone)
+	until := time.Date(2026, 12, 24, 18, 0, 0, 0, istZone)
+	since := until.AddDate(0, 0, -1)
+	row := func(id, source, posted, last string, seen time.Time) store.JobRow {
+		return store.JobRow{Notice: jobdata.Notice{ID: id, Source: source, Posted: posted, LastDate: last}, FirstSeen: seen}
+	}
+	noon := until.Add(-6 * time.Hour)
+	b := &store.JobBoard{Notices: []store.JobRow{
+		row("later", "district-salem", "2026-12-23", "2027-01-20", noon),
+		row("new", "district-salem", "2026-12-24", "2027-01-05", noon),
+		row("told yesterday", "district-salem", "2026-12-23", "2027-01-05", since.Add(-time.Hour)),
+		row("for tomorrow", "district-salem", "2026-12-24", "2027-01-05", until.Add(time.Minute)),
+		row("old notice", "district-salem", "2026-11-01", "2027-01-05", noon),
+		row("closed", "district-salem", "2026-12-20", "2026-12-23", noon),
+		row("elsewhere", "district-erode", "2026-12-24", "2027-01-05", noon),
+		row("state", "tnpsc", "2026-12-24", "2027-01-05", noon),
+	}}
+	var got []string
+	for _, n := range newJobs(b, "salem", since, until, now) {
+		got = append(got, n.ID)
+	}
+	if strings.Join(got, ",") != "new,later" {
+		t.Errorf("%v", got)
+	}
+	if newJobs(nil, "salem", since, until, now) != nil {
+		t.Error("no board, no jobs")
 	}
 }

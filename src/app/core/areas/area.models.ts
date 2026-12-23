@@ -1,4 +1,5 @@
 /** Shapes of /api/v1/dams and /api/v1/areas (backend/internal/handler/{dams,areas}.go). */
+import type { JobRow } from '../jobs/jobs.models';
 
 export interface LocalText {
   en: string;
@@ -76,6 +77,9 @@ export interface AreaNews {
   holidayOrder: { name: string; url: string };
   petitions: { id: number; title: string; signatures: number; createdAt: string }[];
   petitionTotal: number;
+  /** The first jobs of the district's offices one can apply for, and how many there are. */
+  jobs: JobRow[];
+  jobTotal: number;
   officers: { office: string; officeId?: number; post: string; name: string; day: string }[];
   officerTotal: number;
   officerDays: number;

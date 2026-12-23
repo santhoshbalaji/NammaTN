@@ -145,6 +145,14 @@ var seoTA = map[string]string{
 	seoJobHubDescription:                     "தமிழ்நாட்டில் இன்று விண்ணப்பிக்கக்கூடிய அரசு வேலைகள்: 38 மாவட்டங்கள், TNPSC, TRB. கடைசி நாளும் அதிகாரப்பூர்வ அறிவிப்பும் உடன்.",
 	seoJobTitle:                              "{district} மாவட்ட அரசு வேலைவாய்ப்பு: கடைசி நாள், அறிவிப்பு",
 	seoJobDesc:                               "{district} மாவட்டத்தில் இப்போது விண்ணப்பிக்கக்கூடிய அரசு வேலைகள்: கடைசி நாள், அதிகாரப்பூர்வ அறிவிப்பு. TNPSC, TRB தேர்வுகளும் உடன்.",
+	"Which government jobs suit me?":         "எனக்கு ஏற்ற அரசு வேலைகள் எவை?",
+	seoExamHubTitle:                          "எனக்கு ஏற்ற அரசு வேலைகள் எவை? வயது வரம்பு, கல்வித் தகுதி",
+	seoExamHubDescription:                    "சில கேள்விகளுக்குப் பதில் சொல்லுங்கள்; நீங்கள் எழுதக்கூடிய தமிழ்நாடு அரசுத் தேர்வுகளைப் பாருங்கள்: TNPSC குரூப் I, II, IV, காவலர், ஆசிரியர், செவிலியர்.",
+	seoExamTitle:                             "{exam}: வயது வரம்பு, கல்வித் தகுதி, தேர்வு நிலைகள்",
+	seoExamDesc:                              "{exam}: {posts}. வயது வரம்பு, கல்வித் தகுதி, தேர்வு நிலைகள், விண்ணப்பிக்கும் முறை. அதிகாரப்பூர்வ அறிவிப்பிலிருந்து.",
+	"Age limit":                              "வயது வரம்பு",
+	"What you need":                          "தேவையானவை",
+	"Stages of the exam":                     "தேர்வு நிலைகள்",
 	"Which benefits can I get?":              "எனக்கு எந்த அரசு உதவிகள் கிடைக்கும்?",
 	seoBenefitHubTitle:                       "தமிழக அரசுத் திட்டங்கள்: எனக்கு எந்த உதவி கிடைக்கும்?",
 	seoBenefitHubDescription:                 "சில கேள்விகளுக்குப் பதில் சொல்லுங்கள்; உங்களுக்குக் கிடைக்கக்கூடிய ஓய்வூதியம், கல்வி உதவித்தொகை, கடன், பிற அரசு உதவிகளைப் பாருங்கள். ஆவணங்கள், விண்ணப்பிக்கும் முறையுடன்.",
@@ -846,6 +854,11 @@ var seoHubs = map[string]seoHub{
 	seoWardHubPath: {
 		seoWardHubTitle,
 		seoWardHubDescription,
+		false,
+	},
+	seoExamHubPath: {
+		seoExamHubTitle,
+		seoExamHubDescription,
 		false,
 	},
 	seoBenefitHubPath: {

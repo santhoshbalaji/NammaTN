@@ -145,6 +145,7 @@ object ApiEndpoints {
     val getEnergySubstation = ApiEndpoint("GET", "/energy/substations/{id}")
     val getEnergySubstationsMostLoaded = ApiEndpoint("GET", "/energy/substations/most-loaded")
     val getEnergySubstationsPoints = ApiEndpoint("GET", "/energy/substations/points")
+    val getExams = ApiEndpoint("GET", "/exams")
     val getGeoRivers = ApiEndpoint("GET", "/geo/rivers")
     val getGovernmentOfficials = ApiEndpoint("GET", "/government/officials")
     val getGovernmentOfficialsById = ApiEndpoint("GET", "/government/officials/{id}")

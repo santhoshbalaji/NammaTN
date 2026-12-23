@@ -77,7 +77,7 @@ export class FollowDistrictComponent {
     }
     const yes = await this.confirm.ask({
       title: this.i18n.tf('Get alerts for {name}?', { name: this.name() }),
-      message: this.i18n.t('At most one a day, at about 6 in the evening, and only when something is new: a holiday tomorrow, a dam filling up, new officers or a new petition.'),
+      message: this.i18n.t('At most one a day, at about 6 in the evening, and only when something is new: a holiday tomorrow, a dam filling up, a government job, new officers or a new petition.'),
       confirmLabel: this.i18n.t('Turn on alerts'),
       cancelLabel: this.i18n.t('Not now'),
     });

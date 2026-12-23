@@ -12,6 +12,12 @@ const AREA_TA: Readonly<Record<string, string>> = {
   'Theni': 'தேனி', 'The Nilgiris': 'நீலகிரி', 'Thiruvallur': 'திருவள்ளூர்', 'Thiruvarur': 'திருவாரூர்', 'Tiruchirappalli': 'திருச்சிராப்பள்ளி',
   'Tirunelveli': 'திருநெல்வேலி', 'Tirupathur': 'திருப்பத்தூர்', 'Tiruppur': 'திருப்பூர்', 'Tiruvannamalai': 'திருவண்ணாமலை', 'Tuticorin': 'தூத்துக்குடி',
   'Vellore': 'வேலூர்', 'Villupuram': 'விழுப்புரம்', 'Virudhunagar': 'விருதுநகர்',
+  // Jobs
+  'Last date: {day}': 'கடைசி நாள்: {day}',
+  '{names} and {n} more': '{names}, மேலும் {n}',
+  'The district’s offices list no open job now.': 'மாவட்ட அலுவலகங்களில் இப்போது திறந்த வேலை எதுவும் இல்லை.',
+  'All {n} jobs of this district': 'இந்த மாவட்டத்தின் {n} வேலைகளும்',
+  'Jobs here and State exams': 'இங்குள்ள வேலைகள், மாநிலத் தேர்வுகள்',
   // Follow and alerts
   'Follow {name}': '{name}: பின்தொடர்',
   'Following {name}': '{name}: பின்தொடர்கிறீர்கள்',
@@ -19,7 +25,7 @@ const AREA_TA: Readonly<Record<string, string>> = {
   'You no longer follow {name}.': '{name} மாவட்டத்தை இனி பின்தொடரவில்லை.',
   '{name} is now on your My Area page.': '{name} இப்போது உங்கள் ‘என் பகுதி’ பக்கத்தில் உள்ளது.',
   'Get alerts for {name}?': '{name} பற்றிய அறிவிப்புகள் வேண்டுமா?',
-  'At most one a day, at about 6 in the evening, and only when something is new: a holiday tomorrow, a dam filling up, new officers or a new petition.': 'நாளொன்றுக்கு அதிகபட்சம் ஒன்று, மாலை சுமார் 6 மணிக்கு; புதிதாக ஏதாவது இருந்தால் மட்டும்: நாளை விடுமுறை, நிரம்பும் அணை, புதிய அலுவலர்கள் அல்லது புதிய மனு.',
+  'At most one a day, at about 6 in the evening, and only when something is new: a holiday tomorrow, a dam filling up, a government job, new officers or a new petition.': 'நாளொன்றுக்கு அதிகபட்சம் ஒன்று, மாலை சுமார் 6 மணிக்கு; புதிதாக ஏதாவது இருந்தால் மட்டும்: நாளை விடுமுறை, நிரம்பும் அணை, அரசு வேலை, புதிய அலுவலர்கள் அல்லது புதிய மனு.',
   'Turn on alerts': 'அறிவிப்புகளை இயக்கு',
   'Not now': 'இப்போது வேண்டாம்',
   'Alerts are on.': 'அறிவிப்புகள் இயங்குகின்றன.',

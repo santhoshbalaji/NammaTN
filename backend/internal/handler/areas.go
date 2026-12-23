@@ -1,8 +1,10 @@
 package handler
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
+	"log"
 	"net/http"
 	"regexp"
 	"time"
@@ -21,10 +23,35 @@ type AreaHandler struct {
 	areas *store.AreaStore
 	dams  *DamHandler
 	push  *webpush.Client
+	jobs  *store.JobStore
 }
 
 func NewAreaHandler(areas *store.AreaStore, dams *DamHandler, push *webpush.Client) *AreaHandler {
 	return &AreaHandler{areas: areas, dams: dams, push: push}
+}
+
+// SetJobs adds the district's government jobs to the news and the alerts.
+func (h *AreaHandler) SetJobs(jobs *store.JobStore) { h.jobs = jobs }
+
+// openJobs are the jobs of one district's offices one can apply for now.
+func (h *AreaHandler) openJobs(ctx context.Context, slug string) []jobRow {
+	out := []jobRow{}
+	if h.jobs == nil {
+		return out
+	}
+	b, err := h.jobs.Board(ctx)
+	if err != nil {
+		log.Printf("area jobs: %v", err)
+	}
+	if b == nil {
+		return out
+	}
+	for _, j := range jobsOpen(b, istNow()) {
+		if j.DistrictSlug == slug {
+			out = append(out, j)
+		}
+	}
+	return out
 }
 
 func damSourceURL(day string) string {
@@ -71,7 +98,9 @@ func (h *AreaHandler) Area(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	today := istNow()[:10]
+	jobs := h.openJobs(ctx, a.Slug)
 	out := map[string]any{
+		"jobs": jobs[:min(3, len(jobs))], "jobTotal": len(jobs),
 		"district": a, "today": today,
 		"dams": dams, "holidays": holidays.Coming(today, 3), "holidayOrder": map[string]string{"name": holidays.Order, "url": holidays.OrderURL},
 		"petitions": petitions, "petitionTotal": petitionTotal,
