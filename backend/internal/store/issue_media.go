@@ -95,8 +95,11 @@ func (s *IssueStore) SyncIssueMedia(ctx context.Context, issueID int) error {
 		return err
 	}
 	defer func() {
-		if _, err := conn.Exec(context.WithoutCancel(ctx), `SELECT pg_advisory_unlock($1, $2)`, issueMediaLock, issueID); err != nil {
-			_ = conn.Conn().Close(context.WithoutCancel(ctx))
+		// A stalled connection must not hold up the pool; closing it frees the lock.
+		done, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		if _, err := conn.Exec(done, `SELECT pg_advisory_unlock($1, $2)`, issueMediaLock, issueID); err != nil {
+			_ = conn.Conn().Close(done)
 		}
 	}()
 	return syncIssueMedia(ctx, conn, m, issueID)
