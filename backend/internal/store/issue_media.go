@@ -63,9 +63,11 @@ func signMediaURL(url string) string {
 
 // issueMediaRef is one stored photo URL of a report.
 type issueMediaRef struct {
-	table string // "issues.photo_url" | "issues.fixed_photo_url" | "issue_updates.photo_url"
+	table string // "issues.photo_url" | "issues.fixed_photo_url" | "issue_updates.photo_url" | "issues.withheld_photo_url"
 	id    int    // issue id or issue_update id
 	url   string
+	// private keeps the photo in the private bucket even while the report is public.
+	private bool
 }
 
 // SyncIssueMedia puts a report's photos where its visibility says: private
@@ -110,14 +112,18 @@ const issueMediaLock = 0x494d4544
 
 func syncIssueMedia(ctx context.Context, conn *pgxpool.Conn, m storage.PrivateMedia, issueID int) error {
 	var isPublic bool
-	var photo, fixed string
+	var photo, fixed, withheld string
 	err := conn.QueryRow(ctx,
-		`SELECT COALESCE(is_public, TRUE), COALESCE(photo_url,''), COALESCE(fixed_photo_url,'') FROM issues WHERE id = $1`,
-		issueID).Scan(&isPublic, &photo, &fixed)
+		`SELECT COALESCE(is_public, TRUE), COALESCE(photo_url,''), COALESCE(fixed_photo_url,''), withheld_photo_url FROM issues WHERE id = $1`,
+		issueID).Scan(&isPublic, &photo, &fixed, &withheld)
 	if err != nil {
 		return err
 	}
-	refs := []issueMediaRef{{"issues.photo_url", issueID, photo}, {"issues.fixed_photo_url", issueID, fixed}}
+	refs := []issueMediaRef{
+		{table: "issues.photo_url", id: issueID, url: photo},
+		{table: "issues.fixed_photo_url", id: issueID, url: fixed},
+		{table: "issues.withheld_photo_url", id: issueID, url: withheld, private: true},
+	}
 	rows, err := conn.Query(ctx, `SELECT id, photo_url FROM issue_updates WHERE issue_id = $1 AND COALESCE(photo_url,'') <> ''`, issueID)
 	if err != nil {
 		return err
@@ -143,7 +149,7 @@ func syncIssueMedia(ctx context.Context, conn *pgxpool.Conn, m storage.PrivateMe
 		}
 		var key, next string
 		var move func(context.Context, string) error
-		if isPublic {
+		if isPublic && !r.private {
 			k, ok := m.PrivateKey(r.url)
 			if !ok {
 				continue
@@ -185,6 +191,8 @@ func setMediaURL(ctx context.Context, conn *pgxpool.Conn, r issueMediaRef, url s
 		q = `UPDATE issues SET photo_url = $2 WHERE id = $1 AND photo_url = $3`
 	case "issues.fixed_photo_url":
 		q = `UPDATE issues SET fixed_photo_url = $2 WHERE id = $1 AND fixed_photo_url = $3`
+	case "issues.withheld_photo_url":
+		q = `UPDATE issues SET withheld_photo_url = $2 WHERE id = $1 AND withheld_photo_url = $3`
 	case "issue_updates.photo_url":
 		q = `UPDATE issue_updates SET photo_url = $2 WHERE id = $1 AND photo_url = $3`
 	default:
@@ -210,8 +218,8 @@ func (s *IssueStore) syncMediaIfHidden(ctx context.Context, issueID int) {
 }
 
 // ReconcileIssueMedia syncs every report whose photos may be in the wrong
-// bucket: hidden reports with a public photo URL and public reports with a
-// private one. Run at boot; returns how many reports it touched.
+// bucket: hidden reports (or withheld photos) with a public photo URL and
+// public reports with a private one. Run at boot; returns how many reports it touched.
 func (s *IssueStore) ReconcileIssueMedia(ctx context.Context) (int, error) {
 	m := currentPrivateMedia()
 	if m == nil {
@@ -227,6 +235,7 @@ func (s *IssueStore) ReconcileIssueMedia(ctx context.Context) (int, error) {
 		   OR (COALESCE(i.is_public, TRUE) AND (
 		         starts_with(COALESCE(i.photo_url,''), $2) OR starts_with(COALESCE(i.fixed_photo_url,''), $2)
 		         OR EXISTS (SELECT 1 FROM issue_updates u WHERE u.issue_id = i.id AND starts_with(COALESCE(u.photo_url,''), $2))))
+		   OR starts_with(i.withheld_photo_url, $1)
 		ORDER BY i.id`, pubPrefix, privPrefix)
 	if err != nil {
 		return 0, err

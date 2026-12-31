@@ -25,6 +25,7 @@ enum APIEndpoints {
     static let adminRunOfficerRefresh = (method: "POST", path: "/admin/officer-updates/run")
     static let adminSetIssueDuplicate = (method: "PUT", path: "/admin/issues/{id}/duplicate")
     static let adminSetIssueNeedsDetails = (method: "PUT", path: "/admin/issues/{id}/needs-details")
+    static let adminSetIssuePhotoHidden = (method: "PUT", path: "/admin/issues/{id}/photo-hidden")
     static let adminSetIssueVisibility = (method: "PUT", path: "/admin/issues/{id}/visibility")
     static let adminSetPetitionVisibility = (method: "PUT", path: "/admin/petitions/{id}/visibility")
     static let adminUpdatePetition = (method: "PATCH", path: "/admin/petitions/{id}")

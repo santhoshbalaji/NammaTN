@@ -60,7 +60,7 @@ describe('issue page layout', () => {
   it('has one h1, the title as written, and the sections in order', () => {
     const { el, order } = render({});
     expect([...el.querySelectorAll('h1')].map((h) => h.textContent)).toEqual(['Street light']);
-    expect(order()).toEqual(['Community verification', 'Location', 'Updates', 'Relevant public authority']);
+    expect(order()).toEqual(['Community verification', 'Location', 'Relevant public authority', 'Updates']);
   });
 
   it('keeps a women-safety report out of community voting, with help first', () => {
@@ -70,7 +70,7 @@ describe('issue page layout', () => {
     expect(order().slice(0, 2)).toEqual(['Confidential report', 'Official contacts']);
   });
 
-  it('shows bribe amounts and the anti-corruption contact before the updates', () => {
+  it('shows bribe amounts, and who to call before the updates', () => {
     const { el, order } = render({ categorySlug: 'corruption-bribery', bribeAmountDemanded: 50000 });
     expect(el.querySelector('.rp-asked')?.textContent).toContain('₹');
     expect(order().indexOf('Official contacts')).toBeLessThan(order().indexOf('Updates'));

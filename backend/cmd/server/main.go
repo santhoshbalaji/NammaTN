@@ -2084,6 +2084,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			r.Patch("/admin/issues/{id}", issueHandler.AdminCorrect)
 			r.Put("/admin/issues/{id}/duplicate", issueHandler.AdminSetDuplicate)
 			r.Put("/admin/issues/{id}/needs-details", issueHandler.AdminSetNeedsDetails)
+			r.Put("/admin/issues/{id}/photo-hidden", issueHandler.AdminSetPhotoHidden)
 
 			// UGC moderation queue: list content with open flags, and hide / remove /
 			// dismiss a flagged item (App Store Guideline 1.2 takedown workflow).

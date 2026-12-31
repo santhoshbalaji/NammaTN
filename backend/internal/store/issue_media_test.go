@@ -219,3 +219,55 @@ func hiddenWhilePublishing(t *testing.T, failedDelete bool) {
 		t.Errorf("hidden report %v, photo public %v", !d.IsPublic, fm.pub["issues/race.jpg"])
 	}
 }
+
+// TestIssuePhotoHidden: a photo with private details leaves public view while its
+// report stays, also when the report is hidden and published again.
+func TestIssuePhotoHidden(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	const key = "issues/private-details.jpg"
+	fm := &fakeMedia{pub: map[string]bool{key: true}, priv: map[string]bool{}}
+	SetPrivateMedia(fm)
+	t.Cleanup(func() { SetPrivateMedia(nil) })
+	id := f.issue(CreateIssueInput{ReporterID: f.user("anna"), PhotoURL: fakePub + "/" + key})
+
+	// The file could not be taken away: the page already hides it, and asking again finishes it.
+	fm.leaveCopy = true
+	if err := f.s.SetIssuePhotoHidden(ctx, id, true, f.admin); err == nil {
+		t.Fatal("a public copy left behind must be reported")
+	}
+	if d := f.get(id); d.PhotoURL != "" || !d.PhotoHidden || !d.IsPublic {
+		t.Fatalf("hidden = %q %v %v", d.PhotoURL, d.PhotoHidden, d.IsPublic)
+	}
+	if err := f.s.SetIssuePhotoHidden(ctx, id, true, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	if fm.pub[key] || !fm.priv[key] {
+		t.Fatalf("file not private: %v %v", fm.pub, fm.priv)
+	}
+
+	for _, public := range []bool{false, true} {
+		if err := f.s.AdminSetVisibility(ctx, id, public, f.admin); err != nil {
+			t.Fatal(err)
+		}
+		if d := f.get(id); fm.pub[key] || d.PhotoURL != "" {
+			t.Fatalf("public=%v brought the photo back", public)
+		}
+	}
+
+	if err := f.s.SetIssuePhotoHidden(ctx, id, false, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	if d := f.get(id); d.PhotoURL != fakePub+"/"+key || d.PhotoHidden || !fm.pub[key] {
+		t.Fatalf("put back = %q %v", d.PhotoURL, d.PhotoHidden)
+	}
+	var notes int
+	if err := f.s.pool.QueryRow(ctx, `SELECT count(*) FROM issue_updates WHERE issue_id = $1 AND official_kind = 'platform'`, id).Scan(&notes); err != nil || notes != 2 {
+		t.Errorf("notes = %d, %v", notes, err)
+	}
+
+	var review IssueReviewError
+	if err := f.s.SetIssuePhotoHidden(ctx, f.issue(CreateIssueInput{ReporterID: f.user("bala")}), true, f.admin); !errors.As(err, &review) {
+		t.Errorf("no photo: %v", err)
+	}
+}

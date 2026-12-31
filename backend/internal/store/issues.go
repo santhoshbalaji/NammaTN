@@ -258,6 +258,8 @@ type IssueDetail struct {
 	// one repeats, while that one is public; NeedsDetails asks the reporter for a place or a photo.
 	DuplicateOfID int  `json:"duplicateOfId,omitempty"`
 	NeedsDetails  bool `json:"needsDetails,omitempty"`
+	// PhotoHidden: the report has a photo NammaTN keeps out of public view.
+	PhotoHidden bool `json:"photoHidden,omitempty"`
 	// HiddenAsDuplicate: only the link hides this report, so its address may lead
 	// to the original.
 	HiddenAsDuplicate bool `json:"-"`
@@ -2109,9 +2111,9 @@ func (s *IssueStore) Get(ctx context.Context, id int, viewerID string) (*IssueDe
 	}
 	if err := s.pool.QueryRow(ctx, `
 		SELECT COALESCE((SELECT o.id FROM issues o WHERE o.id = i.duplicate_of_id AND o.is_public), 0), i.needs_details,
-			i.hidden_reason = '`+issueHiddenDuplicate+`'
+			i.hidden_reason = '`+issueHiddenDuplicate+`', i.withheld_photo_url <> ''
 		FROM issues i WHERE i.id = $1`, id).
-		Scan(&detail.DuplicateOfID, &detail.NeedsDetails, &detail.HiddenAsDuplicate); err != nil {
+		Scan(&detail.DuplicateOfID, &detail.NeedsDetails, &detail.HiddenAsDuplicate, &detail.PhotoHidden); err != nil {
 		return nil, err
 	}
 	detail.IsReporter = issue.ReporterUserID != "" && issue.ReporterUserID == viewerID

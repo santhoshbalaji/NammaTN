@@ -25,6 +25,7 @@ export const Endpoints = {
   adminRunOfficerRefresh: { method: 'POST', path: '/admin/officer-updates/run' },
   adminSetIssueDuplicate: { method: 'PUT', path: '/admin/issues/{id}/duplicate' },
   adminSetIssueNeedsDetails: { method: 'PUT', path: '/admin/issues/{id}/needs-details' },
+  adminSetIssuePhotoHidden: { method: 'PUT', path: '/admin/issues/{id}/photo-hidden' },
   adminSetIssueVisibility: { method: 'PUT', path: '/admin/issues/{id}/visibility' },
   adminSetPetitionVisibility: { method: 'PUT', path: '/admin/petitions/{id}/visibility' },
   adminUpdatePetition: { method: 'PATCH', path: '/admin/petitions/{id}' },

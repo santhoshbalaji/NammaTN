@@ -240,7 +240,30 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
             </div>
           </section>
 
-          <!-- 3 · What has happened since -->
+          <!-- 3 · Who is responsible -->
+          <app-issue-authority id="authority" tabindex="-1" class="rp-auth" [issue]="i" [level]="level" [x]="xAuthorities()" [collector]="collectorName()"
+            [assembly]="assemblyRecord()" [ministers]="portfolioMinisters()" [loading]="publicRecordsLoading()" [records]="!portalBase"
+            [canTag]="!!xTracker()?.state()?.draft" (tag)="xTracker()?.openComposer()">
+            @if (canReassign(i)) {
+              <div reassign class="rp-reassign">
+                @if (!reassigning()) {
+                  <button hlmBtn variant="link" size="sm" type="button" class="rp-linkbtn" (click)="startReassign(i)">{{ i18n.t('Change classification') }}</button>
+                } @else {
+                  <select hlmSelect [(ngModel)]="newDeptSlug" name="reassignDept" [attr.aria-label]="i18n.t('Change classification')">
+                    <option value="">{{ i18n.t('— Select department —') }}</option>
+                    @for (d of departments(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }
+                  </select>
+                  <div class="rp-row">
+                    <button hlmBtn size="sm" type="button" (click)="doReassign(i)" [disabled]="busy() || !newDeptSlug">{{ i18n.t('Save') }}</button>
+                    <button hlmBtn variant="ghost" size="sm" type="button" (click)="reassigning.set(false)">{{ i18n.t('Cancel') }}</button>
+                  </div>
+                  @if (reassignError()) { <p class="rp-err" role="alert">{{ reassignError() }}</p> }
+                }
+              </div>
+            }
+          </app-issue-authority>
+
+          <!-- 4 · What has happened since -->
           <ui-panel class="rp-updates" [title]="i18n.t('Updates')" [level]="level" [count]="updates().length || null"
             [description]="!updatesLoading() && !updates().length ? i18n.t('No updates yet.') : ''">
             <ng-container actions>
@@ -330,29 +353,6 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
             }
           </ui-panel>
 
-          <!-- 4 · Who is responsible -->
-          <app-issue-authority id="authority" tabindex="-1" class="rp-auth" [issue]="i" [level]="level" [x]="xAuthorities()" [collector]="collectorName()"
-            [assembly]="assemblyRecord()" [ministers]="portfolioMinisters()" [loading]="publicRecordsLoading()" [records]="!portalBase"
-            [canTag]="!!xTracker()?.state()?.draft" (tag)="xTracker()?.openComposer()">
-            @if (canReassign(i)) {
-              <div reassign class="rp-reassign">
-                @if (!reassigning()) {
-                  <button hlmBtn variant="link" size="sm" type="button" class="rp-linkbtn" (click)="startReassign(i)">{{ i18n.t('Change classification') }}</button>
-                } @else {
-                  <select hlmSelect [(ngModel)]="newDeptSlug" name="reassignDept" [attr.aria-label]="i18n.t('Change classification')">
-                    <option value="">{{ i18n.t('— Select department —') }}</option>
-                    @for (d of departments(); track d.id) { <option [value]="d.id">{{ d.name }}</option> }
-                  </select>
-                  <div class="rp-row">
-                    <button hlmBtn size="sm" type="button" (click)="doReassign(i)" [disabled]="busy() || !newDeptSlug">{{ i18n.t('Save') }}</button>
-                    <button hlmBtn variant="ghost" size="sm" type="button" (click)="reassigning.set(false)">{{ i18n.t('Cancel') }}</button>
-                  </div>
-                  @if (reassignError()) { <p class="rp-err" role="alert">{{ reassignError() }}</p> }
-                }
-              </div>
-            }
-          </app-issue-authority>
-
           <!-- 5 · Contacts and commitments -->
           @if (!contactsFirst(i)) { <ng-container [ngTemplateOutlet]="contacts" /> }
 
@@ -387,6 +387,11 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
                 <button hlmBtn variant="outline" type="button" (click)="adminVisibility(i)" [disabled]="busy()">
                   {{ i.isPublic === false ? i18n.t('Make public and unlock') : i18n.t('Hide from public and lock') }}
                 </button>
+                @if (i.photoUrl || i.photoHidden) {
+                  <button hlmBtn variant="outline" type="button" (click)="adminPhoto(i)" [disabled]="busy()">
+                    {{ i.photoHidden ? i18n.t('Put the photo back') : i18n.t('Hide only the photo') }}
+                  </button>
+                }
                 <button hlmBtn variant="outline" type="button" class="rp-delete" (click)="confirmDelete(i.id)" [disabled]="deleting()">
                   <svg lucideTrash2 aria-hidden="true"></svg>{{ deleting() ? i18n.t('Deleting…') : i18n.t('Delete issue') }}
                 </button>
@@ -1081,13 +1086,14 @@ export class IssueDetailComponent implements OnInit {
     });
   }
 
-  private run(req: Observable<IssueDetail>): void {
+  private run(req: Observable<IssueDetail>, then?: () => void): void {
     this.busy.set(true);
     this.error.set('');
     req.subscribe({
       next: (d) => {
         this.issue.set(d);
         this.busy.set(false);
+        then?.();
       },
       error: (e) => {
         this.error.set(e?.error?.error ?? this.i18n.t('Could not record your action. Please try again.'));
@@ -1127,6 +1133,20 @@ export class IssueDetailComponent implements OnInit {
       confirmLabel: publish ? this.i18n.t('Make public') : this.i18n.t('Hide and lock'),
     });
     if (ok) this.run(this.api.adminSetVisibility(i.id, publish));
+  }
+
+  /** Admin: a photo that shows private details leaves public view, the report stays. */
+  async adminPhoto(i: IssueDetail): Promise<void> {
+    if (this.busy()) return;
+    const hide = !i.photoHidden;
+    const ok = await this.confirm.ask({
+      title: hide ? this.i18n.t('Hide this photo from the public?') : this.i18n.t('Put the photo back?'),
+      message: hide
+        ? this.i18n.t('The report stays public. A note says the photo was hidden because it shows private details.')
+        : this.i18n.t('Everyone will see the photo again.'),
+      confirmLabel: hide ? this.i18n.t('Hide only the photo') : this.i18n.t('Put the photo back'),
+    });
+    if (ok) this.run(this.api.adminSetPhotoHidden(i.id, hide), () => this.loadUpdates(i.id));
   }
 
   /** Admin delete: the destructive helm alert-dialog (ConfirmService), then delete. */

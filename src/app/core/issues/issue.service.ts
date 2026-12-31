@@ -156,6 +156,11 @@ export class IssueService {
     return this.http.put<IssueDetail>(`${this.adminBase}/${id}/visibility`, { isPublic });
   }
 
+  /** Admin: take the report's photo out of public view (the report stays), or put it back. */
+  adminSetPhotoHidden(id: number, hidden: boolean): Observable<IssueDetail> {
+    return this.http.put<IssueDetail>(`${this.adminBase}/${id}/photo-hidden`, { hidden });
+  }
+
   /** Admin: reply on the issue thread as NammaTN itself. */
   platformReply(id: number, body: string): Observable<IssueUpdate> {
     return this.http.post<IssueUpdate>(`${this.adminBase}/${id}/platform-reply`, { body });

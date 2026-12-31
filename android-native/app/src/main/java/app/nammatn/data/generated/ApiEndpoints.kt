@@ -27,6 +27,7 @@ object ApiEndpoints {
     val adminRunOfficerRefresh = ApiEndpoint("POST", "/admin/officer-updates/run")
     val adminSetIssueDuplicate = ApiEndpoint("PUT", "/admin/issues/{id}/duplicate")
     val adminSetIssueNeedsDetails = ApiEndpoint("PUT", "/admin/issues/{id}/needs-details")
+    val adminSetIssuePhotoHidden = ApiEndpoint("PUT", "/admin/issues/{id}/photo-hidden")
     val adminSetIssueVisibility = ApiEndpoint("PUT", "/admin/issues/{id}/visibility")
     val adminSetPetitionVisibility = ApiEndpoint("PUT", "/admin/petitions/{id}/visibility")
     val adminUpdatePetition = ApiEndpoint("PATCH", "/admin/petitions/{id}")

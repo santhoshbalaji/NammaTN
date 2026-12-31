@@ -241,6 +241,8 @@ export interface IssueDetail extends Issue {
   duplicateOfId?: number;
   /** The report does not say enough for anyone to act on it. */
   needsDetails?: boolean;
+  /** NammaTN keeps this report's photo out of public view. */
+  photoHidden?: boolean;
   /** The MP for the issue's district (detail-only). */
   mpName?: string;
   mpParty?: string;

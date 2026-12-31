@@ -1229,6 +1229,7 @@ enum API {
         var departmentName: String?
         var duplicateOfId: Int?
         var needsDetails: Bool?
+        var photoHidden: Bool?
         var indexable: Bool?
         var followerCount: Int?
         var mlaName: String?

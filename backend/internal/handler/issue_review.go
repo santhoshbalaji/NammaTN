@@ -115,3 +115,20 @@ func (h *IssueHandler) AdminSetNeedsDetails(w http.ResponseWriter, r *http.Reque
 	err := h.issues.SetNeedsDetails(r.Context(), id, *body.Needed, body.Hide, claims.UserID)
 	h.finishIssueReview(w, r, id, claims, err)
 }
+
+// AdminSetPhotoHidden takes a report's photo out of public view, or puts it back.
+func (h *IssueHandler) AdminSetPhotoHidden(w http.ResponseWriter, r *http.Request) {
+	var body struct {
+		Hidden *bool `json:"hidden"`
+	}
+	id, claims, ok := issueReviewWrite(w, r, &body)
+	if !ok {
+		return
+	}
+	if body.Hidden == nil {
+		httputil.WriteErrorCode(w, http.StatusBadRequest, httputil.CodeValidation, "hidden is required")
+		return
+	}
+	err := h.issues.SetIssuePhotoHidden(r.Context(), id, *body.Hidden, claims.UserID)
+	h.finishIssueReview(w, r, id, claims, err)
+}

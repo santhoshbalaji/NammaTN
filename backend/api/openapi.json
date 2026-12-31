@@ -1485,6 +1485,65 @@
         }
       }
     },
+    "/api/v1/admin/issues/{id}/photo-hidden": {
+      "put": {
+        "operationId": "adminSetIssuePhotoHidden",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Take a report's photo out of public view while the report stays, or put it back",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hidden": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "hidden"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/issues/{id}/platform-reply": {
       "post": {
         "operationId": "adminIssuePlatformReply",
@@ -16830,6 +16889,10 @@
               "needsDetails": {
                 "type": "boolean",
                 "description": "The report does not say enough to act on."
+              },
+              "photoHidden": {
+                "type": "boolean",
+                "description": "NammaTN keeps this report's photo out of public view."
               },
               "indexable": {
                 "type": "boolean",

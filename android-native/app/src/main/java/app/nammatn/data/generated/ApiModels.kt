@@ -1304,6 +1304,7 @@ data class IssueDetail(
     val departmentName: String? = null,
     val duplicateOfId: Int? = null,
     val needsDetails: Boolean? = null,
+    val photoHidden: Boolean? = null,
     val indexable: Boolean? = null,
     val followerCount: Int? = null,
     val mlaName: String? = null,

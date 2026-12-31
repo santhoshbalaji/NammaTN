@@ -1197,6 +1197,7 @@ export interface IssueDetail {
   departmentName?: string;
   duplicateOfId?: number;
   needsDetails?: boolean;
+  photoHidden?: boolean;
   indexable?: boolean;
   followerCount?: number;
   mlaName?: string;

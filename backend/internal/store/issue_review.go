@@ -9,7 +9,9 @@ package store
 //   - the category and the place are corrected, and the routing worked out again;
 //   - a report nobody could act on is marked "needs details";
 //   - a title the app made from the category name is replaced by the reporter's
-//     own form answers.
+//     own form answers;
+//   - a photo that shows somebody's private details is taken out of public view
+//     while the report stays.
 //
 // The citizen's words are never changed. Every action is logged with what it
 // replaced and can be undone.
@@ -47,6 +49,9 @@ func (s *IssueStore) ensureReviewSchema(ctx context.Context) error {
 		CREATE INDEX IF NOT EXISTS idx_issues_duplicate_of ON issues (duplicate_of_id) WHERE duplicate_of_id IS NOT NULL;
 		ALTER TABLE issues ADD COLUMN IF NOT EXISTS needs_details BOOLEAN NOT NULL DEFAULT FALSE;
 		ALTER TABLE issues ADD COLUMN IF NOT EXISTS hidden_reason TEXT NOT NULL DEFAULT '';
+		-- The report's photo while NammaTN keeps it out of public view. photo_url is
+		-- then empty, so no page, list, map or preview image can show it.
+		ALTER TABLE issues ADD COLUMN IF NOT EXISTS withheld_photo_url TEXT NOT NULL DEFAULT '';
 		-- The linked duplicate a follow or a confirmation came from, NULL for one a
 		-- person made here. Undoing the link takes back exactly these.
 		ALTER TABLE issue_follows ADD COLUMN IF NOT EXISTS via_issue_id INTEGER;
@@ -446,6 +451,52 @@ func (s *IssueStore) answerNeedsDetails(ctx context.Context, in AddUpdateInput) 
 	if err := s.SetNeedsDetails(ctx, in.IssueID, false, false, in.UserID); err != nil {
 		slog.Warn("issue review: clear needs-details", "issue", in.IssueID, "err", err)
 	}
+}
+
+// ── Photo ────────────────────────────────────────────────────────────────────
+
+// SetIssuePhotoHidden takes a report's photo out of public view, or puts it
+// back. The report itself stays as it is. Repeating it finishes a move of the
+// file that broke off, so a failed call is simply made again.
+func (s *IssueStore) SetIssuePhotoHidden(ctx context.Context, id int, hidden bool, actorID string) error {
+	tx, err := s.pool.Begin(ctx)
+	if err != nil {
+		return err
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := lockReviewIssue(ctx, tx, id); err != nil {
+		return err
+	}
+	var photo, withheld string
+	if err := tx.QueryRow(ctx, `SELECT photo_url, withheld_photo_url FROM issues WHERE id = $1`, id).Scan(&photo, &withheld); err != nil {
+		return err
+	}
+	if photo == "" && withheld == "" {
+		return IssueReviewError("this report has no photo")
+	}
+	if hidden != (withheld != "") {
+		note := "NammaTN hid this report's photo because it shows someone's private details."
+		if hidden {
+			_, err = tx.Exec(ctx, `UPDATE issues SET withheld_photo_url = photo_url, photo_url = '', updated_at = now() WHERE id = $1`, id)
+		} else {
+			note = "NammaTN put this report's photo back."
+			_, err = tx.Exec(ctx, `UPDATE issues SET photo_url = withheld_photo_url, withheld_photo_url = '', updated_at = now() WHERE id = $1`, id)
+		}
+		if err != nil {
+			return err
+		}
+		if err := logIssueReview(ctx, tx, id, "photo", map[string]any{"hidden": hidden}, actorID); err != nil {
+			return err
+		}
+		if err := reviewNote(ctx, tx, id, actorID, note); err != nil {
+			return err
+		}
+	}
+	// Always, before the file moves: the move updates this same row.
+	if err := tx.Commit(ctx); err != nil {
+		return err
+	}
+	return s.SyncIssueMedia(context.WithoutCancel(ctx), id)
 }
 
 // ── Category, place, department, title ───────────────────────────────────────
