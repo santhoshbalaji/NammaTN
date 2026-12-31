@@ -75,3 +75,68 @@ jobs:
       - name: Secret Scan
         if: ${{ !cancelled() && (github.event_name != 'schedule' || github.repository_owner == 'santhoshbalaji') }}
         run: scripts/ci/gate.sh secrets
+
+  # Built on every pull request too, so a broken image is found before merge.
+  # This job runs repository code and only ever has a read-only token.
+  images:
+    name: Release images
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      artifact_id: ${{ steps.archive.outputs.artifact-id }}
+      attempt: ${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both images
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+          BUILD_ID: ${{ github.run_id }}
+          BUILD_ATTEMPT: ${{ github.run_attempt }}
+          IMAGE_ARCHIVE: ${{ runner.temp }}/release-images.tar
+        run: scripts/ci/release-images.sh build
+      - uses: actions/upload-artifact@v4
+        id: archive
+        if: github.event_name == 'push'
+        with:
+          name: release-images-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-images.tar
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  # Only a push to main of this repository, after every gate passed, may publish.
+  # A successful CI run on main therefore means its images are in the registry.
+  publish:
+    name: Publish images
+    needs: [gates, images]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.repository == 'santhoshbalaji/NammaTN'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          artifact-ids: ${{ needs.images.outputs.artifact_id }}
+          path: ${{ runner.temp }}/release-images
+          merge-multiple: true
+      - name: Check and publish both images
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+          BUILD_ID: ${{ github.run_id }}
+          BUILD_ATTEMPT: ${{ needs.images.outputs.attempt }}
+          IMAGE_ARCHIVE: ${{ runner.temp }}/release-images/release-images.tar
+          GHCR_USER: ${{ github.actor }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: scripts/ci/release-images.sh publish

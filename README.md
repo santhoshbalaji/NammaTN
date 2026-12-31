@@ -110,7 +110,7 @@ Set `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env` **before** the first `docker comp
 
 ## Deployment and self-hosting
 
-The live site is deployed from a private operations repository. It builds the frontend and backend images from public commits after their CI gates pass. See the [self-hosting guide](docs/self-hosting.md) to run your own instance.
+The frontend and backend images are built and published by this repository's own CI, from public commits on `main` whose gates pass. The live site is deployed from those images by a private operations repository. See the [self-hosting guide](docs/self-hosting.md) to run your own instance.
 
 ## Configuration
 
