@@ -1206,6 +1206,7 @@ func (s *IssueStore) routeIssue(ctx context.Context, in CreateIssueInput, defaul
 
 // ruralRerouteCategories are municipal categories that, in a rural (village-level)
 // location, are the panchayat's responsibility rather than the urban local body.
+// A point inside a town's boundary is never rural (inUrbanLocalBody).
 var ruralRerouteCategories = map[string]bool{
 	"streetlights": true, "water-supply": true, "drainage-sewage": true,
 	"garbage-sanitation": true, "stray-animals": true, "public-safety-hazards": true,
@@ -1431,9 +1432,29 @@ func (s *IssueStore) resolveDepartment(ctx context.Context, in CreateIssueInput,
 		}
 	}
 	if in.VillageID > 0 && defaultDept == "municipal-admin" && (ruralRerouteCategories[in.CategorySlug] || in.CategorySlug == "roads-potholes") {
-		return "rural-development", nil
+		defaultDept = "rural-development"
+	}
+	// Revenue villages cover towns too, so a village alone does not make a place
+	// rural: inside a corporation, municipality or town panchayat it is the town's.
+	if defaultDept == "rural-development" && s.inUrbanLocalBody(ctx, in.Latitude, in.Longitude) {
+		return "municipal-admin", nil
 	}
 	return defaultDept, nil
+}
+
+// inUrbanLocalBody reports whether a point lies inside the mapped boundary of an
+// urban local body or one of its wards. Unlike resolveLocalBodyID it never takes
+// the nearest one: a village beside a town stays the panchayat's. Best-effort.
+func (s *IssueStore) inUrbanLocalBody(ctx context.Context, lat, lng float64) bool {
+	if lat == 0 || lng == 0 {
+		return false
+	}
+	var inside bool
+	if err := s.pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM local_bodies
+		WHERE active AND geom IS NOT NULL AND ST_Contains(geom, ST_SetSRID(ST_MakePoint($1,$2),4326)))`, lng, lat).Scan(&inside); err != nil {
+		slog.Warn("issue routing: urban boundary", "err", err)
+	}
+	return inside
 }
 
 // roadClassDepartment maps the roads-potholes roadClass attribute to the department
