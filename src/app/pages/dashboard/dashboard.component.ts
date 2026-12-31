@@ -8,7 +8,7 @@ import {
   provideLucideIcons,
   type LucideIcon,
 } from '@lucide/angular';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HlmBadge } from '@spartan-ng/helm/badge';
@@ -26,6 +26,8 @@ import { RankPanelComponent, type RankRow } from '../../ui/rank-panel.component'
 import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
+import { MetaService } from '../../core/meta/meta.service';
+import { districtMapMeta } from '../../core/meta/page-meta';
 import { normalizeDistrictKey } from '../../core/jurisdiction/district-name.util';
 import {
   District,
@@ -224,6 +226,7 @@ export class DashboardComponent implements OnInit {
   );
 
   private readonly liveContacts = inject(LiveContactsService);
+  private readonly meta = inject(MetaService);
   /** The selected district's Collector contact, fetched live from tn.gov.in. */
   readonly collectorContacts = signal<LiveContactSet | null>(null);
   private readonly collectorContactsLoader = effect(() => {
@@ -423,7 +426,28 @@ export class DashboardComponent implements OnInit {
     return this.taluks().filter((taluk) => taluk.revenueDivisionId === divisionId);
   });
 
+  /** An open district is its own page (`?district=` is in the canonical address), so it gets its own title. */
+  private readonly districtTitle = effect(() => {
+    const d = this.selectedDistrict();
+    this.i18n.lang();
+    untracked(() => this.setDistrictTitle(d));
+  });
+
+  private setDistrictTitle(d = this.selectedDistrict()): void {
+    if (d) {
+      this.meta.set(districtMapMeta(d, this.i18n));
+      return;
+    }
+    // Back to the whole State: only the query changed, so the route's own wording is not set again.
+    const { title, data } = this.route.snapshot;
+    if (title) this.meta.set({ title: this.i18n.t(title), description: this.i18n.t(data['description']) });
+  }
+
   ngOnInit(): void {
+    // The router writes the route's own title just after NavigationEnd: come after it.
+    this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((e) => {
+      if (e instanceof NavigationEnd) queueMicrotask(() => this.setDistrictTitle());
+    });
     this.directory.collectors().subscribe({
       next: (collectors) => this.collectors.set(collectors),
       error: () => {}

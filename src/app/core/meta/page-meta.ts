@@ -2,7 +2,7 @@ import type { HeritageSite, Trip } from '../heritage/heritage.models';
 import type { HospitalDetail } from '../hospitals/hospital.models';
 import type { MineralAssetDetail, MineralType } from '../mineral-assets/mineral-asset.models';
 import type { Petition } from '../petitions/petition.service';
-import type { PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
+import type { PoliceStationDetail, PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
 import type { PublicAssemblyRow, PublicDepartmentRow, PublicMinisterRow } from '../public-dashboards/public-dashboard.models';
 import type { DamRow } from '../areas/area.models';
 import type { WaterAssetDetail } from '../water-assets/water-asset.models';
@@ -127,11 +127,32 @@ export function policeStructureMeta(i18n: MetaI18n): PageMeta {
 export function policeStructureNodeMeta(n: PoliceStructureNode, i18n: MetaI18n): PageMeta {
   const parent = n.chain.at(-1);
   if (!parent) return policeStructureMeta(i18n);
-  const params = { name: n.name, parent: parent.name, head: n.headTitle ?? '', year: n.noteYear };
-  const description = n.headTitle
+  // 'Singappen' Special Task Force → Singappen Special Task Force, as people search it.
+  const params = { name: n.name.replace(/'/g, ''), abbr: n.abbr ?? '', parent: parent.name, head: n.headTitle ?? '', summary: n.summary ?? '', year: n.noteYear };
+  const wing = WING_KINDS.has(n.kind);
+  let description = n.headTitle
     ? i18n.tf('{name}: headed by the {head}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.', params)
     : i18n.tf('{name}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.', params);
-  return { title: i18n.tf('{name} — Tamil Nadu Police structure', params), description, url: `/police/structure/${n.slug}`, type: 'article' };
+  // The dataset's summaries are English only.
+  if (wing && n.summary && i18n.lang?.() !== 'ta') {
+    description = clip(i18n.tf(n.headTitle ? '{name}: headed by the {head}. {summary}' : '{name}: {summary}', params));
+  }
+  return { title: wing ? wingTitle(params, i18n) : i18n.tf('{name} — Tamil Nadu Police structure', params), description, url: `/police/structure/${n.slug}`, type: 'article' };
+}
+
+/** The units people look up by name or short name; the rest are places (zones, ranges, districts, cities). */
+const WING_KINDS = new Set(['wing', 'sub_wing', 'unit', 'battalion']);
+
+/** "OCIU: Organised Crime Intelligence Unit, Tamil Nadu Police". */
+function wingTitle(p: { name: string; abbr: string; head: string; summary: string }, i18n: MetaI18n): string {
+  const own = p.name.includes('Tamil Nadu');
+  if (p.abbr && !p.name.toLowerCase().includes(p.abbr.toLowerCase())) {
+    return own ? `${p.abbr}: ${p.name}` : i18n.tf('{abbr}: {name}, Tamil Nadu Police', p);
+  }
+  if (p.head && p.summary) {
+    return i18n.tf(own ? '{name}: role & who heads it' : '{name}, Tamil Nadu Police: role & who heads it', p);
+  }
+  return own ? p.name : i18n.tf('{name}, Tamil Nadu Police', p);
 }
 
 const STATION_KIND: Record<string, string> = {
@@ -143,19 +164,33 @@ const STATION_KIND: Record<string, string> = {
   outpost: 'Police Outpost',
 };
 
-export function policeStationMeta(s: PoliceStationRecord, i18n: MetaI18n): PageMeta {
+export function policeStationMeta(s: PoliceStationRecord & Partial<Pick<PoliceStationDetail, 'officers' | 'contacts'>>, i18n: MetaI18n): PageMeta {
   const name = titleCase(s.name);
   const kind = i18n.t(STATION_KIND[s.stationType] ?? 'Police Station');
   const district = s.districtName ? titleCase(s.districtName) : '';
   const hasKind = name.toLowerCase().includes('police') || name.toLowerCase().includes('station');
   const label = hasKind ? name : `${name} ${kind}`;
-  const title = district ? i18n.tf('{station}, {district} — address & officers', { station: label, district }) : label;
+  // Officers are promised only when the page names some: its own, or its district's command.
+  const officers = !!(s.officers?.length || s.contacts?.length);
+  const title = !district ? label : i18n.tf(officers ? '{station}, {district} — location & officers' : '{station}, {district} — location & map', { station: label, district });
   const where = places(s.talukName, district);
-  const description = i18n.tf('{station}{where}: address, jurisdiction, officers in charge and civic issues reported nearby. Independent public record on NammaTN.', {
-    station: label,
-    where: where ? ` (${where})` : '',
-  });
+  const description = i18n.tf(
+    officers
+      ? '{station}{where}: location, police officers in charge and civic issues reported there. Independent public record on NammaTN.'
+      : '{station}{where}: location on the map and civic issues reported there. Independent public record on NammaTN.',
+    { station: label, where: where ? ` (${where})` : '' },
+  );
   return { title, description: clip(description), url: `/police/stations/${s.id}`, type: 'article' };
+}
+
+/** /tamil-nadu/map?district=… — mirrors seoDistrictMapPage in seo_meta.go. */
+export function districtMapMeta(d: { name: string; nameLocal?: string }, i18n: MetaI18n): Pick<PageMeta, 'title' | 'description'> {
+  // Some districts' name_local holds the English name in capitals.
+  const name = pickName(i18n, d.name, /\p{Script=Tamil}/u.test(d.nameLocal ?? '') ? d.nameLocal : undefined);
+  return {
+    title: i18n.tf('{name} district map: taluks & villages', { name }),
+    description: clip(i18n.tf('Map of {name} district: its revenue divisions, taluks and villages, with the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.', { name })),
+  };
 }
 
 const HOSPITAL_KIND: Record<string, string> = {

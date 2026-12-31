@@ -205,7 +205,7 @@ export const routes: Routes = [
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'districts' },
           { path: 'districts', title: 'Districts', data: { description: 'Every district of Tamil Nadu — elected representatives, departments, offices and citizen issues, district by district, on NammaTN.' }, loadComponent: () => import('./pages/districts/districts.component').then((m) => m.DistrictsComponent) },
-          { path: 'map', title: 'Local map', data: { description: 'Map of Tamil Nadu’s districts, taluks and local bodies with citizen-reported civic issues, on NammaTN.' }, loadComponent: () => import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent) }
+          { path: 'map', title: 'Tamil Nadu district map: taluks & villages', data: { description: 'Map of Tamil Nadu’s 38 districts with their revenue divisions, taluks and villages, and the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.' }, loadComponent: () => import('./pages/dashboard/dashboard.component').then((m) => m.DashboardComponent) }
         ]
       },
       // District detail is the drill-down (kept top-level — widely linked).

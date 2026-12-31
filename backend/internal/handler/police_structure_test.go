@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"github.com/go-chi/chi/v5"
@@ -110,6 +111,25 @@ func TestSEOPoliceStructurePage(t *testing.T) {
 		p.Title != "Madurai District Police — Tamil Nadu Police structure" ||
 		p.Description != "Madurai District Police: headed by the Superintendent of Police, under Madurai Range. Chain of command, posts and police stations from the Police Policy Note 2026-27." {
 		t.Errorf("madurai: %+v", p)
+	}
+	// Units are looked up by name or short name: the title leads with it.
+	for slug, want := range map[string]string{
+		"ociu":           "OCIU: Organised Crime Intelligence Unit, Tamil Nadu Police",
+		"tsp-battalions": "TSP: Tamil Nadu Special Police Battalions",
+		"singappen-stf":  "Singappen Special Task Force, Tamil Nadu Police: role & who heads it",
+		"q-branch-cid":   "Q Branch CID, Tamil Nadu Police: role & who heads it",
+		"tndrf":          "Tamil Nadu Disaster Response Force: role & who heads it",
+		"home-guards":    "Civil Defence and Home Guards, Tamil Nadu Police",
+	} {
+		if p := seoPoliceStructurePage(slug, seoI18n{}); p == nil || p.Title != want {
+			t.Errorf("%s: %+v, want title %q", slug, p, want)
+		}
+	}
+	if p := seoPoliceStructurePage("singappen-stf", seoI18n{}); p.Description != "Singappen Special Task Force: headed by the Inspector General of Police. New. A statewide task force for the safety of women and children." {
+		t.Errorf("singappen: %q", p.Description)
+	}
+	if p := seoPoliceStructurePage("ociu", seoI18n{ta: true}); p.Title != "OCIU: Organised Crime Intelligence Unit, தமிழ்நாடு காவல்துறை" || strings.Contains(p.Description, "Formed in 2010") {
+		t.Errorf("ociu ta: %+v", p)
 	}
 	if p := seoPoliceStructurePage("tn-police", seoI18n{}); p == nil || p.Path != "/police/structure" {
 		t.Errorf("root: %+v", p)

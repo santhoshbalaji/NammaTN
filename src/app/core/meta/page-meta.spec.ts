@@ -9,7 +9,7 @@ import type { SubstationDetail } from '../../pages/energy-portal/energy-portal.m
 import type { PoliceStationRecord, PoliceStructureNode, PoliceUnit } from '../police/police.models';
 import type { PublicAssemblyRow, PublicDepartmentRow, PublicMinisterRow } from '../public-dashboards/public-dashboard.models';
 import {
-  assemblyMeta, clip, cmHelplineMeta, departmentBudgetMeta, districtMeta, departmentDashboardMeta, heritageMeta, hospitalMeta, isPlaceholderName, issueMetaTitle, maskContactDetails, mineralAssetMeta, ministerMeta,
+  assemblyMeta, clip, cmHelplineMeta, departmentBudgetMeta, districtMapMeta, districtMeta, departmentDashboardMeta, heritageMeta, hospitalMeta, isPlaceholderName, issueMetaTitle, maskContactDetails, mineralAssetMeta, ministerMeta,
   policeOfficeMeta, policeStationMeta, policeStructureMeta, policeStructureNodeMeta, substationMeta, substationName, titleCase, waterAssetMeta,
 } from './page-meta';
 
@@ -65,13 +65,17 @@ describe('page meta builders', () => {
   });
 
   it('police station: name + district, type-aware, no phone numbers', () => {
-    const s = { id: 291, name: 'Somangalam', stationType: 'law_and_order', districtName: 'Kancheepuram', talukName: 'Sriperumbudur', phone: '044-1234' } as unknown as PoliceStationRecord;
+    const s = { id: 291, name: 'Somangalam', stationType: 'law_and_order', districtName: 'Kancheepuram', talukName: 'Sriperumbudur', phone: '044-1234', officers: [], contacts: [{ id: 1 }] } as unknown as PoliceStationRecord;
     const m = policeStationMeta(s, en);
-    expect(m.title).toBe('Somangalam Police Station, Kancheepuram — address & officers');
+    expect(m.title).toBe('Somangalam Police Station, Kancheepuram — location & officers');
     expect(m.description).toContain('(Sriperumbudur, Kancheepuram)');
+    // No officer on the page: none promised.
+    const none = policeStationMeta({ ...s, contacts: [] } as unknown as PoliceStationRecord, en);
+    expect(none.title).toBe('Somangalam Police Station, Kancheepuram — location & map');
+    expect(none.description).not.toContain('officers');
     expect(m.description).not.toContain('044');
     expect(policeStationMeta({ ...s, name: 'Tambaram All Women Police Station', stationType: 'all_women' } as PoliceStationRecord, en).title)
-      .toBe('Tambaram All Women Police Station, Kancheepuram — address & officers');
+      .toBe('Tambaram All Women Police Station, Kancheepuram — location & officers');
   });
 
   it('hospital: kind, place and facts', () => {
@@ -210,6 +214,22 @@ describe('page meta builders', () => {
     expect(m.description).toBe('Madurai District Police: headed by the Superintendent of Police, under Madurai Range. Chain of command, posts and police stations from the Police Policy Note 2026-27.');
     expect(m.url).toBe('/police/structure/district-madurai');
     expect(policeStructureNodeMeta(node, ta).title).toBe('Madurai District Police — தமிழ்நாடு காவல்துறை அமைப்பு');
+  });
+
+  it('names a police unit the way people search it', () => {
+    const unit = (n: object) => policeStructureNodeMeta({ kind: 'sub_wing', noteYear: '2026-27', chain: [{ name: 'Intelligence Wing' }], ...n } as unknown as PoliceStructureNode, en);
+    const ociu = unit({ slug: 'ociu', name: 'Organised Crime Intelligence Unit', abbr: 'OCIU', summary: 'Formed in 2010.' });
+    expect(ociu).toMatchObject({ title: 'OCIU: Organised Crime Intelligence Unit, Tamil Nadu Police', description: 'Organised Crime Intelligence Unit: Formed in 2010.' });
+    expect(unit({ name: "'Singappen' Special Task Force", headTitle: 'Inspector General of Police', summary: 'New.' }))
+      .toMatchObject({ title: 'Singappen Special Task Force, Tamil Nadu Police: role & who heads it', description: 'Singappen Special Task Force: headed by the Inspector General of Police. New.' });
+    expect(unit({ name: "'Q' Branch CID", abbr: 'Q Branch' }).title).toBe('Q Branch CID, Tamil Nadu Police');
+    expect(unit({ name: 'Tamil Nadu Special Police Battalions', abbr: 'TSP' }).title).toBe('TSP: Tamil Nadu Special Police Battalions');
+  });
+
+  it('district map: the open district leads', () => {
+    expect(districtMapMeta({ name: 'Madurai', nameLocal: 'மதுரை' }, en).title).toBe('Madurai district map: taluks & villages');
+    expect(districtMapMeta({ name: 'Madurai', nameLocal: 'மதுரை' }, ta).title).toBe('மதுரை மாவட்ட வரைபடம்: வட்டங்கள் & கிராமங்கள்');
+    expect(districtMapMeta({ name: 'Ariyalur', nameLocal: 'ARIYALUR' }, ta).title).toContain('Ariyalur');
   });
 
   it('district: says what the page holds (same as seoDistrictPage)', () => {

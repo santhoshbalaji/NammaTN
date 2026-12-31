@@ -51,7 +51,11 @@ var seoTA = map[string]string{
 	// Police structure
 	"How Tamil Nadu Police is organised": "தமிழ்நாடு காவல்துறை எவ்வாறு அமைக்கப்பட்டுள்ளது",
 	"Zones, ranges, police districts, commissionerates, wings and sanctioned strength of Tamil Nadu Police, from the Home Department’s Police Policy Note 2026-27.": "தமிழ்நாடு காவல்துறையின் மண்டலங்கள், சரகங்கள், காவல் மாவட்டங்கள், மாநகரக் காவல் ஆணையரகங்கள், பிரிவுகள் மற்றும் அனுமதிக்கப்பட்ட பணியிடங்கள் — உள்துறையின் காவல்துறைக் கொள்கை விளக்கக் குறிப்பு 2026-27-இலிருந்து.",
-	"{name} — Tamil Nadu Police structure": "{name} — தமிழ்நாடு காவல்துறை அமைப்பு",
+	"{name} — Tamil Nadu Police structure":           "{name} — தமிழ்நாடு காவல்துறை அமைப்பு",
+	"{abbr}: {name}, Tamil Nadu Police":              "{abbr}: {name}, தமிழ்நாடு காவல்துறை",
+	"{name}, Tamil Nadu Police: role & who heads it": "{name}, தமிழ்நாடு காவல்துறை: பணியும் தலைமையும்",
+	"{name}: role & who heads it":                    "{name}: பணியும் தலைமையும்",
+	"{name}, Tamil Nadu Police":                      "{name}, தமிழ்நாடு காவல்துறை",
 	"{name}: headed by the {head}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.": "{name}: {head} தலைமையில், {parent} கீழ். கட்டளைச் சங்கிலி, பணியிடங்கள் மற்றும் காவல் நிலையங்கள் — காவல்துறைக் கொள்கை விளக்கக் குறிப்பு {year}.",
 	"{name}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.":                       "{name}, {parent} கீழ். கட்டளைச் சங்கிலி, பணியிடங்கள் மற்றும் காவல் நிலையங்கள் — காவல்துறைக் கொள்கை விளக்கக் குறிப்பு {year}.",
 	// Hospitals
@@ -80,8 +84,10 @@ var seoTA = map[string]string{
 	"{place} police: {n} officers led by {head}{stations}, with designations and office contacts. Independent public record on NammaTN.": "{place} காவல்துறை: {head} தலைமையில் {n} அதிகாரிகள்{stations}, பதவிகள் மற்றும் அலுவலகத் தொடர்புகளுடன். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
 	"{place} police: {n} officers{stations}, with designations and office contacts. Independent public record on NammaTN.":               "{place} காவல்துறை: {n} அதிகாரிகள்{stations}, பதவிகள் மற்றும் அலுவலகத் தொடர்புகளுடன். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
 	// Police stations
-	"{station}, {district} — address & officers": "{station}, {district} — முகவரி & அதிகாரிகள்",
-	"{station}{where}: address, jurisdiction, officers in charge and civic issues reported nearby. Independent public record on NammaTN.": "{station}{where}: முகவரி, எல்லை, பொறுப்பு அதிகாரிகள் மற்றும் அருகில் புகாரளிக்கப்பட்ட குடிமைப் பிரச்சினைகள். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
+	"{station}, {district} — location & officers": "{station}, {district} — இருப்பிடம் & அதிகாரிகள்",
+	"{station}, {district} — location & map":      "{station}, {district} — இருப்பிடம் & வரைபடம்",
+	"{station}{where}: location, police officers in charge and civic issues reported there. Independent public record on NammaTN.": "{station}{where}: இருப்பிடம், பொறுப்புக் காவல் அதிகாரிகள் மற்றும் அங்கு புகாரளிக்கப்பட்ட குடிமைப் பிரச்சினைகள். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
+	"{station}{where}: location on the map and civic issues reported there. Independent public record on NammaTN.":                 "{station}{where}: வரைபடத்தில் இருப்பிடம் மற்றும் அங்கு புகாரளிக்கப்பட்ட குடிமைப் பிரச்சினைகள். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
 	"All Women Police Station":   "அனைத்து மகளிர் காவல் நிலையம்",
 	"Traffic Police Station":     "போக்குவரத்துக் காவல் நிலையம்",
 	"Cyber Crime Police Station": "இணையக் குற்றக் காவல் நிலையம்",
@@ -197,7 +203,6 @@ var seoTA = map[string]string{
 	"Districts":              "மாவட்டங்கள்",
 	"Report an issue":        "புகார் தெரிவி",
 	"Commitments & delivery": "வாக்குறுதிகள் & செயலாக்கம்",
-	"Local map":              "உள்ளூர் வரைபடம்",
 	"Police":                 "காவல்துறை",
 	// Hubs, prerendered pages (Tamil URLs), noindex routes, record titles
 	"Report civic issues · Track your government": "குடிமைப் பிரச்சினைகளைப் புகாரளியுங்கள் · உங்கள் அரசைக் கண்காணியுங்கள்",
@@ -223,9 +228,12 @@ var seoTA = map[string]string{
 	"Tamil Nadu Police on NammaTN — how the force is organised, police stations, district police offices and officers.":                                           "நம்ம TN-இல் தமிழ்நாடு காவல்துறை — அமைப்பு முறை, காவல் நிலையங்கள், மாவட்டக் காவல் அலுவலகங்கள் மற்றும் அதிகாரிகள்.",
 	"Government of Tamil Nadu commitments, budget announcements and schemes, each with source-linked evidence of delivery. Independent public record on NammaTN.": "தமிழ்நாடு அரசின் வாக்குறுதிகள், பட்ஜெட் அறிவிப்புகள் மற்றும் திட்டங்கள் — ஒவ்வொன்றும் செயலாக்கத்துக்கான ஆதார இணைப்புடன். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
 	"District delivery map": "மாவட்ட நிறைவேற்ற வரைபடம்",
-	"District-by-district map of Tamil Nadu government commitments and budget announcements and how far each has been delivered, on NammaTN.":                             "தமிழ்நாடு அரசின் வாக்குறுதிகள் மற்றும் பட்ஜெட் அறிவிப்புகளின் மாவட்ட வாரியான வரைபடம் — ஒவ்வொன்றும் எந்த அளவு நிறைவேறியுள்ளது, நம்ம TN-இல்.",
-	"Every district of Tamil Nadu — elected representatives, departments, offices and citizen issues, district by district, on NammaTN.":                                  "தமிழ்நாட்டின் அனைத்து மாவட்டங்களும் — மக்கள் பிரதிநிதிகள், துறைகள், அலுவலகங்கள் மற்றும் மக்கள் புகார்கள், மாவட்ட வாரியாக, நம்ம TN-இல்.",
-	"Map of Tamil Nadu’s districts, taluks and local bodies with citizen-reported civic issues, on NammaTN.":                                                              "தமிழ்நாட்டின் மாவட்டங்கள், வட்டங்கள் மற்றும் உள்ளாட்சி அமைப்புகளின் வரைபடம் — மக்கள் புகாரளித்த குடிமைப் பிரச்சினைகளுடன், நம்ம TN-இல்.",
+	"District-by-district map of Tamil Nadu government commitments and budget announcements and how far each has been delivered, on NammaTN.": "தமிழ்நாடு அரசின் வாக்குறுதிகள் மற்றும் பட்ஜெட் அறிவிப்புகளின் மாவட்ட வாரியான வரைபடம் — ஒவ்வொன்றும் எந்த அளவு நிறைவேறியுள்ளது, நம்ம TN-இல்.",
+	"Every district of Tamil Nadu — elected representatives, departments, offices and citizen issues, district by district, on NammaTN.":      "தமிழ்நாட்டின் அனைத்து மாவட்டங்களும் — மக்கள் பிரதிநிதிகள், துறைகள், அலுவலகங்கள் மற்றும் மக்கள் புகார்கள், மாவட்ட வாரியாக, நம்ம TN-இல்.",
+	"{name} district map: taluks & villages": "{name} மாவட்ட வரைபடம்: வட்டங்கள் & கிராமங்கள்",
+	"Map of {name} district: its revenue divisions, taluks and villages, with the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.": "{name} மாவட்ட வரைபடம்: வருவாய் கோட்டங்கள், வட்டங்கள், கிராமங்கள்; ஆட்சியர், கோட்டாட்சியர், வட்டாட்சியர், கிராம நிர்வாக அலுவலர் அலுவலகங்கள் — நம்ம TN-இல்.",
+	"Tamil Nadu district map: taluks & villages": "தமிழ்நாடு மாவட்ட வரைபடம்: வட்டங்கள் & கிராமங்கள்",
+	"Map of Tamil Nadu’s 38 districts with their revenue divisions, taluks and villages, and the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.":           "தமிழ்நாட்டின் 38 மாவட்டங்களின் வரைபடம்: வருவாய் கோட்டங்கள், வட்டங்கள், கிராமங்கள்; ஆட்சியர், கோட்டாட்சியர், வட்டாட்சியர், கிராம நிர்வாக அலுவலர் அலுவலகங்கள் — நம்ம TN-இல்.",
 	"Report a civic issue anywhere in Tamil Nadu — potholes, garbage, water supply, streetlights and more — with a photo and location, and track it to a fix on NammaTN.": "தமிழ்நாட்டில் எங்கும் உள்ள குடிமைப் பிரச்சினையைப் புகாரளியுங்கள் — சாலைப் பள்ளங்கள், குப்பை, குடிநீர், தெருவிளக்குகள் மற்றும் பல — புகைப்படம் மற்றும் இருப்பிடத்துடன்; தீர்வு வரை நம்ம TN-இல் கண்காணியுங்கள்.",
 	"Water bodies & dams": "நீர்நிலைகள் & அணைகள்",
 	"Reservoirs, dams and tanks of Tamil Nadu on a map — location, custodian and citizen-reported issues such as encroachment, on NammaTN.": "தமிழ்நாட்டின் நீர்த்தேக்கங்கள், அணைகள் மற்றும் ஏரிகள் வரைபடத்தில் — இருப்பிடம், பராமரிப்புப் பொறுப்பு மற்றும் ஆக்கிரமிப்பு போன்ற மக்கள் புகார்கள், நம்ம TN-இல்.",
@@ -492,13 +500,22 @@ func seoStationPage(s *store.SEOStation, l seoI18n) seoPage {
 	}
 	title := label
 	if district != "" {
-		title = l.tf("{station}, {district} — address & officers", map[string]string{"station": label, "district": district})
+		// Officers are promised only when the page names some.
+		tail := "{station}, {district} — location & map"
+		if s.HasOfficers {
+			tail = "{station}, {district} — location & officers"
+		}
+		title = l.tf(tail, map[string]string{"station": label, "district": district})
 	}
 	where := ""
 	if p := seoPlaces(s.TalukName, district); p != "" {
 		where = " (" + p + ")"
 	}
-	desc := l.tf("{station}{where}: address, jurisdiction, officers in charge and civic issues reported nearby. Independent public record on NammaTN.", map[string]string{
+	what := "{station}{where}: location on the map and civic issues reported there. Independent public record on NammaTN."
+	if s.HasOfficers {
+		what = "{station}{where}: location, police officers in charge and civic issues reported there. Independent public record on NammaTN."
+	}
+	desc := l.tf(what, map[string]string{
 		"station": label, "where": where,
 	})
 	return seoPage{Title: title, Description: seoClip(desc, 158), Path: "/police/stations/" + strconv.Itoa(s.ID), Type: "article"}
@@ -568,14 +585,29 @@ func seoMinisterPage(m *store.PublicMinisterRow, l seoI18n) seoPage {
 
 var seoTamilScript = regexp.MustCompile(`[\x{0B80}-\x{0BFF}]`)
 
-func seoDistrictPage(d *store.SEODistrict, l seoI18n) seoPage {
-	// Some districts' name_local holds the English name in capitals; only use
-	// it when it really is Tamil script (as district-detail.component does).
+// seoDistrictName is the district in the page's language. Some districts'
+// name_local holds the English name in capitals; only use it when it really is
+// Tamil script (as district-detail.component does).
+func seoDistrictName(d *store.SEODistrict, l seoI18n) string {
 	local := ""
 	if seoTamilScript.MatchString(d.NameLocal) {
 		local = d.NameLocal
 	}
-	name := l.pick(d.Name, local)
+	return l.pick(d.Name, local)
+}
+
+const seoMapPath = "/tamil-nadu/map"
+
+// seoDistrictMapPage words /tamil-nadu/map?district=… for the open district;
+// mirrors page-meta.ts districtMapMeta.
+func seoDistrictMapPage(p *seoPage, d *store.SEODistrict, l seoI18n) {
+	params := map[string]string{"name": seoDistrictName(d, l)}
+	p.Title = l.tf("{name} district map: taluks & villages", params)
+	p.Description = seoClip(l.tf("Map of {name} district: its revenue divisions, taluks and villages, with the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.", params), 158)
+}
+
+func seoDistrictPage(d *store.SEODistrict, l seoI18n) seoPage {
+	name := seoDistrictName(d, l)
 	// The page holds the Collector, police leadership, MLAs/MPs and taluks:
 	// say so (the bare "<name> district" title drew almost no clicks).
 	return seoPage{
@@ -902,7 +934,7 @@ var seoHubs = map[string]seoHub{
 	"/announcements":          {"Commitments & delivery", "Government of Tamil Nadu commitments, budget announcements and schemes, each with source-linked evidence of delivery. Independent public record on NammaTN.", false},
 	"/announcements/map":      {"District delivery map", "District-by-district map of Tamil Nadu government commitments and budget announcements and how far each has been delivered, on NammaTN.", false},
 	"/tamil-nadu/districts":   {"Districts", "Every district of Tamil Nadu — elected representatives, departments, offices and citizen issues, district by district, on NammaTN.", false},
-	"/tamil-nadu/map":         {"Local map", "Map of Tamil Nadu’s districts, taluks and local bodies with citizen-reported civic issues, on NammaTN.", false},
+	"/tamil-nadu/map":         {"Tamil Nadu district map: taluks & villages", "Map of Tamil Nadu’s 38 districts with their revenue divisions, taluks and villages, and the offices of the Collector, RDO, Tahsildar and VAO, on NammaTN.", false},
 	"/report":                 {"Report an issue", "Report a civic issue anywhere in Tamil Nadu — potholes, garbage, water supply, streetlights and more — with a photo and location, and track it to a fix on NammaTN.", false},
 	"/water-resources":        {"Water bodies & dams", "Reservoirs, dams and tanks of Tamil Nadu on a map — location, custodian and citizen-reported issues such as encroachment, on NammaTN.", false},
 	"/roads":                  {"Roads & highways", "Roads and highways in Tamil Nadu — district road scorecards, highway divisions, minor ports and citizen-reported road issues, on NammaTN.", false},
@@ -1063,10 +1095,48 @@ func seoPoliceStructurePage(slug string, l seoI18n) *seoPage {
 	if node.Parent == "" {
 		return &seoPage{Title: l.t("How Tamil Nadu Police is organised"), Description: l.t(seoHubs["/police/structure"].desc), Path: "/police/structure", Type: "website"}
 	}
-	params := map[string]string{"name": node.Name, "parent": parents[node.Parent], "head": node.HeadTitle, "year": st.NoteYear}
+	// 'Singappen' Special Task Force → Singappen Special Task Force, as people search it.
+	params := map[string]string{"name": strings.ReplaceAll(node.Name, "'", ""), "abbr": node.Abbr, "parent": parents[node.Parent], "head": node.HeadTitle, "summary": node.Summary, "year": st.NoteYear}
 	desc := l.tf("{name}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.", params)
 	if node.HeadTitle != "" {
 		desc = l.tf("{name}: headed by the {head}, under {parent}. Chain of command, posts and police stations from the Police Policy Note {year}.", params)
 	}
-	return &seoPage{Title: l.tf("{name} — Tamil Nadu Police structure", params), Description: desc, Path: "/police/structure/" + slug, Type: "article"}
+	title := l.tf("{name} — Tamil Nadu Police structure", params)
+	if seoWingKinds[node.Kind] {
+		title = seoWingTitle(params, l)
+		// The dataset's summaries are English only.
+		if node.Summary != "" && !l.ta {
+			desc = "{name}: {summary}"
+			if node.HeadTitle != "" {
+				desc = "{name}: headed by the {head}. {summary}"
+			}
+			desc = seoClip(l.tf(desc, params), 158)
+		}
+	}
+	return &seoPage{Title: title, Description: desc, Path: "/police/structure/" + slug, Type: "article"}
+}
+
+// seoWingKinds are the units people look up by name or short name; the rest
+// are places (zones, ranges, districts, cities).
+var seoWingKinds = map[string]bool{"wing": true, "sub_wing": true, "unit": true, "battalion": true}
+
+// seoWingTitle mirrors page-meta.ts wingTitle: "OCIU: Organised Crime
+// Intelligence Unit, Tamil Nadu Police".
+func seoWingTitle(p map[string]string, l seoI18n) string {
+	own := strings.Contains(p["name"], "Tamil Nadu")
+	switch {
+	case p["abbr"] != "" && !strings.Contains(strings.ToLower(p["name"]), strings.ToLower(p["abbr"])):
+		if own {
+			return p["abbr"] + ": " + p["name"]
+		}
+		return l.tf("{abbr}: {name}, Tamil Nadu Police", p)
+	case p["head"] != "" && p["summary"] != "":
+		if own {
+			return l.tf("{name}: role & who heads it", p)
+		}
+		return l.tf("{name}, Tamil Nadu Police: role & who heads it", p)
+	case own:
+		return p["name"]
+	}
+	return l.tf("{name}, Tamil Nadu Police", p)
 }

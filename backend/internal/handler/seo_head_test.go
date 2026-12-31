@@ -43,7 +43,7 @@ func (f *fakeSEOSource) Station(_ context.Context, id int) (*store.SEOStation, e
 	if id != 291 {
 		return nil, nil
 	}
-	return &store.SEOStation{ID: 291, Name: "Somangalam", StationType: "law_and_order", DistrictName: "Kancheepuram", TalukName: "Sriperumbudur"}, nil
+	return &store.SEOStation{ID: 291, Name: "Somangalam", StationType: "law_and_order", DistrictName: "Kancheepuram", TalukName: "Sriperumbudur", HasOfficers: true}, nil
 }
 
 func (f *fakeSEOSource) PoliceOffice(_ context.Context, id int) (*store.SEOPoliceOffice, error) {
@@ -309,8 +309,13 @@ func TestSEOHeadCachesPerCanonicalKey(t *testing.T) {
 func TestSEOHeadRecordWording(t *testing.T) {
 	h, _ := newTestSEO()
 	cases := []struct{ uri, want string }{
-		{"/police/stations/291", "<title>Somangalam Police Station, Kancheepuram — address &amp; officers · NammaTN</title>"},
-		{"/police/stations/291", "(Sriperumbudur, Kancheepuram): address, jurisdiction"},
+		{"/tamil-nadu/map", "<title>Tamil Nadu district map: taluks &amp; villages · NammaTN</title>"},
+		{"/tamil-nadu/map?district=Madurai", "<title>Madurai district map: taluks &amp; villages · NammaTN</title>"},
+		{"/tamil-nadu/map?district=Madurai", `<link rel="canonical" href="https://nammatn.in/tamil-nadu/map?district=Madurai">`},
+		{"/tamil-nadu/map?district=Madurai&lang=ta", "<title>மதுரை மாவட்ட வரைபடம்: வட்டங்கள் &amp; கிராமங்கள் · NammaTN</title>"},
+		{"/tamil-nadu/map?district=Nowhere", "<title>Tamil Nadu district map: taluks &amp; villages · NammaTN</title>"},
+		{"/police/stations/291", "<title>Somangalam Police Station, Kancheepuram — location &amp; officers · NammaTN</title>"},
+		{"/police/stations/291", "(Sriperumbudur, Kancheepuram): location, police officers in charge"},
 		{"/police/offices/7", "<title>Ariyalur district police officers list — SP, DSPs &amp; contacts · NammaTN</title>"},
 		{"/police/offices/7", `content="Ariyalur police: 42 officers led by Superintendent of Police S. Selvaraj and 18 police stations, with designations and office contacts.`},
 		{"/police/offices/7", `<link rel="canonical" href="https://nammatn.in/police/offices/7">`},

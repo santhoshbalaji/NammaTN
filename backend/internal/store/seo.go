@@ -37,6 +37,9 @@ type SEOStation struct {
 	StationType  string
 	DistrictName string
 	TalukName    string
+	// HasOfficers is true when the station page names an officer: one of the
+	// station, or of the command of its police district (StationByID).
+	HasOfficers bool
 }
 
 // SEOPoliceOffice is a police office (police_units row) with the facts its
@@ -127,11 +130,13 @@ func (s *SEOStore) Hospital(ctx context.Context, id int) (*SEOHospital, error) {
 func (s *SEOStore) Station(ctx context.Context, id int) (*SEOStation, error) {
 	var st SEOStation
 	err := s.pool.QueryRow(ctx, `
-		SELECT ps.id, ps.name, COALESCE(ps.station_type,''), COALESCE(d.name,''), COALESCE(t.name,'')
+		SELECT ps.id, ps.name, COALESCE(ps.station_type,''), COALESCE(d.name,''), COALESCE(t.name,''),
+		       EXISTS (SELECT 1 FROM police_officers o WHERE o.police_station_id = ps.id AND o.name <> '')
+		       OR EXISTS (SELECT 1 FROM police_officers o WHERE o.unit_id = ps.unit_id AND o.is_command AND o.name <> '')
 		FROM police_stations ps
 		LEFT JOIN districts d ON d.id = ps.district_id
 		LEFT JOIN taluks    t ON t.id = ps.taluk_id
-		WHERE ps.id = $1`, id).Scan(&st.ID, &st.Name, &st.StationType, &st.DistrictName, &st.TalukName)
+		WHERE ps.id = $1`, id).Scan(&st.ID, &st.Name, &st.StationType, &st.DistrictName, &st.TalukName, &st.HasOfficers)
 	return noRow(&st, err)
 }
 

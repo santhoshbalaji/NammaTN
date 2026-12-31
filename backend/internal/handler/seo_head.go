@@ -12,6 +12,7 @@ import (
 
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
+	"nammatn/backend/internal/warddata"
 )
 
 // seoSource is the data behind the head fragment (store.SEOStore +
@@ -243,6 +244,17 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		}
 		if path == seoVisitPath && filters == "" {
 			seoAddTrips(h.base, p, l)
+		}
+		if path == seoMapPath {
+			if q, err := url.ParseQuery(filters); err == nil && q.Get("district") != "" {
+				d, err := h.src.District(ctx, warddata.DistrictSlug(q.Get("district")))
+				if err != nil {
+					return nil, err
+				}
+				if d != nil {
+					seoDistrictMapPage(p, d, l)
+				}
+			}
 		}
 		if path == seoWardHubPath && filters == "" {
 			seoWardHubBody(p, l)
