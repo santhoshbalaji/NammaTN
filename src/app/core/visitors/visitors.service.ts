@@ -59,6 +59,31 @@ export function visitSource(referrer: string, host: string): VisitSource | null 
   return SOURCES.find(([, re]) => re.test(from))?.[0] ?? 'other';
 }
 
+/**
+ * Whether a visit has to show a person before it counts. Links to the report form
+ * carry the place in their address and are made for a click on our own pages.
+ * Robots that call themselves an ordinary Chrome open them from nowhere: about 110
+ * a day in December 2026, more than on any other page.
+ */
+export function unlikelyPerson(referrer: string, path: string, search: string): boolean {
+  return referrer === '' && /^\/report\/?$/i.test(path) && search.length > 1;
+}
+
+/** Resolves when someone taps, scrolls by hand or types. Nothing about it is kept or sent. */
+function firstSign(): Promise<void> {
+  return new Promise((resolve) => {
+    const done = new AbortController();
+    const seen = (e: Event) => {
+      if (!e.isTrusted) return; // made by a script
+      done.abort();
+      resolve();
+    };
+    for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) {
+      window.addEventListener(type, seen, { capture: true, passive: true, signal: done.signal });
+    }
+  });
+}
+
 /** "Do not track" and Global Privacy Control: the visitor is not counted at all. */
 export function optedOut(): boolean {
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
@@ -85,7 +110,8 @@ const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: '
  * it cannot be tied to an account, and the server keeps totals per page only.
  *
  * On nammatn.in each public page also goes to our own Umami (`VisitStatsService`).
- * Browsers that ask not to be tracked are left out of all counts.
+ * Browsers that ask not to be tracked are left out of all counts. A visit that looks
+ * like a robot's (`unlikelyPerson`) counts from the first tap, scroll or key.
  * Every failure is swallowed — the counter must never disrupt the app.
  */
 @Injectable({ providedIn: 'root' })
@@ -98,6 +124,8 @@ export class VisitorsService {
   private readonly base = `${environment.apiUrl}/stats`;
   private entry = false;
   private returning?: 'new' | 'back';
+  /** Set when this visit counts only after a sign of a person. */
+  private person: Promise<void> | null = null;
   private umami: Promise<VisitStatsService | null> | null = null;
 
   private readonly _stats = signal<VisitorStats | null>(null);
@@ -116,7 +144,16 @@ export class VisitorsService {
       this.refresh();
       return;
     }
+    if (unlikelyPerson(document.referrer, location.pathname, location.search)) {
+      this.refresh();
+      this.person = firstSign();
+      void this.person.then(() => this.record());
+      return;
+    }
+    this.record();
+  }
 
+  private record(): void {
     // Marked before the answer comes back, so a quick reload is not a second visit.
     try {
       sessionStorage.setItem(SESSION_KEY, '1');
@@ -142,6 +179,11 @@ export class VisitorsService {
   /** Count each public page that is opened. Call once, after init(). */
   countPages(): void {
     if (optedOut()) return;
+    if (this.person) void this.person.then(() => this.watchPages());
+    else this.watchPages();
+  }
+
+  private watchPages(): void {
     // Loaded apart, so the first page does not wait for it. Automated browsers, our own tests too, are not visitors.
     this.umami = location.hostname === 'nammatn.in' && !navigator.webdriver
       ? import('./visit-stats.service').then((m) => this.injector.get(m.VisitStatsService)).catch(() => null)
