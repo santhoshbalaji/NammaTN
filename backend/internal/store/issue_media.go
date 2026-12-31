@@ -133,7 +133,12 @@ func (s *IssueStore) syncIssueMediaOnce(ctx context.Context, m storage.PrivateMe
 			}
 			key, next, move = k, m.PublicURL(k), m.MakePublic
 		} else {
+			// A photo already recorded as private is checked too: a move that broke
+			// off, or lost a race, can have left a public copy.
 			k, ok := m.PublicKey(r.url)
+			if !ok {
+				k, ok = m.PrivateKey(r.url)
+			}
 			if !ok {
 				continue
 			}

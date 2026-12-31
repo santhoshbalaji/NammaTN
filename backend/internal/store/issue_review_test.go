@@ -722,8 +722,89 @@ func TestUndoCorrectionRespectsSecrecy(t *testing.T) {
 	if _, err := f.s.CorrectIssue(ctx, id, IssueCorrection{Undo: true}, f.admin); !errors.Is(err, errSecretCategory) {
 		t.Errorf("undo into a confidential category: %v", err)
 	}
+	// The same for a report that had no category.
+	none := f.issue(CreateIssueInput{})
+	if _, err := f.pool.Exec(ctx, `UPDATE issues SET category_id = NULL WHERE id = $1`, none); err != nil {
+		t.Fatal(err)
+	}
+	secret(false)
+	stray := "stray-animals"
+	if _, err := f.s.CorrectIssue(ctx, none, IssueCorrection{CategorySlug: &stray}, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	secret(true)
+	if _, err := f.s.CorrectIssue(ctx, none, IssueCorrection{Undo: true}, f.admin); !errors.Is(err, errSecretCategory) {
+		t.Errorf("undo out of a confidential category: %v", err)
+	}
 	secret(false)
 	if d, err := f.s.CorrectIssue(ctx, id, IssueCorrection{Undo: true}, f.admin); err != nil || d.CategorySlug != "stray-animals" {
 		t.Errorf("undo: %v", err)
+	}
+}
+
+// TestUndoChainWithSharedSupport: Chitra backed A and B, both linked to C, and C to
+// D. After A and then C are undone, B leads to C again with Chitra's support.
+func TestUndoChainWithSharedSupport(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	chitra := f.user("chitra")
+	a, b, c, d := f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{})
+	for _, id := range []int{a, b} {
+		if _, err := f.s.Vote(ctx, id, chitra, "report", "confirm"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, link := range [][2]int{{a, c}, {b, c}, {c, d}} {
+		if err := f.s.MarkIssueDuplicate(ctx, link[0], link[1], f.admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, id := range []int{a, c} {
+		if _, err := f.s.UndoIssueDuplicate(ctx, id, f.admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := f.get(b).DuplicateOfID; got != c {
+		t.Fatalf("B leads to %d, want %d", got, c)
+	}
+	if n := f.get(c).ReportConfirms; n != 1 || !f.follows(c, chitra) {
+		t.Errorf("C: confirms %d, follows %v", n, f.follows(c, chitra))
+	}
+	if n := f.get(d).ReportConfirms; n != 0 || f.follows(d, chitra) {
+		t.Errorf("D: confirms %d, follows %v", n, f.follows(d, chitra))
+	}
+}
+
+// TestUndoLinksAtOnce undoes both links of a chain at the same moment.
+func TestUndoLinksAtOnce(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	for range 15 {
+		a, b, c := f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{})
+		for _, link := range [][2]int{{a, b}, {b, c}} {
+			if err := f.s.MarkIssueDuplicate(ctx, link[0], link[1], f.admin); err != nil {
+				t.Fatal(err)
+			}
+		}
+		done := make(chan error, 2)
+		for _, id := range []int{a, b} {
+			go func() {
+				_, err := f.s.UndoIssueDuplicate(ctx, id, f.admin)
+				if errors.Is(err, errReportChanged) { // the other undo came first: ask again
+					_, err = f.s.UndoIssueDuplicate(ctx, id, f.admin)
+				}
+				done <- err
+			}()
+		}
+		for range 2 {
+			if err := <-done; err != nil {
+				t.Fatal(err)
+			}
+		}
+		for _, id := range []int{a, b, c} {
+			if d := f.get(id); !d.IsPublic || d.DuplicateOfID != 0 {
+				t.Fatalf("#%d: public %v, of %d", id, d.IsPublic, d.DuplicateOfID)
+			}
+		}
 	}
 }

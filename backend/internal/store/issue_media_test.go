@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"errors"
 	"strings"
 	"sync"
 	"testing"
@@ -16,6 +17,8 @@ type fakeMedia struct {
 	priv map[string]bool
 	// onPublic runs once, just before a photo is made public.
 	onPublic func()
+	// leaveCopy makes the next move fail after copying, like a failed delete.
+	leaveCopy bool
 }
 
 const (
@@ -44,8 +47,12 @@ func (f *fakeMedia) move(from, to map[string]bool, k string) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if from[k] {
-		delete(from, k)
 		to[k] = true
+		if f.leaveCopy {
+			f.leaveCopy = false
+			return errors.New("delete failed")
+		}
+		delete(from, k)
 		return nil
 	}
 	if to[k] {
@@ -176,6 +183,11 @@ func TestSignMediaURL(t *testing.T) {
 // TestIssueMediaHiddenWhilePublishing: a moderator hides the report while its photo
 // is on the way to the public bucket. The photo must end up private.
 func TestIssueMediaHiddenWhilePublishing(t *testing.T) {
+	t.Run("moved", func(t *testing.T) { hiddenWhilePublishing(t, false) })
+	t.Run("copied, delete failed", func(t *testing.T) { hiddenWhilePublishing(t, true) })
+}
+
+func hiddenWhilePublishing(t *testing.T, failedDelete bool) {
 	f := newReviewFixture(t)
 	ctx := context.Background()
 	fm := &fakeMedia{pub: map[string]bool{"issues/race.jpg": true}, priv: map[string]bool{}}
@@ -190,6 +202,7 @@ func TestIssueMediaHiddenWhilePublishing(t *testing.T) {
 			t.Error(err)
 		}
 	}
+	fm.leaveCopy = failedDelete
 	if err := f.s.AdminSetVisibility(ctx, id, true, f.admin); err != nil {
 		t.Fatal(err)
 	}

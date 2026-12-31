@@ -140,14 +140,17 @@ func (s *IssueStore) MarkIssueDuplicate(ctx context.Context, id, ofID int, actor
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
-	// Lock in id order so two links made at once cannot deadlock.
-	locked := map[int]reviewIssue{}
-	for _, n := range []int{min(id, ofID), max(id, ofID)} {
-		if locked[n], err = lockReviewIssue(ctx, tx, n); err != nil {
-			return err
-		}
+	if _, err := lockLinked(ctx, tx, id, ofID); err != nil {
+		return err
 	}
-	src, dst := locked[id], locked[ofID]
+	src, err := lockReviewIssue(ctx, tx, id)
+	if err != nil {
+		return err
+	}
+	dst, err := lockReviewIssue(ctx, tx, ofID)
+	if err != nil {
+		return err
+	}
 	switch {
 	case src.duplicateOf == ofID:
 		return nil
@@ -161,30 +164,11 @@ func (s *IssueStore) MarkIssueDuplicate(ctx context.Context, id, ofID int, actor
 		return IssueReviewError("the original is already fixed, so this may be a new problem")
 	}
 
-	// Support that came here from an earlier duplicate keeps its own source, so
-	// undoing that link still finds it.
-	if _, err := tx.Exec(ctx, `
-		INSERT INTO issue_follows (issue_id, user_id, via_issue_id)
-		SELECT $2, u, via FROM (
-			SELECT user_id AS u, COALESCE(via_issue_id, $1::int) AS via FROM issue_follows WHERE issue_id = $1
-			UNION ALL
-			SELECT reporter_user_id, $1 FROM issues WHERE id = $1 AND reporter_user_id IS NOT NULL
-		) people WHERE u::text <> $3
-		ON CONFLICT DO NOTHING`, id, ofID, dst.reporter); err != nil {
+	if err := copySupport(ctx, tx, []int{id}, ofID, nil); err != nil {
 		return err
 	}
-	votes, err := tx.Exec(ctx, `
-		INSERT INTO issue_votes (issue_id, user_id, gate, value, via_issue_id)
-		SELECT $2, user_id, gate, value, COALESCE(via_issue_id, $1::int) FROM issue_votes
-		WHERE issue_id = $1 AND gate = 'report' AND value = 'confirm' AND user_id::text <> $3
-		ON CONFLICT DO NOTHING`, id, ofID, dst.reporter)
-	if err != nil {
+	if err := recomputeGate(ctx, tx, ofID, "report"); err != nil {
 		return err
-	}
-	if votes.RowsAffected() > 0 {
-		if err := recomputeGate(ctx, tx, ofID, "report"); err != nil {
-			return err
-		}
 	}
 	entry := duplicateLog{Of: ofID}
 	// Reports already linked to this one follow it to the original.
@@ -239,13 +223,51 @@ func (s *IssueStore) UndoIssueDuplicate(ctx context.Context, id int, actorID str
 	return true, nil
 }
 
-// lockDuplicate locks a report together with those holding support from it, in id
-// order like MarkIssueDuplicate: a vote on the original waits, and is counted.
+// copySupport lets the followers, reporters and confirmers of some duplicates count
+// on the report they lead to, or only the given users. Each row remembers the
+// duplicate it came from; support that reached a duplicate from an earlier one
+// keeps that source, so undoing the earlier link still finds it. What a person did
+// on the report itself is never touched, and its own reporter is left out.
+func copySupport(ctx context.Context, tx pgx.Tx, from []int, to int, users []string) error {
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO issue_follows (issue_id, user_id, via_issue_id)
+		SELECT $2, u, via FROM (
+			SELECT user_id AS u, COALESCE(via_issue_id, issue_id) AS via FROM issue_follows WHERE issue_id = ANY($1)
+			UNION ALL
+			SELECT reporter_user_id, id FROM issues WHERE id = ANY($1) AND reporter_user_id IS NOT NULL
+		) people
+		WHERE ($3::text[] IS NULL OR u::text = ANY($3)) AND via <> $2
+		  AND u IS DISTINCT FROM (SELECT reporter_user_id FROM issues WHERE id = $2)
+		ORDER BY via ON CONFLICT DO NOTHING`, from, to, users); err != nil {
+		return err
+	}
+	_, err := tx.Exec(ctx, `
+		INSERT INTO issue_votes (issue_id, user_id, gate, value, via_issue_id)
+		SELECT $2, user_id, gate, value, COALESCE(via_issue_id, issue_id) FROM issue_votes
+		WHERE issue_id = ANY($1) AND gate = 'report' AND value = 'confirm'
+		  AND ($3::text[] IS NULL OR user_id::text = ANY($3)) AND via_issue_id IS DISTINCT FROM $2
+		  AND user_id IS DISTINCT FROM (SELECT reporter_user_id FROM issues WHERE id = $2)
+		ORDER BY issue_id ON CONFLICT DO NOTHING`, from, to, users)
+	return err
+}
+
+// lockLinked locks, in id order, the given reports and every report a link or its
+// undoing may touch: the originals, the reports that lead or led to them, and
+// those holding their support. One order for all means no deadlock.
+func lockLinked(ctx context.Context, tx pgx.Tx, ids ...int) ([]int, error) {
+	return collectIDs[int](ctx, tx, `SELECT id FROM issues
+		WHERE id = ANY($1) OR duplicate_of_id = ANY($1)
+		   OR id IN (SELECT duplicate_of_id FROM issues WHERE id = ANY($1))
+		   OR id IN (SELECT issue_id FROM issue_votes WHERE via_issue_id = ANY($1))
+		   OR id IN (SELECT jsonb_array_elements_text(detail->'repointed')::int FROM issue_review_log
+		             WHERE issue_id = ANY($1) AND action = 'duplicate' AND jsonb_typeof(detail->'repointed') = 'array')
+		ORDER BY id FOR UPDATE`, ids)
+}
+
+// lockDuplicate locks a report for undoing its link. A vote being saved on the
+// original is waited for, and counted.
 func lockDuplicate(ctx context.Context, tx pgx.Tx, id int) (reviewIssue, error) {
-	locked, err := collectIDs[int](ctx, tx, `SELECT id FROM issues
-		WHERE id = $1 OR id = (SELECT duplicate_of_id FROM issues WHERE id = $1)
-		   OR id IN (SELECT issue_id FROM issue_votes WHERE via_issue_id = $1)
-		ORDER BY id FOR UPDATE`, id)
+	locked, err := lockLinked(ctx, tx, id)
 	if err != nil {
 		return reviewIssue{}, err
 	}
@@ -299,28 +321,21 @@ func undoDuplicate(ctx context.Context, tx pgx.Tx, id int, r reviewIssue, actorI
 	if err != nil {
 		return err
 	}
-	// Somebody who also backed a report still linked to the original stays with it.
-	if _, err := tx.Exec(ctx, `
-		INSERT INTO issue_follows (issue_id, user_id, via_issue_id)
-		SELECT $1, u, via FROM (
-			SELECT f.user_id AS u, COALESCE(f.via_issue_id, d.id) AS via
-			FROM issues d JOIN issue_follows f ON f.issue_id = d.id WHERE d.duplicate_of_id = $1 AND d.id <> $2
-			UNION ALL
-			SELECT d.reporter_user_id, d.id FROM issues d
-			WHERE d.duplicate_of_id = $1 AND d.id <> $2 AND d.reporter_user_id IS NOT NULL
-		) people WHERE u::text = ANY($3) AND via <> $2
-		ORDER BY via ON CONFLICT DO NOTHING`, r.duplicateOf, id, unfollowed); err != nil {
+	if r.duplicateOf != 0 {
+		// Somebody who also backed a report still linked to the original stays with it.
+		others, err := collectIDs[int](ctx, tx, `SELECT id FROM issues WHERE duplicate_of_id = $1 AND id <> $2 ORDER BY id`, r.duplicateOf, id)
+		if err != nil {
+			return err
+		}
+		if err := copySupport(ctx, tx, others, r.duplicateOf, append(unfollowed, unvoted...)); err != nil {
+			return err
+		}
+	}
+	// The reports that lead here again bring their support back.
+	if err := copySupport(ctx, tx, back, id, nil); err != nil {
 		return err
 	}
-	if _, err := tx.Exec(ctx, `
-		INSERT INTO issue_votes (issue_id, user_id, gate, value, via_issue_id)
-		SELECT $1, v.user_id, v.gate, v.value, COALESCE(v.via_issue_id, d.id)
-		FROM issues d JOIN issue_votes v ON v.issue_id = d.id AND v.gate = 'report' AND v.value = 'confirm'
-		WHERE d.duplicate_of_id = $1 AND d.id <> $2 AND v.user_id::text = ANY($3) AND v.via_issue_id IS DISTINCT FROM $2
-		ORDER BY d.id ON CONFLICT DO NOTHING`, r.duplicateOf, id, unvoted); err != nil {
-		return err
-	}
-	changed := []int{}
+	changed := []int{id}
 	if r.duplicateOf != 0 {
 		changed = append(changed, r.duplicateOf)
 	}
@@ -466,21 +481,23 @@ const errReportChanged = IssueReviewError("the report changed in the meantime; l
 // the categories stand now: an admin may have changed one since. They stay locked
 // until the move is saved. category is SQL for the new category's id, from $2.
 func sameSecrecy(ctx context.Context, tx pgx.Tx, id int, category string, arg any) error {
-	type cat struct {
-		Slug   string
-		Secret bool
-	}
 	rows, err := tx.Query(ctx, `
-		SELECT c.slug, c.confidential FROM issue_categories c, issues i
+		SELECT c.id, c.slug, c.confidential, i.category_id IS DISTINCT FROM `+category+`
+		FROM issue_categories c, issues i
 		WHERE i.id = $1 AND (c.id = i.category_id OR c.id = `+category+`) ORDER BY c.id FOR SHARE OF c`, id, arg)
 	if err != nil {
 		return err
 	}
-	cats, err := pgx.CollectRows(rows, pgx.RowToStructByPos[cat])
-	if err != nil {
+	var catID int
+	var slug string
+	var confidential, moves, refused bool
+	if _, err := pgx.ForEachRow(rows, []any{&catID, &slug, &confidential, &moves}, func() error {
+		refused = refused || moves && (confidential || SensitiveCategory(slug))
+		return nil
+	}); err != nil {
 		return err
 	}
-	if len(cats) > 1 && slices.ContainsFunc(cats, func(c cat) bool { return c.Secret || SensitiveCategory(c.Slug) }) {
+	if refused {
 		return errSecretCategory
 	}
 	return nil
