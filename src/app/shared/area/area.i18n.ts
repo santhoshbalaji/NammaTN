@@ -18,6 +18,15 @@ const AREA_TA: Readonly<Record<string, string>> = {
   'The district’s offices list no open job now.': 'மாவட்ட அலுவலகங்களில் இப்போது திறந்த வேலை எதுவும் இல்லை.',
   'All {n} jobs of this district': 'இந்த மாவட்டத்தின் {n} வேலைகளும்',
   'Jobs here and State exams': 'இங்குள்ள வேலைகள், மாநிலத் தேர்வுகள்',
+  // More in a district (police pages)
+  'More in {name}': '{name}: மேலும் பாருங்கள்',
+  '1 job open now': 'இப்போது 1 வேலை திறந்துள்ளது',
+  '{n} jobs open now': 'இப்போது {n} வேலைகள் திறந்துள்ளன',
+  'Find your town, village and ward': 'உங்கள் ஊர், கிராமம், வார்டைக் கண்டறியுங்கள்',
+  'Government hospitals': 'அரசு மருத்துவமனைகள்',
+  'Hospitals and health centres': 'மருத்துவமனைகளும் சுகாதார நிலையங்களும்',
+  'See the government schemes meant for you': 'உங்களுக்கான அரசுத் திட்டங்களைப் பாருங்கள்',
+  'Collector, MLAs, taluks and what is new': 'ஆட்சியர், எம்எல்ஏக்கள், வட்டங்கள், புதிய தகவல்கள்',
   // Follow and alerts
   'Follow {name}': '{name}: பின்தொடர்',
   'Following {name}': '{name}: பின்தொடர்கிறீர்கள்',

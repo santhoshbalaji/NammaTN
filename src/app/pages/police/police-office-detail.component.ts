@@ -9,6 +9,7 @@ import { PoliceService } from '../../core/police/police.service';
 import { PoliceOfficer, PoliceStationRecord, PoliceUnit } from '../../core/police/police.models';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
+import { AreaLinksComponent } from '../../shared/area/area-links.component';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { BreadcrumbComponent } from '../../ui/detail/breadcrumb.component';
@@ -35,6 +36,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
 @Component({
   selector: 'app-police-office-detail',
   imports: [
+    AreaLinksComponent,
     FollowDistrictComponent,
     RouterLink, LucideChevronRight, LucideMapPin, LucideMegaphone, LucideUsers, LiveContactComponent, LiveSourceComponent,
     HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DisplayCasePipe, ListCardComponent,
@@ -123,6 +125,8 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
                 }
                 <app-live-source foot [set]="contacts()" />
               </ui-panel>
+
+              @if (u.districtName; as name) { <app-area-links [district]="name" [districtId]="u.revenueDistrictId" /> }
 
               <!-- Every post its contact page lists, vacant ones too -->
               @if (u.hierarchy; as h) { <app-police-hierarchy [data]="h" /> }

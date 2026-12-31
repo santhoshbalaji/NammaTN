@@ -14,6 +14,7 @@ import { IssueStatusBadgeComponent } from '../../shared/issues/issue-status-badg
 import { TimeAgoPipe } from '../../shared/format/time-ago.pipe';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
+import { AreaLinksComponent } from '../../shared/area/area-links.component';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { ListCardComponent } from '../../ui/list-card.component';
@@ -39,6 +40,7 @@ import { PoliceChainComponent } from './police-chain.component';
 @Component({
   selector: 'app-police-station-detail',
   imports: [
+    AreaLinksComponent,
     FollowDistrictComponent,
     RouterLink,
     LucideMapPin,
@@ -158,6 +160,8 @@ import { PoliceChainComponent } from './police-chain.component';
                   <app-live-source foot [set]="contacts()" />
                 </ui-panel>
               }
+
+              @if (d.districtName; as name) { <app-area-links [district]="name" [districtId]="d.districtId" /> }
 
               <!-- Official TN Police e-services -->
               <ui-panel [title]="i18n.t('Official TN Police services')" [level]="2"
