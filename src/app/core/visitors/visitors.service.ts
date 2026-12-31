@@ -64,6 +64,49 @@ function optedOut(): boolean {
   return n.globalPrivacyControl === true || n.doNotTrack === '1';
 }
 
+/** Our own Umami, which holds the visit statistics of several sites. Not a third party's. */
+const STATS_URL = 'https://stats.nammatn.in/api/send';
+const STATS_SITE = 'b302d3ca-518f-4d53-8457-8a22c6c6f04f';
+const STATS_HOST = 'nammatn.in';
+
+/**
+ * Sections whose pages go to the visit statistics. Sign-in, account, report,
+ * feedback, staff and unknown pages are absent on purpose: a new section is
+ * left out until someone adds it here. The Privacy page describes this list.
+ */
+const STATS_SECTIONS = new Set(
+  `about announcements assemblies benefits budget dams departments disclaimer districts energy exams explore
+  government heritage hospitals industries issues jobs makkal-arangam my-area my-ward natural-resources
+  open-data police privacy roads tamil-nadu terms visit water-resources welcome workforce`.split(/\s+/),
+);
+
+/**
+ * The address the visit statistics may keep for a page, or null for none.
+ * Those records join the pages of one visit, so they never say which report or
+ * petition was read, or which ward was looked up.
+ */
+export function statsPath(path: string): string | null {
+  const parts = path.toLowerCase().split('/').filter(Boolean);
+  if (!parts.length) return '/';
+  const [section, page] = parts;
+  if (!STATS_SECTIONS.has(section) || parts.length > 5 || !parts.every((p) => /^[a-z0-9][a-z0-9_-]{0,100}$/.test(p))) return null;
+  if (section === 'my-area' || section === 'my-ward') return `/${section}`;
+  if (section === 'hospitals' && parts[2] === 'manage') return null;
+  if (page && section === 'issues') return '/issues/report';
+  if (page && section === 'makkal-arangam') return page === 'new' ? null : '/makkal-arangam/petition';
+  return `/${parts.join('/')}`;
+}
+
+/** The other website a visit came from: its address only, never the page there. */
+export function otherSite(referrer: string): string {
+  try {
+    const { protocol, hostname, origin } = new URL(referrer);
+    return /^https?:$/.test(protocol) && hostname !== STATS_HOST ? origin : '';
+  } catch {
+    return '';
+  }
+}
+
 /** Today in India, so a "day" matches the visitor's own. */
 const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
@@ -82,6 +125,9 @@ const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: '
  * It also counts views of public pages: the page's address without its search or
  * filters, and whether it was read in Tamil. That request carries no cookies, so
  * it cannot be tied to an account, and the server keeps totals per page only.
+ *
+ * On nammatn.in each public page also goes to our own Umami (see `statsPath`),
+ * sent from here because Umami's script would send page titles and searches.
  * Browsers that ask not to be tracked are left out of all counts.
  * Every failure is swallowed — the counter must never disrupt the app.
  */
@@ -143,6 +189,7 @@ export class VisitorsService {
       if (path === last || route.routeConfig?.path === '**') return;
       last = path;
       const body = JSON.stringify({ path, tamil: this.i18n.lang() === 'ta', entry: this.entry });
+      if (location.hostname === STATS_HOST) this.sendToStats(path, this.entry);
       this.entry = false;
       void fetch(`${this.base}/page`, {
         method: 'POST', body, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' },
@@ -150,6 +197,23 @@ export class VisitorsService {
     };
     if (this.router.navigated) count();
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(count);
+  }
+
+  /** No cookies, no page title, nothing kept in the browser. */
+  sendToStats(path: string, entry: boolean): void {
+    const url = statsPath(path);
+    if (!url || optedOut()) return;
+    const body = JSON.stringify({
+      type: 'event',
+      payload: {
+        website: STATS_SITE, hostname: STATS_HOST, url, language: this.i18n.lang(),
+        screen: `${screen.width}x${screen.height}`, referrer: entry ? otherSite(document.referrer) : '',
+      },
+    });
+    void fetch(STATS_URL, {
+      method: 'POST', body, credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+    }).catch(() => {});
   }
 
   private answer(): { seen?: SeenBefore; weekFirst?: boolean; monthFirst?: boolean } {

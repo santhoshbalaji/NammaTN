@@ -1,8 +1,8 @@
 <app-legal-layout
   [toc]="toc"
   docTitle="Privacy Policy"
-  summary="We are built around data minimisation: browse with no account, report anonymously, and we never sell your data or run advertising or tracking."
-  updated="23 December 2026"
+  summary="We are built around data minimisation: browse with no account, report anonymously, and we never sell your data, run advertising or follow you across other websites."
+  updated="31 December 2026"
 >
   <section class="legal-section" id="s1-our-approach-privacy-by-minimisation">
     <h2>1. Our approach: privacy by minimisation</h2>
@@ -166,11 +166,40 @@
         in Tamil, what kind of place visits come from (a search engine, social media, another website) and
         on what kind of device (phone, tablet or computer). Each visit also tells us whether the visitor was
         <strong>signed in: yes or no</strong>, never who it was. We keep only <strong>daily totals</strong>, for
-        about two years. What you search for or filter by is not recorded, and we cannot see which pages
-        any one person opened: page counts are sent without your sign-in, and the one-way digest used to
-        count each visitor once a day for a page is different for every page and is then discarded. No
-        other company is involved. If your browser sends <strong>“Do Not Track”</strong> or
-        <strong>Global Privacy Control</strong>, you are left out of all these counts.
+        about two years. What you search for or filter by is not recorded. These totals cannot show which
+        pages any one person opened: page counts are sent without your sign-in, and the one-way digest used
+        to count each visitor once a day for a page is different for every page and is then discarded.
+      </li>
+      <li>
+        To see how people move through the public pages and where they come from, we also keep
+        <strong>visit statistics</strong> with Umami, a tool we run ourselves. For each public page opened on
+        this website it records the page’s address, the time, the website you came from, the language and
+        screen size, the type of browser, system and device, and the country and approximate state, but not
+        the city. It can show the pages opened in <strong>one visit</strong>, but not who opened them: it does
+        not receive your name or account, uses no cookies and stores nothing in your browser. Your IP address
+        is used for a moment to find the state and to make a visitor code, and is <strong>not stored</strong>.
+        The code changes every day, so these statistics cannot recognise you on another day. For a citizen
+        report, a petition or a ward they record only that one was opened, <strong>not which one</strong>.
+        Sign-in, account, report, feedback, new-petition and staff pages are left out. The records are on a
+        server in India that we rent and run ourselves, and are deleted after <strong>18 months</strong>.
+      </li>
+      <li>
+        If your browser sends <strong>“Do Not Track”</strong> or <strong>Global Privacy Control</strong>, you
+        are left out of all the counts above.
+      </li>
+      <li lang="ta">
+        <strong>வருகைப் புள்ளிவிவரங்கள் (தமிழில்):</strong> பொதுப் பக்கங்கள் எப்படிப் பயன்படுகின்றன என்பதை அறிய,
+        நாங்களே இயக்கும் Umami என்ற கருவியைப் பயன்படுத்துகிறோம். திறக்கப்படும் ஒவ்வொரு பொதுப் பக்கத்துக்கும் அதன்
+        முகவரி, நேரம், நீங்கள் எந்த இணையதளத்திலிருந்து வந்தீர்கள், மொழி, திரை அளவு, உலாவி, இயங்குதளம் மற்றும் சாதனத்தின்
+        வகை, நாடு, தோராயமான மாநிலம் ஆகியவை பதிவாகும்; நகரம் பதிவாகாது. ஒரே வருகையில் திறந்த பக்கங்கள் தெரியும்;
+        திறந்தவர் யார் என்பது தெரியாது. உங்கள் பெயரோ கணக்கு விவரமோ இதற்கு அனுப்பப்படாது. இது குக்கீகளைப்
+        பயன்படுத்தாது, உங்கள் உலாவியில் எதையும் சேமிக்காது. மாநிலத்தை அறியவும் வருகையாளர் குறியீட்டை உருவாக்கவும்
+        உங்கள் IP முகவரி ஒரு கணம் மட்டும் பயன்படுத்தப்படும்; அது <strong>சேமிக்கப்படாது</strong>. அந்தக் குறியீடு
+        தினமும் மாறுவதால், மற்றொரு நாளில் உங்களை இதனால் அடையாளம் காண முடியாது. புகார், மனு அல்லது வார்டு பக்கம் திறக்கப்பட்டது
+        என்பது மட்டுமே பதிவாகும்; <strong>எது என்பது பதிவாகாது</strong>. உள்நுழைவு, கணக்கு, புகார் அளித்தல், கருத்து,
+        புதிய மனு மற்றும் பணியாளர் பக்கங்கள் சேர்க்கப்படாது. பதிவுகள் நாங்கள் வாடகைக்கு எடுத்து நாங்களே இயக்கும்,
+        இந்தியாவில் உள்ள சேவையகத்தில் இருக்கும்; <strong>18 மாதங்களுக்குப்</strong> பிறகு நீக்கப்படும். உங்கள் உலாவி “Do Not Track”
+        அல்லது “Global Privacy Control” அனுப்பினால், உங்கள் வருகை கணக்கிடப்படாது.
       </li>
       <li>
         On the pages of temples and other places you can say whether the toilets, water and other
@@ -296,6 +325,10 @@
         profile, and report data.
       </li>
       <li>
+        <strong>Cloudflare</strong> — carries the traffic between your browser and our servers,
+        including the visit statistics, and protects them from attacks. It sees your IP address on the way.
+      </li>
+      <li>
         <strong>Image storage</strong> — uploaded photos are stored in S3-compatible object storage
         (MinIO) on our own server.
       </li>
@@ -339,7 +372,8 @@
       We keep account, profile, and report data for as long as your account exists or as long as
       needed for the Platform’s civic-transparency purpose. Transient technical data, such as the IP
       address used for rate-limiting, is discarded at the end of the rate-limit window. Server logs
-      are kept only for a limited period for security and debugging. Encrypted backups are kept for
+      are kept only for a limited period for security and debugging. Visit statistics are deleted after
+      18 months. Encrypted backups are kept for
       disaster recovery and roll off automatically, so data you delete can remain in them for up to
       about six months before it disappears. You can ask us to delete your data as described below.
     </p>
