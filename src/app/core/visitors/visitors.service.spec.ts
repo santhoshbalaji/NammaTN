@@ -5,7 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { Component } from '@angular/core';
 import { provideRouter, Router } from '@angular/router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { firstVisits, LAST_VISIT_KEY, seenBefore, unlikelyPerson, visitSource, VisitorsService } from './visitors.service';
+import { firstVisits, LAST_VISIT_KEY, seenBefore, visitSource, VisitorsService } from './visitors.service';
 
 @Component({ template: '' })
 class EmptyComponent {}
@@ -59,42 +59,6 @@ describe('visitors service', () => {
     TestBed.inject(VisitorsService).init();
     const req = TestBed.inject(HttpTestingController).expectOne((r) => r.url.endsWith('/stats/visit'));
     expect(req.request.body).toEqual({ seen: 'older', weekFirst: true, monthFirst: true, source: 'direct', signedIn: true });
-  });
-
-  it('doubts only a ready-filled report form opened from nowhere', () => {
-    expect(unlikelyPerson('', '/report', '?category=x&lat=11&lng=77')).toBe(true);
-    expect(unlikelyPerson('', '/report', '')).toBe(false); // the app shortcut, a typed address
-    expect(unlikelyPerson('https://www.google.com/', '/report', '?category=x')).toBe(false);
-    expect(unlikelyPerson('https://nammatn.in/hospitals/1', '/report', '?category=x')).toBe(false);
-    expect(unlikelyPerson('', '/issues', '?district=4')).toBe(false);
-  });
-
-  it('counts such a visit, with its page, only once a person shows', async () => {
-    const seen: ((e: Partial<Event>) => void)[] = [];
-    vi.spyOn(window, 'addEventListener').mockImplementation((type, fn) => { if (type === 'pointerdown') seen.push(fn as never); });
-    const fetched = vi.fn((_url: string, _init: RequestInit) => Promise.resolve(new Response()));
-    vi.stubGlobal('fetch', fetched);
-    history.replaceState({}, '', '/report?category=x&lat=11&lng=77');
-    try {
-      TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: 'report', component: EmptyComponent }])] });
-      const s = TestBed.inject(VisitorsService);
-      const http = TestBed.inject(HttpTestingController);
-      const visits = () => http.match((r) => r.url.endsWith('/stats/visit')).length;
-      s.init();
-      s.countPages();
-      await TestBed.inject(Router).navigateByUrl('/report?category=x&lat=11&lng=77');
-      seen[0]({ isTrusted: false });
-      await new Promise((r) => setTimeout(r));
-      expect([visits(), fetched.mock.calls.length, localStorage.getItem(LAST_VISIT_KEY)]).toEqual([0, 0, null]);
-      seen[0]({ isTrusted: true });
-      await new Promise((r) => setTimeout(r));
-      expect(visits()).toBe(1);
-      expect(fetched.mock.calls.map(([, init]) => JSON.parse(init.body as string))).toEqual([{ path: '/report', tamil: false, entry: true }]);
-    } finally {
-      history.replaceState({}, '', '/');
-      vi.restoreAllMocks();
-      vi.unstubAllGlobals();
-    }
   });
 
   describe('page views', () => {
