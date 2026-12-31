@@ -495,6 +495,23 @@
     </article>
 
     <article class="ds-demo">
+      <h3 class="ds-h3"><code>ui-record-row</code></h3>
+      <p class="ds-lead">{{ i18n.t('One office or person with everything known about them on one row: a mark (photo or icon), what they are, the name, sub lines and links. Used for “Relevant public authority” on a report page.') }}</p>
+      <ul class="m-0 list-none p-0">
+        <li ui-record-row [kind]="i18n.t('Department')">
+          <svg mark lucideLandmark aria-hidden="true"></svg>
+          <ng-container name>Rural Development and Panchayat Raj Department</ng-container>
+          <p>{{ i18n.t('Local authority') }}: <strong>Nemili</strong></p>
+        </li>
+        <li ui-record-row kind="MP">
+          <svg mark lucideUser aria-hidden="true"></svg>
+          <ng-container name>Dr. S Jagathratchakan<small> · DMK</small></ng-container>
+        </li>
+      </ul>
+      <pre class="ds-code"><code>{{ snippets.recordRow }}</code></pre>
+    </article>
+
+    <article class="ds-demo">
       <h3 class="ds-h3"><code>ui-form-page</code></h3>
       <p class="ds-lead">{{ i18n.t('A full-width form page (/report, /feedback): the header, the form in the main column with fields at a comfortable width, and a right rail of context panels that drops below the form under 1024px.') }}</p>
       <ui-form-page class="ds-dash-demo">

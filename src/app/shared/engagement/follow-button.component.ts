@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LucideEye, LucideEyeOff } from '@lucide/angular';
+import { LucideEye } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { IssueService } from '../../core/issues/issue.service';
 import { IssueDetail } from '../../core/issues/issue.models';
@@ -11,16 +11,16 @@ import { ToastService } from '../../ui/toast.service';
 /** Follow / watch toggle for an issue. Anonymous users get a sign-in prompt. */
 @Component({
   selector: 'app-follow-button',
-  imports: [RouterLink, HlmButton, LucideEye, LucideEyeOff],
+  imports: [RouterLink, HlmButton, LucideEye],
   template: `
     @if (auth.isAuthenticated()) {
       <button hlmBtn variant="outline" type="button" class="eng-btn" [class.active]="active()" [attr.aria-pressed]="active()" [disabled]="busy()" (click)="toggle()">
-        @if (active()) { <svg lucideEye class="h-4 w-4" aria-hidden="true"></svg> } @else { <svg lucideEyeOff class="h-4 w-4" aria-hidden="true"></svg> }
+        <svg lucideEye class="h-4 w-4" aria-hidden="true"></svg>
         <span>{{ active() ? i18n.t('Following') : i18n.t('Follow') }}</span>
       </button>
     } @else {
       <a hlmBtn variant="outline" class="eng-btn" [routerLink]="['/login']" [queryParams]="{ returnUrl: '/issues/' + issueId() }">
-        <svg lucideEyeOff class="h-4 w-4" aria-hidden="true"></svg>
+        <svg lucideEye class="h-4 w-4" aria-hidden="true"></svg>
         <span>{{ i18n.t('Follow') }}</span>
       </a>
     }

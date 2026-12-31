@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
-  LucideBuilding2, LucideCalendarClock, LucideConstruction, LucideDroplets, LucideInfo, LucideLightbulb, LucideTrendingUp, LucideUserX,
+  LucideBuilding2, LucideCalendarClock, LucideConstruction, LucideDroplets, LucideInfo, LucideLandmark, LucideLightbulb, LucideTrendingUp, LucideUser, LucideUserX,
   LucideMapPin, LucideSearch, LucideTrash2, LucideZap,
 } from '@lucide/angular';
 import { NgScrollbar } from 'ngx-scrollbar';
@@ -79,6 +79,7 @@ import { injectDashboardI18n } from '../../ui/dashboard/dashboard.i18n';
 import { BreadcrumbComponent } from '../../ui/detail/breadcrumb.component';
 import { DetailMapComponent } from '../../ui/detail/detail-map.component';
 import { DetailPageComponent } from '../../ui/detail/detail-page.component';
+import { RecordRowComponent } from '../../ui/record-row.component';
 import { FormPageComponent } from '../../ui/layout/form-page.component';
 import { injectLayoutI18n } from '../../ui/layout/layout.i18n';
 import { ProsePageComponent } from '../../ui/layout/prose-page.component';
@@ -107,7 +108,7 @@ interface DemoRow {
   selector: 'app-design-system',
   imports: [
     DatePipe, FormsModule, RouterLink,
-    LucideSearch, LucideMapPin, LucideBuilding2, LucideCalendarClock,
+    LucideSearch, LucideMapPin, LucideBuilding2, LucideCalendarClock, LucideLandmark, LucideUser,
     NgScrollbar,
     HlmAccordionImports, HlmAvatarImports, HlmBadgeImports, HlmBreadcrumbImports, HlmButtonImports,
     HlmCalendarImports, HlmCardImports, HlmCheckboxImports, HlmCollapsibleImports, HlmCommandImports,
@@ -122,7 +123,7 @@ interface DemoRow {
     UiEditableTableImports, UiBtn, HlmTableImports,
     DirectoryPageComponent, DirectoryToolbarComponent, ResultCountComponent, DisplayCasePipe,
     DashboardPageComponent, SourceNoteComponent, TabNavComponent, ChartLegendComponent, SvgDonutComponent,
-    BreadcrumbComponent, DetailMapComponent, DetailPageComponent,
+    BreadcrumbComponent, DetailMapComponent, DetailPageComponent, RecordRowComponent,
     FormPageComponent, ProsePageComponent, TocComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

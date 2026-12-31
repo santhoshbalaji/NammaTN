@@ -24,6 +24,8 @@ export const LAYOUT_TA: Readonly<Record<string, string>> = {
   // Design-system demo
   'Form page': 'படிவப் பக்கம்',
   'Prose page': 'உரைப் பக்கம்',
+  'One office or person with everything known about them on one row: a mark (photo or icon), what they are, the name, sub lines and links. Used for “Relevant public authority” on a report page.':
+    'ஒரு அலுவலகம் அல்லது ஒருவர் பற்றிய அனைத்தும் ஒரே வரிசையில்: படம் அல்லது சின்னம், பொறுப்பு, பெயர், விவரங்கள், இணைப்புகள். புகார் பக்கத்தின் “தொடர்புடைய பொது அதிகார அமைப்பு” பகுதியில் பயன்படுகிறது.',
   'A full-width form page (/report, /feedback): the header, the form in the main column with fields at a comfortable width, and a right rail of context panels that drops below the form under 1024px.':
     'முழு அகலப் படிவப் பக்கம் (/report, /feedback): தலைப்பு, வசதியான அகலத்தில் புலங்களுடன் முதன்மைப் பத்தியில் படிவம், 1024px-க்குக் கீழ் படிவத்தின் கீழே இறங்கும் சூழல் பகுதிகளின் வலது பக்கப் பட்டை.',
   'A long-read page (/about, the legal pages): the header aligned left, a readable prose column of about 72 characters aligned left, and a right rail with a sticky “On this page” list; on phones the list becomes a collapsible block at the top.':

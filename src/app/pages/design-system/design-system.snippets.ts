@@ -65,6 +65,12 @@ export const SNIPPETS = {
   <nav class="db-related">…</nav>                                         <!-- related pages -->
 </ui-dashboard-page>
 <!-- A tab page in a hub outlet: <div class="db-body"><p class="db-lead"><strong>…</strong> …</p> panels… </div> -->`,
+  recordRow: `<li ui-record-row [kind]="i18n.t('MLA')">              <!-- inside a <ul> -->
+  <img mark [src]="photo" alt="" />                      <!-- or <svg mark lucideUser aria-hidden="true"> -->
+  <ng-container name>{{ name }}<small> · {{ party }}</small></ng-container>
+  <p>{{ i18n.t('Assembly constituency') }}: <strong>{{ seat }}</strong></p>
+  <ng-container links><a routerLink="…">Open record</a></ng-container>
+</li>`,
   detailPage: `<ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Hospital')">
   <ui-breadcrumb [items]="[{ label: i18n.t('Hospitals'), link: '/hospitals' }, { label: d?.name ?? '' }]" />   <!-- always -->
   <ui-async class="dt-content" [state]="state()" …>                  <!-- not found: empty state + noindex, as before -->

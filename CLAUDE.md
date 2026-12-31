@@ -45,7 +45,9 @@ like /issues.** Live reference of everything below: **`/design-system`**
   `[media]` / `[aside]` slots, `asideWide`), `ui-pager` (keyset
   first/prev/next/last + per-page on helm pagination), `ui-data-table` (helm
   table + sort + helm pagination, client or server paged, `uiCell`
-  templates), `ui-async` (loading skeleton / empty / error with retry),
+  templates), `ui-record-row` (`li`: one office or person — `[mark]`, `kind`,
+  `[name]`, sub lines, `[links]`; several links per row are fine),
+  `ui-async` (loading skeleton / empty / error with retry),
   the editable table (`src/app/ui/editable-table.ts`: `tr[uiEditableRow]`
   edit/saving state + Escape-cancels, `input[uiCellInput]` in-cell inputs,
   `ui-row-edit-actions` Edit → Save/Cancel + row error — the Finance Portal
