@@ -2906,7 +2906,11 @@ func (s *IssueStore) AdminSetVisibility(ctx context.Context, issueID int, isPubl
 		return err
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
-	r, err := lockReviewIssue(ctx, tx, issueID)
+	lock := lockReviewIssue
+	if isPublic {
+		lock = lockDuplicate
+	}
+	r, err := lock(ctx, tx, issueID)
 	if err != nil {
 		return err
 	}
@@ -3191,7 +3195,8 @@ func DepartmentScopeWhere(alias string, argStart int) string {
 
 // OfficialCovers reports whether the user has an active official assignment whose
 // department (and optional district) scope covers the given issue. Used to let an
-// in-scope official open a confidential issue's detail page.
+// in-scope official open a confidential issue's detail page. A linked duplicate is
+// not covered: its address leads officials to the original too.
 func (s *IssueStore) OfficialCovers(ctx context.Context, issueID int, userID string) (bool, error) {
 	if userID == "" {
 		return false, nil
@@ -3203,7 +3208,7 @@ func (s *IssueStore) OfficialCovers(ctx context.Context, issueID int, userID str
 			JOIN official_assignments oa ON oa.user_id = $2 AND oa.active
 				AND oa.department_slug = i.department_slug
 				AND (oa.district_id IS NULL OR oa.district_id = i.district_id)
-			WHERE i.id = $1
+			WHERE i.id = $1 AND i.duplicate_of_id IS NULL
 		)`, issueID, userID).Scan(&ok)
 	return ok, err
 }

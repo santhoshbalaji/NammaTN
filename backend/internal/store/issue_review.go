@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strings"
 	"unicode/utf8"
 
@@ -220,7 +221,7 @@ func (s *IssueStore) UndoIssueDuplicate(ctx context.Context, id int, actorID str
 		return false, err
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
-	r, err := lockReviewIssue(ctx, tx, id)
+	r, err := lockDuplicate(ctx, tx, id)
 	if err != nil {
 		return false, err
 	}
@@ -238,7 +239,24 @@ func (s *IssueStore) UndoIssueDuplicate(ctx context.Context, id int, actorID str
 	return true, nil
 }
 
-// undoDuplicate is UndoIssueDuplicate on a report the caller has locked.
+// lockDuplicate locks a report together with those holding support from it, in id
+// order like MarkIssueDuplicate: a vote on the original waits, and is counted.
+func lockDuplicate(ctx context.Context, tx pgx.Tx, id int) (reviewIssue, error) {
+	locked, err := collectIDs[int](ctx, tx, `SELECT id FROM issues
+		WHERE id = $1 OR id = (SELECT duplicate_of_id FROM issues WHERE id = $1)
+		   OR id IN (SELECT issue_id FROM issue_votes WHERE via_issue_id = $1)
+		ORDER BY id FOR UPDATE`, id)
+	if err != nil {
+		return reviewIssue{}, err
+	}
+	r, err := lockReviewIssue(ctx, tx, id)
+	if err == nil && r.duplicateOf != 0 && !slices.Contains(locked, r.duplicateOf) {
+		return r, errReportChanged
+	}
+	return r, err
+}
+
+// undoDuplicate is UndoIssueDuplicate on a report locked by lockDuplicate.
 func undoDuplicate(ctx context.Context, tx pgx.Tx, id int, r reviewIssue, actorID string) error {
 	var logID int64
 	var raw []byte
@@ -264,16 +282,52 @@ func undoDuplicate(ctx context.Context, tx pgx.Tx, id int, r reviewIssue, actorI
 	if err != nil {
 		return err
 	}
+	earlier, err := collectIDs[int](ctx, tx, `SELECT DISTINCT issue_id FROM issue_votes WHERE via_issue_id = $1 ORDER BY issue_id`, id)
+	if err != nil {
+		return err
+	}
 	// What came through this report goes from everywhere; what came through the
 	// reports that lead here again goes from the former original only.
 	const taken = `WHERE via_issue_id = $1 OR (issue_id = $2 AND via_issue_id = ANY($3))`
-	if _, err := tx.Exec(ctx, `DELETE FROM issue_follows `+taken, id, r.duplicateOf, back); err != nil {
-		return err
-	}
-	changed, err := collectIDs[int](ctx, tx, `WITH gone AS (DELETE FROM issue_votes `+taken+` RETURNING issue_id)
-		SELECT DISTINCT issue_id FROM gone ORDER BY issue_id`, id, r.duplicateOf, back)
+	unfollowed, err := collectIDs[string](ctx, tx, `WITH gone AS (DELETE FROM issue_follows `+taken+` RETURNING issue_id, user_id)
+		SELECT user_id::text FROM gone WHERE issue_id = $2`, id, r.duplicateOf, back)
 	if err != nil {
 		return err
+	}
+	unvoted, err := collectIDs[string](ctx, tx, `WITH gone AS (DELETE FROM issue_votes `+taken+` RETURNING issue_id, user_id)
+		SELECT user_id::text FROM gone WHERE issue_id = $2`, id, r.duplicateOf, back)
+	if err != nil {
+		return err
+	}
+	// Somebody who also backed a report still linked to the original stays with it.
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO issue_follows (issue_id, user_id, via_issue_id)
+		SELECT $1, u, via FROM (
+			SELECT f.user_id AS u, COALESCE(f.via_issue_id, d.id) AS via
+			FROM issues d JOIN issue_follows f ON f.issue_id = d.id WHERE d.duplicate_of_id = $1 AND d.id <> $2
+			UNION ALL
+			SELECT d.reporter_user_id, d.id FROM issues d
+			WHERE d.duplicate_of_id = $1 AND d.id <> $2 AND d.reporter_user_id IS NOT NULL
+		) people WHERE u::text = ANY($3) AND via <> $2
+		ORDER BY via ON CONFLICT DO NOTHING`, r.duplicateOf, id, unfollowed); err != nil {
+		return err
+	}
+	if _, err := tx.Exec(ctx, `
+		INSERT INTO issue_votes (issue_id, user_id, gate, value, via_issue_id)
+		SELECT $1, v.user_id, v.gate, v.value, COALESCE(v.via_issue_id, d.id)
+		FROM issues d JOIN issue_votes v ON v.issue_id = d.id AND v.gate = 'report' AND v.value = 'confirm'
+		WHERE d.duplicate_of_id = $1 AND d.id <> $2 AND v.user_id::text = ANY($3) AND v.via_issue_id IS DISTINCT FROM $2
+		ORDER BY d.id ON CONFLICT DO NOTHING`, r.duplicateOf, id, unvoted); err != nil {
+		return err
+	}
+	changed := []int{}
+	if r.duplicateOf != 0 {
+		changed = append(changed, r.duplicateOf)
+	}
+	for _, n := range earlier {
+		if n != r.duplicateOf {
+			changed = append(changed, n)
+		}
 	}
 	for _, n := range changed {
 		if err := recomputeGate(ctx, tx, n, "report"); err != nil {
@@ -408,6 +462,32 @@ const correctedSnapshot = `SELECT to_jsonb(x) FROM (SELECT ` + correctedColumns 
 
 const errReportChanged = IssueReviewError("the report changed in the meantime; look at it again")
 
+// sameSecrecy refuses to move a report into or out of a confidential category, as
+// the categories stand now: an admin may have changed one since. They stay locked
+// until the move is saved. category is SQL for the new category's id, from $2.
+func sameSecrecy(ctx context.Context, tx pgx.Tx, id int, category string, arg any) error {
+	type cat struct {
+		Slug   string
+		Secret bool
+	}
+	rows, err := tx.Query(ctx, `
+		SELECT c.slug, c.confidential FROM issue_categories c, issues i
+		WHERE i.id = $1 AND (c.id = i.category_id OR c.id = `+category+`) ORDER BY c.id FOR SHARE OF c`, id, arg)
+	if err != nil {
+		return err
+	}
+	cats, err := pgx.CollectRows(rows, pgx.RowToStructByPos[cat])
+	if err != nil {
+		return err
+	}
+	if len(cats) > 1 && slices.ContainsFunc(cats, func(c cat) bool { return c.Secret || SensitiveCategory(c.Slug) }) {
+		return errSecretCategory
+	}
+	return nil
+}
+
+const errSecretCategory = IssueReviewError("a report is never moved into or out of a confidential category")
+
 // UndoCorrection puts back what the last correction changed. Refused when the
 // report has changed since, so a later decision (a reassignment) is never lost.
 func (s *IssueStore) UndoCorrection(ctx context.Context, id int, actorID string) (*IssueDetail, error) {
@@ -436,6 +516,9 @@ func (s *IssueStore) UndoCorrection(ctx context.Context, id int, actorID string)
 	}
 	if !same {
 		return nil, errReportChanged
+	}
+	if err := sameSecrecy(ctx, tx, id, `(SELECT (detail->'before'->>'category_id')::int FROM issue_review_log WHERE id = $2)`, logID); err != nil {
+		return nil, err
 	}
 	if _, err := tx.Exec(ctx, `
 		UPDATE issues SET (`+correctedColumns+`) = (
@@ -525,7 +608,7 @@ func (s *IssueStore) CorrectIssue(ctx context.Context, id int, c IssueCorrection
 			return nil, err
 		}
 		if confidential || newConfidential || SensitiveCategory(slug) {
-			return nil, IssueReviewError("a report is never moved into or out of a confidential category")
+			return nil, errSecretCategory
 		}
 		in.CategorySlug = slug
 		// The answers belong to the old category's form; keep those the new one shares.
@@ -657,6 +740,9 @@ func (s *IssueStore) CorrectIssue(ctx context.Context, id int, c IssueCorrection
 	}
 	if !same {
 		return nil, errReportChanged
+	}
+	if err := sameSecrecy(ctx, tx, id, `(SELECT x.id FROM issue_categories x WHERE x.slug = $2)`, in.CategorySlug); err != nil {
+		return nil, err
 	}
 	if _, err := tx.Exec(ctx, `
 		UPDATE issues SET title = $2,

@@ -14,6 +14,8 @@ type fakeMedia struct {
 	mu   sync.Mutex
 	pub  map[string]bool
 	priv map[string]bool
+	// onPublic runs once, just before a photo is made public.
+	onPublic func()
 }
 
 const (
@@ -29,6 +31,10 @@ func (f *fakeMedia) MakePrivate(_ context.Context, k string) error {
 	return f.move(f.pub, f.priv, k)
 }
 func (f *fakeMedia) MakePublic(_ context.Context, k string) error {
+	if run := f.onPublic; run != nil {
+		f.onPublic = nil
+		run()
+	}
 	return f.move(f.priv, f.pub, k)
 }
 func (f *fakeMedia) SignedURL(_ context.Context, k string) (string, error) {
@@ -164,5 +170,30 @@ func TestSignMediaURL(t *testing.T) {
 	SetPrivateMedia(nil)
 	if got := signMediaURL(fakePriv + "/issues/x.jpg"); got != fakePriv+"/issues/x.jpg" {
 		t.Errorf("no media: %s", got)
+	}
+}
+
+// TestIssueMediaHiddenWhilePublishing: a moderator hides the report while its photo
+// is on the way to the public bucket. The photo must end up private.
+func TestIssueMediaHiddenWhilePublishing(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	fm := &fakeMedia{pub: map[string]bool{"issues/race.jpg": true}, priv: map[string]bool{}}
+	SetPrivateMedia(fm)
+	t.Cleanup(func() { SetPrivateMedia(nil) })
+	id := f.issue(CreateIssueInput{PhotoURL: fakePub + "/issues/race.jpg"})
+	if err := f.s.AdminSetVisibility(ctx, id, false, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	fm.onPublic = func() {
+		if err := f.s.AdminSetVisibility(ctx, id, false, f.admin); err != nil {
+			t.Error(err)
+		}
+	}
+	if err := f.s.AdminSetVisibility(ctx, id, true, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	if d := f.get(id); d.IsPublic || fm.pub["issues/race.jpg"] || !fm.priv["issues/race.jpg"] {
+		t.Errorf("hidden report %v, photo public %v", !d.IsPublic, fm.pub["issues/race.jpg"])
 	}
 }

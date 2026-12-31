@@ -69,36 +69,54 @@ type issueMediaRef struct {
 // SyncIssueMedia puts a report's photos where its visibility says: private
 // bucket when hidden, public bucket when public. Idempotent; safe to call after
 // any change. A photo missing from both buckets is left as is (logged).
+//
+// Somebody may hide or publish the report while its photos move, and their own
+// sync then finds nothing to do yet. So the last to finish looks again.
 func (s *IssueStore) SyncIssueMedia(ctx context.Context, issueID int) error {
 	m := currentPrivateMedia()
 	if m == nil {
 		return nil
 	}
-	var isPublic bool
+	const passes = 5
+	for range passes {
+		used, err := s.syncIssueMediaOnce(ctx, m, issueID)
+		var now bool
+		if scanErr := s.pool.QueryRow(ctx, `SELECT COALESCE(is_public, TRUE) FROM issues WHERE id = $1`, issueID).Scan(&now); scanErr != nil {
+			return errors.Join(err, scanErr)
+		}
+		if now == used {
+			return err
+		}
+	}
+	return fmt.Errorf("issue media: visibility of %d kept changing", issueID)
+}
+
+// syncIssueMediaOnce is one pass; it returns the visibility it worked to.
+func (s *IssueStore) syncIssueMediaOnce(ctx context.Context, m storage.PrivateMedia, issueID int) (isPublic bool, err error) {
 	var photo, fixed string
-	err := s.pool.QueryRow(ctx,
+	err = s.pool.QueryRow(ctx,
 		`SELECT COALESCE(is_public, TRUE), COALESCE(photo_url,''), COALESCE(fixed_photo_url,'') FROM issues WHERE id = $1`,
 		issueID).Scan(&isPublic, &photo, &fixed)
 	if err != nil {
-		return err
+		return isPublic, err
 	}
 	refs := []issueMediaRef{{"issues.photo_url", issueID, photo}, {"issues.fixed_photo_url", issueID, fixed}}
 	rows, err := s.pool.Query(ctx, `SELECT id, photo_url FROM issue_updates WHERE issue_id = $1 AND COALESCE(photo_url,'') <> ''`, issueID)
 	if err != nil {
-		return err
+		return isPublic, err
 	}
 	for rows.Next() {
 		var r issueMediaRef
 		r.table = "issue_updates.photo_url"
 		if err := rows.Scan(&r.id, &r.url); err != nil {
 			rows.Close()
-			return err
+			return isPublic, err
 		}
 		refs = append(refs, r)
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
-		return err
+		return isPublic, err
 	}
 
 	var firstErr error
@@ -135,7 +153,7 @@ func (s *IssueStore) SyncIssueMedia(ctx context.Context, issueID int) error {
 			firstErr = err
 		}
 	}
-	return firstErr
+	return isPublic, firstErr
 }
 
 func (s *IssueStore) setMediaURL(ctx context.Context, r issueMediaRef, url string) error {

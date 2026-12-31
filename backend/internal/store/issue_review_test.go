@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -627,5 +628,102 @@ func TestLinkedDuplicateLeavesDepartmentQueue(t *testing.T) {
 	}
 	if got := total(); got != before-1 {
 		t.Errorf("department count = %d, want %d", got, before-1)
+	}
+}
+
+// TestUndoDuplicateKeepsSharedSupport: Chitra backed two duplicates of the same
+// report; undoing one leaves the support that came with the other.
+func TestUndoDuplicateKeepsSharedSupport(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	chitra := f.user("chitra")
+	a, b, orig := f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{})
+	for _, id := range []int{a, b} {
+		if _, err := f.s.Vote(ctx, id, chitra, "report", "confirm"); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.s.MarkIssueDuplicate(ctx, id, orig, f.admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for i, id := range []int{a, b} {
+		if _, err := f.s.UndoIssueDuplicate(ctx, id, f.admin); err != nil {
+			t.Fatal(err)
+		}
+		want := 1 - i
+		if got := f.get(orig).ReportConfirms; got != want || f.follows(orig, chitra) != (want == 1) {
+			t.Errorf("after undoing %d: confirms %d, follows %v, want %d", i+1, got, f.follows(orig, chitra), want)
+		}
+	}
+}
+
+// TestUndoDuplicateCountsAVoteInProgress: a vote on the original that is being
+// saved while a link is undone is counted.
+func TestUndoDuplicateCountsAVoteInProgress(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	chitra, deepa := f.user("chitra"), f.user("deepa")
+	dup, orig := f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{})
+	if _, err := f.s.Vote(ctx, dup, chitra, "report", "confirm"); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.s.MarkIssueDuplicate(ctx, dup, orig, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := f.pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := lockReviewIssue(ctx, tx, orig); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := tx.Exec(ctx, `INSERT INTO issue_votes (issue_id, user_id, gate, value) VALUES ($1, $2, 'report', 'confirm')`, orig, deepa); err != nil {
+		t.Fatal(err)
+	}
+	if err := recomputeGate(ctx, tx, orig, "report"); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() { _, err := f.s.UndoIssueDuplicate(ctx, dup, f.admin); done <- err }()
+	select {
+	case err := <-done:
+		t.Fatalf("undo did not wait for the vote: %v", err)
+	case <-time.After(300 * time.Millisecond):
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if got := f.get(orig).ReportConfirms; got != 1 {
+		t.Errorf("confirms = %d, want Deepa's 1", got)
+	}
+}
+
+// TestUndoCorrectionRespectsSecrecy: a category made confidential after a report
+// left it does not get the public report back.
+func TestUndoCorrectionRespectsSecrecy(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	slug := "electricity"
+	id := f.issue(CreateIssueInput{CategorySlug: "stray-animals"})
+	if _, err := f.s.CorrectIssue(ctx, id, IssueCorrection{CategorySlug: &slug}, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	secret := func(v bool) {
+		if _, err := f.pool.Exec(context.Background(), `UPDATE issue_categories SET confidential = $1 WHERE slug = 'stray-animals'`, v); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Cleanup(func() { secret(false) })
+	secret(true)
+	if _, err := f.s.CorrectIssue(ctx, id, IssueCorrection{Undo: true}, f.admin); !errors.Is(err, errSecretCategory) {
+		t.Errorf("undo into a confidential category: %v", err)
+	}
+	secret(false)
+	if d, err := f.s.CorrectIssue(ctx, id, IssueCorrection{Undo: true}, f.admin); err != nil || d.CategorySlug != "stray-animals" {
+		t.Errorf("undo: %v", err)
 	}
 }
