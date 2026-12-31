@@ -29,7 +29,8 @@ func TestOfficialScopeWhereRenumbers(t *testing.T) {
 	SELECT i2.id FROM issues i2
 	JOIN official_assignments oa ON oa.user_id = $3 AND oa.active
 		AND oa.department_slug = i2.department_slug
-		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id))`
+		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id)
+	WHERE i2.duplicate_of_id IS NULL)`
 	if got != want {
 		t.Fatalf("OfficialScopeWhere(\"x\", 3) =\n%q\nwant:\n%q", got, want)
 	}
@@ -40,10 +41,10 @@ func TestOfficialScopeWhereRenumbers(t *testing.T) {
 // statewide department_slug equality — since it exists precisely for an admin
 // with no such row.
 func TestDepartmentScopeWhere(t *testing.T) {
-	if got, want := DepartmentScopeWhere("i", 1), "i.department_slug = $1"; got != want {
+	if got, want := DepartmentScopeWhere("i", 1), "i.department_slug = $1 AND i.duplicate_of_id IS NULL"; got != want {
 		t.Fatalf("DepartmentScopeWhere(\"i\", 1) = %q, want %q", got, want)
 	}
-	if got, want := DepartmentScopeWhere("x", 4), "x.department_slug = $4"; got != want {
+	if got, want := DepartmentScopeWhere("x", 4), "x.department_slug = $4 AND x.duplicate_of_id IS NULL"; got != want {
 		t.Fatalf("DepartmentScopeWhere(\"x\", 4) = %q, want %q", got, want)
 	}
 }

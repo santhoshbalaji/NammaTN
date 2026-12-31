@@ -1227,6 +1227,8 @@ enum API {
         var policeActedBy: String?
         var departmentSlug: String?
         var departmentName: String?
+        var duplicateOfId: Int?
+        var needsDetails: Bool?
         var indexable: Bool?
         var followerCount: Int?
         var mlaName: String?

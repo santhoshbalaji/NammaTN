@@ -237,6 +237,10 @@ export interface IssueDetail extends Issue {
   followerCount?: number;
   /** False for a hidden or thin report: the page marks itself noindex. */
   indexable?: boolean;
+  /** The earlier report this one repeats (only its reporter and admins still see it). */
+  duplicateOfId?: number;
+  /** The report does not say enough for anyone to act on it. */
+  needsDetails?: boolean;
   /** The MP for the issue's district (detail-only). */
   mpName?: string;
   mpParty?: string;

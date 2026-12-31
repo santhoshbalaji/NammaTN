@@ -100,7 +100,7 @@ func TestIssueMediaFollowsVisibility(t *testing.T) {
 	}
 
 	// Moderator hide → all three photos private.
-	if err := s.AdminSetVisibility(ctx, id, false); err != nil {
+	if err := s.AdminSetVisibility(ctx, id, false, ""); err != nil {
 		t.Fatalf("admin hide: %v", err)
 	}
 	p, f, u := stored()
@@ -128,7 +128,7 @@ func TestIssueMediaFollowsVisibility(t *testing.T) {
 	}
 
 	// Admin publish → everything public again, plain URLs.
-	if err := s.AdminSetVisibility(ctx, id, true); err != nil {
+	if err := s.AdminSetVisibility(ctx, id, true, ""); err != nil {
 		t.Fatalf("admin publish: %v", err)
 	}
 	p, f, u = stored()

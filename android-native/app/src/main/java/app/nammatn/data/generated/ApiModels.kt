@@ -1302,6 +1302,8 @@ data class IssueDetail(
     val policeActedBy: String? = null,
     val departmentSlug: String? = null,
     val departmentName: String? = null,
+    val duplicateOfId: Int? = null,
+    val needsDetails: Boolean? = null,
     val indexable: Boolean? = null,
     val followerCount: Int? = null,
     val mlaName: String? = null,

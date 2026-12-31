@@ -1195,6 +1195,8 @@ export interface IssueDetail {
   policeActedBy?: string | null;
   departmentSlug?: string;
   departmentName?: string;
+  duplicateOfId?: number;
+  needsDetails?: boolean;
   indexable?: boolean;
   followerCount?: number;
   mlaName?: string;

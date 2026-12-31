@@ -73,4 +73,29 @@ describe('Report issue — duplicate check on deep-link prefill', () => {
     reqs[0].flush([]);
     drain();
   });
+
+  it('asks for one line or a photo before sending, but not for a confidential report', () => {
+    const { c, one, http, drain } = setup({});
+    one('/issues/categories').flush([category, { slug: 'women-safety', name: 'Women safety', confidential: true }]);
+    drain();
+    const sent = () => http.match((r) => r.method === 'POST');
+    c.category = 'water-supply';
+    c.acId = 12;
+    c.submit();
+    expect(c.error()).toContain('one line');
+    expect(sent()).toHaveLength(0);
+
+    c.title = 'No water since Monday';
+    c.submit();
+    expect(c.error()).toBe('');
+    sent().forEach((r) => r.flush({ id: 1 }));
+
+    c.title = '';
+    c.category = 'women-safety';
+    c.submit();
+    const confidential = sent();
+    expect(confidential).toHaveLength(1);
+    confidential[0].flush({ id: 2 });
+    drain();
+  });
 });

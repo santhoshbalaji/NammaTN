@@ -181,6 +181,12 @@ func (h *IssueHandler) Get(w http.ResponseWriter, r *http.Request) {
 				covered = ok
 			}
 		}
+		if !covered && item.HiddenAsDuplicate && item.DuplicateOfID > 0 {
+			// The link still works for people who have it: it leads to the original.
+			httputil.WriteJSON(w, http.StatusNotFound, duplicateIssueResponse{
+				Error: "this report repeats another one", Code: httputil.CodeIssueDuplicate, DuplicateOfID: item.DuplicateOfID})
+			return
+		}
 		if !covered {
 			httputil.WriteErrorCode(w, http.StatusNotFound, httputil.CodeNotFound, "issue not found")
 			return
@@ -1080,15 +1086,15 @@ func (h *IssueHandler) AddUpdate(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Body = strings.TrimSpace(req.Body)
-	if req.Body == "" {
-		httputil.WriteError(w, http.StatusBadRequest, "body is required")
+	req.PhotoURL = strings.TrimSpace(req.PhotoURL)
+	if req.Body == "" && req.PhotoURL == "" {
+		httputil.WriteError(w, http.StatusBadRequest, "write something or add a photo")
 		return
 	}
 	if len(req.Body) > 5000 {
 		httputil.WriteError(w, http.StatusBadRequest, "body must be 5000 characters or fewer")
 		return
 	}
-	req.PhotoURL = strings.TrimSpace(req.PhotoURL)
 	if req.PhotoURL != "" && !strings.HasPrefix(req.PhotoURL, "http://") && !strings.HasPrefix(req.PhotoURL, "https://") {
 		httputil.WriteError(w, http.StatusBadRequest, "photo URL must be an http(s) link")
 		return
@@ -1151,14 +1157,14 @@ func (h *IssueHandler) AdminSetVisibility(w http.ResponseWriter, r *http.Request
 		httputil.WriteErrorCode(w, http.StatusBadRequest, httputil.CodeValidation, "isPublic is required")
 		return
 	}
-	if err := h.issues.AdminSetVisibility(r.Context(), id, *req.IsPublic); err != nil {
-		h.writeVoteError(w, err)
-		return
-	}
 	claims, _ := auth.ClaimsFromContext(r.Context())
 	viewer := ""
 	if claims != nil {
 		viewer = claims.UserID
+	}
+	if err := h.issues.AdminSetVisibility(r.Context(), id, *req.IsPublic, viewer); err != nil {
+		h.writeVoteError(w, err)
+		return
 	}
 	detail, err := h.issues.Get(r.Context(), id, viewer)
 	if err != nil {

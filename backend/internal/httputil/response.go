@@ -39,6 +39,8 @@ const (
 	// CodePetitionQuota: the account has started or signed as many petitions
 	// as it may for now (429 with Retry-After).
 	CodePetitionQuota = "petition_quota"
+	// CodeIssueDuplicate: the report repeats another one, named by duplicateOfId.
+	CodeIssueDuplicate = "issue_duplicate"
 )
 
 // WriteErrorCode writes a JSON error with a machine-readable code. Prefer this

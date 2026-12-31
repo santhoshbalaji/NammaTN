@@ -133,6 +133,19 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
             </p>
           </header>
 
+          @if (i.duplicateOfId) {
+            <ui-notice tone="muted" boxed>
+              {{ i18n.t('This is the same problem as an earlier report.') }}
+              <a [routerLink]="(portalBase || '') + '/issues/' + i.duplicateOfId">{{ i18n.t('Open the original report') }} (#{{ i.duplicateOfId }})</a>
+            </ui-notice>
+          } @else if (i.needsDetails) {
+            <ui-notice tone="warn" boxed>
+              {{ i.isReporter
+                ? i18n.t('This report needs more details. Add the exact place, what is wrong or a photo as an update below.')
+                : i18n.t('This report needs more details before anyone can act on it.') }}
+            </ui-notice>
+          }
+
           <!-- Possible-duplicates panel — portal-only (never on the public citizen detail). -->
           @if (portalBase) {
             <app-duplicate-suggestions [issueId]="i.id" [portalIssuesBase]="portalBase + '/issues'" />
@@ -652,7 +665,7 @@ import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-con
                 }
                 <input hlmInput #updPhotoInput type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="upload-hidden" (change)="onPhotoPicked($event, 'update')" />
                 @if (photoError()) { <p class="err small">{{ photoError() }}</p> }
-                <button hlmBtn size="sm" type="button" class="solid" (click)="submitUpdate(i.id)" [disabled]="updateBusy() || !updateBody.trim()">
+                <button hlmBtn size="sm" type="button" class="solid" (click)="submitUpdate(i.id)" [disabled]="updateBusy() || !(updateBody.trim() || updatePhoto)">
                   {{ updateBusy() ? i18n.t('Posting…') : i18n.t('Post update') }}
                 </button>
               </div>
@@ -1261,7 +1274,15 @@ export class IssueDetailComponent implements OnInit {
         this.loadLocalContacts(d);
         if (!this.portalBase) this.loadPublicAccountability(d);
       },
-      error: (e: { status?: number }) => {
+      error: (e: { status?: number; error?: { code?: string; duplicateOfId?: number } }) => {
+        // A linked duplicate is no longer public: its old links lead to the original.
+        const original = e?.error?.code === 'issue_duplicate' ? e.error.duplicateOfId : undefined;
+        if (original && original !== id) {
+          this.issueId = original;
+          this.loadIssue(original);
+          void this.router.navigate(['../', original], { relativeTo: this.route, replaceUrl: true });
+          return;
+        }
         // Missing, hidden or non-public reports must not be indexed; a transient
         // error must never noindex a real report while Googlebot renders it.
         if (e?.status === 404 || e?.status === 403 || e?.status === 410) {
@@ -1511,15 +1532,18 @@ export class IssueDetailComponent implements OnInit {
 
   submitUpdate(issueId: number): void {
     const body = this.updateBody.trim();
-    if (!body || this.updateBusy()) return;
+    const photo = this.updatePhoto.trim();
+    if (!(body || photo) || this.updateBusy()) return;
     this.updateBusy.set(true);
     this.updateError.set('');
-    this.api.addUpdate(issueId, body, this.updatePhoto.trim() || undefined).subscribe({
+    this.api.addUpdate(issueId, body, photo || undefined).subscribe({
       next: () => {
         this.updateBody = '';
         this.updatePhoto = '';
         this.updateBusy.set(false);
-        this.loadUpdates(issueId);
+        // The reporter's answer can clear "needs details" and make the report public.
+        if (this.issue()?.needsDetails) this.loadIssue(issueId);
+        else this.loadUpdates(issueId);
       },
       error: (e) => {
         this.updateError.set(e?.error?.error ?? this.i18n.t('Could not post update. Please try again.'));

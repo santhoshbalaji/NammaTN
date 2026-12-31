@@ -254,6 +254,13 @@ type IssueDetail struct {
 	// Indexable is false for a hidden or thin report (IssueIndexable): the page
 	// is then marked noindex.
 	Indexable bool `json:"indexable"`
+	// Set by the daily review (issue_review.go). DuplicateOfID is the report this
+	// one repeats, while that one is public; NeedsDetails asks the reporter for a place or a photo.
+	DuplicateOfID int  `json:"duplicateOfId,omitempty"`
+	NeedsDetails  bool `json:"needsDetails,omitempty"`
+	// HiddenAsDuplicate: only the link hides this report, so its address may lead
+	// to the original.
+	HiddenAsDuplicate bool `json:"-"`
 	// The MP for the issue's district (parliamentary accountability; detail-only).
 	MpName  string `json:"mpName,omitempty"`
 	MpParty string `json:"mpParty,omitempty"`
@@ -663,6 +670,9 @@ func (s *IssueStore) EnsureSchema(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	if err := s.ensureReviewSchema(ctx); err != nil {
+		return err
+	}
 	s.ensureScaleIndexes(ctx)
 	return nil
 }
@@ -997,72 +1007,13 @@ func (s *IssueStore) Create(ctx context.Context, in CreateIssueInput) (int, erro
 		}
 	}
 
-	// Route to the responsible department: a valid manual override wins, else the
-	// category default with a rural heuristic.
-	departmentSlug, err = s.resolveDepartment(ctx, in, departmentSlug)
+	// A title the app made up from the category name says nothing about the
+	// problem; the reporter's own form answers do.
+	in.Title = s.improveAutoTitle(ctx, in.Title, in.CategorySlug, in.AcID, in.Attributes)
+
+	route, err := s.routeIssue(ctx, in, departmentSlug)
 	if err != nil {
 		return 0, err
-	}
-
-	// Crime / safety reports also carry a jurisdictional police station alongside
-	// the department. An explicit station (reported from a station page) wins;
-	// otherwise route to the nearest mapped station, biased to the type that handles
-	// the category (women-safety → All-Women Police Station). Best-effort: with no
-	// location or no nearby mapped station it stays unset (Zero-FIR — any station is
-	// valid), so routing accuracy never blocks a report.
-	policeStationID := in.PoliceStationID
-	if policeStationID == 0 && policeRoutableCategory(in.CategorySlug) && in.Latitude != 0 && in.Longitude != 0 {
-		if id, rErr := s.nearestStationID(ctx, in.Latitude, in.Longitude, preferredStationType(in.CategorySlug)); rErr == nil {
-			policeStationID = id
-		}
-	}
-
-	// Specialised wing / directorate routing (DVAC, Singappenn Padai, Cyber Crime
-	// Wing …) from the category + its sub-type (crimeType / incidentType). "" when
-	// no specialised wing applies — the issue stays with the department + station.
-	wingSlug := policedata.WingForIssue(in.CategorySlug, mapAttrString(in.Attributes, "crimeType"), mapAttrString(in.Attributes, "incidentType"))
-
-	// Waterbody reports are tagged to the water asset they are about. An explicit
-	// asset (reported from a waterbody page) wins; otherwise a located report is
-	// tagged to the nearest active asset within 2 km. Best-effort: reports away
-	// from any mapped waterbody simply stay untagged.
-	waterAssetID := in.WaterAssetID
-	if waterAssetID == 0 && waterAssetCategories[in.CategorySlug] && in.Latitude != 0 && in.Longitude != 0 {
-		if id, wErr := s.nearestWaterAssetID(ctx, in.Latitude, in.Longitude, 2.0); wErr == nil {
-			waterAssetID = id
-		}
-	}
-
-	// Local-body routing: urban civic categories (streetlights, water, drainage,
-	// town roads …) are executed by the City Corporation / Municipality that
-	// contains the point, not the state department. Best-effort — a rural point
-	// resolves to no body and stays with its department (Rural Development).
-	var localBodyID int
-	if localBodyRoutableCategories[in.CategorySlug] && in.Latitude != 0 && in.Longitude != 0 {
-		if id, lErr := s.resolveLocalBodyID(ctx, in.Latitude, in.Longitude, in.DistrictID); lErr == nil {
-			localBodyID = id
-		}
-	}
-
-	// Ward jurisdiction: every located report is tagged with the ULB ward that
-	// contains it (finest urban unit — rural points fall in no ward polygon and
-	// rely on village_id instead). Unconditional, unlike local-body ROUTING above:
-	// knowing the ward is jurisdiction information, not an executing-authority
-	// decision, so it applies to every category. Best-effort.
-	var wardID int
-	if in.Latitude != 0 && in.Longitude != 0 {
-		if id, wErr := s.resolveWardID(ctx, in.Latitude, in.Longitude); wErr == nil {
-			wardID = id
-		}
-	}
-
-	// Delivery-agency routing: the statewide board that actually works the issue
-	// (TANGEDCO / TNPCB / TNCSC). Water/sewerage goes to the board (TWAD, or
-	// CMWSSB in Chennai) only when no urban local body owns the location — inside
-	// a corporation the local body above is the executing authority.
-	deliveryAgencySlug := deliverydata.AgencyForCategory(in.CategorySlug)
-	if deliveryAgencySlug == "" && localBodyID == 0 && deliverydata.WaterBoardCategory(in.CategorySlug) {
-		deliveryAgencySlug = deliverydata.WaterBoard(s.districtName(ctx, in.DistrictID))
 	}
 
 	severity := in.Severity
@@ -1144,9 +1095,9 @@ func (s *IssueStore) Create(ctx context.Context, in CreateIssueInput) (int, erro
 			 bribe_amount_demanded, bribe_amount_paid, bribe_payment_method, is_public, attributes, hospital_id, police_station_id, wing_slug, water_asset_id, road_asset_id, local_body_id, delivery_agency_slug, mineral_asset_id, ward_id)
 		VALUES ($1, $2, $3, NULLIF($4,''), $5, $6, NULLIF($7::int,0), NULLIF($8::int,0), $9, NULLIF($10::float8,0), NULLIF($11::float8,0), $12, $13, $14, $15, $16, $17, $18, $19, $20::jsonb, NULLIF($21::int,0), NULLIF($22::int,0), NULLIF($23,''), NULLIF($24::int,0), NULLIF($25::int,0), NULLIF($26::int,0), NULLIF($27,''), NULLIF($28::int,0), NULLIF($29::int,0))
 		RETURNING id`,
-		in.Title, in.Description, categoryID, departmentSlug, districtID, talukID, villageID, acID,
+		in.Title, in.Description, categoryID, route.departmentSlug, districtID, talukID, villageID, acID,
 		in.LocationText, in.Latitude, in.Longitude, in.PhotoURL, reporterID, in.ReporterName, severity,
-		in.BribeAmountDemanded, in.BribeAmountPaid, bribePaymentMethod, in.IsPublic, string(attrJSON), in.HospitalID, policeStationID, wingSlug, waterAssetID, in.RoadAssetID, localBodyID, deliveryAgencySlug, in.MineralAssetID, wardID).Scan(&id)
+		in.BribeAmountDemanded, in.BribeAmountPaid, bribePaymentMethod, in.IsPublic, string(attrJSON), in.HospitalID, route.policeStationID, route.wingSlug, route.waterAssetID, in.RoadAssetID, route.localBodyID, route.deliveryAgencySlug, in.MineralAssetID, route.wardID).Scan(&id)
 	if err != nil {
 		return 0, err
 	}
@@ -1163,6 +1114,94 @@ func (s *IssueStore) Create(ctx context.Context, in CreateIssueInput) (int, erro
 		s.syncMediaIfHidden(ctx, id)
 	}
 	return id, nil
+}
+
+// issueRoute is who a report goes to, worked out from its category, answers and
+// place: when it is filed, and again when a review corrects one of those.
+type issueRoute struct {
+	departmentSlug     string
+	policeStationID    int
+	wingSlug           string
+	waterAssetID       int
+	localBodyID        int
+	wardID             int
+	deliveryAgencySlug string
+}
+
+func (s *IssueStore) routeIssue(ctx context.Context, in CreateIssueInput, defaultDept string) (issueRoute, error) {
+	// Route to the responsible department: a valid manual override wins, else the
+	// category default with a rural heuristic.
+	departmentSlug, err := s.resolveDepartment(ctx, in, defaultDept)
+	if err != nil {
+		return issueRoute{}, err
+	}
+
+	// Crime / safety reports also carry a jurisdictional police station alongside
+	// the department. An explicit station (reported from a station page) wins;
+	// otherwise route to the nearest mapped station, biased to the type that handles
+	// the category (women-safety → All-Women Police Station). Best-effort: with no
+	// location or no nearby mapped station it stays unset (Zero-FIR — any station is
+	// valid), so routing accuracy never blocks a report.
+	policeStationID := in.PoliceStationID
+	if policeStationID == 0 && policeRoutableCategory(in.CategorySlug) && in.Latitude != 0 && in.Longitude != 0 {
+		if id, rErr := s.nearestStationID(ctx, in.Latitude, in.Longitude, preferredStationType(in.CategorySlug)); rErr == nil {
+			policeStationID = id
+		}
+	}
+
+	// Specialised wing / directorate routing (DVAC, Singappenn Padai, Cyber Crime
+	// Wing …) from the category + its sub-type (crimeType / incidentType). "" when
+	// no specialised wing applies — the issue stays with the department + station.
+	wingSlug := policedata.WingForIssue(in.CategorySlug, mapAttrString(in.Attributes, "crimeType"), mapAttrString(in.Attributes, "incidentType"))
+
+	// Waterbody reports are tagged to the water asset they are about. An explicit
+	// asset (reported from a waterbody page) wins; otherwise a located report is
+	// tagged to the nearest active asset within 2 km. Best-effort: reports away
+	// from any mapped waterbody simply stay untagged.
+	waterAssetID := in.WaterAssetID
+	if waterAssetID == 0 && waterAssetCategories[in.CategorySlug] && in.Latitude != 0 && in.Longitude != 0 {
+		if id, wErr := s.nearestWaterAssetID(ctx, in.Latitude, in.Longitude, 2.0); wErr == nil {
+			waterAssetID = id
+		}
+	}
+
+	// Local-body routing: urban civic categories (streetlights, water, drainage,
+	// town roads …) are executed by the City Corporation / Municipality that
+	// contains the point, not the state department. Best-effort — a rural point
+	// resolves to no body and stays with its department (Rural Development).
+	var localBodyID int
+	if localBodyRoutableCategories[in.CategorySlug] && in.Latitude != 0 && in.Longitude != 0 {
+		if id, lErr := s.resolveLocalBodyID(ctx, in.Latitude, in.Longitude, in.DistrictID); lErr == nil {
+			localBodyID = id
+		}
+	}
+
+	// Ward jurisdiction: every located report is tagged with the ULB ward that
+	// contains it (finest urban unit — rural points fall in no ward polygon and
+	// rely on village_id instead). Unconditional, unlike local-body ROUTING above:
+	// knowing the ward is jurisdiction information, not an executing-authority
+	// decision, so it applies to every category. Best-effort.
+	var wardID int
+	if in.Latitude != 0 && in.Longitude != 0 {
+		if id, wErr := s.resolveWardID(ctx, in.Latitude, in.Longitude); wErr == nil {
+			wardID = id
+		}
+	}
+
+	// Delivery-agency routing: the statewide board that actually works the issue
+	// (TANGEDCO / TNPCB / TNCSC). Water/sewerage goes to the board (TWAD, or
+	// CMWSSB in Chennai) only when no urban local body owns the location — inside
+	// a corporation the local body above is the executing authority.
+	deliveryAgencySlug := deliverydata.AgencyForCategory(in.CategorySlug)
+	if deliveryAgencySlug == "" && localBodyID == 0 && deliverydata.WaterBoardCategory(in.CategorySlug) {
+		deliveryAgencySlug = deliverydata.WaterBoard(s.districtName(ctx, in.DistrictID))
+	}
+
+	return issueRoute{
+		departmentSlug: departmentSlug, policeStationID: policeStationID, wingSlug: wingSlug,
+		waterAssetID: waterAssetID, localBodyID: localBodyID, wardID: wardID,
+		deliveryAgencySlug: deliveryAgencySlug,
+	}, nil
 }
 
 // ruralRerouteCategories are municipal categories that, in a rural (village-level)
@@ -1805,6 +1844,7 @@ func (s *IssueStore) AddUpdate(ctx context.Context, in AddUpdateInput) (*IssueUp
 	if err != nil {
 		return nil, err
 	}
+	s.answerNeedsDetails(ctx, in)
 	// Posting an update is a civic contribution — re-evaluate badges.
 	s.awardBadges(ctx, in.UserID)
 	// Notify the reporter + followers that a new citizen update was posted.
@@ -2045,6 +2085,13 @@ func (s *IssueStore) Get(ctx context.Context, id int, viewerID string) (*IssueDe
 	if err := s.pool.QueryRow(ctx, `SELECT `+issueHasPhotoSQL+`, `+issueHasReplySQL+` FROM issues i WHERE i.id = $1`, id).
 		Scan(&hasPhoto, &hasReply); err == nil {
 		detail.Indexable = issue.IsPublic && IssueIndexable(issue.Description, hasPhoto, hasReply)
+	}
+	if err := s.pool.QueryRow(ctx, `
+		SELECT COALESCE((SELECT o.id FROM issues o WHERE o.id = i.duplicate_of_id AND o.is_public), 0), i.needs_details,
+			i.hidden_reason = '`+issueHiddenDuplicate+`'
+		FROM issues i WHERE i.id = $1`, id).
+		Scan(&detail.DuplicateOfID, &detail.NeedsDetails, &detail.HiddenAsDuplicate); err != nil {
+		return nil, err
 	}
 	detail.IsReporter = issue.ReporterUserID != "" && issue.ReporterUserID == viewerID
 	if !detail.IsReporter {
@@ -2533,7 +2580,7 @@ func (s *IssueStore) Vote(ctx context.Context, issueID int, userID, gate, value 
 		INSERT INTO issue_votes (issue_id, user_id, gate, value)
 		VALUES ($1, $2, $3, $4)
 		ON CONFLICT (issue_id, user_id, gate)
-		DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
+		DO UPDATE SET value = EXCLUDED.value, via_issue_id = NULL, updated_at = now()`,
 		issueID, userID, gate, value); err != nil {
 		return nil, err
 	}
@@ -2546,7 +2593,7 @@ func (s *IssueStore) Vote(ctx context.Context, issueID int, userID, gate, value 
 	// their confirmation verified the issue.
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO issue_follows (issue_id, user_id) VALUES ($1, $2)
-		ON CONFLICT DO NOTHING`, issueID, userID); err != nil {
+		ON CONFLICT (issue_id, user_id) DO UPDATE SET via_issue_id = NULL`, issueID, userID); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(ctx); err != nil {
@@ -2728,9 +2775,11 @@ func (s *IssueStore) issueMeta(ctx context.Context, issueID int) issueMeta {
 	return m
 }
 
-// followerIDs returns the user ids watching an issue.
+// followerIDs returns the user ids watching an issue. A hidden issue has none:
+// its followers can no longer open it, so its news goes to the reporter only.
 func (s *IssueStore) followerIDs(ctx context.Context, issueID int) []string {
-	rows, err := s.pool.Query(ctx, `SELECT user_id::text FROM issue_follows WHERE issue_id = $1`, issueID)
+	rows, err := s.pool.Query(ctx, `SELECT f.user_id::text FROM issue_follows f
+		JOIN issues i ON i.id = f.issue_id AND i.is_public WHERE f.issue_id = $1`, issueID)
 	if err != nil {
 		return nil
 	}
@@ -2789,7 +2838,8 @@ func (s *IssueStore) notifyReporter(ctx context.Context, issueID int, actorID, n
 // Follow makes the user watch an issue (idempotent).
 func (s *IssueStore) Follow(ctx context.Context, issueID int, userID string) (*IssueDetail, error) {
 	if _, err := s.pool.Exec(ctx,
-		`INSERT INTO issue_follows (issue_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+		`INSERT INTO issue_follows (issue_id, user_id) VALUES ($1, $2)
+		 ON CONFLICT (issue_id, user_id) DO UPDATE SET via_issue_id = NULL`,
 		issueID, userID); err != nil {
 		return nil, err
 	}
@@ -2822,9 +2872,14 @@ func (s *IssueStore) SetVisibility(ctx context.Context, issueID int, userID stri
 		return nil, ErrVisibilityLocked
 	}
 	// The lock is re-checked in the UPDATE so a concurrent admin lock still wins.
+	// Hiding makes it the reporter's own choice: a review that had hidden the
+	// report no longer decides when it is public (hidden_reason), and its lock goes.
+	// A linked duplicate is never published from here; an admin undoes the link.
 	tag, err := s.pool.Exec(ctx,
-		`UPDATE issues SET is_public = $3, updated_at = now()
-		 WHERE id = $1 AND reporter_user_id = $2 AND NOT ($3 AND COALESCE(visibility_locked, FALSE))`,
+		`UPDATE issues SET is_public = $3, updated_at = now(),
+			visibility_locked = visibility_locked AND hidden_reason = '', hidden_reason = ''
+		 WHERE id = $1 AND reporter_user_id = $2
+		   AND NOT ($3 AND (COALESCE(visibility_locked, FALSE) OR duplicate_of_id IS NOT NULL))`,
 		issueID, userID, isPublic)
 	if err != nil {
 		return nil, err
@@ -2842,15 +2897,31 @@ func (s *IssueStore) SetVisibility(ctx context.Context, issueID int, userID stri
 // issue and lock it so its reporter cannot change it back. Hiding always locks
 // (a moderator hid it for a reason); making it public clears the lock. Returns
 // ErrIssueNotFound for an unknown id.
-func (s *IssueStore) AdminSetVisibility(ctx context.Context, issueID int, isPublic bool) error {
-	tag, err := s.pool.Exec(ctx,
-		`UPDATE issues SET is_public = $2, visibility_locked = NOT $2, updated_at = now() WHERE id = $1`,
-		issueID, isPublic)
+//
+// Publishing a report that was hidden as a duplicate undoes the whole link, so
+// supporters copied to the original are taken back too.
+func (s *IssueStore) AdminSetVisibility(ctx context.Context, issueID int, isPublic bool, actorID string) error {
+	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return err
 	}
-	if tag.RowsAffected() == 0 {
-		return ErrIssueNotFound
+	defer func() { _ = tx.Rollback(ctx) }()
+	r, err := lockReviewIssue(ctx, tx, issueID)
+	if err != nil {
+		return err
+	}
+	if isPublic && r.duplicateOf != 0 {
+		if err := undoDuplicate(ctx, tx, issueID, r, actorID); err != nil {
+			return err
+		}
+	}
+	if _, err := tx.Exec(ctx,
+		`UPDATE issues SET is_public = $2, visibility_locked = NOT $2, hidden_reason = '', updated_at = now() WHERE id = $1`,
+		issueID, isPublic); err != nil {
+		return err
+	}
+	if err := tx.Commit(ctx); err != nil {
+		return err
 	}
 	if err := s.SyncIssueMedia(context.WithoutCancel(ctx), issueID); err != nil {
 		slog.Warn("issue media: sync after moderator visibility change", "issue", issueID, "err", err)
@@ -2893,8 +2964,8 @@ func (s *IssueStore) AddPlatformReply(ctx context.Context, issueID int, adminUse
 	return u, nil
 }
 
-// ListFollowed returns the issues a user watches, newest first.
-// ListFollowed returns the issues a citizen follows, newest first. cursor is the
+// ListFollowed returns the issues a citizen follows and may still see, newest
+// first. cursor is the
 // shared opaque keyset token (see EncodeCursor/DecodeCursor); when empty, offset
 // paging is used unchanged. Returns the same (items, nextCursor, hasMore) shape
 // as List.
@@ -2903,7 +2974,7 @@ func (s *IssueStore) ListFollowed(ctx context.Context, userID string, limit, off
 		limit = 50
 	}
 	base := issueSelect + `
-		JOIN issue_follows f ON f.issue_id = i.id AND f.user_id = $1`
+		JOIN issue_follows f ON f.issue_id = i.id AND f.user_id = $1 AND (i.is_public OR i.reporter_user_id = $1)`
 
 	var query string
 	var args []any
@@ -3083,12 +3154,14 @@ func (s *IssueStore) AddOfficialReply(ctx context.Context, issueID int, userID, 
 // Confidential issues (corruption, crime, women-safety) ARE included: the concerned
 // department must be able to view and resolve them. Reporter identity is always
 // anonymised in the queue (see hideReporter), and these issues never appear on the
-// public board — so confidentiality to the public is preserved.
+// public board — so confidentiality to the public is preserved. A report linked to
+// the one it repeats is left out: the original is the one case to work.
 const officialScopeSubquery = `
 	SELECT i2.id FROM issues i2
 	JOIN official_assignments oa ON oa.user_id = $1 AND oa.active
 		AND oa.department_slug = i2.department_slug
-		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id)`
+		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id)
+	WHERE i2.duplicate_of_id IS NULL`
 
 // OfficialScopeWhere builds the officialScopeSubquery WHERE fragment for an
 // arbitrary table alias and starting placeholder position — the single source of
@@ -3101,7 +3174,8 @@ func OfficialScopeWhere(alias string, argStart int) (string, []any) {
 	SELECT i2.id FROM issues i2
 	JOIN official_assignments oa ON oa.user_id = $%d AND oa.active
 		AND oa.department_slug = i2.department_slug
-		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id)`, argStart)
+		AND (oa.district_id IS NULL OR oa.district_id = i2.district_id)
+	WHERE i2.duplicate_of_id IS NULL`, argStart)
 	return alias + ".id IN (" + sub + ")", nil
 }
 
@@ -3112,7 +3186,7 @@ func OfficialScopeWhere(alias string, argStart int) (string, []any) {
 // (state-lead) case, just without the official_assignments join. argStart is the
 // placeholder number to bind the department slug to (usually 1).
 func DepartmentScopeWhere(alias string, argStart int) string {
-	return fmt.Sprintf("%s.department_slug = $%d", alias, argStart)
+	return fmt.Sprintf("%s.department_slug = $%d AND %s.duplicate_of_id IS NULL", alias, argStart, alias)
 }
 
 // OfficialCovers reports whether the user has an active official assignment whose

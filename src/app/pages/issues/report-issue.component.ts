@@ -381,7 +381,7 @@ import { LiveSourceComponent } from '../../shared/live-contacts/live-contacts.co
         }
 
         <div class="field">
-          <label for="title">{{ i18n.t('Title') }} <span class="label-hint">{{ i18n.t("optional — we'll add one if you skip it") }}</span></label>
+          <label for="title">{{ i18n.t('What is wrong?') }} <span class="label-hint">{{ selectedCategory()?.confidential ? i18n.t('optional') : i18n.t('one line, or add a photo below') }}</span></label>
           <input hlmInput id="title" name="title" type="text" [(ngModel)]="title" maxlength="160"
             [placeholder]="isCorruption ? i18n.t('e.g. Bribe demanded at RTO for vehicle registration') : i18n.t('e.g. Large pothole on Anna Salai near bus stop')" />
         </div>
@@ -1699,9 +1699,15 @@ export class ReportIssueComponent implements OnInit, OnDestroy {
       this.error.set(this.i18n.t('Please share your location or select your assembly constituency — it is required so your issue appears on the map.'));
       return;
     }
+    // A category alone tells nobody what to fix: ask for one line or a photo.
+    // Confidential reports ask what happened in their own fields.
+    if (!this.selectedCategory()?.confidential && !this.title.trim() && !this.description.trim() && !this.photoPublicUrl) {
+      this.error.set(this.i18n.t('Please say in one line what is wrong, or add a photo.'));
+      return;
+    }
     this.submitting.set(true);
 
-    // Title is optional — auto-derive from the category (+ area) when left blank.
+    // With only a photo or a description, the title comes from the category (+ area).
     const cat = this.selectedCategory();
     const where = this.acs().find((a) => a.id === this.acId)?.name;
     const autoTitle = cat ? (where ? `${cat.name} — ${where}` : cat.name) : 'Civic issue';

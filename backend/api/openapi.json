@@ -1289,6 +1289,202 @@
         }
       }
     },
+    "/api/v1/admin/issues/{id}": {
+      "patch": {
+        "operationId": "adminCorrectIssue",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Correct a report's category, place or department, or rebuild a title the app made up; the reporter's own words are never changed",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "categorySlug": {
+                    "type": "string"
+                  },
+                  "departmentSlug": {
+                    "type": "string"
+                  },
+                  "placeFromGps": {
+                    "type": "boolean"
+                  },
+                  "dropGps": {
+                    "type": "boolean"
+                  },
+                  "acId": {
+                    "type": "integer"
+                  },
+                  "autoTitle": {
+                    "type": "boolean"
+                  },
+                  "undo": {
+                    "type": "boolean",
+                    "description": "Puts back everything the last correction changed; stands alone"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/issues/{id}/duplicate": {
+      "put": {
+        "operationId": "adminSetIssueDuplicate",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Link a report to the earlier one it repeats, or undo the link with 0",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "duplicateOfId": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "duplicateOfId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/issues/{id}/needs-details": {
+      "put": {
+        "operationId": "adminSetIssueNeedsDetails",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Mark a report that does not say enough to act on, optionally hiding it until its reporter adds details",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "needed": {
+                    "type": "boolean"
+                  },
+                  "hide": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "needed"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueDetail"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/issues/{id}/platform-reply": {
       "post": {
         "operationId": "adminIssuePlatformReply",
@@ -16626,6 +16822,14 @@
               },
               "departmentName": {
                 "type": "string"
+              },
+              "duplicateOfId": {
+                "type": "integer",
+                "description": "The earlier report this one repeats."
+              },
+              "needsDetails": {
+                "type": "boolean",
+                "description": "The report does not say enough to act on."
               },
               "indexable": {
                 "type": "boolean",

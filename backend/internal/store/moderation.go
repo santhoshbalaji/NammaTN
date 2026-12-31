@@ -198,9 +198,11 @@ func (s *ModerationStore) ResolveFlags(ctx context.Context, targetType, targetID
 }
 
 // HideIssue removes an issue from public view (admin moderation) and locks it,
-// so the reporter cannot make it public again. Callers pass a validated integer id.
+// so the reporter cannot make it public again. It is now a person's decision, not
+// a review's (hidden_reason), so no review action can publish it. Callers pass a
+// validated integer id.
 func (s *ModerationStore) HideIssue(ctx context.Context, issueID int) error {
-	_, err := s.pool.Exec(ctx, `UPDATE issues SET is_public=false, visibility_locked=true WHERE id=$1`, issueID)
+	_, err := s.pool.Exec(ctx, `UPDATE issues SET is_public=false, visibility_locked=true, hidden_reason='' WHERE id=$1`, issueID)
 	return err
 }
 

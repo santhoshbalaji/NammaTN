@@ -205,7 +205,7 @@ func TestModeratorVisibilityLock(t *testing.T) {
 	}
 
 	// Moderator hide: hidden and locked.
-	if err := s.AdminSetVisibility(ctx, id, false); err != nil {
+	if err := s.AdminSetVisibility(ctx, id, false, ""); err != nil {
 		t.Fatalf("admin hide: %v", err)
 	}
 	d, err := s.Get(ctx, id, reporterID)
@@ -246,13 +246,13 @@ func TestModeratorVisibilityLock(t *testing.T) {
 	}
 
 	// Admin makes it public again: the lock is cleared.
-	if err := s.AdminSetVisibility(ctx, id, true); err != nil {
+	if err := s.AdminSetVisibility(ctx, id, true, ""); err != nil {
 		t.Fatalf("admin publish: %v", err)
 	}
 	if d, err := s.Get(ctx, id, reporterID); err != nil || !d.IsPublic || d.VisibilityLocked {
 		t.Fatalf("after admin publish: %+v, %v", d, err)
 	}
-	if err := s.AdminSetVisibility(ctx, -1, false); !errors.Is(err, ErrIssueNotFound) {
+	if err := s.AdminSetVisibility(ctx, -1, false, ""); !errors.Is(err, ErrIssueNotFound) {
 		t.Errorf("admin hide of a missing report: err = %v, want ErrIssueNotFound", err)
 	}
 }

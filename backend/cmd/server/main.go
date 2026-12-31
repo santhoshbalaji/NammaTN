@@ -2079,6 +2079,11 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// reply as the site (not as the government).
 			r.Put("/admin/issues/{id}/visibility", issueHandler.AdminSetVisibility)
 			r.Post("/admin/issues/{id}/platform-reply", issueHandler.PlatformReply)
+			// Corrections by the daily review: category, place, department, duplicates
+			// and reports that say too little. Never the reporter's own words.
+			r.Patch("/admin/issues/{id}", issueHandler.AdminCorrect)
+			r.Put("/admin/issues/{id}/duplicate", issueHandler.AdminSetDuplicate)
+			r.Put("/admin/issues/{id}/needs-details", issueHandler.AdminSetNeedsDetails)
 
 			// UGC moderation queue: list content with open flags, and hide / remove /
 			// dismiss a flagged item (App Store Guideline 1.2 takedown workflow).
