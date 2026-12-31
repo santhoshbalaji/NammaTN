@@ -41,7 +41,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@a
  *   an AC number) goes in the rail, not the header.
  * - Header actions, in this order (enforced by `order`): `.dt-link`
  *   secondary outline buttons (at most two) · one `.dt-primary` red
- *   "Report an issue here" that pre-fills /report with this record. Pages
+ *   "Report an issue here" that pre-fills /report with this record (first in
+ *   the row with `.dt-primary--first`: the police pages). Pages
  *   that are not a reportable place (a Minister, the timeline) have no
  *   primary. Staff-only actions (manage) are `.dt-link`s.
  * - Source / as-of: `ui-source-note` — in the header `[meta]` for the record,
@@ -92,6 +93,8 @@ import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@a
     @media (max-width: 767.98px) { ui-detail-page .dt-head .ui-ph-actions > [hlmBtn] { min-height: 2.75rem; } }
     ui-detail-page .dt-head .ui-ph-actions > .dt-link { order: 2; }
     ui-detail-page .dt-head .ui-ph-actions > .dt-primary { order: 3; }
+    /* Police pages: reporting first, so it is seen on a phone. */
+    ui-detail-page .dt-head .ui-ph-actions > .dt-primary--first { order: 1; }
     ui-detail-page .dt-head ui-source-note { margin-top: var(--ds-space-xs); }
     /* Meta line: icon + text items, wrapping. */
     ui-detail-page .dt-meta {

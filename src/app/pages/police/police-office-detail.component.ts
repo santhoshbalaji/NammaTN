@@ -10,6 +10,7 @@ import { PoliceOfficer, PoliceStationRecord, PoliceUnit } from '../../core/polic
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
 import { AreaLinksComponent } from '../../shared/area/area-links.component';
+import { NextStepsComponent } from '../../shared/area/next-steps.component';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { BreadcrumbComponent } from '../../ui/detail/breadcrumb.component';
@@ -28,7 +29,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
 /**
  * /police/offices/:id — one police office (district / city / special unit) on
  * `ui-detail-page`: breadcrumb, header (coverage meta line, abbreviation + type
- * badges, its stations, the red "Report an issue here" for its district), the
+ * badges, the red "Report a problem" for its district first, its stations), the
  * KPI strip, the officer roster as person cards (numbers fetched live from the
  * TN Police directory), the full structure of posts (filled and vacant, with
  * sub-divisions and their stations) and the right rail (head of office, its stations).
@@ -40,7 +41,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
     FollowDistrictComponent,
     RouterLink, LucideChevronRight, LucideMapPin, LucideMegaphone, LucideUsers, LiveContactComponent, LiveSourceComponent,
     HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DisplayCasePipe, ListCardComponent,
-    NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
+    NextStepsComponent, NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
   ],
   template: `
     <ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Police office')">
@@ -60,8 +61,8 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
               <ng-container actions>
                 @if (u.districtName; as name) { <app-follow-district class="dt-link" [district]="districtRef(name)" /> }
                 <a hlmBtn variant="outline" size="sm" class="dt-link" routerLink="/police/stations" [queryParams]="{ districtId: u.revenueDistrictId }">{{ i18n.t('Police stations') }}</a>
-                <a hlmBtn size="sm" class="dt-primary" routerLink="/report" [queryParams]="{ districtId: u.revenueDistrictId }">
-                  <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+                <a hlmBtn size="sm" class="dt-primary dt-primary--first" routerLink="/report" [queryParams]="{ districtId: u.revenueDistrictId }">
+                  <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report a problem') }}
                 </a>
               </ng-container>
             }
@@ -125,6 +126,8 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
                 }
                 <app-live-source foot [set]="contacts()" />
               </ui-panel>
+
+              @if (u.districtName; as name) { <app-next-steps [district]="name" [districtId]="u.revenueDistrictId" /> }
 
               @if (u.districtName; as name) { <app-area-links [district]="name" [districtId]="u.revenueDistrictId" /> }
 

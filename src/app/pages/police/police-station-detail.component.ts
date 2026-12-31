@@ -15,6 +15,7 @@ import { TimeAgoPipe } from '../../shared/format/time-ago.pipe';
 import { LiveContactSet, LiveContactsService } from '../../core/live-contacts/live-contacts.service';
 import { LiveContactComponent, LiveSourceComponent } from '../../shared/live-contacts/live-contacts.component';
 import { AreaLinksComponent } from '../../shared/area/area-links.component';
+import { NextStepsComponent } from '../../shared/area/next-steps.component';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { ListCardComponent } from '../../ui/list-card.component';
@@ -31,11 +32,12 @@ import { PoliceChainComponent } from './police-chain.component';
 
 /**
  * /police/stations/:id — one station on `ui-detail-page`: breadcrumb, header
- * (place meta line, type badge, its police office, the red "Report an issue
- * here"), the Zero-FIR notice, a KPI strip, main panels (linked issues,
- * officers and district command as person cards with live numbers from the TN
- * Police directory, official e-services) and the right rail (location mini map
- * + address, helplines).
+ * (the red "Report a problem" and "Follow" first, a place line that links its
+ * police office, type badge), the Zero-FIR notice, main panels (officers, linked
+ * issues when there are any, what to do next, jobs and benefits, senior
+ * officers with live numbers from the TN Police directory, the district's
+ * other pages, official e-services) and the right rail (location mini map +
+ * address, helplines).
  */
 @Component({
   selector: 'app-police-station-detail',
@@ -58,6 +60,7 @@ import { PoliceChainComponent } from './police-chain.component';
     DetailPageComponent,
     DisplayCasePipe,
     ListCardComponent,
+    NextStepsComponent,
     NoticeComponent,
     PageHeaderComponent,
     PanelComponent,
@@ -76,18 +79,16 @@ import { PoliceChainComponent } from './police-chain.component';
           <ui-page-header class="dt-head" [title]="i18n.pick(d.name, d.nameLocal) | displayCase"
             [subtitle]="i18n.lang() === 'ta' ? '' : (d.nameLocal || '')">
             @if (placeLine(d)) {
-              <p meta class="dt-meta"><span><svg lucideMapPin aria-hidden="true"></svg>{{ placeLine(d) }}</span></p>
+              <p meta class="dt-meta"><span><svg lucideMapPin aria-hidden="true"></svg>{{ placeLine(d) }}</span>
+                @if (d.unitId) { <a [routerLink]="['/police/offices', d.unitId]">{{ i18n.t('Police office') }}</a> }</p>
             }
             <div meta class="dt-badges">
               <span hlmBadge [variant]="d.stationType === 'all_women' ? 'critical' : 'secondary'">{{ i18n.t(typeLabel(d.stationType)) }}</span>
             </div>
-            @if (d.unitId) {
-              <a actions hlmBtn variant="outline" size="sm" class="dt-link" [routerLink]="['/police/offices', d.unitId]">{{ i18n.t('Police office') }}</a>
-            }
             @if (d.districtName; as name) { <app-follow-district actions class="dt-link" [district]="districtRef(name)" /> }
-            <a actions hlmBtn size="sm" class="dt-primary" routerLink="/report"
+            <a actions hlmBtn size="sm" class="dt-primary dt-primary--first" routerLink="/report"
               [queryParams]="{ policeStationId: d.id, station: d.name, facility: d.name, districtId: d.districtId, lat: d.latitude, lng: d.longitude, locationText: d.name }">
-              <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report an issue here') }}
+              <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report a problem') }}
             </a>
           </ui-page-header>
 
@@ -96,30 +97,8 @@ import { PoliceChainComponent } from './police-chain.component';
             {{ i18n.t('For a crime in progress, call 112. You can file a complaint at any/nearest station (Zero-FIR) — accurate station mapping is for guidance only.') }}
           </ui-notice>
 
-          <div class="dt-kpis" role="group" [attr.aria-label]="i18n.t('Police station')">
-            <ui-stat-tile wrap [value]="issuesLoading() ? null : issueCountLabel()" [loading]="issuesLoading()" [label]="i18n.t('Issues at this station')" />
-            <ui-stat-tile wrap [value]="d.officers.length || '—'" [label]="i18n.t('Officers at this station')" />
-            <ui-stat-tile wrap [value]="d.contacts.length || '—'" [label]="i18n.t('Senior officers to escalate to')" />
-          </div>
-
           <div class="dt-body">
             <div class="dt-main">
-              <!-- Issues reported about / routed to this station -->
-              <ui-panel [title]="i18n.t('Issues at this station')" [level]="2">
-                <ui-async [state]="issuesState()" skeleton="cards" [skeletonRows]="2" [emptyText]="i18n.t('No issues linked to this station yet.')">
-                  <ul class="dt-list">
-                    @for (issue of reportedIssues(); track issue.id) {
-                      <li>
-                        <ui-list-card dense chevron [title]="issue.title" [link]="['/issues', issue.id]" [trailing]="'' + (issue.createdAt | timeAgo)" [level]="3">
-                          <ng-container badges><app-issue-status-badge [status]="issue.displayStatus" /></ng-container>
-                          <ng-container meta>@if (issue.categoryName) { <span>{{ issue.categoryName }}</span> }</ng-container>
-                        </ui-list-card>
-                      </li>
-                    }
-                  </ul>
-                </ui-async>
-              </ui-panel>
-
               <!-- Officers reconciled to this specific station (the SHO / posted staff) -->
               <ui-panel [title]="i18n.t('Officers at this station')" [level]="2" [count]="d.officers.length || null">
                 <ui-async [state]="d.officers.length ? 'ready' : 'empty'" [emptyText]="i18n.t('No officers on record for this station yet.')">
@@ -140,10 +119,28 @@ import { PoliceChainComponent } from './police-chain.component';
                 <app-live-source foot [set]="contacts()" />
               </ui-panel>
 
+              <!-- Reports about this station; no empty box when there are none -->
+              @if (reportedIssues().length) {
+                <ui-panel [title]="i18n.t('Issues at this station')" [level]="2" [count]="issueCountLabel()">
+                  <ul class="dt-list">
+                    @for (issue of reportedIssues(); track issue.id) {
+                      <li>
+                        <ui-list-card dense chevron [title]="issue.title" [link]="['/issues', issue.id]" [trailing]="'' + (issue.createdAt | timeAgo)" [level]="3">
+                          <ng-container badges><app-issue-status-badge [status]="issue.displayStatus" /></ng-container>
+                          <ng-container meta>@if (issue.categoryName) { <span>{{ issue.categoryName }}</span> }</ng-container>
+                        </ui-list-card>
+                      </li>
+                    }
+                  </ul>
+                </ui-panel>
+              }
+
+              @if (d.districtName; as name) { <app-next-steps [district]="name" [districtId]="d.districtId" [place]="i18n.pick(d.name, d.nameLocal) | displayCase" servicesAnchor="police-services" /> }
+
               <!-- Escalation contacts (parent unit command officers) -->
               @if (d.contacts.length) {
-                <ui-panel [title]="i18n.t('District command')" [level]="2" [count]="d.contacts.length"
-                  [description]="i18n.t('Senior officers to escalate to') + (d.unitName ? ' (' + (d.unitName | displayCase) + ')' : '') + '.'">
+                <ui-panel [title]="i18n.t('Senior officers')" [level]="2" [count]="d.contacts.length"
+                  [description]="(d.unitName ?? '') | displayCase">
                   <ul class="dt-list">
                     @for (o of d.contacts; track o.id) {
                       <li>
@@ -164,7 +161,7 @@ import { PoliceChainComponent } from './police-chain.component';
               @if (d.districtName; as name) { <app-area-links [district]="name" [districtId]="d.districtId" /> }
 
               <!-- Official TN Police e-services -->
-              <ui-panel [title]="i18n.t('Official TN Police services')" [level]="2"
+              <ui-panel id="police-services" class="ps-anchor" [title]="i18n.t('Official TN Police services')" [level]="2"
                 [description]="i18n.t('Register/track an FIR or complaint on the official portal.')">
                 <ul class="dt-list">
                   @for (s of eservices; track s.url) {
@@ -211,6 +208,7 @@ import { PoliceChainComponent } from './police-chain.component';
   styles: [
     `
       :host { display: block; }
+      .ps-anchor { scroll-margin-top: 5rem; }
       /* Restyle only (the component fetches the number): keep every number whole. */
       .tel-whole ::ng-deep .lc-link { white-space: nowrap; overflow-wrap: normal; font-weight: 600; }
       .ps-helplines { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-xs); }
@@ -243,12 +241,9 @@ export class PoliceStationDetailComponent implements OnInit {
   /** Station officers' phones, fetched live from the TN Police directory via the parent unit. */
   readonly contacts = signal<LiveContactSet | null>(null);
   readonly reportedIssues = signal<Issue[]>([]);
-  readonly issuesLoading = signal(true);
 
   readonly alertIcon = LucideTriangleAlert;
   readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.error() ? 'error' : 'ready'));
-  readonly issuesState = computed<AsyncState>(() =>
-    this.issuesLoading() ? 'loading' : this.reportedIssues().length ? 'ready' : 'empty');
 
   readonly eservices = POLICE_ESERVICES;
   readonly helplines = POLICE_HELPLINES;
@@ -258,9 +253,9 @@ export class PoliceStationDetailComponent implements OnInit {
     return POLICE_STATION_TYPE_LABELS[t] ?? t.replace(/_/g, ' ');
   }
 
-  /** "Taluk · District · Unit" under the title. */
+  /** "Taluk · District" under the title. */
   placeLine(d: PoliceStationDetail): string {
-    return distinctParts([d.talukName, d.districtName, d.unitName]).join(' · ');
+    return distinctParts([d.talukName, d.districtName]).join(' · ');
   }
 
   readonly initials = nameInitials;
@@ -282,11 +277,9 @@ export class PoliceStationDetailComponent implements OnInit {
       this.error.set(this.i18n.t('Invalid station.'));
       this.loading.set(false);
       this.meta.noindex();
-      this.issuesLoading.set(false);
       return;
     }
     this.loading.set(true);
-    this.issuesLoading.set(true);
     this.police.station(id).subscribe({
       next: (d) => {
         this.detail.set(d);
@@ -302,11 +295,8 @@ export class PoliceStationDetailComponent implements OnInit {
       },
     });
     this.issues.list({ policeStationId: id, sort: 'recent', limit: 10 }).subscribe({
-      next: (list) => {
-        this.reportedIssues.set(list);
-        this.issuesLoading.set(false);
-      },
-      error: () => this.issuesLoading.set(false),
+      next: (list) => this.reportedIssues.set(list),
+      error: () => undefined, // the page is whole without them
     });
   }
 }

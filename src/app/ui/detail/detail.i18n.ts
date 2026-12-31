@@ -34,6 +34,7 @@ export const DETAIL_TA: Readonly<Record<string, string>> = {
   'Peak demand or capacity is not published for this substation.': 'இந்தத் துணை மின்நிலையத்தின் உச்சத் தேவை அல்லது திறன் வெளியிடப்படவில்லை.',
   'Public record': 'பொதுப் பதிவு',
   'Quarry / lease': 'குவாரி / குத்தகை',
+  'Senior officers': 'மூத்த அதிகாரிகள்',
   'Responsible authority': 'பொறுப்பான அதிகார அமைப்பு',
   // Department budget page (/departments/:slug/budget)
   'All department budgets': 'அனைத்துத் துறைகளின் நிதிநிலை',

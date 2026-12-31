@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
-import { Observable, firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom, shareReplay } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { I18nService } from '../i18n/i18n.service';
 import { AREA_ALERTS, BrowserPushService, type AlertState } from '../push/browser-push.service';
@@ -33,8 +33,19 @@ export class AreaService {
   /** Alerts are being turned on: it can take some seconds, and unfollowing meanwhile would undo it. */
   readonly turningOn = signal(false);
 
+  private shared?: { district: string; at: number; news: Observable<AreaNews> };
+
   news(district: string): Observable<AreaNews> {
     return this.http.get<AreaNews>(`${this.api}/areas/${encodeURIComponent(district)}`);
+  }
+
+  /** The same news for several parts of one page: one request, kept for a minute. */
+  sharedNews(district: string): Observable<AreaNews> {
+    const now = Date.now();
+    if (this.shared?.district !== district || now - this.shared.at > 60_000) {
+      this.shared = { district, at: now, news: this.news(district).pipe(shareReplay(1)) };
+    }
+    return this.shared.news;
   }
 
   dams(): Observable<DamList> {
