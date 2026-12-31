@@ -8,6 +8,8 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgxpool"
+
 	"nammatn/backend/internal/storage"
 )
 
@@ -70,53 +72,65 @@ type issueMediaRef struct {
 // bucket when hidden, public bucket when public. Idempotent; safe to call after
 // any change. A photo missing from both buckets is left as is (logged).
 //
-// Somebody may hide or publish the report while its photos move, and their own
-// sync then finds nothing to do yet. So the last to finish looks again.
+// One sync at a time per report, on any server: two that cross could each delete
+// the copy the other had just made. Visibility is read under the lock, so whoever
+// hides the report while its photos move has the last word.
 func (s *IssueStore) SyncIssueMedia(ctx context.Context, issueID int) error {
 	m := currentPrivateMedia()
 	if m == nil {
 		return nil
 	}
-	const passes = 5
-	for range passes {
-		used, err := s.syncIssueMediaOnce(ctx, m, issueID)
-		var now bool
-		if scanErr := s.pool.QueryRow(ctx, `SELECT COALESCE(is_public, TRUE) FROM issues WHERE id = $1`, issueID).Scan(&now); scanErr != nil {
-			return errors.Join(err, scanErr)
-		}
-		if now == used {
-			return err
-		}
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+	// Everything below runs on this one connection, so waiting syncs never starve
+	// the one that holds the lock.
+	conn, err := s.pool.Acquire(ctx)
+	if err != nil {
+		return err
 	}
-	return fmt.Errorf("issue media: visibility of %d kept changing", issueID)
+	defer conn.Release()
+	if _, err := conn.Exec(ctx, `SELECT pg_advisory_lock($1, $2)`, issueMediaLock, issueID); err != nil {
+		// It may have been granted as the wait was cut short: drop the session.
+		_ = conn.Conn().Close(context.WithoutCancel(ctx))
+		return err
+	}
+	defer func() {
+		if _, err := conn.Exec(context.WithoutCancel(ctx), `SELECT pg_advisory_unlock($1, $2)`, issueMediaLock, issueID); err != nil {
+			_ = conn.Conn().Close(context.WithoutCancel(ctx))
+		}
+	}()
+	return syncIssueMedia(ctx, conn, m, issueID)
 }
 
-// syncIssueMediaOnce is one pass; it returns the visibility it worked to.
-func (s *IssueStore) syncIssueMediaOnce(ctx context.Context, m storage.PrivateMedia, issueID int) (isPublic bool, err error) {
+// issueMediaLock is the advisory-lock class of SyncIssueMedia ("IMED").
+const issueMediaLock = 0x494d4544
+
+func syncIssueMedia(ctx context.Context, conn *pgxpool.Conn, m storage.PrivateMedia, issueID int) error {
+	var isPublic bool
 	var photo, fixed string
-	err = s.pool.QueryRow(ctx,
+	err := conn.QueryRow(ctx,
 		`SELECT COALESCE(is_public, TRUE), COALESCE(photo_url,''), COALESCE(fixed_photo_url,'') FROM issues WHERE id = $1`,
 		issueID).Scan(&isPublic, &photo, &fixed)
 	if err != nil {
-		return isPublic, err
+		return err
 	}
 	refs := []issueMediaRef{{"issues.photo_url", issueID, photo}, {"issues.fixed_photo_url", issueID, fixed}}
-	rows, err := s.pool.Query(ctx, `SELECT id, photo_url FROM issue_updates WHERE issue_id = $1 AND COALESCE(photo_url,'') <> ''`, issueID)
+	rows, err := conn.Query(ctx, `SELECT id, photo_url FROM issue_updates WHERE issue_id = $1 AND COALESCE(photo_url,'') <> ''`, issueID)
 	if err != nil {
-		return isPublic, err
+		return err
 	}
 	for rows.Next() {
 		var r issueMediaRef
 		r.table = "issue_updates.photo_url"
 		if err := rows.Scan(&r.id, &r.url); err != nil {
 			rows.Close()
-			return isPublic, err
+			return err
 		}
 		refs = append(refs, r)
 	}
 	rows.Close()
 	if err := rows.Err(); err != nil {
-		return isPublic, err
+		return err
 	}
 
 	var firstErr error
@@ -134,7 +148,7 @@ func (s *IssueStore) syncIssueMediaOnce(ctx context.Context, m storage.PrivateMe
 			key, next, move = k, m.PublicURL(k), m.MakePublic
 		} else {
 			// A photo already recorded as private is checked too: a move that broke
-			// off, or lost a race, can have left a public copy.
+			// off after copying leaves a public copy.
 			k, ok := m.PublicKey(r.url)
 			if !ok {
 				k, ok = m.PrivateKey(r.url)
@@ -154,14 +168,14 @@ func (s *IssueStore) syncIssueMediaOnce(ctx context.Context, m storage.PrivateMe
 			}
 			continue
 		}
-		if err := s.setMediaURL(ctx, r, next); err != nil && firstErr == nil {
+		if err := setMediaURL(ctx, conn, r, next); err != nil && firstErr == nil {
 			firstErr = err
 		}
 	}
-	return isPublic, firstErr
+	return firstErr
 }
 
-func (s *IssueStore) setMediaURL(ctx context.Context, r issueMediaRef, url string) error {
+func setMediaURL(ctx context.Context, conn *pgxpool.Conn, r issueMediaRef, url string) error {
 	var q string
 	switch r.table {
 	case "issues.photo_url":
@@ -173,7 +187,7 @@ func (s *IssueStore) setMediaURL(ctx context.Context, r issueMediaRef, url strin
 	default:
 		return fmt.Errorf("issue media: unknown column %s", r.table)
 	}
-	_, err := s.pool.Exec(ctx, q, r.id, url, r.url)
+	_, err := conn.Exec(ctx, q, r.id, url, r.url)
 	return err
 }
 

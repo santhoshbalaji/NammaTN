@@ -775,6 +775,32 @@ func TestUndoChainWithSharedSupport(t *testing.T) {
 	}
 }
 
+// TestUndoKeepsAnUnfollow: Chitra backed A and B, both linked to C, then stopped
+// following C. Undoing A must not start it again.
+func TestUndoKeepsAnUnfollow(t *testing.T) {
+	f := newReviewFixture(t)
+	ctx := context.Background()
+	chitra := f.user("chitra")
+	a, b, c := f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{}), f.issue(CreateIssueInput{})
+	for _, id := range []int{a, b} {
+		if _, err := f.s.Vote(ctx, id, chitra, "report", "confirm"); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.s.MarkIssueDuplicate(ctx, id, c, f.admin); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := f.s.Unfollow(ctx, c, chitra); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.s.UndoIssueDuplicate(ctx, a, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	if n := f.get(c).ReportConfirms; n != 1 || f.follows(c, chitra) {
+		t.Errorf("confirms %d, follows %v", n, f.follows(c, chitra))
+	}
+}
+
 // TestUndoLinksAtOnce undoes both links of a chain at the same moment.
 func TestUndoLinksAtOnce(t *testing.T) {
 	f := newReviewFixture(t)

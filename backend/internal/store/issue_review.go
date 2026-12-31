@@ -140,7 +140,7 @@ func (s *IssueStore) MarkIssueDuplicate(ctx context.Context, id, ofID int, actor
 	}
 	defer func() { _ = tx.Rollback(ctx) }()
 
-	if _, err := lockLinked(ctx, tx, id, ofID); err != nil {
+	if err := lockLinked(ctx, tx, id, ofID); err != nil {
 		return err
 	}
 	src, err := lockReviewIssue(ctx, tx, id)
@@ -164,7 +164,7 @@ func (s *IssueStore) MarkIssueDuplicate(ctx context.Context, id, ofID int, actor
 		return IssueReviewError("the original is already fixed, so this may be a new problem")
 	}
 
-	if err := copySupport(ctx, tx, []int{id}, ofID, nil); err != nil {
+	if err := copySupport(ctx, tx, []int{id}, ofID, nil, nil); err != nil {
 		return err
 	}
 	if err := recomputeGate(ctx, tx, ofID, "report"); err != nil {
@@ -224,11 +224,11 @@ func (s *IssueStore) UndoIssueDuplicate(ctx context.Context, id int, actorID str
 }
 
 // copySupport lets the followers, reporters and confirmers of some duplicates count
-// on the report they lead to, or only the given users. Each row remembers the
+// on the report they lead to; followers and voters, when set, limit it to those users. Each row remembers the
 // duplicate it came from; support that reached a duplicate from an earlier one
 // keeps that source, so undoing the earlier link still finds it. What a person did
 // on the report itself is never touched, and its own reporter is left out.
-func copySupport(ctx context.Context, tx pgx.Tx, from []int, to int, users []string) error {
+func copySupport(ctx context.Context, tx pgx.Tx, from []int, to int, followers, voters []string) error {
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO issue_follows (issue_id, user_id, via_issue_id)
 		SELECT $2, u, via FROM (
@@ -238,7 +238,7 @@ func copySupport(ctx context.Context, tx pgx.Tx, from []int, to int, users []str
 		) people
 		WHERE ($3::text[] IS NULL OR u::text = ANY($3)) AND via <> $2
 		  AND u IS DISTINCT FROM (SELECT reporter_user_id FROM issues WHERE id = $2)
-		ORDER BY via ON CONFLICT DO NOTHING`, from, to, users); err != nil {
+		ORDER BY via ON CONFLICT DO NOTHING`, from, to, followers); err != nil {
 		return err
 	}
 	_, err := tx.Exec(ctx, `
@@ -247,35 +247,43 @@ func copySupport(ctx context.Context, tx pgx.Tx, from []int, to int, users []str
 		WHERE issue_id = ANY($1) AND gate = 'report' AND value = 'confirm'
 		  AND ($3::text[] IS NULL OR user_id::text = ANY($3)) AND via_issue_id IS DISTINCT FROM $2
 		  AND user_id IS DISTINCT FROM (SELECT reporter_user_id FROM issues WHERE id = $2)
-		ORDER BY issue_id ON CONFLICT DO NOTHING`, from, to, users)
+		ORDER BY issue_id ON CONFLICT DO NOTHING`, from, to, voters)
 	return err
 }
 
 // lockLinked locks, in id order, the given reports and every report a link or its
 // undoing may touch: the originals, the reports that lead or led to them, and
-// those holding their support. One order for all means no deadlock.
-func lockLinked(ctx context.Context, tx pgx.Tx, ids ...int) ([]int, error) {
-	return collectIDs[int](ctx, tx, `SELECT id FROM issues
+// those holding their support. One order for all means no deadlock; when another
+// link was saved while this one waited, it is refused rather than locked late.
+func lockLinked(ctx context.Context, tx pgx.Tx, ids ...int) error {
+	const linked = `SELECT id FROM issues
 		WHERE id = ANY($1) OR duplicate_of_id = ANY($1)
 		   OR id IN (SELECT duplicate_of_id FROM issues WHERE id = ANY($1))
 		   OR id IN (SELECT issue_id FROM issue_votes WHERE via_issue_id = ANY($1))
 		   OR id IN (SELECT jsonb_array_elements_text(detail->'repointed')::int FROM issue_review_log
 		             WHERE issue_id = ANY($1) AND action = 'duplicate' AND jsonb_typeof(detail->'repointed') = 'array')
-		ORDER BY id FOR UPDATE`, ids)
+		ORDER BY id`
+	locked, err := collectIDs[int](ctx, tx, linked+` FOR UPDATE`, ids)
+	if err != nil {
+		return err
+	}
+	now, err := collectIDs[int](ctx, tx, linked, ids)
+	if err != nil {
+		return err
+	}
+	if slices.ContainsFunc(now, func(id int) bool { return !slices.Contains(locked, id) }) {
+		return errReportChanged
+	}
+	return nil
 }
 
 // lockDuplicate locks a report for undoing its link. A vote being saved on the
 // original is waited for, and counted.
 func lockDuplicate(ctx context.Context, tx pgx.Tx, id int) (reviewIssue, error) {
-	locked, err := lockLinked(ctx, tx, id)
-	if err != nil {
+	if err := lockLinked(ctx, tx, id); err != nil {
 		return reviewIssue{}, err
 	}
-	r, err := lockReviewIssue(ctx, tx, id)
-	if err == nil && r.duplicateOf != 0 && !slices.Contains(locked, r.duplicateOf) {
-		return r, errReportChanged
-	}
-	return r, err
+	return lockReviewIssue(ctx, tx, id)
 }
 
 // undoDuplicate is UndoIssueDuplicate on a report locked by lockDuplicate.
@@ -327,12 +335,12 @@ func undoDuplicate(ctx context.Context, tx pgx.Tx, id int, r reviewIssue, actorI
 		if err != nil {
 			return err
 		}
-		if err := copySupport(ctx, tx, others, r.duplicateOf, append(unfollowed, unvoted...)); err != nil {
+		if err := copySupport(ctx, tx, others, r.duplicateOf, unfollowed, unvoted); err != nil {
 			return err
 		}
 	}
 	// The reports that lead here again bring their support back.
-	if err := copySupport(ctx, tx, back, id, nil); err != nil {
+	if err := copySupport(ctx, tx, back, id, nil, nil); err != nil {
 		return err
 	}
 	changed := []int{id}

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"nammatn/backend/internal/storage"
 )
@@ -197,13 +198,21 @@ func hiddenWhilePublishing(t *testing.T, failedDelete bool) {
 	if err := f.s.AdminSetVisibility(ctx, id, false, f.admin); err != nil {
 		t.Fatal(err)
 	}
+	hidden := make(chan error, 1)
 	fm.onPublic = func() {
-		if err := f.s.AdminSetVisibility(ctx, id, false, f.admin); err != nil {
-			t.Error(err)
+		go func() { hidden <- f.s.AdminSetVisibility(ctx, id, false, f.admin) }()
+		select {
+		case err := <-hidden:
+			t.Errorf("the hide did not wait for the photo to arrive: %v", err)
+			hidden <- err
+		case <-time.After(300 * time.Millisecond):
 		}
 	}
 	fm.leaveCopy = failedDelete
 	if err := f.s.AdminSetVisibility(ctx, id, true, f.admin); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-hidden; err != nil {
 		t.Fatal(err)
 	}
 	if d := f.get(id); d.IsPublic || fm.pub["issues/race.jpg"] || !fm.priv["issues/race.jpg"] {
