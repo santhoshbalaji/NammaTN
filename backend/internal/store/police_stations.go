@@ -157,8 +157,9 @@ type JurisdictionResult struct {
 // erodeAmmapettai is the one station whose map point is in the wrong district.
 const erodeAmmapettai = "tngis:police_stations:742"
 
-// ResolveStationJurisdiction backfills each station's taluk, district and parent
-// unit from its coordinates using the TNGIS boundary geometry. Re-runnable on every
+// ResolveStationJurisdiction backfills each station's taluk and district from
+// its coordinates using the TNGIS boundary geometry (ApplyStructureMapping finds
+// the office that runs it). Re-runnable on every
 // boot (and after a TNGIS sync) — it only writes rows whose mapping changes, so it
 // is cheap and self-healing once boundaries are present.
 //
@@ -239,19 +240,7 @@ func (s *PoliceStore) ResolveStationJurisdiction(ctx context.Context) (Jurisdict
 		return jr, err
 	}
 
-	// 3) a new station's parent unit = the district-level police unit of its
-	//    district, until ApplyStructureMapping finds the office that runs it.
-	if _, err := s.pool.Exec(ctx, `
-		UPDATE police_stations ps SET unit_id = u.id, updated_at = now()
-		FROM police_units u
-		WHERE u.revenue_district_id = ps.district_id
-		  AND u.unit_type = 'District'
-		  AND u.duplicate_of IS NULL
-		  AND ps.unit_id IS NULL`); err != nil {
-		return jr, err
-	}
-
-	// 4) Count remaining unresolved stations (no district after both passes).
+	// 3) Count remaining unresolved stations (no district after both passes).
 	if err := s.pool.QueryRow(ctx, `
 		SELECT count(*) FROM police_stations WHERE district_id IS NULL`).Scan(&jr.Unresolved); err != nil {
 		return jr, err
@@ -623,6 +612,25 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 		return res, err
 	}
 
+	// The spelling of an office's own public page finds its station, for the
+	// officers of that office only.
+	type listed struct{ unit, name string }
+	onOwnPage := map[listed]stRef{}
+	for _, r := range reviewedStations {
+		if r.listed == "" {
+			continue
+		}
+		var ref stRef
+		err := s.pool.QueryRow(ctx, `SELECT id, taluk_id FROM police_stations WHERE source_key = $1`, r.key).Scan(&ref.id, &ref.taluk)
+		if errors.Is(err, pgx.ErrNoRows) {
+			continue
+		}
+		if err != nil {
+			return res, err
+		}
+		onOwnPage[listed{r.unit, normStationName(r.listed)}] = ref
+	}
+
 	// District id → normalized district name, to skip an officer whose posting is
 	// just the district name (the SP) matching a same-named station.
 	distName := map[int]string{}
@@ -668,18 +676,19 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	unmatchedIDs := []int{}
 
 	orows, err := s.pool.Query(ctx, `
-		SELECT po.id, po.station, u.revenue_district_id, u.name
+		SELECT po.id, po.station, u.revenue_district_id, u.name, COALESCE(o.slug, '')
 		FROM police_officers po
 		JOIN police_units u ON u.id = po.unit_id
+		LEFT JOIN police_org_units o ON o.id = u.org_unit_id
 		WHERE po.station IS NOT NULL AND po.station <> ''`)
 	if err != nil {
 		return res, err
 	}
 	for orows.Next() {
 		var officerID int
-		var station, office string
+		var station, office, slug string
 		var district *int
-		if err := orows.Scan(&officerID, &station, &district, &office); err != nil {
+		if err := orows.Scan(&officerID, &station, &district, &office, &slug); err != nil {
 			orows.Close()
 			return res, err
 		}
@@ -699,8 +708,12 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 		var ref stRef
 		method := ""
 
+		// 0) as the office's own page spells it
+		if r, ok := onOwnPage[listed{slug, normKey}]; ok {
+			ref, method = r, "exact"
+		}
 		// 1) exact within district
-		if district != nil {
+		if method == "" && district != nil {
 			if em := exactByDist[*district]; em != nil {
 				if r, ok := em[exactKey]; ok {
 					ref, method = r, "exact"

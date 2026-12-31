@@ -31,6 +31,8 @@ export const DETAIL_TA: Readonly<Record<string, string>> = {
   'Minister portfolio public record': 'அமைச்சர் துறைப் பொதுப் பதிவு',
   'No officers on record for this station yet.': 'இந்த நிலையத்துக்கு இன்னும் அதிகாரிகள் பதிவில் இல்லை.',
   'No stations on record yet.': 'இன்னும் காவல் நிலையங்கள் பதிவில் இல்லை.',
+  'Office not confirmed': 'அலுவலகம் உறுதிசெய்யப்படவில்லை',
+  'The official police lists do not say which office runs this place, so we do not name its senior officers.': 'இந்த இடத்தை எந்த அலுவலகம் நிர்வகிக்கிறது என்று அதிகாரப்பூர்வ காவல் பட்டியல்களில் இல்லை. அதனால் இதன் மூத்த அதிகாரிகளின் பெயர்களைக் காட்டவில்லை.',
   'Peak demand or capacity is not published for this substation.': 'இந்தத் துணை மின்நிலையத்தின் உச்சத் தேவை அல்லது திறன் வெளியிடப்படவில்லை.',
   'Public record': 'பொதுப் பதிவு',
   'Quarry / lease': 'குவாரி / குத்தகை',

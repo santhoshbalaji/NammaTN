@@ -3,6 +3,8 @@ package store
 import (
 	"context"
 	"testing"
+
+	"nammatn/backend/internal/policedata"
 )
 
 // Two entries of one official station become one: links and missing details move
@@ -110,5 +112,62 @@ func TestStationsBelongToTheirOffice(t *testing.T) {
 	}
 	if wrong != 0 {
 		t.Errorf("%d stations show another office's officers", wrong)
+	}
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM police_stations WHERE org_unit_id IS NULL AND unit_id IS NOT NULL`).Scan(&wrong); err != nil {
+		t.Fatal(err)
+	}
+	if wrong != 0 {
+		t.Errorf("%d stations of an unknown office still name one", wrong)
+	}
+}
+
+// The hand-checked lists name real offices and official stations, and do not
+// contradict each other: nothing is both kept and removed.
+func TestReviewedStationsAreConsistent(t *testing.T) {
+	st, err := policedata.Structure()
+	if err != nil {
+		t.Fatal(err)
+	}
+	listed := map[string]map[string]bool{}
+	for _, u := range st.Units {
+		listed[u.Slug] = map[string]bool{}
+	}
+	ps, err := policedata.OfficialStationLists()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range ps.Lists {
+		for _, s := range l.Stations {
+			if listed[l.Unit] != nil {
+				listed[l.Unit][s.OrgID] = true
+			}
+		}
+	}
+	dropped, kept := map[string]bool{}, map[string]bool{}
+	for _, m := range reviewedStationMerges {
+		if dropped[m.drop] {
+			t.Errorf("%s is removed twice", m.drop)
+		}
+		dropped[m.drop], kept[m.keep] = true, true
+	}
+	for k := range kept {
+		if dropped[k] {
+			t.Errorf("%s is both kept and removed", k)
+		}
+	}
+	keys, ids := map[string]bool{}, map[string]bool{}
+	for _, r := range reviewedStations {
+		if keys[r.key] || dropped[r.key] {
+			t.Errorf("%s is listed twice, or removed as a double", r.key)
+		}
+		keys[r.key] = true
+		stations, ok := listed[r.unit]
+		if !ok {
+			t.Errorf("%s: no office %q", r.key, r.unit)
+		}
+		if r.orgID != "" && (!stations[r.orgID] || ids[r.orgID]) {
+			t.Errorf("%s: %s is not a station of %s, or is used twice", r.key, r.orgID, r.unit)
+		}
+		ids[r.orgID] = true
 	}
 }

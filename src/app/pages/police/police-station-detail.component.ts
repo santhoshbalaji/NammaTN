@@ -35,7 +35,8 @@ import { PoliceChainComponent } from './police-chain.component';
  * (the red "Report a problem" and "Follow" first, a place line that links its
  * police office, type badge), the Zero-FIR notice, main panels (officers, linked
  * issues when there are any, what to do next, jobs and benefits, senior
- * officers with live numbers from the TN Police directory, the district's
+ * officers with live numbers from the TN Police directory or a note that the
+ * office is not confirmed, the district's
  * other pages, official e-services) and the right rail (location mini map +
  * address, helplines).
  */
@@ -156,6 +157,11 @@ import { PoliceChainComponent } from './police-chain.component';
                   </ul>
                   <app-live-source foot [set]="contacts()" />
                 </ui-panel>
+              } @else if (!d.orgUnitSlug) {
+                <ui-notice boxed [title]="i18n.t('Office not confirmed')">
+                  {{ i18n.t('The official police lists do not say which office runs this place, so we do not name its senior officers.') }}
+                  <a actions hlmBtn variant="outline" size="sm" routerLink="/government/police">{{ i18n.t('Police directory') }}</a>
+                </ui-notice>
               }
 
               @if (d.districtName; as name) { <app-area-links [district]="name" [districtId]="d.districtId" /> }

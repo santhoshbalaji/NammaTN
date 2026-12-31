@@ -68,7 +68,7 @@ func (s *PoliceStore) EnsureStructureSchema(ctx context.Context) error {
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS org_unit_id INTEGER REFERENCES police_org_units (id) ON DELETE SET NULL;
 		-- The station's ID in the official police.tn.gov.in station list, when matched by name.
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS official_org_id TEXT;
-		-- How org_unit_id was set: 'official_list' | 'official_list_spelling' | 'contact_page' | 'officer_roster' | 'revenue_district' | ''.
+		-- How org_unit_id was set: 'reviewed' | 'official_list' | 'official_list_spelling' | 'contact_page' | 'officer_roster' | 'revenue_district' | ''.
 		ALTER TABLE police_stations ADD COLUMN IF NOT EXISTS org_match_method TEXT NOT NULL DEFAULT '';
 		-- Every post an office's public Contact Us block lists, vacant ones included (police_unit_posts.go).
 		CREATE TABLE IF NOT EXISTS police_unit_posts (
@@ -202,7 +202,8 @@ var territorialKinds = map[string]bool{"district": true, "commissionerate": true
 
 // ApplyStructureMapping links police_units and police_stations to the
 // structure. Offices map by their official DigiGov organisation ID (listed per
-// node in the dataset). Stations map, in order of confidence:
+// node in the dataset). Stations checked by hand (reviewedStations) take the
+// office found then; the others map, in order of confidence:
 //  1. official_list — the station's name matches exactly one entry of the
 //     official station lists (police.tn.gov.in getPSListFromDistrict snapshot)
 //     covering its revenue district; the official station org ID is kept.
@@ -216,7 +217,7 @@ var territorialKinds = map[string]bool{"district": true, "commissionerate": true
 //  4. revenue_district — a law-and-order / AWPS / traffic / outpost station in a
 //     revenue district no commissionerate shares, under that district's police.
 //
-// Anything else stays NULL. Re-runnable (resets the mapping first).
+// Anything else stays NULL, and its page says so. Re-runnable (resets the mapping first).
 func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappingResult, error) {
 	res := StructureMappingResult{ByMethod: map[string]int{}}
 	st, err := policedata.Structure()
@@ -306,6 +307,21 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		return res, err
 	}
 
+	// 0) Stations checked by hand.
+	var rKeys, rUnits, rOrgs, rNames []string
+	for _, r := range reviewedStations {
+		rKeys, rUnits = append(rKeys, r.key), append(rUnits, r.unit)
+		rOrgs, rNames = append(rOrgs, r.orgID), append(rNames, r.name)
+	}
+	if _, err := tx.Exec(ctx, `
+		UPDATE police_stations ps SET org_unit_id = o.id, official_org_id = NULLIF(m.org, ''),
+			org_match_method = 'reviewed', name = COALESCE(NULLIF(m.name, ''), ps.name)
+		FROM unnest($1::text[], $2::text[], $3::text[], $4::text[]) AS m(key, slug, org, name)
+		JOIN police_org_units o ON o.slug = m.slug
+		WHERE ps.source_key = m.key`, rKeys, rUnits, rOrgs, rNames); err != nil {
+		return res, err
+	}
+
 	// 1) Official lists. Index each list's entries under every revenue district
 	// its node covers (railway lists cover railway stations statewide).
 	type entry struct {
@@ -358,7 +374,7 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		kind     string
 	}
 	var stations []station
-	rows, err = tx.Query(ctx, `SELECT id, name, district_id, station_type FROM police_stations`)
+	rows, err = tx.Query(ctx, `SELECT id, name, district_id, station_type FROM police_stations WHERE org_unit_id IS NULL`)
 	if err != nil {
 		return res, err
 	}
@@ -371,7 +387,6 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		stations = append(stations, x)
 	}
 	rows.Close()
-	res.StationsTotal = len(stations)
 	// unique returns the single official entry among cands (by org ID), if any.
 	unique := func(cands []entry) (entry, bool) {
 		uniq := map[string]entry{}
@@ -468,16 +483,13 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 	}
 
 	// Each station belongs to the office that runs it, whose senior officers its
-	// page shows. The district office stands in only where that is not known: it
-	// used to stand for every station, so 121 pages, most of them of city
-	// stations, named the officers of another force.
+	// page shows. Where that is not known it has none: the district office used
+	// to stand in, and pages named the officers of another force.
 	if _, err := tx.Exec(ctx, `
 		WITH office AS (
 			SELECT DISTINCT ON (ps.id) ps.id, u.id AS unit_id
 			FROM police_stations ps
-			JOIN police_units u ON u.duplicate_of IS NULL AND (
-				u.org_unit_id = ps.org_unit_id
-				OR (ps.org_unit_id IS NULL AND u.unit_type = 'District' AND u.revenue_district_id = ps.district_id))
+			LEFT JOIN police_units u ON u.duplicate_of IS NULL AND u.org_unit_id = ps.org_unit_id
 			ORDER BY ps.id, (u.unit_type IN ('City','District')) DESC, u.id)
 		UPDATE police_stations ps SET unit_id = office.unit_id, updated_at = now()
 		FROM office WHERE office.id = ps.id AND ps.unit_id IS DISTINCT FROM office.unit_id`); err != nil {
@@ -487,7 +499,7 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 	if err := tx.QueryRow(ctx, `SELECT count(*), count(org_unit_id) FROM police_units`).Scan(&res.OfficesTotal, &res.OfficesMapped); err != nil {
 		return res, err
 	}
-	if err := tx.QueryRow(ctx, `SELECT count(org_unit_id), count(official_org_id) FROM police_stations`).Scan(&res.StationsMapped, &res.OfficialMatched); err != nil {
+	if err := tx.QueryRow(ctx, `SELECT count(*), count(org_unit_id), count(official_org_id) FROM police_stations`).Scan(&res.StationsTotal, &res.StationsMapped, &res.OfficialMatched); err != nil {
 		return res, err
 	}
 	mrows, err := tx.Query(ctx, `SELECT org_match_method, count(*) FROM police_stations WHERE org_match_method <> '' GROUP BY 1`)

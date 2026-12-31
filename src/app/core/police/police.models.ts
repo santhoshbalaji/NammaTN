@@ -111,7 +111,7 @@ export interface PoliceStationDetail extends PoliceStationRecord {
   contacts: PoliceOfficer[];
   /** Its police district / commissionerate in the official structure, when mapped. */
   orgUnitSlug?: string;
-  /** How that link was made: official_list | official_list_spelling | contact_page | officer_roster | revenue_district. */
+  /** How that link was made: reviewed | official_list | official_list_spelling | contact_page | officer_roster | revenue_district. */
   orgMatchMethod?: string;
   /** The station's ID in the official police.tn.gov.in station list. */
   officialOrgId?: string;

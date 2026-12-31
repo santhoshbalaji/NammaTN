@@ -21,18 +21,6 @@ import (
 // placed, which only a person can tell (reviewedStationMerges).
 const stationMergeMetres = 1500
 
-// reviewedStationMerges were compared by hand on 2026-12-31. The government
-// map has the points of R.S.Puram and Peelamedu swapped, so those two take the
-// OpenStreetMap point. Ammapet's third point is 2 km off, with the same address.
-var reviewedStationMerges = []struct {
-	keep, drop string // source keys
-	takePoint  bool
-}{
-	{"tngis:police_stations:835", "osm:node/13001849060", true},
-	{"tngis:police_stations:838", "osm:node/12473835683", true},
-	{"tngis:police_stations:458", "osm:node/4446290798", false},
-}
-
 // MergeDuplicateStations merges the entries of one official station and returns
 // how many were removed. It needs the structure mapping and is idempotent.
 func (s *PoliceStore) MergeDuplicateStations(ctx context.Context) (int, error) {
@@ -135,7 +123,7 @@ func mergeStation(ctx context.Context, tx pgx.Tx, keep, drop int, takePoint bool
 	}
 	if takePoint {
 		steps = append(steps, struct{ table, sql string }{"police_stations", `UPDATE police_stations k
-			SET latitude = d.latitude, longitude = d.longitude, geom = d.geom
+			SET latitude = d.latitude, longitude = d.longitude, geom = d.geom, district_id = d.district_id, taluk_id = d.taluk_id
 			FROM police_stations d WHERE k.id = $1 AND d.id = $2`})
 	}
 	for _, st := range steps {
