@@ -5,6 +5,7 @@ import { catchError, filter, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/auth.service';
 import { I18nService } from '../i18n/i18n.service';
+import type { VisitStatsService } from './visit-stats.service';
 
 export interface VisitorStats {
   totalVisitors: number; // cumulative daily-unique visitors
@@ -97,6 +98,7 @@ export class VisitorsService {
   private readonly base = `${environment.apiUrl}/stats`;
   private entry = false;
   private returning?: 'new' | 'back';
+  private umami: Promise<VisitStatsService | null> | null = null;
 
   private readonly _stats = signal<VisitorStats | null>(null);
   readonly stats = this._stats.asReadonly();
@@ -141,7 +143,7 @@ export class VisitorsService {
   countPages(): void {
     if (optedOut()) return;
     // Loaded apart, so the first page does not wait for it. Automated browsers, our own tests too, are not visitors.
-    const stats = location.hostname === 'nammatn.in' && !navigator.webdriver
+    this.umami = location.hostname === 'nammatn.in' && !navigator.webdriver
       ? import('./visit-stats.service').then((m) => this.injector.get(m.VisitStatsService)).catch(() => null)
       : null;
     let last = '';
@@ -154,7 +156,7 @@ export class VisitorsService {
       last = path;
       const body = JSON.stringify({ path, tamil: this.i18n.lang() === 'ta', entry: this.entry });
       const entry = this.entry;
-      void stats?.then((s) => s?.page(path, { entry, returning: this.returning }));
+      void this.umami?.then((s) => s?.page(path, { entry, returning: this.returning }));
       this.entry = false;
       void fetch(`${this.base}/page`, {
         method: 'POST', body, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' },
@@ -162,6 +164,11 @@ export class VisitorsService {
     };
     if (this.router.navigated) count();
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(count);
+  }
+
+  /** An error the visitor met; only its type, the page and the place in our code go to Umami. */
+  error(error: unknown): void {
+    void this.umami?.then((s) => s?.error(error)).catch(() => {});
   }
 
   private answer(): { seen?: SeenBefore; weekFirst?: boolean; monthFirst?: boolean } {

@@ -64,6 +64,23 @@ export function campaign(search: string): string {
   return labels.size ? `?${labels}` : '';
 }
 
+/**
+ * What may be kept of an error: its type and the places in our own code. Its
+ * text is not, since it can hold an address or something the visitor typed.
+ */
+export function errorFacts(error: unknown): { name: string; message: string; stack: string } {
+  const e = (error ?? {}) as { name?: unknown; message?: unknown; stack?: unknown; status?: unknown };
+  const text = String(e.message ?? error);
+  const code = /^NG0?\d{3,5}/.exec(text)?.[0]; // Angular's own error number
+  const missing = /dynamically imported module|Importing a module script failed|ChunkLoadError/i.test(text);
+  const places = [...String(e.stack ?? '').matchAll(/\b((?:main|chunk|polyfills)-[\w-]+\.js):(\d+):(\d+)/g)].slice(0, 10);
+  return {
+    name: code ?? /^[A-Za-z]{1,40}$/.exec(String(e.name ?? ''))?.[0] ?? 'Error',
+    message: missing ? 'A page file could not be loaded' : typeof e.status === 'number' ? `Status ${e.status}` : '',
+    stack: places.map(([, file, line, column]) => `at https://${STATS_HOST}/${file}:${line}:${column}`).join('\n'),
+  };
+}
+
 type Speed = Partial<Record<'lcp' | 'inp' | 'cls' | 'fcp' | 'ttfb', number>>;
 
 /**
@@ -80,6 +97,7 @@ export class VisitStatsService {
   private started = false;
   /** Umami's last answer, in memory only: without it a visit is split in two at each full hour. */
   private visit = '';
+  private answered: Promise<unknown> = Promise.resolve();
   /**
    * Set once the report or petition form is opened; nothing more is sent after it.
    * The time of the next page ("View my report") would show which visit an
@@ -107,6 +125,19 @@ export class VisitStatsService {
     // Nothing on a report or petition: what someone does there is theirs.
     if (!this.started || !this.url || /\/(report|petition)$/.test(this.url)) return;
     this.send('event', { name, url: place ?? this.url });
+  }
+
+  /** Something on the page failed. One type of error on one page is one entry in Umami, also after a release. */
+  error(error: unknown): void {
+    const url = this.url;
+    if (!url) return;
+    const facts = errorFacts(error);
+    const details = {
+      version: 1, eventId: crypto.randomUUID(), timestamp: Date.now(), url, ...facts,
+      fingerprint: [facts.name, url, ...(facts.message ? [facts.message] : [])],
+    };
+    // Only once Umami has accepted the page view: an error that comes first makes a visitor without a state.
+    void this.answered.then(() => { if (this.visit) this.post('error', details); });
   }
 
   private link(target: EventTarget | null): void {
@@ -153,15 +184,16 @@ export class VisitStatsService {
   }
 
   private send(type: 'event' | 'performance', details: Speed & { url: string; name?: string; referrer?: string }): void {
+    this.post(type, { hostname: STATS_HOST, ...(this.returning ? { tag: this.returning } : {}), ...details });
+  }
+
+  private post(type: string, details: object): void {
     if (this.quiet || optedOut()) return;
     const body = JSON.stringify({
       type,
-      payload: {
-        website: STATS_SITE, hostname: STATS_HOST, language: this.i18n.lang(), screen: `${screen.width}x${screen.height}`,
-        ...(this.returning ? { tag: this.returning } : {}), ...details,
-      },
+      payload: { website: STATS_SITE, language: this.i18n.lang(), screen: `${screen.width}x${screen.height}`, ...details },
     });
-    void fetch(STATS_URL, {
+    this.answered = fetch(STATS_URL, {
       method: 'POST', body, credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
       headers: { 'Content-Type': 'application/json', ...(this.visit ? { 'x-umami-cache': this.visit } : {}) },
     })

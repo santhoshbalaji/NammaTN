@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { campaign, otherSite, statsPath, VisitStatsService } from './visit-stats.service';
+import { campaign, errorFacts, otherSite, statsPath, VisitStatsService } from './visit-stats.service';
 
 describe('visit statistics', () => {
   const fetched = vi.fn((_url: string, _init: RequestInit) => Promise.resolve(new Response()));
@@ -92,6 +92,32 @@ describe('visit statistics', () => {
     stats.page('/hospitals/12');
     for (const q of ['#a b', '#b', '#c', '#d', '#e']) document.querySelector<HTMLElement>(q)!.click();
     expect(sent()).toEqual(['event /hospitals/12', 'event Open an official link /hospitals/12', 'event Tap a phone number /hospitals/12']);
+  });
+
+  it('keep the type of an error and the place in our code, never its text', async () => {
+    const typed = Object.assign(new TypeError('my name and 98400 12345'), {
+      stack: 'TypeError: my name\n    at t.x (https://nammatn.in/main-ZX4.js:5:82868)\n    at https://other.example/a.js:1:2',
+    });
+    expect(errorFacts(typed)).toEqual({ name: 'TypeError', message: '', stack: 'at https://nammatn.in/main-ZX4.js:5:82868' });
+    expect(errorFacts(new TypeError('Failed to fetch dynamically imported module: https://nammatn.in/chunk-A.js')).message).toBe('A page file could not be loaded');
+    expect(errorFacts(new Error('NG0750: my text')).name).toBe('NG0750');
+    expect(errorFacts({ name: 'HttpErrorResponse', status: 502, message: 'Http failure for /api/v1/x?q=my' })).toEqual({ name: 'HttpErrorResponse', message: 'Status 502', stack: '' });
+    expect(errorFacts('my words')).toEqual({ name: 'Error', message: '', stack: '' });
+    expect(errorFacts(undefined).name).toBe('Error');
+
+    const settle = () => new Promise((r) => setTimeout(r));
+    stats.page('/dams'); // answered without a token: Umami did not take it
+    stats.error(typed);
+    await settle();
+    fetched.mockResolvedValueOnce(new Response('{"cache":"abc"}'));
+    stats.page('/jobs');
+    stats.error(typed);
+    await settle();
+    stats.page('/profile');
+    stats.error(typed); // a page that is left out
+    await settle();
+    expect(sent()).toEqual(['event /dams', 'event /jobs', 'error TypeError /jobs']);
+    expect(fetched.mock.calls[2][1].body).not.toMatch(/my name|98400|other\.example/);
   });
 
   it('send nothing for a browser that asks not to be tracked', () => {
