@@ -14,7 +14,8 @@ describe('visit statistics', () => {
     vi.stubGlobal('fetch', fetched);
     stats = TestBed.inject(VisitStatsService);
   });
-  afterEach(() => { vi.unstubAllGlobals(); document.body.innerHTML = ''; });
+  // The report form silences this test's click listener on the document.
+  afterEach(() => { stats.page('/report'); vi.unstubAllGlobals(); document.body.innerHTML = ''; });
 
   it('keep public pages, and never which report, petition or ward', () => {
     const kept: [string, string | null][] = [
@@ -53,6 +54,18 @@ describe('visit statistics', () => {
       website: expect.any(String), hostname: 'nammatn.in', url: '/issues/report', language: 'en',
       screen: expect.stringMatching(/^\d+x\d+$/), referrer: '', tag: 'back',
     } });
+  });
+
+  it('keep one visit together with the last answer, in memory only', async () => {
+    const stored = vi.spyOn(Storage.prototype, 'setItem');
+    fetched.mockResolvedValueOnce(new Response('{"cache":"abc"}'));
+    stats.page('/dams');
+    await new Promise((r) => setTimeout(r));
+    stats.page('/jobs');
+    const headers = fetched.mock.calls.map(([, init]) => (init.headers as Record<string, string>)['x-umami-cache']);
+    expect(headers).toEqual([undefined, 'abc']);
+    expect(JSON.stringify(stored.mock.calls)).not.toContain('abc');
+    stored.mockRestore();
   });
 
   it('send nothing after the report or petition form is opened', () => {

@@ -78,6 +78,8 @@ export class VisitStatsService {
   private url: string | null = null;
   private returning?: 'new' | 'back';
   private started = false;
+  /** Umami's last answer, in memory only: without it a visit is split in two at each full hour. */
+  private visit = '';
   /**
    * Set once the report or petition form is opened; nothing more is sent after it.
    * The time of the next page ("View my report") would show which visit an
@@ -161,8 +163,11 @@ export class VisitStatsService {
     });
     void fetch(STATS_URL, {
       method: 'POST', body, credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-    }).catch(() => {});
+      headers: { 'Content-Type': 'application/json', ...(this.visit ? { 'x-umami-cache': this.visit } : {}) },
+    })
+      .then((r) => r.json())
+      .then((r: { cache?: unknown }) => { if (typeof r?.cache === 'string') this.visit = r.cache; })
+      .catch(() => {});
   }
 }
 

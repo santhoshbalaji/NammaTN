@@ -140,8 +140,8 @@ export class VisitorsService {
   /** Count each public page that is opened. Call once, after init(). */
   countPages(): void {
     if (optedOut()) return;
-    // Loaded apart, so the first page does not wait for it.
-    const stats = location.hostname === 'nammatn.in'
+    // Loaded apart, so the first page does not wait for it. Automated browsers, our own tests too, are not visitors.
+    const stats = location.hostname === 'nammatn.in' && !navigator.webdriver
       ? import('./visit-stats.service').then((m) => this.injector.get(m.VisitStatsService)).catch(() => null)
       : null;
     let last = '';
