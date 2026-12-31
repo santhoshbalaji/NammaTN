@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, Injector, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { catchError, filter, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
@@ -59,52 +59,9 @@ export function visitSource(referrer: string, host: string): VisitSource | null 
 }
 
 /** "Do not track" and Global Privacy Control: the visitor is not counted at all. */
-function optedOut(): boolean {
+export function optedOut(): boolean {
   const n = navigator as Navigator & { globalPrivacyControl?: boolean };
   return n.globalPrivacyControl === true || n.doNotTrack === '1';
-}
-
-/** Our own Umami, which holds the visit statistics of several sites. Not a third party's. */
-const STATS_URL = 'https://stats.nammatn.in/api/send';
-const STATS_SITE = 'b302d3ca-518f-4d53-8457-8a22c6c6f04f';
-const STATS_HOST = 'nammatn.in';
-
-/**
- * Sections whose pages go to the visit statistics. Sign-in, account, report,
- * feedback, staff and unknown pages are absent on purpose: a new section is
- * left out until someone adds it here. The Privacy page describes this list.
- */
-const STATS_SECTIONS = new Set(
-  `about announcements assemblies benefits budget dams departments disclaimer districts energy exams explore
-  government heritage hospitals industries issues jobs makkal-arangam my-area my-ward natural-resources
-  open-data police privacy roads tamil-nadu terms visit water-resources welcome workforce`.split(/\s+/),
-);
-
-/**
- * The address the visit statistics may keep for a page, or null for none.
- * Those records join the pages of one visit, so they never say which report or
- * petition was read, or which ward was looked up.
- */
-export function statsPath(path: string): string | null {
-  const parts = path.toLowerCase().split('/').filter(Boolean);
-  if (!parts.length) return '/';
-  const [section, page] = parts;
-  if (!STATS_SECTIONS.has(section) || parts.length > 5 || !parts.every((p) => /^[a-z0-9][a-z0-9_-]{0,100}$/.test(p))) return null;
-  if (section === 'my-area' || section === 'my-ward') return `/${section}`;
-  if (section === 'hospitals' && parts[2] === 'manage') return null;
-  if (page && section === 'issues') return '/issues/report';
-  if (page && section === 'makkal-arangam') return page === 'new' ? null : '/makkal-arangam/petition';
-  return `/${parts.join('/')}`;
-}
-
-/** The other website a visit came from: its address only, never the page there. */
-export function otherSite(referrer: string): string {
-  try {
-    const { protocol, hostname, origin } = new URL(referrer);
-    return /^https?:$/.test(protocol) && hostname !== STATS_HOST ? origin : '';
-  } catch {
-    return '';
-  }
 }
 
 /** Today in India, so a "day" matches the visitor's own. */
@@ -126,8 +83,7 @@ const today = (): string => new Date().toLocaleDateString('en-CA', { timeZone: '
  * filters, and whether it was read in Tamil. That request carries no cookies, so
  * it cannot be tied to an account, and the server keeps totals per page only.
  *
- * On nammatn.in each public page also goes to our own Umami (see `statsPath`),
- * sent from here because Umami's script would send page titles and searches.
+ * On nammatn.in each public page also goes to our own Umami (`VisitStatsService`).
  * Browsers that ask not to be tracked are left out of all counts.
  * Every failure is swallowed — the counter must never disrupt the app.
  */
@@ -137,10 +93,10 @@ export class VisitorsService {
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
   private readonly auth = inject(AuthService);
+  private readonly injector = inject(Injector);
   private readonly base = `${environment.apiUrl}/stats`;
   private entry = false;
-  /** The visitor opened a form that ends in a public post; see `sendToStats`. */
-  private quiet = false;
+  private returning?: 'new' | 'back';
 
   private readonly _stats = signal<VisitorStats | null>(null);
   readonly stats = this._stats.asReadonly();
@@ -167,8 +123,10 @@ export class VisitorsService {
     }
     const source = visitSource(document.referrer, location.hostname);
     this.entry = source !== null;
+    const answer = this.answer();
+    if (answer.seen) this.returning = answer.seen === 'never' ? 'new' : 'back';
     this.http
-      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, { ...this.answer(), ...(source ? { source } : {}), ...(this.auth.isAuthenticated() ? { signedIn: true } : {}) })
+      .post<VisitorStats | { ok: boolean }>(`${this.base}/visit`, { ...answer, ...(source ? { source } : {}), ...(this.auth.isAuthenticated() ? { signedIn: true } : {}) })
       .pipe(catchError(() => of(null)))
       .subscribe((res) => {
         if (res && typeof (res as VisitorStats).totalVisitors === 'number') {
@@ -182,6 +140,10 @@ export class VisitorsService {
   /** Count each public page that is opened. Call once, after init(). */
   countPages(): void {
     if (optedOut()) return;
+    // Loaded apart, so the first page does not wait for it.
+    const stats = location.hostname === 'nammatn.in'
+      ? import('./visit-stats.service').then((m) => this.injector.get(m.VisitStatsService)).catch(() => null)
+      : null;
     let last = '';
     const count = () => {
       const path = this.router.url.split(/[?#]/)[0];
@@ -191,7 +153,8 @@ export class VisitorsService {
       if (path === last || route.routeConfig?.path === '**') return;
       last = path;
       const body = JSON.stringify({ path, tamil: this.i18n.lang() === 'ta', entry: this.entry });
-      if (location.hostname === STATS_HOST) this.sendToStats(path, this.entry);
+      const entry = this.entry;
+      void stats?.then((s) => s?.page(path, { entry, returning: this.returning }));
       this.entry = false;
       void fetch(`${this.base}/page`, {
         method: 'POST', body, credentials: 'omit', keepalive: true, headers: { 'Content-Type': 'application/json' },
@@ -199,28 +162,6 @@ export class VisitorsService {
     };
     if (this.router.navigated) count();
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(count);
-  }
-
-  /**
-   * No cookies, no page title, nothing kept in the browser. After the report or
-   * petition form is opened, nothing more of the visit is sent: the time of the
-   * next page ("View my report") would show which visit an anonymous report is from.
-   */
-  sendToStats(path: string, entry: boolean): void {
-    this.quiet ||= /^\/(report|makkal-arangam\/new)(\/|$)/i.test(path);
-    const url = statsPath(path);
-    if (!url || this.quiet || optedOut()) return;
-    const body = JSON.stringify({
-      type: 'event',
-      payload: {
-        website: STATS_SITE, hostname: STATS_HOST, url, language: this.i18n.lang(),
-        screen: `${screen.width}x${screen.height}`, referrer: entry ? otherSite(document.referrer) : '',
-      },
-    });
-    void fetch(STATS_URL, {
-      method: 'POST', body, credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-    }).catch(() => {});
   }
 
   private answer(): { seen?: SeenBefore; weekFirst?: boolean; monthFirst?: boolean } {

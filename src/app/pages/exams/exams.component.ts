@@ -9,6 +9,7 @@ import type { Exam, ExamBook } from '../../core/exams/exams.models';
 import { ExamsService } from '../../core/exams/exams.service';
 import { MetaService } from '../../core/meta/meta.service';
 import { examsMeta } from '../../core/meta/page-meta';
+import { VisitStatsService } from '../../core/visitors/visit-stats.service';
 import { localText } from '../../shared/area/dam-text';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
@@ -53,7 +54,7 @@ interface Group {
       <ui-async [state]="state()" skeleton="cards" [skeletonRows]="6" [errorText]="i18n.t('The exams could not be loaded. Please try again in a few minutes.')" (retry)="load()">
         @if (book(); as b) {
           @if (asking()) {
-            <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="asking.set(false)" />
+            <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="finish()" />
           } @else if (answered()) {
             <app-answer-summary class="top" [questions]="b.questions" (change)="ask($event)" (restart)="restart()" />
           } @else {
@@ -113,6 +114,7 @@ interface Group {
 export class ExamsComponent implements OnInit {
   private readonly exams = inject(ExamsService);
   private readonly answers = inject(BenefitsService);
+  private readonly stats = inject(VisitStatsService);
   private readonly meta = inject(MetaService);
   private readonly destroyRef = inject(DestroyRef);
   readonly i18n = injectExamsI18n();
@@ -161,6 +163,11 @@ export class ExamsComponent implements OnInit {
   ask(key: string): void {
     this.first.set(key);
     this.asking.set(true);
+  }
+
+  finish(): void {
+    this.stats.action('Finish the exam finder');
+    this.asking.set(false);
   }
 
   restart(): void {

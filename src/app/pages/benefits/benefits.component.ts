@@ -9,6 +9,7 @@ import type { BenefitBook } from '../../core/benefits/benefits.models';
 import { BenefitsService } from '../../core/benefits/benefits.service';
 import { MetaService } from '../../core/meta/meta.service';
 import { benefitsMeta } from '../../core/meta/page-meta';
+import { VisitStatsService } from '../../core/visitors/visit-stats.service';
 import { localText } from '../../shared/area/dam-text';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { SourceNoteComponent } from '../../ui/dashboard/source-note.component';
@@ -126,6 +127,7 @@ import { type Rule, RuleListComponent } from './rule-list.component';
 })
 export class BenefitsComponent implements OnInit {
   private readonly benefits = inject(BenefitsService);
+  private readonly stats = inject(VisitStatsService);
   private readonly meta = inject(MetaService);
   private readonly destroyRef = inject(DestroyRef);
   readonly i18n = injectBenefitsI18n();
@@ -195,6 +197,7 @@ export class BenefitsComponent implements OnInit {
   }
 
   finish(): void {
+    this.stats.action('Finish the benefits finder');
     this.asking.set(false);
     this.list.setFilters({ show: '', kind: '', q: '' });
   }

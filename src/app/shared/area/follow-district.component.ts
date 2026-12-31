@@ -3,6 +3,7 @@ import { LucideBell, LucideBellRing, LucideCheck } from '@lucide/angular';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { AreaService, MAX_FOLLOWS } from '../../core/areas/area.service';
 import type { FollowedDistrict } from '../../core/areas/area.models';
+import { VisitStatsService } from '../../core/visitors/visit-stats.service';
 import { ConfirmService } from '../../ui/confirm.service';
 import { ToastService } from '../../ui/toast.service';
 import { injectAreaI18n } from './area.i18n';
@@ -37,6 +38,7 @@ export class FollowDistrictComponent {
   protected readonly areas = inject(AreaService);
   private readonly confirm = inject(ConfirmService);
   private readonly toast = inject(ToastService);
+  private readonly stats = inject(VisitStatsService);
   readonly i18n = injectAreaI18n();
 
   readonly district = input.required<FollowedDistrict>();
@@ -60,6 +62,7 @@ export class FollowDistrictComponent {
         return;
       }
       await this.areas.follow(d);
+      this.stats.action('Follow a district', '/my-area'); // never which one
     } catch {
       this.toast.error(this.i18n.t('Something went wrong. Please try again.'));
       return;
@@ -86,8 +89,10 @@ export class FollowDistrictComponent {
       return;
     }
     try {
-      if (await this.areas.alertsOn()) this.toast.success(this.i18n.t('Alerts are on.'));
-      else this.toast.info(this.i18n.t('Alerts stay off. You can turn them on later on the My Area page.'));
+      if (await this.areas.alertsOn()) {
+        this.stats.action('Turn on alerts', '/my-area');
+        this.toast.success(this.i18n.t('Alerts are on.'));
+      } else this.toast.info(this.i18n.t('Alerts stay off. You can turn them on later on the My Area page.'));
     } catch {
       this.toast.error(this.i18n.t('Alerts could not be turned on. Please try again on the My Area page.'));
     }
