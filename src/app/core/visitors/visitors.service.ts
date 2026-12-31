@@ -139,6 +139,8 @@ export class VisitorsService {
   private readonly auth = inject(AuthService);
   private readonly base = `${environment.apiUrl}/stats`;
   private entry = false;
+  /** The visitor opened a form that ends in a public post; see `sendToStats`. */
+  private quiet = false;
 
   private readonly _stats = signal<VisitorStats | null>(null);
   readonly stats = this._stats.asReadonly();
@@ -199,10 +201,15 @@ export class VisitorsService {
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(count);
   }
 
-  /** No cookies, no page title, nothing kept in the browser. */
+  /**
+   * No cookies, no page title, nothing kept in the browser. After the report or
+   * petition form is opened, nothing more of the visit is sent: the time of the
+   * next page ("View my report") would show which visit an anonymous report is from.
+   */
   sendToStats(path: string, entry: boolean): void {
+    this.quiet ||= /^\/(report|makkal-arangam\/new)(\/|$)/i.test(path);
     const url = statsPath(path);
-    if (!url || optedOut()) return;
+    if (!url || this.quiet || optedOut()) return;
     const body = JSON.stringify({
       type: 'event',
       payload: {

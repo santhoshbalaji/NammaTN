@@ -62,6 +62,8 @@ describe('visitors service', () => {
   });
 
   describe('visit statistics', () => {
+    afterEach(() => { vi.unstubAllGlobals(); });
+
     it('keep public pages, and never which report, petition or ward', () => {
       const kept: [string, string | null][] = [
         ['/', '/'], ['/dams/mettur-dam', '/dams/mettur-dam'], ['/visit/plan', '/visit/plan'],
@@ -84,7 +86,7 @@ describe('visitors service', () => {
       expect(otherSite('')).toBe('');
     });
 
-    it('send fixed fields without cookies, title or referring page, and nothing after an opt-out', () => {
+    it('send fixed fields without cookies, title or referring page, and nothing after a form is opened', () => {
       const fetched = vi.fn((_url: string, _init: RequestInit) => Promise.resolve(new Response()));
       vi.stubGlobal('fetch', fetched);
       TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
@@ -98,10 +100,22 @@ describe('visitors service', () => {
         screen: expect.stringMatching(/^\d+x\d+$/), referrer: '',
       } });
       s.sendToStats('/admin', true);
+      s.sendToStats('/dams', false);
+      expect(fetched).toHaveBeenCalledTimes(2);
+      s.sendToStats('/report', false);
+      s.sendToStats('/issues/162', false); // "View my report"
+      s.sendToStats('/dams', false);
+      expect(fetched).toHaveBeenCalledTimes(2);
+    });
+
+    it('send nothing for a browser that asks not to be tracked', () => {
+      const fetched = vi.fn(() => Promise.resolve(new Response()));
+      vi.stubGlobal('fetch', fetched);
+      TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
+      const s = TestBed.inject(VisitorsService);
       vi.stubGlobal('navigator', { globalPrivacyControl: true });
       s.sendToStats('/dams', true);
-      expect(fetched).toHaveBeenCalledTimes(1);
-      vi.unstubAllGlobals();
+      expect(fetched).not.toHaveBeenCalled();
     });
   });
 
