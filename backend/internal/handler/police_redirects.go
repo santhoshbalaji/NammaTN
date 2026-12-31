@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"net/http"
+	"strconv"
 
 	"github.com/go-chi/chi/v5"
 
@@ -25,6 +26,27 @@ func (h *PoliceHandler) PoliceOfficeMoved(w http.ResponseWriter, r *http.Request
 		w.WriteHeader(http.StatusNotFound)
 		return
 	}
+	if r.URL.RawQuery != "" {
+		target += "?" + r.URL.RawQuery
+	}
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	http.Redirect(w, r, target, http.StatusMovedPermanently)
+}
+
+// PoliceStationMoved — GET /police/stations/{id}, the same for a station whose
+// second entry was merged into the one that stays.
+func (h *PoliceHandler) PoliceStationMoved(w http.ResponseWriter, r *http.Request) {
+	id := seoID(chi.URLParam(r, "id"))
+	to := 0
+	if id > 0 {
+		to, _ = h.police.StationMergedInto(r.Context(), id)
+	}
+	if to == 0 {
+		w.Header().Set("Cache-Control", "no-store")
+		w.WriteHeader(http.StatusNotFound)
+		return
+	}
+	target := "/police/stations/" + strconv.Itoa(to)
 	if r.URL.RawQuery != "" {
 		target += "?" + r.URL.RawQuery
 	}

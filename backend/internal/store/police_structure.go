@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"sort"
 	"strings"
 	"time"
@@ -193,6 +194,7 @@ type StructureMappingResult struct {
 	StationsMapped  int            `json:"stationsMapped"`
 	OfficialMatched int            `json:"officialMatched"` // stations that carry an official station org ID
 	ByMethod        map[string]int `json:"byMethod"`
+	StationsMerged  int            `json:"stationsMerged"`
 }
 
 // territorialKinds are the nodes that own police stations.
@@ -465,6 +467,23 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		return res, err
 	}
 
+	// Each station belongs to the office that runs it, whose senior officers its
+	// page shows. The district office stands in only where that is not known: it
+	// used to stand for every station, so 121 pages, most of them of city
+	// stations, named the officers of another force.
+	if _, err := tx.Exec(ctx, `
+		WITH office AS (
+			SELECT DISTINCT ON (ps.id) ps.id, u.id AS unit_id
+			FROM police_stations ps
+			JOIN police_units u ON u.duplicate_of IS NULL AND (
+				u.org_unit_id = ps.org_unit_id
+				OR (ps.org_unit_id IS NULL AND u.unit_type = 'District' AND u.revenue_district_id = ps.district_id))
+			ORDER BY ps.id, (u.unit_type IN ('City','District')) DESC, u.id)
+		UPDATE police_stations ps SET unit_id = office.unit_id, updated_at = now()
+		FROM office WHERE office.id = ps.id AND ps.unit_id IS DISTINCT FROM office.unit_id`); err != nil {
+		return res, err
+	}
+
 	if err := tx.QueryRow(ctx, `SELECT count(*), count(org_unit_id) FROM police_units`).Scan(&res.OfficesTotal, &res.OfficesMapped); err != nil {
 		return res, err
 	}
@@ -485,7 +504,16 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		res.ByMethod[m] = n
 	}
 	mrows.Close()
-	return res, tx.Commit(ctx)
+	if err := tx.Commit(ctx); err != nil {
+		return res, err
+	}
+	// Two entries the mapping now names as one official station become one page.
+	merged, err := s.MergeDuplicateStations(ctx)
+	if err != nil {
+		slog.Warn("merge duplicate police stations", "err", err) // the mapping itself is saved
+	}
+	res.StationsMerged = merged
+	return res, nil
 }
 
 // mapStationsByContactPage maps the still unmapped stations whose name is listed

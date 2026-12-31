@@ -242,6 +242,7 @@ enum APIEndpoints {
     static let getPoliceQueue = (method: "GET", path: "/police/queue")
     static let getPoliceResponsiveness = (method: "GET", path: "/insights/police-responsiveness")
     static let getPoliceStation = (method: "GET", path: "/police/stations/{id}")
+    static let getPoliceStationMoved = (method: "GET", path: "/police/stations/{id}")
     static let getPoliceStations = (method: "GET", path: "/police/stations")
     static let getPoliceStationsPoints = (method: "GET", path: "/police/stations/points")
     static let getPoliceStructure = (method: "GET", path: "/police/structure")

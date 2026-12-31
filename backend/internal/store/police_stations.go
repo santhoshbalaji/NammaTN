@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -114,7 +115,8 @@ func (s *PoliceStore) UpsertStations(ctx context.Context, inputs []PoliceStation
 			INSERT INTO police_stations
 				(source_key, name, name_local, station_type, address,
 				 latitude, longitude, geom, source, updated_at)
-			VALUES ($1,$2,$3,$4,$5,$6,$7, ST_SetSRID(ST_MakePoint($7,$6),4326), $8, now())
+			SELECT $1,$2,$3,$4,$5,$6::float8,$7::float8, ST_SetSRID(ST_MakePoint($7::float8,$6::float8),4326), $8, now()
+			WHERE NOT EXISTS (SELECT 1 FROM police_station_merges m WHERE m.old_row->>'source_key' = $1::text)
 			ON CONFLICT (source_key) DO UPDATE SET
 				name         = EXCLUDED.name,
 				name_local   = EXCLUDED.name_local,
@@ -152,6 +154,9 @@ type JurisdictionResult struct {
 	Unresolved int `json:"unresolved"`
 }
 
+// erodeAmmapettai is the one station whose map point is in the wrong district.
+const erodeAmmapettai = "tngis:police_stations:742"
+
 // ResolveStationJurisdiction backfills each station's taluk, district and parent
 // unit from its coordinates using the TNGIS boundary geometry. Re-runnable on every
 // boot (and after a TNGIS sync) — it only writes rows whose mapping changes, so it
@@ -175,7 +180,7 @@ func (s *PoliceStore) ResolveStationJurisdiction(ctx context.Context) (Jurisdict
 			          WHERE t.geom IS NOT NULL AND ST_Contains(t.geom, ps.geom)
 			          ORDER BY t.id LIMIT 1) AS taluk_id
 			FROM police_stations ps
-			WHERE ps.geom IS NOT NULL
+			WHERE ps.geom IS NOT NULL AND ps.source_key <> $1
 		)
 		UPDATE police_stations ps SET
 			taluk_id    = COALESCE(r.taluk_id, ps.taluk_id),
@@ -184,7 +189,7 @@ func (s *PoliceStore) ResolveStationJurisdiction(ctx context.Context) (Jurisdict
 		FROM resolved r
 		WHERE ps.id = r.id
 		  AND r.taluk_id IS NOT NULL
-		  AND (ps.taluk_id IS DISTINCT FROM r.taluk_id OR ps.district_id IS NULL)`)
+		  AND (ps.taluk_id IS DISTINCT FROM r.taluk_id OR ps.district_id IS NULL)`, erodeAmmapettai)
 	if err != nil {
 		return jr, err
 	}
@@ -223,15 +228,26 @@ func (s *PoliceStore) ResolveStationJurisdiction(ctx context.Context) (Jurisdict
 		jr.FallbackResolved = int(fb.RowsAffected())
 	}
 
-	// 3) parent unit = the district-level police unit for the resolved district.
+	// The Cauvery is the border here and the map point of Erode's Ammapettai lies
+	// just across it, which made it a second Ammapet of Salem city.
+	if _, err := s.pool.Exec(ctx, `
+		UPDATE police_stations ps SET district_id = t.district_id, taluk_id = t.id, updated_at = now()
+		FROM taluks t JOIN districts d ON d.id = t.district_id
+		WHERE ps.source_key = $1 AND d.name = 'Erode' AND ps.district_id IS DISTINCT FROM t.district_id
+		  AND t.id = (SELECT n.id FROM taluks n WHERE n.district_id = d.id AND n.geom IS NOT NULL ORDER BY n.geom <-> ps.geom LIMIT 1)`,
+		erodeAmmapettai); err != nil {
+		return jr, err
+	}
+
+	// 3) a new station's parent unit = the district-level police unit of its
+	//    district, until ApplyStructureMapping finds the office that runs it.
 	if _, err := s.pool.Exec(ctx, `
 		UPDATE police_stations ps SET unit_id = u.id, updated_at = now()
 		FROM police_units u
 		WHERE u.revenue_district_id = ps.district_id
 		  AND u.unit_type = 'District'
 		  AND u.duplicate_of IS NULL
-		  AND ps.district_id IS NOT NULL
-		  AND ps.unit_id IS DISTINCT FROM u.id`); err != nil {
+		  AND ps.unit_id IS NULL`); err != nil {
 		return jr, err
 	}
 
@@ -358,10 +374,15 @@ func (s *PoliceStore) StationByID(ctx context.Context, id int) (*PoliceStationDe
 	row := s.pool.QueryRow(ctx, stationSelect+"\n\tWHERE ps.id = $1", id)
 	rec, err := scanStation(row)
 	if err != nil {
-		if errors.Is(err, pgx.ErrNoRows) {
-			return nil, nil
+		if !errors.Is(err, pgx.ErrNoRows) {
+			return nil, err
 		}
-		return nil, err
+		// An app that still holds the address of a merged entry gets the station.
+		to, err := s.StationMergedInto(ctx, id)
+		if err != nil || to == 0 {
+			return nil, err
+		}
+		return s.StationByID(ctx, to)
 	}
 	detail := &PoliceStationDetail{PoliceStationRecord: rec, Officers: []PoliceOfficer{}, Contacts: []PoliceOfficer{}}
 	if detail.OrgUnitSlug, detail.OfficialOrgID, detail.OrgMatchMethod, err = s.stationOrg(ctx, rec.ID); err != nil {
@@ -513,7 +534,9 @@ type OfficerStationReconcileResult struct {
 
 // ReconcileOfficerStations best-effort links officers to a physical station by
 // matching the officer's posting name to a station — within the officer's district
-// when known, else by a globally-unique name. The portal carries no station id, so
+// when known, else by a globally-unique name in or next to the office's
+// district (a name alone once put a Chennai officer on a Cuddalore station, and
+// town stations under railway police). The portal carries no station id, so
 // this recovers what it safely can; unmatched officers stay unlinked (the station
 // page then shows district command as escalation). Officers whose posting is just
 // the district name (e.g. the SP) are skipped to avoid false matches. Also backfills
@@ -523,8 +546,10 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	var res OfficerStationReconcileResult
 	res.ByMethod = map[string]int{}
 	type stRef struct {
-		id    int
-		taluk *int
+		id       int
+		taluk    *int
+		district int
+		railway  bool
 	}
 	// exactByDist[districtID][exactNormName] → station ref (for exact-match within district)
 	exactByDist := map[int]map[string]stRef{}
@@ -535,7 +560,12 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	// exactGlobal[exactNormName] → all stations
 	exactGlobal := map[string][]stRef{}
 
-	srows, err := s.pool.Query(ctx, `SELECT id, district_id, name, taluk_id FROM police_stations`)
+	srows, err := s.pool.Query(ctx, `
+		SELECT id, district_id, name, taluk_id, station_type = 'railway' FROM police_stations
+		UNION ALL
+		-- A merged entry's spelling still finds the station.
+		SELECT ps.id, ps.district_id, m.old_row->>'name', ps.taluk_id, ps.station_type = 'railway'
+		FROM police_station_merges m JOIN police_stations ps ON ps.id = m.station_id`)
 	if err != nil {
 		return res, err
 	}
@@ -543,21 +573,26 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 		var id int
 		var district, taluk *int
 		var name string
-		if err := srows.Scan(&id, &district, &name, &taluk); err != nil {
+		var railway bool
+		if err := srows.Scan(&id, &district, &name, &taluk, &railway); err != nil {
 			srows.Close()
 			return res, err
 		}
-		ref := stRef{id, taluk}
+		ref := stRef{id: id, taluk: taluk, railway: railway}
+		if district != nil {
+			ref.district = *district
+		}
 
 		// exact key: NormalizeName only (upper + strip punctuation, no suffix stripping)
 		exactKey := NormalizeName(name)
 		// normalized key: also strip "POLICE STATION" / "PS" suffixes
 		normKey := normStationName(name)
 
-		if exactKey != "" {
+		same := func(r stRef) bool { return r.id == id }
+		if exactKey != "" && !slices.ContainsFunc(exactGlobal[exactKey], same) {
 			exactGlobal[exactKey] = append(exactGlobal[exactKey], ref)
 		}
-		if normKey != "" {
+		if normKey != "" && !slices.ContainsFunc(global[normKey], same) {
 			global[normKey] = append(global[normKey], ref)
 		}
 		if district != nil {
@@ -609,6 +644,21 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 		return res, err
 	}
 
+	near, err := s.nearDistricts(ctx)
+	if err != nil {
+		return res, err
+	}
+	// Two city forces have no revenue district of their own.
+	officeHomes := map[string]int{}
+	for id, name := range distName {
+		switch name {
+		case "THIRUVALLUR":
+			officeHomes["AVADI CITY"] = id
+		case "CHENGALPATTU":
+			officeHomes["TAMBARAM CITY"] = id
+		}
+	}
+
 	type plan struct {
 		officerID, stationID int
 		taluk                *int
@@ -618,7 +668,7 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	unmatchedIDs := []int{}
 
 	orows, err := s.pool.Query(ctx, `
-		SELECT po.id, po.station, u.revenue_district_id
+		SELECT po.id, po.station, u.revenue_district_id, u.name
 		FROM police_officers po
 		JOIN police_units u ON u.id = po.unit_id
 		WHERE po.station IS NOT NULL AND po.station <> ''`)
@@ -627,9 +677,9 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	}
 	for orows.Next() {
 		var officerID int
-		var station string
+		var station, office string
 		var district *int
-		if err := orows.Scan(&officerID, &station, &district); err != nil {
+		if err := orows.Scan(&officerID, &station, &district, &office); err != nil {
 			orows.Close()
 			return res, err
 		}
@@ -665,15 +715,27 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 				}
 			}
 		}
+		// A unique name counts only where the office can reach: railway police
+		// run railway stations, any other office its own and touching districts.
+		home := officeHomes[office]
+		if district != nil {
+			home = *district
+		}
+		reach := func(r stRef) bool {
+			if strings.HasSuffix(office, " Railways") {
+				return r.railway
+			}
+			return home == 0 || near[home][r.district]
+		}
 		// 3) exact globally unique
 		if method == "" {
-			if list := exactGlobal[exactKey]; len(list) == 1 {
+			if list := exactGlobal[exactKey]; len(list) == 1 && reach(list[0]) {
 				ref, method = list[0], "global"
 			}
 		}
 		// 4) normalized globally unique
 		if method == "" {
-			if list := global[normKey]; len(list) == 1 {
+			if list := global[normKey]; len(list) == 1 && reach(list[0]) {
 				ref, method = list[0], "global"
 			}
 		}
@@ -718,8 +780,8 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 	if len(unmatchedIDs) > 0 {
 		if _, err := tx.Exec(ctx, `
 			UPDATE police_officers
-			SET station_match_method = 'unmatched', updated_at = now()
-			WHERE id = ANY($1) AND station_match_method IS DISTINCT FROM 'unmatched'`,
+			SET station_match_method = 'unmatched', police_station_id = NULL, updated_at = now()
+			WHERE id = ANY($1) AND (station_match_method IS DISTINCT FROM 'unmatched' OR police_station_id IS NOT NULL)`,
 			unmatchedIDs); err != nil {
 			return res, err
 		}
@@ -729,4 +791,30 @@ func (s *PoliceStore) ReconcileOfficerStations(ctx context.Context) (OfficerStat
 		return res, err
 	}
 	return res, nil
+}
+
+// nearDistricts maps each district to itself and the districts that touch it.
+// A district without a boundary yet is near every other.
+func (s *PoliceStore) nearDistricts(ctx context.Context) (map[int]map[int]bool, error) {
+	rows, err := s.pool.Query(ctx, `
+		-- Rough outlines: on the detailed boundaries this takes minutes.
+		WITH d AS MATERIALIZED (SELECT id, ST_Simplify(geom, 0.01) AS g FROM districts)
+		SELECT a.id, b.id FROM d a JOIN d b
+		  ON a.id = b.id OR a.g IS NULL OR b.g IS NULL OR ST_DWithin(a.g, b.g, 0.03)`)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	near := map[int]map[int]bool{}
+	for rows.Next() {
+		var a, b int
+		if err := rows.Scan(&a, &b); err != nil {
+			return nil, err
+		}
+		if near[a] == nil {
+			near[a] = map[int]bool{}
+		}
+		near[a][b] = true
+	}
+	return near, rows.Err()
 }

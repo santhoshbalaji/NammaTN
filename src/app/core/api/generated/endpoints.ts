@@ -242,6 +242,7 @@ export const Endpoints = {
   getPoliceQueue: { method: 'GET', path: '/police/queue' },
   getPoliceResponsiveness: { method: 'GET', path: '/insights/police-responsiveness' },
   getPoliceStation: { method: 'GET', path: '/police/stations/{id}' },
+  getPoliceStationMoved: { method: 'GET', path: '/police/stations/{id}' },
   getPoliceStations: { method: 'GET', path: '/police/stations' },
   getPoliceStationsPoints: { method: 'GET', path: '/police/stations/points' },
   getPoliceStructure: { method: 'GET', path: '/police/structure' },

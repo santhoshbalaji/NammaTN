@@ -1,0 +1,114 @@
+package store
+
+import (
+	"context"
+	"testing"
+)
+
+// Two entries of one official station become one: links and missing details move
+// to the government map's entry, the old id leads to it, and a new import does
+// not bring the removed entry back. Entries far apart stay two stations.
+// Database-backed (TEST_DATABASE_URL); uses its own TEST-MERGE-* rows.
+func TestMergeDuplicateStations(t *testing.T) {
+	pool := testPool(t)
+	ctx := context.Background()
+	s := NewPoliceStore(pool)
+	if err := s.EnsureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.EnsureStructureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
+	cleanup := func() {
+		_, _ = pool.Exec(ctx, `DELETE FROM police_units WHERE org_id LIKE 'TEST-MERGE-%'`)
+		_, _ = pool.Exec(ctx, `DELETE FROM police_station_merges WHERE old_row->>'source_key' LIKE '%TEST-MERGE-%'`)
+		_, _ = pool.Exec(ctx, `DELETE FROM police_stations WHERE source_key LIKE '%TEST-MERGE-%'`)
+	}
+	cleanup()
+	t.Cleanup(cleanup)
+
+	station := func(key, name, phone string, lat float64) int {
+		var id int
+		if err := pool.QueryRow(ctx, `INSERT INTO police_stations (source_key, name, phone, latitude, longitude, geom, official_org_id)
+			VALUES ($1, $2, $3, $4::float8, 78, ST_SetSRID(ST_MakePoint(78, $4::float8), 4326), 'TEST-MERGE') RETURNING id`,
+			key, name, phone, lat).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	osm := station("osm:TEST-MERGE-1", "Test Merge Police Station", "044-1", 11)
+	kept := station("tngis:TEST-MERGE-2", "Test Merge", "", 11.005) // about 550 m
+	far := station("osm:TEST-MERGE-3", "Test Merge", "", 11.5)
+
+	var unit, officer int
+	if err := pool.QueryRow(ctx, `INSERT INTO police_units (org_id, name, unit_type) VALUES ('TEST-MERGE-U', 'TEST MERGE', 'District') RETURNING id`).Scan(&unit); err != nil {
+		t.Fatal(err)
+	}
+	if err := pool.QueryRow(ctx, `INSERT INTO police_officers (unit_id, name, designation, police_station_id)
+		VALUES ($1, 'Test Officer', 'INSPECTOR OF POLICE', $2) RETURNING id`, unit, osm).Scan(&officer); err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := s.MergeDuplicateStations(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := s.MergeDuplicateStations(ctx); err != nil || n != 0 {
+		t.Fatalf("second run merged %d (%v), want 0", n, err)
+	}
+
+	var at int
+	if err := pool.QueryRow(ctx, `SELECT police_station_id FROM police_officers WHERE id = $1`, officer).Scan(&at); err != nil || at != kept {
+		t.Errorf("officer at station %d (%v), want %d", at, err, kept)
+	}
+	for id, want := range map[int]int{osm: kept, kept: 0, far: 0} {
+		if to, err := s.StationMergedInto(ctx, id); err != nil || to != want {
+			t.Errorf("station %d leads to %d (%v), want %d", id, to, err, want)
+		}
+	}
+	d, err := s.StationByID(ctx, osm)
+	if err != nil || d == nil || d.ID != kept || d.Phone != "044-1" {
+		t.Errorf("old id gives %+v (%v), want station %d with the phone", d, err, kept)
+	}
+
+	lat, lng := 11.0, 78.0
+	if _, err := s.UpsertStations(ctx, []PoliceStationInput{{SourceKey: "osm:TEST-MERGE-1", Name: "Test Merge Police Station",
+		StationType: "police_station", Latitude: lat, Longitude: lng, Source: "osm"}}); err != nil {
+		t.Fatal(err)
+	}
+	var back int
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM police_stations WHERE source_key = 'osm:TEST-MERGE-1'`).Scan(&back); err != nil || back != 0 {
+		t.Errorf("the import brought the merged entry back (%d, %v)", back, err)
+	}
+}
+
+// A station whose office is known shows that office's officers, never those of
+// the district around it.
+func TestStationsBelongToTheirOffice(t *testing.T) {
+	pool := testPool(t)
+	ctx := context.Background()
+	s := NewPoliceStore(pool)
+	if err := s.EnsureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.EnsureStructureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.LoadStructure(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.ApplyStructureMapping(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.ResolveStationJurisdiction(ctx); err != nil { // must not undo it
+		t.Fatal(err)
+	}
+	var wrong int
+	if err := pool.QueryRow(ctx, `SELECT count(*) FROM police_stations ps JOIN police_units u ON u.id = ps.unit_id
+		WHERE u.org_unit_id <> ps.org_unit_id
+		  AND EXISTS (SELECT 1 FROM police_units o WHERE o.org_unit_id = ps.org_unit_id AND o.duplicate_of IS NULL)`).Scan(&wrong); err != nil {
+		t.Fatal(err)
+	}
+	if wrong != 0 {
+		t.Errorf("%d stations show another office's officers", wrong)
+	}
+}

@@ -934,6 +934,66 @@
         }
       }
     },
+    "/police/stations/{id}": {
+      "get": {
+        "operationId": "getPoliceStationMoved",
+        "tags": [
+          "share"
+        ],
+        "summary": "Permanent redirect for a merged police station page",
+        "description": "nginx asks this before serving /police/stations/{id}: a station whose second entry was merged answers 301 to the one that stays; any other id answers an empty 404 and nginx serves the app.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "301": {
+            "description": "Moved permanently"
+          },
+          "404": {
+            "description": "Not a merged station"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "head": {
+        "operationId": "headPoliceStationMoved",
+        "tags": [
+          "share"
+        ],
+        "summary": "HEAD of the merged-police-station redirect",
+        "description": "Same answer as GET without a body (link checkers and some crawlers use HEAD).",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "301": {
+            "description": "Moved permanently"
+          },
+          "404": {
+            "description": "Not a merged station"
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
     "/hospitals/{id}": {
       "get": {
         "operationId": "getHospitalMoved",

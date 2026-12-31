@@ -244,6 +244,7 @@ object ApiEndpoints {
     val getPoliceQueue = ApiEndpoint("GET", "/police/queue")
     val getPoliceResponsiveness = ApiEndpoint("GET", "/insights/police-responsiveness")
     val getPoliceStation = ApiEndpoint("GET", "/police/stations/{id}")
+    val getPoliceStationMoved = ApiEndpoint("GET", "/police/stations/{id}")
     val getPoliceStations = ApiEndpoint("GET", "/police/stations")
     val getPoliceStationsPoints = ApiEndpoint("GET", "/police/stations/points")
     val getPoliceStructure = ApiEndpoint("GET", "/police/structure")

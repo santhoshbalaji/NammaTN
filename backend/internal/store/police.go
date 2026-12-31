@@ -132,6 +132,15 @@ func (s *PoliceStore) EnsureSchema(ctx context.Context) error {
 		-- '' means the reconcile has not yet run for this officer.
 		ALTER TABLE police_officers ADD COLUMN IF NOT EXISTS station_match_method TEXT NOT NULL DEFAULT '';
 
+		-- Second entries of a station, merged into the one that stays
+		-- (police_station_merges.go), with the whole removed row.
+		CREATE TABLE IF NOT EXISTS police_station_merges (
+			old_id     INTEGER PRIMARY KEY,
+			station_id INTEGER NOT NULL,
+			old_row    JSONB NOT NULL,
+			merged_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+		);
+
 		-- Where a removed office's page now lives (police_redirects.go): Google
 		-- keeps ranking /police/offices/<id> after the unit is gone, so the URL
 		-- answers a 301 to the office (or structure page) that covers it.

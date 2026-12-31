@@ -815,11 +815,13 @@ func main() {
 	}
 	if n, err := police.LoadStructure(ctx); err != nil {
 		log.Printf("load police structure: %v", err)
+	} else if _, err := police.ReconcileOfficerStations(ctx); err != nil {
+		log.Printf("link police officers to stations: %v", err)
 	} else if mr, err := police.ApplyStructureMapping(ctx); err != nil {
 		log.Printf("map police structure: %v", err)
 	} else {
-		log.Printf("police structure: %d units; offices mapped %d/%d; stations mapped %d/%d (official list IDs %d) %v",
-			n, mr.OfficesMapped, mr.OfficesTotal, mr.StationsMapped, mr.StationsTotal, mr.OfficialMatched, mr.ByMethod)
+		log.Printf("police structure: %d units; offices mapped %d/%d; stations mapped %d/%d (official list IDs %d) %v; %d double stations merged",
+			n, mr.OfficesMapped, mr.OfficesTotal, mr.StationsMapped, mr.StationsTotal, mr.OfficialMatched, mr.ByMethod, mr.StationsMerged)
 	}
 	// One live-contacts service (and cache) for the contact endpoints and the
 	// police roster sync, which reads the same public Contact Us pages.
@@ -1970,6 +1972,9 @@ func buildRouter(deps routerDeps) *chi.Mux {
 	r.Get("/police/offices/{id}", deps.police.PoliceOfficeMoved)
 	// HEAD too (link checkers, some crawlers): chi would answer 405, which nginx passes on.
 	r.Head("/police/offices/{id}", deps.police.PoliceOfficeMoved)
+	// The same for a station whose second entry was merged.
+	r.Get("/police/stations/{id}", deps.police.PoliceStationMoved)
+	r.Head("/police/stations/{id}", deps.police.PoliceStationMoved)
 	// Removed hospitals (the Google Maps rows retired 2026-11-25): 301 to the
 	// official record or the district list, else an empty 404. Internal to nginx.
 	r.Get("/hospitals/{id}", deps.hospital.HospitalMoved)
