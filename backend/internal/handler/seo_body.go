@@ -315,7 +315,7 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 <p class="sr-badges">{{range .Badges}}<span>{{.}}</span>{{end}}</p>
 {{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}<hr>
 {{- if .CallNumber}}<a class="sr-call" href="tel:{{.CallDigits}}"><i aria-hidden="true"></i><span>{{.CallLabel}}<b>{{.CallNumber}}</b></span></a>{{else if .CallLater}}<div class="sr-call" aria-hidden="true"></div>{{end}}
-{{- with .Notice}}<p class="sr-note{{if .Plain}} sr-note--plain{{end}}">{{.}}</p>{{end}}
+{{- with .Notice}}<p class="sr-note{{if $.Plain}} sr-note--plain{{end}}">{{.}}</p>{{end}}
 {{- if .Tiles}}<dl class="sr-tiles">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
 {{- range .Sections}}<section><h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{with .Note}}<p>{{.}}</p>{{end}}
 {{- range .Groups}}{{with .Heading}}<h3>{{.}}</h3>{{end}}<ul>{{range .Officers}}<li><span class="sr-ini" aria-hidden="true">{{.Initials}}</span><div><strong>{{.Name}}</strong><span>{{.Post}}</span><i aria-hidden="true"></i></div></li>{{end}}</ul>{{end}}</section>{{end -}}

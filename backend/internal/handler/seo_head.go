@@ -2,6 +2,7 @@ package handler
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
 	"net/url"
 	"os"
@@ -188,8 +189,9 @@ func (h *SEOHeadHandler) fragments(ctx context.Context, requestURI string) (seoC
 	ttl := h.ttl
 	if page != nil {
 		out.head = renderSEOHead(h.base, *page, ta)
+		// A body that cannot be written must not take the title and description with it.
 		if out.body, err = renderSEOBody(page); err != nil {
-			return none, err
+			slog.Error("seo body", "path", path, "error", err)
 		}
 		if page.NoIndex || page.retry {
 			// A record may be created right after a miss — re-check sooner.
