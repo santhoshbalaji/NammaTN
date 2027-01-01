@@ -48,7 +48,7 @@ export function otherSite(referrer: string): string {
 /** The few actions that are counted. Never one that ends in something public with a time: a report, a signature, a post. */
 export type VisitAction =
   | 'Follow a district' | 'Turn on alerts' | 'Open an official link' | 'Tap a phone number'
-  | 'Finish the benefits finder' | 'Finish the exam finder';
+  | 'Finish the benefits finder' | 'Finish the exam finder' | 'Finish the jobs finder';
 
 /** Government sites, and the state's own booking and scheme sites. */
 const OFFICIAL = /(^|\.)(gov\.in|nic\.in|tnpscexams\.in|ttdcbooking\.com|tnstc\.in|irctctourism\.com|tahdco\.com|cmchistn\.com|trektamilnadu\.com|ibps\.in)$/;

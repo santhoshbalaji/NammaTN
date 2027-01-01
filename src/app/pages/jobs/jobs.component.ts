@@ -13,6 +13,7 @@ import type { JobBoard, JobRow } from '../../core/jobs/jobs.models';
 import { JobsService } from '../../core/jobs/jobs.service';
 import { MetaService } from '../../core/meta/meta.service';
 import { jobsMeta } from '../../core/meta/page-meta';
+import { VisitStatsService } from '../../core/visitors/visit-stats.service';
 import { dayText, localText } from '../../shared/area/dam-text';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
@@ -68,7 +69,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
             {{ i18n.t('Do not pay anyone for a post. Apply only to the office named in the official notice. If someone asks for money, call the cybercrime helpline 1930.') }}
           </ui-notice>
           @if (asking()) {
-            <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="asking.set(false)" />
+            <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="finish()" />
           } @else if (answered()) {
             <app-answer-summary class="top" [questions]="b.questions" (change)="ask($event)" (restart)="restart()" />
           } @else {
@@ -207,6 +208,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
 export class JobsComponent implements OnInit {
   private readonly jobs = inject(JobsService);
   private readonly answers = inject(BenefitsService);
+  private readonly stats = inject(VisitStatsService);
   private readonly meta = inject(MetaService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -323,6 +325,12 @@ export class JobsComponent implements OnInit {
       next: (b) => { this.board.set(b); this.settle(); },
       error: () => this.state.set('error'),
     });
+  }
+
+  finish(): void {
+    // Counted for /jobs as a whole: the page of a district would name the visitor's choice.
+    this.stats.action('Finish the jobs finder', '/jobs');
+    this.asking.set(false);
   }
 
   ask(key: string): void {
