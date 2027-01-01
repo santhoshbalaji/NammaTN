@@ -1,12 +1,35 @@
 import type { I18nService } from '../../core/i18n/i18n.service';
-import { injectAreaI18n } from '../../shared/area/area.i18n';
+import { injectBenefitsI18n } from '../benefits/benefits.i18n';
 
 /** Tamil strings of the government jobs page; loaded with it only. */
 const JOBS_TA: Readonly<Record<string, string>> = {
   'Last dates and official notices from 38 districts, TNPSC and TRB, checked every day.': '38 மாவட்டங்கள், TNPSC, TRB வேலைகளின் கடைசி நாள், அதிகாரப்பூர்வ அறிவிப்பு. தினமும் சரிபார்க்கப்படுகிறது.',
   'Jobs from the district administration, and the exams open to everyone in Tamil Nadu.': 'மாவட்ட நிர்வாகத்தின் வேலைகளும், தமிழ்நாட்டில் அனைவரும் எழுதக்கூடிய தேர்வுகளும்.',
   'We have no district at this address.': 'இந்த முகவரியில் மாவட்டம் எதுவும் இல்லை.',
-  'Which jobs suit me?': 'எனக்கு ஏற்ற வேலைகள் எவை?',
+  'Big exams': 'பெரிய தேர்வுகள்',
+  'Find the jobs for you': 'உங்களுக்கான வேலைகளைக் கண்டறியுங்கள்',
+  'Your age, studies and experience against what each notice asks for.': 'ஒவ்வொரு அறிவிப்பும் கேட்கும் வயது, படிப்பு, அனுபவத்தை உங்கள் பதில்களுடன் ஒப்பிடுகிறோம்.',
+  'How well it fits': 'எந்த அளவு பொருந்துகிறது',
+  'Any fit': 'எல்லாம்',
+  'You may apply': 'விண்ணப்பிக்கலாம்',
+  'Best match first': 'பொருத்தமானவை முதலில்',
+  'By your answers. The office decides; read the notice before you apply.': 'உங்கள் பதில்களின்படி. அலுவலகமே முடிவு செய்யும்; விண்ணப்பிக்கும் முன் அறிவிப்பைப் படியுங்கள்.',
+  'Show fewer': 'குறைவாகக் காட்டு',
+  'Show all {n} kinds of post': 'எல்லா {n} வகைப் பணிகளையும் காட்டு',
+  'The notice does not say clearly who can apply. Open it to check.': 'யார் விண்ணப்பிக்கலாம் என்று அறிவிப்பில் தெளிவாக இல்லை. திறந்து சரிபாருங்கள்.',
+  'We have not read this notice yet. Open it to see who can apply.': 'இந்த அறிவிப்பை நாங்கள் இன்னும் படிக்கவில்லை. யார் விண்ணப்பிக்கலாம் என்று திறந்து பாருங்கள்.',
+  '1 post': '1 பணியிடம்',
+  '{n} posts': '{n} பணியிடங்கள்',
+  '{low} to {high}': '{low} முதல் {high}',
+  '{pay} a month': 'மாதம் {pay}',
+  '{pay} a day': 'நாளுக்கு {pay}',
+  '{pay} a case': 'ஒரு வழக்குக்கு {pay}',
+  'Online': 'இணையம் மூலம்',
+  'By email': 'மின்னஞ்சல் மூலம்',
+  'By post': 'அஞ்சல் மூலம்',
+  'In person': 'நேரில்',
+  'Walk-in interview': 'நேரடி நேர்காணல்',
+  'How to apply: {ways}': 'விண்ணப்பிக்கும் வழி: {ways}',
   'See all jobs': 'எல்லா வேலைகளையும் பார்',
   'Government jobs are never sold': 'அரசு வேலை விற்பனைக்கு அல்ல',
   'Do not pay anyone for a post. Apply only to the office named in the official notice. If someone asks for money, call the cybercrime helpline 1930.': 'வேலைக்காக யாருக்கும் பணம் கொடுக்காதீர்கள். அதிகாரப்பூர்வ அறிவிப்பில் உள்ள அலுவலகத்துக்கு மட்டும் விண்ணப்பியுங்கள். யாராவது பணம் கேட்டால், சைபர் குற்ற உதவி எண் 1930-ஐ அழையுங்கள்.',
@@ -19,7 +42,7 @@ const JOBS_TA: Readonly<Record<string, string>> = {
   'What to show': 'எதைக் காட்ட வேண்டும்',
   'All kinds': 'எல்லா வகைகளும்',
   'Kind of work': 'வேலை வகை',
-  'Job or place: nurse, driver': 'வேலை அல்லது இடம்: செவிலியர், ஓட்டுநர்',
+  'Job, degree or place: nurse, B.Com.': 'வேலை, படிப்பு அல்லது இடம்: செவிலியர், B.Com.',
   'Search jobs': 'வேலைகளைத் தேடு',
   'Last date first': 'கடைசி நாள் வரிசையில்',
   'Newest first': 'புதியவை முதலில்',
@@ -51,7 +74,7 @@ const JOBS_TA: Readonly<Record<string, string>> = {
 };
 
 export function injectJobsI18n(): I18nService {
-  const i18n = injectAreaI18n();
+  const i18n = injectBenefitsI18n(); // the questions are the benefits finder's
   i18n.extend(JOBS_TA);
   return i18n;
 }

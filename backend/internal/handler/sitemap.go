@@ -274,7 +274,7 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 		}
 	case "benefits":
 		for _, s := range benefitdata.Schemes() {
-			add(seoBenefitHubPath+"/"+s.Slug, benefitdata.Checked)
+			add(seoBenefitHubPath+"/"+s.Slug, s.Checked)
 		}
 	case "dams":
 		// The level changes every day, so the newest report is the change date.

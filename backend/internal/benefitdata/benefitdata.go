@@ -13,9 +13,6 @@ import (
 	"strings"
 )
 
-// Checked is the day every rule was last compared with its official source.
-const Checked = "2026-12-23"
-
 // Text is a sentence in English and Tamil.
 type Text struct {
 	En string `json:"en"`
@@ -62,6 +59,8 @@ type Scheme struct {
 	Office     Text   `json:"office"`
 	Apply      *Link  `json:"apply,omitempty"`
 	Sources    []Link `json:"sources"`
+	// Checked is the day the rules were last compared with all the Sources.
+	Checked string `json:"checked"`
 }
 
 // Kind groups the schemes.
@@ -78,6 +77,16 @@ type Option struct {
 	Short *Text `json:"-"`
 	// Genders: offered only to these, or to anyone who skipped the question.
 	Genders []string `json:"genders,omitempty"`
+	// Group puts the options of a long list under headings.
+	Group *Text `json:"group,omitempty"`
+	// Gives are answers to the "training" question that this one settles too.
+	Gives []string `json:"gives,omitempty"`
+}
+
+// When is the earlier answer that makes a question worth asking.
+type When struct {
+	Q   string   `json:"q"`
+	Any []string `json:"any"`
 }
 
 func (o Option) only(genders ...string) Option { o.Genders = genders; return o }
@@ -91,10 +100,7 @@ type Question struct {
 	Type    string   `json:"type"`
 	Options []Option `json:"options,omitempty"`
 	// When: asked only if the answer to Q is one of Any.
-	When *struct {
-		Q   string   `json:"q"`
-		Any []string `json:"any"`
-	} `json:"when,omitempty"`
+	When *When `json:"when,omitempty"`
 }
 
 var kinds = []Kind{
@@ -113,10 +119,22 @@ func opt(value string, label Text, short *Text) Option {
 
 func help(en, ta string) *Text { x := t(en, ta); return &x }
 
-var studying = &struct {
-	Q   string   `json:"q"`
-	Any []string `json:"any"`
-}{"doing", []string{"study"}}
+var studying = &When{"doing", []string{"study"}}
+
+// passed is shared with the exams and the jobs.
+var passed = Question{Key: "passed", Type: "one", Label: t("What is the highest you have passed?", "நீங்கள் தேர்ச்சி பெற்ற உயர்ந்த படிப்பு எது?"), Options: []Option{
+	opt("below8", t("Below class 8", "8-ஆம் வகுப்புக்குக் கீழ்"), nil),
+	opt("8", t("Class 8 or 9", "8 அல்லது 9-ஆம் வகுப்பு"), nil),
+	opt("10", t("Class 10 (SSLC)", "10-ஆம் வகுப்பு (SSLC)"), nil),
+	opt("iti", t("ITI", "ITI"), nil),
+	opt("12", t("Class 12 (HSC)", "12-ஆம் வகுப்பு (HSC)"), nil),
+	opt("diploma", t("Diploma", "டிப்ளோமா"), nil),
+	opt("degree", t("A degree", "இளநிலைப் பட்டம்"), nil),
+	opt("pg", t("A postgraduate degree", "முதுநிலைப் பட்டம்"), nil),
+}}
+
+// Passed asks how far someone studied.
+func Passed() Question { return passed }
 
 // None is the answer "none of these".
 const None = "none"
@@ -140,6 +158,7 @@ var questions = []Question{
 		opt("business", t("I want to start or grow a business", "தொழில் தொடங்க அல்லது விரிவாக்க விரும்புகிறேன்"), help("people starting or growing a business", "தொழில் தொடங்குவோர், விரிவாக்குவோர்")),
 		opt(None, t("None of these", "இவை எதுவும் இல்லை"), nil),
 	}},
+	func() Question { q := passed; q.When = &When{"doing", []string{"jobless", "business"}}; return q }(),
 	{Key: "study", Type: "one", When: studying, Label: t("What do you study now?", "இப்போது என்ன படிக்கிறீர்கள்?"), Options: []Option{
 		opt("1-5", t("Class 1 to 5", "1 முதல் 5-ஆம் வகுப்பு"), nil),
 		opt("6-8", t("Class 6 to 8", "6 முதல் 8-ஆம் வகுப்பு"), nil),
@@ -199,6 +218,12 @@ var questions = []Question{
 func Kinds() []Kind         { return kinds }
 func Questions() []Question { return questions }
 func Schemes() []Scheme     { return schemes }
+
+func init() {
+	for i := range schemes {
+		schemes[i].Checked = schemes[i].checked()
+	}
+}
 
 // BySlug finds a scheme.
 func BySlug(slug string) *Scheme {
@@ -284,6 +309,17 @@ func anyOf(q string, vals ...string) Need {
 		n.Text = t("School: "+en, "பள்ளி: "+ta)
 	default:
 		n.Text = t("For "+en, "யாருக்கு: "+ta)
+	}
+	return n
+}
+
+// passedFrom asks for a level of study, or any above it.
+func passedFrom(level, en, ta string) Need {
+	n := Need{Q: passed.Key, Text: t(en, ta)}
+	for _, o := range passed.Options {
+		if o.Value == level || len(n.Any) > 0 {
+			n.Any = append(n.Any, o.Value)
+		}
 	}
 	return n
 }

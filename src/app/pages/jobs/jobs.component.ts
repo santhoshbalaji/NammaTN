@@ -1,11 +1,14 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { LucideArrowUpRight, LucideCalendarClock, LucideFileText, LucideLandmark, LucideMapPin } from '@lucide/angular';
+import { LucideArrowUpRight, LucideCalendarClock, LucideFileText, LucideLandmark, LucideLock, LucideMapPin } from '@lucide/angular';
 import { HlmBadge } from '@spartan-ng/helm/badge';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { map } from 'rxjs';
+import { BenefitsService } from '../../core/benefits/benefits.service';
+import type { Verdict } from '../../core/benefits/benefit-match';
+import { type JobMatch, byFit, matchJob } from '../../core/jobs/job-match';
 import type { JobBoard, JobRow } from '../../core/jobs/jobs.models';
 import { JobsService } from '../../core/jobs/jobs.service';
 import { MetaService } from '../../core/meta/meta.service';
@@ -21,8 +24,12 @@ import { pageSlice, urlListState } from '../../ui/list-query';
 import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PagerComponent } from '../../ui/pager.component';
+import { PanelComponent } from '../../ui/panel.component';
 import { SelectDirective } from '../../ui/select.directive';
 import { StatTileComponent } from '../../ui/stat-tile.component';
+import { AnswerSummaryComponent } from '../benefits/answer-summary.component';
+import { BenefitQuestionsComponent } from '../benefits/benefit-questions.component';
+import { JobPostsComponent } from './job-posts.component';
 import { aheadText, clockText, daysLeft, jobName, jobSubtitle, lastDateText, leftText, matches, placeText, staleSources } from './job-text';
 import { injectJobsI18n } from './jobs.i18n';
 
@@ -38,8 +45,8 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
   selector: 'app-jobs',
   imports: [
     RouterLink, HlmBadge, HlmButton, HlmToggleGroupImports, AsyncComponent, SourceNoteComponent, DirectoryPageComponent, DirectoryToolbarComponent, ResultCountComponent,
-    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, SelectDirective, StatTileComponent, FollowDistrictComponent,
-    LucideArrowUpRight, LucideCalendarClock, LucideFileText, LucideLandmark, LucideMapPin,
+    FilterChipsComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PagerComponent, PanelComponent, SelectDirective, StatTileComponent, FollowDistrictComponent,
+    AnswerSummaryComponent, BenefitQuestionsComponent, JobPostsComponent, LucideArrowUpRight, LucideCalendarClock, LucideFileText, LucideLandmark, LucideLock, LucideMapPin,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -48,7 +55,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
         [description]="slug() ? i18n.t('Jobs from the district administration, and the exams open to everyone in Tamil Nadu.') : i18n.t('Last dates and official notices from 38 districts, TNPSC and TRB, checked every day.')">
         <div actions class="acts">
           @if (followed(); as d) { <app-follow-district [district]="d" /> }
-          <a hlmBtn variant="outline" size="sm" routerLink="/exams">{{ i18n.t('Which jobs suit me?') }}</a>
+          <a hlmBtn variant="outline" size="sm" routerLink="/exams">{{ i18n.t('Big exams') }}</a>
           @if (slug()) { <a hlmBtn variant="outline" size="sm" routerLink="/jobs">{{ i18n.t('See all jobs') }}</a> }
         </div>
       </ui-page-header>
@@ -60,6 +67,20 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
           <ui-notice class="dp-notice" tone="warn" [title]="i18n.t('Government jobs are never sold')">
             {{ i18n.t('Do not pay anyone for a post. Apply only to the office named in the official notice. If someone asks for money, call the cybercrime helpline 1930.') }}
           </ui-notice>
+          @if (asking()) {
+            <app-benefit-questions class="top" [questions]="b.questions" [first]="first()" (done)="asking.set(false)" />
+          } @else if (answered()) {
+            <app-answer-summary class="top" [questions]="b.questions" (change)="ask($event)" (restart)="restart()" />
+          } @else {
+            <ui-panel class="top" [level]="2" [title]="i18n.t('Find the jobs for you')" [description]="i18n.t('Your age, studies and experience against what each notice asks for.')">
+              <div class="start">
+                <button hlmBtn type="button" (click)="ask('')">{{ i18n.t('Start') }}</button>
+                <span>{{ i18n.t('It takes about a minute. You can skip any question.') }}</span>
+              </div>
+            </ui-panel>
+          }
+          <p class="private"><svg lucideLock aria-hidden="true"></svg><span><strong>{{ i18n.t('Your answers stay on this device') }}.</strong> {{ i18n.t('We never see them, and they are forgotten when you close this tab.') }}</span></p>
+          @if (!asking()) {
           <div class="dp-kpis" role="group" [attr.aria-label]="i18n.t('Jobs at a glance')">
             <ui-stat-tile wrap [value]="open().length" [label]="i18n.t('You can apply now')" />
             <ui-stat-tile wrap [value]="endingSoon()" [label]="i18n.t('Last date within 7 days')" />
@@ -67,23 +88,29 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
             <ui-stat-tile wrap [value]="b.ahead.length" [label]="i18n.t('Exams coming up')" />
           </div>
           <div hlmToggleGroup variant="segment" [spacing]="0" type="single" [nullable]="false" class="views" [value]="view()"
-            (valueChange)="list.setFilters({ view: $event === 'ahead' ? 'ahead' : '', kind: '' })" [attr.aria-label]="i18n.t('What to show')">
+            (valueChange)="list.setFilters({ view: $event === 'ahead' ? 'ahead' : '', kind: '', fit: '' })" [attr.aria-label]="i18n.t('What to show')">
             <button hlmToggleGroupItem type="button" value="open">{{ i18n.t('You can apply now') }}</button>
             <button hlmToggleGroupItem type="button" value="ahead">{{ i18n.t('Coming up') }}</button>
           </div>
           @if (view() === 'open') {
             <ui-filter-chips class="dp-chips" controlled [options]="kinds()" [value]="list.get('kind') || 'all'" [ariaLabel]="i18n.t('Kind of work')"
               (picked)="list.setFilters({ kind: $event === 'all' ? '' : $event })" />
+            @if (answered()) {
+              <ui-filter-chips class="dp-chips" controlled [options]="fits()" [value]="fitPicked() || 'all'" [ariaLabel]="i18n.t('How well it fits')"
+                (picked)="list.setFilters({ fit: $event === 'all' ? '' : $event })" />
+              <p class="lead">{{ i18n.t('By your answers. The office decides; read the notice before you apply.') }}</p>
+            }
           }
           <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="list.setFilters({ q: $event }, { replace: true })"
-            [placeholder]="i18n.t('Job or place: nurse, driver')" [searchLabel]="i18n.t('Search jobs')">
+            [placeholder]="i18n.t('Job, degree or place: nurse, B.Com.')" [searchLabel]="i18n.t('Search jobs')">
             @if (view() === 'open') {
               <select hlmSelect [attr.aria-label]="i18n.t('District')" (change)="toDistrict($any($event.target).value)">
                 <option value="">{{ i18n.t('All districts') }}</option>
                 @for (d of districts(); track d.slug) { <option [value]="d.slug" [selected]="d.slug === slug()">{{ d.label }}</option> }
               </select>
               <select hlmSelect [attr.aria-label]="i18n.t('Sort by')" (change)="list.setFilters({ sort: $any($event.target).value })">
-                <option value="">{{ i18n.t('Last date first') }}</option>
+                @if (answered()) { <option value="">{{ i18n.t('Best match first') }}</option> }
+                <option [value]="answered() ? 'date' : ''" [selected]="list.get('sort') === 'date'">{{ i18n.t('Last date first') }}</option>
                 <option value="new" [selected]="list.get('sort') === 'new'">{{ i18n.t('Newest first') }}</option>
               </select>
             }
@@ -99,9 +126,11 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
             <p class="none" role="status">{{ i18n.t('No job matches. Try another word or see all kinds.') }}</p>
           }
           <ul class="dp-grid" data-grid="people">
-            @for (j of page().items; track j.id) {
-              <li><ui-list-card dense fullDescription [title]="name(j)" [description]="subtitle(j)" [trailing]="view() === 'open' ? left(j) : ''">
+            @for (m of page().items; track m.job.id) {
+              @let j = m.job;
+              <li><ui-list-card dense fullDescription [title]="heading(m)" [description]="subtitle(j)" [trailing]="view() === 'open' ? left(j) : ''">
                 <ng-container badges>
+                  @if (answered() && view() === 'open') { <span hlmBadge [variant]="badge[m.verdict]">{{ i18n.t(said[m.verdict]) }}</span> }
                   @if (j.new) { <span hlmBadge variant="brand">{{ i18n.t('New') }}</span> }
                   @if (j.contract) { <span hlmBadge variant="outline">{{ i18n.t('Contract or temporary') }}</span> }
                   @if (view() === 'ahead') { <span hlmBadge variant="outline">{{ i18n.t(j.planned ? 'Planned' : 'Applications closed') }}</span> }
@@ -117,6 +146,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
                   <p class="when" [class.soon]="soon(j)"><svg lucideCalendarClock aria-hidden="true"></svg>{{ i18n.tf('Last date: {day}', { day: last(j) }) }}</p>
                   @if (j.exam) { <p class="also">{{ i18n.tf('Exam on {day}', { day: dayText(j.exam, i18n, true) }) }}</p> }
                 }
+                @if (view() === 'open') { <app-job-posts [match]="m" /> }
                 <p class="acts">
                   <a hlmBtn variant="outline" size="sm" [href]="link(j)" target="_blank" rel="noopener" [attr.aria-label]="(j.planned ? i18n.t('Yearly planner') : i18n.t('Official notice')) + ': ' + name(j) + ' (' + i18n.t('opens in a new tab') + ')'">
                     {{ j.planned ? i18n.t('Yearly planner') : i18n.t('Official notice') }}<svg lucideArrowUpRight class="h-4 w-4" aria-hidden="true"></svg>
@@ -133,6 +163,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
           <ui-pager class="dp-pager" [page]="page().page" [hasMore]="page().page < page().pageCount" [lastPage]="page().pageCount"
             [pageSize]="list.pageSize()" [pageSizes]="sizes" (first)="list.go(1)" (prev)="list.go(page().page - 1)" (next)="list.go(page().page + 1)"
             (last)="list.go(page().pageCount)" (pageSizeChange)="list.setPageSize($event)" />
+          }
 
           <section class="dp-section" aria-labelledby="job-sites">
             <h2 class="dp-section-title" id="job-sites">{{ i18n.t('Other official job sites') }}</h2>
@@ -154,6 +185,11 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
   `,
   styles: [`
     :host { display: block; }
+    .top { display: block; margin-top: var(--ds-space-md); }
+    .start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-sm); color: var(--text-secondary); }
+    .private { display: flex; align-items: flex-start; gap: var(--ds-space-xs); margin: var(--ds-space-sm) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
+    .private svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.15rem; }
+    .lead { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .views { margin-top: var(--ds-space-sm); align-self: flex-start; }
     .none { margin: var(--ds-space-lg) 0; color: var(--text-secondary); }
     .when { display: flex; align-items: center; gap: var(--ds-space-xs); margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-body); font-weight: 600; color: var(--text-primary); }
@@ -170,6 +206,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
 })
 export class JobsComponent implements OnInit {
   private readonly jobs = inject(JobsService);
+  private readonly answers = inject(BenefitsService);
   private readonly meta = inject(MetaService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -178,6 +215,8 @@ export class JobsComponent implements OnInit {
   readonly dayText = dayText;
   readonly text = (t: { en: string; ta: string }) => localText(t, this.i18n);
   readonly name = (j: JobRow) => jobName(j, this.i18n);
+  /** Names the posts that fit best first, as they are listed below it. */
+  readonly heading = (m: JobMatch) => jobName(this.answered() && m.posts.length ? { ...m.job, posts: m.posts.map((p) => p.post.name) } : m.job, this.i18n);
   readonly subtitle = (j: JobRow) => jobSubtitle(j, this.i18n);
   readonly place = (j: JobRow) => placeText(j, this.i18n);
   readonly last = (j: JobRow) => lastDateText(j, this.i18n);
@@ -189,7 +228,12 @@ export class JobsComponent implements OnInit {
 
   readonly state = signal<AsyncState>('loading');
   readonly board = signal<JobBoard | null>(null);
-  readonly list = urlListState({ q: '', kind: '', sort: '', view: '' }, { pageSize: 24, pageSizes: this.sizes, keepScroll: true });
+  readonly asking = signal(false);
+  readonly first = signal('');
+  readonly answered = computed(() => this.answers.answered(this.board()?.questions ?? []));
+  readonly badge: Record<Verdict, 'resolved' | 'pending' | 'outline'> = { may: 'resolved', check: 'pending', no: 'outline' };
+  readonly said: Record<Verdict, string> = { may: 'You may apply', check: 'To check', no: 'Does not fit' };
+  readonly list = urlListState({ q: '', kind: '', sort: '', view: '', fit: '' }, { pageSize: 24, pageSizes: this.sizes, keepScroll: true });
   readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('district') ?? '')), { initialValue: '' });
 
   readonly view = computed(() => (this.list.get('view') === 'ahead' ? 'ahead' : 'open'));
@@ -226,10 +270,27 @@ export class JobsComponent implements OnInit {
         .filter((g) => g.count || g.value === this.list.get('kind')),
     ];
   });
+  /** With each notice's posts and, once there are answers, how well they fit. */
+  private readonly matched = computed<JobMatch[]>(() => {
+    const kind = this.view() === 'open' ? this.list.get('kind') : '';
+    const a = this.answered() ? this.answers.answers() : null;
+    return this.searched().filter((j) => !kind || j.group === kind).map((j) => matchJob(j, a, this.board()?.questions ?? []));
+  });
+  readonly fitPicked = computed(() => (this.answered() && this.view() === 'open' ? this.list.get('fit') : ''));
+  readonly fits = computed(() => {
+    const rows = this.matched();
+    return [
+      { value: 'all', label: this.i18n.t('Any fit'), count: rows.length },
+      ...(['may', 'check', 'no'] as const).map((v) => ({ value: v, label: this.i18n.t(this.said[v]), count: rows.filter((m) => m.verdict === v).length })),
+    ];
+  });
   readonly page = computed(() => {
-    const kind = this.list.get('kind');
-    const rows = this.searched().filter((j) => !kind || j.group === kind);
-    if (this.view() === 'open' && this.list.get('sort') === 'new') rows.sort((a, b) => (b.posted ?? '').localeCompare(a.posted ?? ''));
+    const fit = this.fitPicked();
+    const rows = this.matched().filter((m) => !fit || m.verdict === fit);
+    if (this.view() === 'open') {
+      if (this.list.get('sort') === 'new') rows.sort((a, b) => (b.job.posted ?? '').localeCompare(a.job.posted ?? ''));
+      else if (this.answered() && this.list.get('sort') !== 'date') rows.sort(byFit);
+    }
     return pageSlice(rows, this.list.page(), this.list.pageSize());
   });
 
@@ -262,6 +323,16 @@ export class JobsComponent implements OnInit {
       next: (b) => { this.board.set(b); this.settle(); },
       error: () => this.state.set('error'),
     });
+  }
+
+  ask(key: string): void {
+    this.first.set(key);
+    this.asking.set(true);
+  }
+
+  restart(): void {
+    this.answers.clear(this.board()?.questions ?? []);
+    this.ask('');
   }
 
   toDistrict(slug: string): void {

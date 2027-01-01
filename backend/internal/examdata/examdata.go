@@ -1,13 +1,15 @@
 // Package examdata holds the rules of the big Tamil Nadu recruitment exams:
 // who may write them, their stages and how to apply. The rules are those of
 // the last official notice that could be read, named on every page. The
-// questions share the shape, and three of the keys, of the benefits finder.
+// questions are shared with the jobs (package qualdata) and the benefits finder.
 package examdata
 
 import (
 	"regexp"
+	"slices"
 
 	bd "nammatn/backend/internal/benefitdata"
+	"nammatn/backend/internal/qualdata"
 )
 
 // Checked is the day the rules were last compared with the notices.
@@ -68,30 +70,7 @@ func Questions() []bd.Question {
 	for _, q := range bd.Questions() {
 		shared[q.Key] = q
 	}
-	return []bd.Question{
-		shared["age"],
-		{Key: "passed", Type: "one", Label: t("What is the highest you have passed?", "நீங்கள் தேர்ச்சி பெற்ற உயர்ந்த படிப்பு எது?"), Options: []bd.Option{
-			o("below10", "Below class 10", "10-ஆம் வகுப்புக்குக் கீழ்"),
-			o("10", "Class 10 (SSLC)", "10-ஆம் வகுப்பு (SSLC)"),
-			o("12", "Class 12 (HSC)", "12-ஆம் வகுப்பு (HSC)"),
-			o("iti", "ITI", "ITI"),
-			o("diploma", "Diploma", "டிப்ளோமா"),
-			o("degree", "A degree", "இளநிலைப் பட்டம்"),
-			o("pg", "A postgraduate degree", "முதுநிலைப் பட்டம்"),
-		}},
-		{Key: "training", Type: "many", Label: t("Do you have any of these?", "இவற்றில் எது உங்களிடம் உள்ளது?"), Help: ptr(t("Choose all that apply.", "பொருந்துபவை அனைத்தையும் தேர்ந்தெடுக்கவும்.")), Options: []bd.Option{
-			o("deled", "Diploma in Elementary Education (D.El.Ed., D.T.Ed.)", "தொடக்கக் கல்வி டிப்ளோமா (D.El.Ed., D.T.Ed.)"),
-			o("bed", "B.Ed.", "B.Ed."),
-			o("tet1", "Passed TNTET Paper I", "TNTET தாள் I தேர்ச்சி"),
-			o("tet2", "Passed TNTET Paper II", "TNTET தாள் II தேர்ச்சி"),
-			o("nurse", "Nursing diploma or degree", "செவிலியர் டிப்ளோமா அல்லது பட்டம்"),
-			o("anm", "Health worker (female) or ANM course", "சுகாதாரப் பணியாளர் (பெண்) அல்லது ANM பயிற்சி"),
-			o("pharmacy", "Pharmacy diploma or degree", "மருந்தியல் டிப்ளோமா அல்லது பட்டம்"),
-			o("none", "None of these", "எதுவும் இல்லை"),
-		}},
-		shared["gender"],
-		shared["community"],
-	}
+	return slices.Concat([]bd.Question{shared["age"]}, qualdata.Studies(), []bd.Question{shared["gender"], shared["community"]})
 }
 
 // BySlug returns the exam of an address, or nil.

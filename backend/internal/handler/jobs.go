@@ -7,8 +7,11 @@ import (
 	"slices"
 	"time"
 
+	"nammatn/backend/internal/benefitdata"
+	"nammatn/backend/internal/examdata"
 	"nammatn/backend/internal/httputil"
 	"nammatn/backend/internal/jobdata"
+	"nammatn/backend/internal/qualdata"
 	"nammatn/backend/internal/store"
 )
 
@@ -38,13 +41,45 @@ type jobRow struct {
 	FormURL      string         `json:"formUrl,omitempty"`
 	New          bool           `json:"new,omitempty"`
 	Planned      bool           `json:"planned,omitempty"`
+	Read         *jobRead       `json:"read,omitempty"` // missing: nobody has read the notice yet
+}
+
+// jobRead is what the notice says about who can apply.
+type jobRead struct {
+	Posts []jobPost     `json:"posts"` // none: the notice could not be read
+	Apply []string      `json:"apply,omitempty"`
+	Note  *jobdata.Text `json:"note,omitempty"`
+}
+
+type jobPost struct {
+	jobdata.Post
+	Age *examdata.Age `json:"age,omitempty"` // with its words
+}
+
+func jobReadOf(r *jobdata.Reading) *jobRead {
+	if r == nil {
+		return nil
+	}
+	out := &jobRead{Apply: r.Apply, Note: r.Note, Posts: make([]jobPost, len(r.Posts))}
+	for i, p := range r.Posts {
+		out.Posts[i] = jobPost{Post: p, Age: p.Age.Rule()}
+	}
+	return out
+}
+
+// jobQuestions are what the jobs page asks. Age, studies, gender and community
+// are those of the exams, so an answer given there counts here.
+func jobQuestions() []benefitdata.Question {
+	qs := examdata.Questions()
+	i := slices.IndexFunc(qs, func(q benefitdata.Question) bool { return q.Key == "gender" })
+	return slices.Insert(qs, i, qualdata.Years())
 }
 
 func jobRowOf(n *store.JobRow, today string) jobRow {
 	r := jobRow{
 		ID: n.ID, Source: n.Source, Group: n.Group, Title: n.Title, TitleTa: n.TitleTa, Posts: n.Posts, Number: n.Number,
 		Posted: n.Posted, LastDate: n.LastDate, LastTime: n.LastTime, Exam: n.Exam, Contract: n.Contract,
-		URL: n.URL, URLTa: n.URLTa, FormURL: n.FormURL, Planned: n.Planned,
+		URL: n.URL, URLTa: n.URLTa, FormURL: n.FormURL, Planned: n.Planned, Read: jobReadOf(n.Reading),
 	}
 	if r.Posts == nil {
 		r.Posts = []jobdata.Text{}
@@ -124,7 +159,7 @@ func (h *JobHandler) List(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	httputil.WriteJSON(w, http.StatusOK, map[string]any{
-		"now": now, "open": jobsOpen(b, now), "ahead": jobsAhead(b, now),
+		"now": now, "questions": jobQuestions(), "open": jobsOpen(b, now), "ahead": jobsAhead(b, now),
 		"groups": jobdata.Groups, "sources": sources, "sites": jobdata.Sites,
 	})
 }

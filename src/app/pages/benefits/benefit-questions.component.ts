@@ -7,7 +7,7 @@ import { HlmLabel } from '@spartan-ng/helm/label';
 import { HlmProgressImports } from '@spartan-ng/helm/progress';
 import { HlmRadio, HlmRadioGroup, HlmRadioIndicator } from '@spartan-ng/helm/radio-group';
 import { type Answers, NONE, asked, offered, tidy } from '../../core/benefits/benefit-match';
-import type { BenefitQuestion } from '../../core/benefits/benefits.models';
+import type { BenefitOption, BenefitQuestion } from '../../core/benefits/benefits.models';
 import { BenefitsService } from '../../core/benefits/benefits.service';
 import { localText } from '../../shared/area/dam-text';
 import { InputDirective } from '../../ui/input.directive';
@@ -40,17 +40,28 @@ import { injectBenefitsI18n } from './benefits.i18n';
             </hlm-radio-group>
           }
           @default {
-            <div class="opts" role="group" aria-labelledby="bq-ask" [attr.aria-describedby]="q.help ? 'bq-help' : null">
-              @for (o of options(); track o) {
-                <div class="opt" [class.is-on]="picked().includes(o.value)">
-                  <hlm-checkbox [inputId]="'bq-' + o.value" [checked]="picked().includes(o.value)" (checkedChange)="toggle(o.value, $event)" />
-                  <label [attr.for]="'bq-' + o.value">{{ text(o.label) }}</label>
+            @if (long()) {
+              <input hlmInput type="search" class="find" autocomplete="off" [value]="word()" [placeholder]="i18n.t('Find in this list')" [attr.aria-label]="i18n.t('Find in this list')"
+                (input)="word.set($any($event.target).value)" (keydown.enter)="$event.preventDefault()" />
+            }
+            <div class="groups" role="group" aria-labelledby="bq-ask" [attr.aria-describedby]="q.help ? 'bq-help' : null">
+              @for (g of groups(); track g.name) {
+                <div class="group" [attr.role]="g.name ? 'group' : null" [attr.aria-label]="g.name || null">
+                  @if (g.name) { <p class="gname" aria-hidden="true">{{ g.name }}</p> }
+                  <div class="opts">
+                    @for (o of g.options; track o.value) {
+                      <div class="opt" [class.is-on]="picked().includes(o.value)">
+                        <hlm-checkbox [inputId]="'bq-' + o.value" [checked]="picked().includes(o.value)" (checkedChange)="toggle(o.value, $event)" />
+                        <label [attr.for]="'bq-' + o.value">{{ text(o.label) }}</label>
+                      </div>
+                    }
+                  </div>
                 </div>
-              }
+              } @empty { <p class="help" role="status">{{ i18n.t('Nothing found. Try another word, or choose “Another …” near the end of a group.') }}</p> }
             </div>
           }
         }
-        <div class="acts">
+        <div class="acts" [class.stay]="long()">
           @if (at()) { <button hlmBtn variant="outline" type="button" (click)="go(at() - 1)">{{ i18n.t('Previous') }}</button> }
           @if (picked().length) {
             <button hlmBtn type="submit">{{ last() ? i18n.t('See my results') : i18n.t('Next') }}</button>
@@ -63,19 +74,24 @@ import { injectBenefitsI18n } from './benefits.i18n';
   `,
   styles: [`
     :host { display: block; }
-    .quiz { gap: var(--ds-space-sm); padding: var(--ds-space-lg); }
+    .quiz { gap: var(--ds-space-sm); padding: var(--ds-space-lg); overflow: clip; }
     .count { margin: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .ask { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-section-title); font-weight: var(--ds-text-section-title-weight); line-height: 1.35; }
     .ask:focus { outline: none; }
     .help { margin: 0; color: var(--text-secondary); }
     .age { max-width: 8rem; }
     .bad { margin: 0; font-size: var(--ds-text-label); color: var(--status-critical-fg); }
+    .find { max-width: 24rem; }
+    .groups, .group { display: grid; gap: var(--ds-space-xs); }
+    .groups { gap: var(--ds-space-md); }
+    .gname { margin: 0; font-size: var(--ds-text-label); font-weight: 600; color: var(--text-secondary); }
     .opts { display: grid; gap: var(--ds-space-xs); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
     .opt { display: flex; align-items: center; gap: var(--ds-space-xs); min-height: 2.75rem; padding: 0 var(--ds-space-sm); border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); background: var(--surface-card); cursor: pointer; line-height: 1.4; }
     .opt > label, label.opt > span { flex: 1; min-width: 0; padding: var(--ds-space-xs) 0; overflow-wrap: anywhere; cursor: pointer; }
     .opt:hover { background: var(--surface-hover); }
     .opt.is-on { border-color: var(--border-brand); background: var(--surface-selected); }
     .acts { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); margin-top: var(--ds-space-xs); }
+    .acts.stay { position: sticky; bottom: 0; z-index: 1; margin-bottom: calc(-1 * var(--ds-space-lg)); padding: var(--ds-space-sm) 0; border-top: 1px solid var(--border-default); background: var(--surface-card); }
   `],
 })
 export class BenefitQuestionsComponent {
@@ -99,6 +115,23 @@ export class BenefitQuestionsComponent {
   readonly question = computed(() => this.shown()[this.at()]);
   readonly options = computed(() => offered(this.question(), this.benefits.answers()));
   readonly picked = computed(() => this.benefits.answers()[this.question().key] ?? []);
+  /** A list with headings is long enough to need a search. */
+  readonly long = computed(() => this.options().some((o) => o.group));
+  readonly word = signal('');
+  /** The options found, under their headings; those already chosen always show. */
+  readonly groups = computed(() => {
+    const words = this.word().trim().toLowerCase().replaceAll('.', '').split(/\s+/).filter(Boolean);
+    const out: { name: string; options: BenefitOption[] }[] = [];
+    for (const o of this.options()) {
+      const text = `${o.label.en} ${o.label.ta} ${o.group?.en ?? ''} ${o.group?.ta ?? ''}`.toLowerCase().replaceAll('.', '');
+      if (!this.picked().includes(o.value) && !words.every((w) => text.includes(w))) continue;
+      const name = o.group ? this.text(o.group) : '';
+      const last = out.at(-1);
+      if (last?.name === name) last.options.push(o);
+      else out.push({ name, options: [o] });
+    }
+    return out;
+  });
   readonly last = computed(() => this.at() === this.shown().length - 1);
 
   type(value: string): void {
@@ -125,6 +158,7 @@ export class BenefitQuestionsComponent {
 
   go(i: number): void {
     this.bad.set(false);
+    this.word.set('');
     this.moved.set(this.shown()[i].key);
     if (this.isBrowser) afterNextRender(() => this.heading()?.nativeElement.focus(), { injector: this.injector });
   }

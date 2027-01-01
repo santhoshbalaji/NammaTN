@@ -2,7 +2,9 @@ package benefitdata
 
 import (
 	"crypto/sha256"
+	_ "embed"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"html"
 	"net/url"
@@ -11,6 +13,40 @@ import (
 	"strconv"
 	"strings"
 )
+
+// Kept is an official page as it was when the rules were last compared with it.
+type Kept struct {
+	Read   string   `json:"read"`   // YYYY-MM-DD
+	Prints []string `json:"prints"` // of its lines, or of the file
+}
+
+//go:embed sources.json
+var keptPages []byte
+
+var kept = func() map[string]Kept {
+	var out map[string]Kept
+	if err := json.Unmarshal(keptPages, &out); err != nil {
+		panic("benefitdata: sources.json: " + err.Error())
+	}
+	return out
+}()
+
+// Checked is the day of the last comparison with the official pages.
+var Checked = func() (day string) {
+	for _, k := range kept {
+		day = max(day, k.Read)
+	}
+	return day
+}()
+
+// checked is the day on which all pages behind a scheme had been compared.
+func (s *Scheme) checked() string {
+	day := Checked
+	for _, l := range s.Sources {
+		day = min(day, kept[l.URL].Read)
+	}
+	return day
+}
 
 // SourceURLs are the official pages the rules were read from, with the slugs
 // of the schemes that rest on each.

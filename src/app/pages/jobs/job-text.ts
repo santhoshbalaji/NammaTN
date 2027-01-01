@@ -1,4 +1,4 @@
-import type { JobRow, JobSource } from '../../core/jobs/jobs.models';
+import type { JobPost, JobRow, JobSource } from '../../core/jobs/jobs.models';
 import type { I18nService } from '../../core/i18n/i18n.service';
 import { dayText, daysAway, localText } from '../../shared/area/dam-text';
 import { displayCase } from '../../ui/display-text';
@@ -58,11 +58,35 @@ export function aheadText(today: string, j: JobRow, i18n: I18n): string {
 
 export function matches(j: JobRow, q: string): boolean {
   if (!q) return true;
-  const text = [j.title, j.titleLocal, j.number, j.office.en, j.office.ta, j.district?.en, j.district?.ta, ...j.posts.flatMap((p) => [p.en, p.ta])].join(' ').toLowerCase();
+  const text = [j.title, j.titleLocal, j.number, j.office.en, j.office.ta, j.district?.en, j.district?.ta, ...j.posts.flatMap((p) => [p.en, p.ta]),
+    ...(j.read?.posts ?? []).flatMap((p) => (p.routes ?? []).flatMap((r) => [r.text.en, r.text.ta]))].join(' ').toLowerCase();
   return q.split(/\s+/).every((w) => text.includes(w));
 }
 
 /** Sources that could not be read for a day or more. `now` is in milliseconds. */
 export function staleSources(sources: readonly JobSource[], now: number): JobSource[] {
   return sources.filter((s) => !s.readAt || now - Date.parse(s.readAt) > STALE_MS);
+}
+
+/** "24 posts"; '' when the notice gives no number. */
+export function vacancyText(p: JobPost, i18n: I18n): string {
+  return !p.vacancies ? '' : p.vacancies === 1 ? i18n.t('1 post') : i18n.tf('{n} posts', { n: p.vacancies.toLocaleString('en-IN') });
+}
+
+const PER = { month: '{pay} a month', day: '{pay} a day', case: '{pay} a case' } as const;
+
+/** "₹15,000 a month", "₹35,400 to ₹1,30,400 a month". */
+export function payText(p: JobPost, i18n: I18n): string {
+  if (!p.pay) return '';
+  const rs = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+  const pay = p.pay.max ? i18n.tf('{low} to {high}', { low: rs(p.pay.min), high: rs(p.pay.max) }) : rs(p.pay.min);
+  return i18n.tf(PER[p.pay.per], { pay });
+}
+
+const WAYS: Readonly<Record<string, string>> = { online: 'Online', email: 'By email', post: 'By post', 'in-person': 'In person', interview: 'Walk-in interview' };
+
+/** "How to apply: by post, in person". */
+export function applyText(j: JobRow, i18n: I18n): string {
+  const ways = (j.read?.apply ?? []).flatMap((w) => (WAYS[w] ? [i18n.t(WAYS[w])] : []));
+  return ways.length ? i18n.tf('How to apply: {ways}', { ways: ways.join(', ') }) : '';
 }

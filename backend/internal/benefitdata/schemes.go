@@ -402,7 +402,7 @@ var schemes = []Scheme{
 		Slug: "uyegp", Kind: "business", Name: t("UYEGP: loan subsidy for unemployed youth", "UYEGP: வேலையில்லா இளைஞர்களுக்குக் கடன் மானியம்"),
 		Get:   t("25% subsidy, up to ₹3.75 lakh", "25% மானியம், ₹3.75 லட்சம் வரை"),
 		More:  []Text{t("For a trading business that costs up to ₹15 lakh. You put in 10%, or 5% in the special category.", "₹15 லட்சம் வரையிலான வணிகத்துக்கு. நீங்கள் 10% போட வேண்டும்; சிறப்புப் பிரிவுக்கு 5%.")},
-		Needs: []Need{anyOf("doing", "jobless", "business"), age(18, 55), income(800000)}, Also: []Text{alSpecial, t("You have passed class 8.", "8-ஆம் வகுப்பு தேர்ச்சி பெற்றிருக்க வேண்டும்."), t("The business is trading, not making things or a service.", "பொருள் உற்பத்தியோ சேவையோ அல்லாத வணிகமாக இருக்க வேண்டும்.")},
+		Needs: []Need{anyOf("doing", "jobless", "business"), age(18, 55), income(800000), passedFrom("8", "Class 8 passed", "8-ஆம் வகுப்பு தேர்ச்சி")}, Also: []Text{alSpecial, t("The business is trading, not making things or a service.", "பொருள் உற்பத்தியோ சேவையோ அல்லாத வணிகமாக இருக்க வேண்டும்.")},
 		Docs: []Text{dAadhaar, dRation, dMarks, dCommunity, dProject}, Steps: []Text{stMSME, stBank}, Office: ofDIC, Apply: apMSME, Sources: []Link{srcMSME},
 	},
 	{
@@ -416,7 +416,7 @@ var schemes = []Scheme{
 		Slug: "needs", Kind: "business", Name: t("NEEDS: subsidy for first-time entrepreneurs", "NEEDS: முதல் தலைமுறைத் தொழில்முனைவோர் மானியம்"),
 		Get:   t("25% subsidy, up to ₹75 lakh, and 3% off the interest", "25% மானியம், ₹75 லட்சம் வரை; வட்டியில் 3% குறைப்பு"),
 		More:  []Text{t("For a project of ₹10 lakh to ₹5 crore. SC, ST and disabled persons get 10% more.", "₹10 லட்சம் முதல் ₹5 கோடி வரையிலான திட்டத்துக்கு. SC, ST, மாற்றுத்திறனாளிகளுக்குக் கூடுதலாக 10%.")},
-		Needs: []Need{anyOf("doing", "jobless", "business"), age(21, 55)}, Also: []Text{alSpecial, t("You have passed class 12, or have an ITI, diploma or vocational certificate.", "12-ஆம் வகுப்பு தேர்ச்சி, அல்லது ITI, டிப்ளமோ, தொழிற்பயிற்சிச் சான்றிதழ் வேண்டும்."), t("No one in your family ran a business before.", "குடும்பத்தில் யாரும் முன்பு தொழில் நடத்தியிருக்கக் கூடாது.")},
+		Needs: []Need{anyOf("doing", "jobless", "business"), age(21, 55), passedFrom("iti", "Class 12, ITI, diploma or a vocational certificate", "12-ஆம் வகுப்பு, ITI, டிப்ளோமா அல்லது தொழிற்பயிற்சிச் சான்றிதழ்").maybe("8", "10")}, Also: []Text{alSpecial, t("No one in your family ran a business before.", "குடும்பத்தில் யாரும் முன்பு தொழில் நடத்தியிருக்கக் கூடாது.")},
 		Docs: []Text{dAadhaar, dMarks, dCommunity, dProject}, Steps: []Text{stMSME, stBank}, Office: ofDIC, Apply: apMSME, Sources: []Link{srcMSME},
 	},
 	{
@@ -486,7 +486,7 @@ var schemes = []Scheme{
 		Slug: "disability-unemployment-aid", Kind: "disability", Name: t("Monthly aid for jobless persons with disabilities", "வேலையில்லா மாற்றுத்திறனாளிகளுக்கு மாத உதவித்தொகை"),
 		Get:   t("₹600 to ₹1,000 a month, for up to 10 years", "மாதம் ₹600 முதல் ₹1,000, 10 ஆண்டுகள் வரை"),
 		More:  []Text{t("Class 10: ₹600. Class 12: ₹750. Degree: ₹1,000. There is no income or age limit.", "10-ஆம் வகுப்பு: ₹600. 12-ஆம் வகுப்பு: ₹750. பட்டம்: ₹1,000. வருமான, வயது வரம்பு இல்லை.")},
-		Needs: []Need{disabled(40), anyOf("doing", "jobless")}, Also: []Text{t("You have passed class 10, and your name has been on the employment exchange register for a year.", "10-ஆம் வகுப்பு முடித்திருக்க வேண்டும்; வேலைவாய்ப்பு அலுவலகப் பதிவேட்டில் ஓராண்டு பெயர் இருக்க வேண்டும்.")},
+		Needs: []Need{disabled(40), anyOf("doing", "jobless"), passedFrom("10", "Class 10 passed", "10-ஆம் வகுப்பு தேர்ச்சி")}, Also: []Text{t("Your name has been on the employment exchange register for a year.", "வேலைவாய்ப்பு அலுவலகப் பதிவேட்டில் ஓராண்டு பெயர் இருக்க வேண்டும்.")},
 		Docs: []Text{t("Employment registration card", "வேலைவாய்ப்புப் பதிவு அட்டை"), t("Disability identity card", "மாற்றுத்திறனாளி அடையாள அட்டை")}, DocsListed: true, Steps: []Text{t("Get the form at the District Employment Office and give it back there.", "மாவட்ட வேலைவாய்ப்பு அலுவலகத்தில் படிவம் பெற்று, அங்கேயே கொடுங்கள்.")}, Office: ofExchange, Apply: apJobs, Sources: []Link{srcDisability, srcDAPage, srcLabour},
 	},
 	{

@@ -5,7 +5,6 @@ import { injectJobsI18n } from '../jobs/jobs.i18n';
 const EXAMS_TA: Readonly<Record<string, string>> = {
   'Answer a few simple questions to see the government exams you may write, with the age limit, the stages and the next dates.': 'சில எளிய கேள்விகளுக்குப் பதில் சொல்லுங்கள். நீங்கள் எழுதக்கூடிய அரசுத் தேர்வுகளையும், வயது வரம்பு, தேர்வு நிலைகள், அடுத்த தேதிகளையும் பாருங்கள்.',
   'Find the exams for you': 'உங்களுக்கான தேர்வுகளைக் கண்டறியுங்கள்',
-  'Five short questions. You can skip any of them.': 'ஐந்து சிறிய கேள்விகள். எதையும் தவிர்க்கலாம்.',
   'The exams could not be loaded. Please try again in a few minutes.': 'தேர்வுகளை ஏற்ற முடியவில்லை. சில நிமிடங்களில் மீண்டும் முயலுங்கள்.',
   'You may write these': 'நீங்கள் எழுதக்கூடியவை',
   'Not for you, by your answers': 'உங்கள் பதில்களின்படி பொருந்தாதவை',

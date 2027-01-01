@@ -2,10 +2,11 @@
 // with what they said when the rules were last checked.
 //
 //	go run ./cmd/benefitcheck            what changed, by page, with the schemes that rest on it
-//	go run ./cmd/benefitcheck -update    keep today's pages as checked
+//	go run ./cmd/benefitcheck -dates     the same, and date the pages that did not change today
+//	go run ./cmd/benefitcheck -update    keep today's pages as checked, changed or not
 //
 // It changes no rule: a person reads the page, corrects
-// internal/benefitdata/schemes.go and Checked, and then runs -update.
+// internal/benefitdata/schemes.go, and then runs -update.
 package main
 
 import (
@@ -43,10 +44,12 @@ type page struct {
 
 func main() {
 	update := flag.Bool("update", false, "keep today's pages as checked")
+	dates := flag.Bool("dates", false, "date the pages that did not change today")
 	flag.Parse()
 	log.SetFlags(0)
 
-	was := map[string][]string{}
+	today := time.Now().Format(time.DateOnly)
+	was := map[string]benefitdata.Kept{}
 	if raw, err := os.ReadFile(kept); err == nil {
 		if err := json.Unmarshal(raw, &was); err != nil {
 			log.Fatal(err)
@@ -56,7 +59,7 @@ func main() {
 	}
 
 	schemes := benefitdata.SourceURLs()
-	now := map[string][]string{}
+	now := map[string]benefitdata.Kept{}
 	changed, failed := 0, 0
 	for _, p := range readAll(schemes) {
 		about := strings.Join(schemes[p.url], ", ")
@@ -68,25 +71,29 @@ func main() {
 			failed++
 			fmt.Printf("NOT READ %s: %v\n  schemes: %s\n", p.url, p.err, about)
 			// Its old fingerprints stay; a page never read will count as changed once it is.
-			if now[p.url] = was[p.url]; now[p.url] == nil {
-				now[p.url] = []string{"never read"}
+			if now[p.url] = was[p.url]; now[p.url].Prints == nil {
+				now[p.url] = benefitdata.Kept{Read: today, Prints: []string{"never read"}}
 			}
 			continue
 		}
 		if p.lines == nil {
-			now[p.url] = []string{p.print}
-			if w := was[p.url]; w == nil || w[0] != p.print {
-				changed++
+			now[p.url] = benefitdata.Kept{Read: today, Prints: []string{p.print}}
+			if w := was[p.url].Prints; w == nil || w[0] != p.print {
+				if changed++; !*update {
+					now[p.url] = was[p.url]
+				}
 				fmt.Printf("CHANGED FILE %s\n  schemes: %s\n", p.url, about)
 			}
 			continue
 		}
-		now[p.url] = benefitdata.Prints(p.lines)
-		added, gone := benefitdata.Changed(was[p.url], p.lines)
+		now[p.url] = benefitdata.Kept{Read: today, Prints: benefitdata.Prints(p.lines)}
+		added, gone := benefitdata.Changed(was[p.url].Prints, p.lines)
 		if len(added)+gone == 0 {
 			continue
 		}
-		changed++
+		if changed++; !*update {
+			now[p.url] = was[p.url]
+		}
 		fmt.Printf("CHANGED %s: %d new lines, %d gone\n  schemes: %s\n", p.url, len(added), gone, about)
 		for i, l := range added {
 			if i == shown {
@@ -97,7 +104,7 @@ func main() {
 		}
 	}
 	fmt.Printf("%d page(s), %d changed, %d not read. Rules last checked %s.\n", len(schemes), changed, failed, benefitdata.Checked)
-	if !*update {
+	if !*update && !*dates {
 		return
 	}
 	raw, err := json.MarshalIndent(now, "", " ")

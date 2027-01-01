@@ -33,7 +33,7 @@ interface Group {
 }
 
 /**
- * `/exams` — which government jobs suit me: five questions, then the big
+ * `/exams` — which government jobs suit me: a few questions, then the big
  * recruitment exams a person may write, those to check and those that do not
  * fit, each with the reason. The answers stay in the browser.
  */
@@ -61,7 +61,7 @@ interface Group {
             <ui-panel class="top" [level]="2" [title]="i18n.t('Find the exams for you')">
               <div class="start">
                 <button hlmBtn type="button" (click)="ask('')">{{ i18n.t('Start') }}</button>
-                <span>{{ i18n.t('Five short questions. You can skip any of them.') }}</span>
+                <span>{{ i18n.t('It takes about a minute. You can skip any question.') }}</span>
               </div>
             </ui-panel>
           }

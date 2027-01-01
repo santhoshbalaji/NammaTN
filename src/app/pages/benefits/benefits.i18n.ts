@@ -16,6 +16,8 @@ const BENEFITS_TA: Readonly<Record<string, string>> = {
   'Enter an age from 0 to 120.': '0 முதல் 120 வரை ஒரு வயதை உள்ளிடுங்கள்.',
   'Skip': 'தவிர்',
   'Previous': 'முந்தையது',
+  'Find in this list': 'இந்தப் பட்டியலில் தேடு',
+  'Nothing found. Try another word, or choose “Another …” near the end of a group.': 'எதுவும் கிடைக்கவில்லை. வேறு சொல்லைத் தேடுங்கள், அல்லது பட்டியலில் “பிற …” என்பதைத் தேர்ந்தெடுங்கள்.',
   'See my results': 'முடிவுகளைப் பார்',
   'Your answers': 'உங்கள் பதில்கள்',
   'Age {n}': 'வயது {n}',

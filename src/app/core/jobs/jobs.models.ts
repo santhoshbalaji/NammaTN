@@ -1,6 +1,46 @@
 import type { LocalText } from '../areas/area.models';
+import type { BenefitQuestion } from '../benefits/benefits.models';
+import type { ExamAge } from '../exams/exams.models';
 
 /** Shapes of /api/v1/jobs (backend/internal/handler/jobs.go). */
+
+/** One way to qualify; all its parts are needed. Codes are answers to the questions. */
+export interface JobRoute {
+  /** Least level passed. */
+  level?: string;
+  /** First degree, postgraduate degree, course: any of each list. */
+  ug?: string[];
+  pg?: string[];
+  training?: string[];
+  /** The notice also takes an equal or related subject or course. */
+  similar?: boolean;
+  /** Of experience. */
+  years?: number;
+  text: LocalText;
+}
+
+export interface JobPost {
+  name: LocalText;
+  vacancies?: number;
+  /** Rupees; no `max` for a fixed amount. */
+  pay?: { min: number; max?: number; per: 'month' | 'day' | 'case' };
+  /** Missing when the notice gives no limit. */
+  age?: ExamAge;
+  gender?: 'woman' | 'man';
+  /** Any one is enough. */
+  routes: JobRoute[] | null;
+  /** Rules the questions do not cover. */
+  also?: LocalText[];
+}
+
+/** What the notice says about who can apply. */
+export interface JobRead {
+  /** Empty when the notice could not be read. */
+  posts: JobPost[];
+  apply?: string[];
+  note?: LocalText;
+}
+
 export interface JobRow {
   id: string;
   source: string;
@@ -28,6 +68,8 @@ export interface JobRow {
   formUrl?: string;
   new?: boolean;
   planned?: boolean;
+  /** Missing until someone has read the notice. */
+  read?: JobRead;
 }
 
 export interface JobSource {
@@ -48,6 +90,7 @@ export interface JobSite {
 export interface JobBoard {
   /** "2026-12-23T20:15", India. */
   now: string;
+  questions: BenefitQuestion[];
   /** Open now, the soonest last day first. */
   open: JobRow[];
   /** Exams to come. */

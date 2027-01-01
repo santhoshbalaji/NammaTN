@@ -36,6 +36,8 @@ export interface BenefitScheme {
   office: LocalText;
   apply?: BenefitLink;
   sources: BenefitLink[];
+  /** The day the rules were last compared with all the sources. */
+  checked: string;
 }
 
 export interface BenefitOption {
@@ -43,6 +45,10 @@ export interface BenefitOption {
   label: LocalText;
   /** Offered only to these, or to anyone who skipped the question. */
   genders?: string[];
+  /** Heading in a long list. */
+  group?: LocalText;
+  /** Courses that someone with this degree also has: answers to the question `training`. */
+  gives?: string[];
 }
 
 export interface BenefitQuestion {
@@ -56,7 +62,7 @@ export interface BenefitQuestion {
 }
 
 export interface BenefitBook {
-  /** The day the rules were last compared with the official sources. */
+  /** The day of the last comparison with the official sources. */
   checked: string;
   kinds: { key: string; name: LocalText }[];
   questions: BenefitQuestion[];

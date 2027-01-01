@@ -10,7 +10,7 @@ const Q: BenefitQuestion[] = [
   { key: 'life', label: t('Life'), type: 'many', options: [{ value: 'widow', label: t('Widow'), genders: ['woman'] }, { value: 'none', label: t('None') }] },
 ];
 const scheme = (needs: BenefitNeed[], over: Partial<BenefitScheme> = {}): BenefitScheme =>
-  ({ slug: 's', kind: 'monthly', name: t('S'), get: t('G'), needs, steps: [t('x')], office: t('o'), sources: [], ...over });
+  ({ slug: 's', kind: 'monthly', name: t('S'), get: t('G'), needs, steps: [t('x')], office: t('o'), sources: [], checked: '2026-12-23', ...over });
 const verdict = (needs: BenefitNeed[], a: Answers, over?: Partial<BenefitScheme>) => match(scheme(needs, over), a, Q).verdict;
 
 describe('benefit matching', () => {

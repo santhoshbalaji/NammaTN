@@ -1,14 +1,10 @@
 package benefitdata
 
 import (
-	_ "embed"
-	"encoding/json"
 	"reflect"
 	"testing"
+	"time"
 )
-
-//go:embed sources.json
-var keptPages []byte
 
 func TestPageLinesAndChanges(t *testing.T) {
 	lines := PageLines("<style>p{}</style><h1>Pension</h1><p>₹1,200 a&nbsp;month</p><p>Pension</p><i>12,345</i><p>Last Updated On: 31.12.2026</p><script>x()</script>")
@@ -36,13 +32,15 @@ func TestNextNote(t *testing.T) {
 // Every page behind a rule is watched: run `go run ./cmd/benefitcheck -update`
 // after adding a source.
 func TestEverySourceIsKept(t *testing.T) {
-	var kept map[string][]string
-	if err := json.Unmarshal(keptPages, &kept); err != nil {
-		t.Fatal(err)
-	}
 	for u, slugs := range SourceURLs() {
-		if len(kept[u]) == 0 {
+		k := kept[u]
+		if _, err := time.Parse(time.DateOnly, k.Read); len(k.Prints) == 0 || err != nil {
 			t.Errorf("%s (%v) is not in sources.json", u, slugs)
+		}
+	}
+	for _, s := range Schemes() {
+		if s.Checked == "" || s.Checked > Checked {
+			t.Errorf("%s: checked %q", s.Slug, s.Checked)
 		}
 	}
 }

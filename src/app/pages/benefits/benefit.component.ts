@@ -73,7 +73,7 @@ import { type Rule, RuleListComponent } from './rule-list.component';
             <ui-notice tone="warn" [title]="i18n.t('Never pay anyone to get a benefit')">
               {{ i18n.t('Apply only at the office or website named here. If someone asks for a bribe, complain to the Directorate of Vigilance and Anti-Corruption: 1064.') }}
             </ui-notice>
-            <ui-source-note [asOf]="book()!.checked" [asOfLabel]="i18n.t('Rules checked')" [sources]="sources()"
+            <ui-source-note [asOf]="s.checked" [asOfLabel]="i18n.t('Rules checked')" [sources]="sources()"
               [coverage]="i18n.t('We compare the rules with these pages. NammaTN is not a government office; the office that gives the help decides.')">
               <p class="small">{{ i18n.t('Is something missing or wrong?') }} <a routerLink="/feedback">{{ i18n.t('Tell us') }}</a></p>
             </ui-source-note>

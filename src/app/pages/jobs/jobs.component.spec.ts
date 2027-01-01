@@ -1,8 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { BenefitsService } from '../../core/benefits/benefits.service';
 import type { JobBoard, JobRow } from '../../core/jobs/jobs.models';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { aheadText, clockText, jobName, leftText, staleSources } from './job-text';
@@ -16,7 +17,12 @@ const BOARD: JobBoard = {
   now: '2026-12-23T20:15',
   open: [
     job({ id: 'n', ...salem, posts: [{ en: 'Staff Nurse', ta: 'செவிலியர்' }], lastDate: '2026-12-24', lastTime: '17:00', new: true, formUrl: 'https://cdn.s3waas.gov.in/f.pdf' }),
-    job({ id: 'c', source: 'district-karur', group: 'welfare', district: { en: 'Karur', ta: 'கரூர்' }, districtSlug: 'karur', posts: [{ en: 'Case Worker', ta: 'வழக்குப் பணியாளர்' }], lastDate: '2027-01-05' }),
+    job({ id: 'c', source: 'district-karur', group: 'welfare', district: { en: 'Karur', ta: 'கரூர்' }, districtSlug: 'karur', posts: [{ en: 'Case Worker', ta: 'வழக்குப் பணியாளர்' }], lastDate: '2027-01-05',
+      read: { apply: ['post'], note: { en: 'Interview in Karur', ta: 'கரூரில் நேர்காணல்' }, posts: [
+        { name: { en: 'Counsellor', ta: 'ஆலோசகர்' }, routes: [{ level: 'degree', text: { en: 'Any degree', ta: 'ஏதேனும் பட்டம்' } }], vacancies: 2, pay: { min: 20000, per: 'month' } },
+        { name: { en: 'Cook', ta: 'சமையலர்' }, routes: [{ level: '8', text: { en: 'Class 8', ta: '8-ஆம் வகுப்பு' } }], vacancies: 1 },
+        { name: { en: 'Guard', ta: 'காவலர்' }, routes: [{ level: '10', text: { en: 'Class 10', ta: '10-ஆம் வகுப்பு' } }] },
+      ] } }),
     job({ id: 't', source: 'tnpsc', group: 'state', title: 'Combined Technical Services Examination', titleLocal: 'ஒருங்கிணைந்த தொழில்நுட்பப் பணிகள் தேர்வு', lastDate: '2027-01-06', urlLocal: 'https://tnpsc.gov.in/ta' }),
   ],
   ahead: [job({ id: 'p', source: 'tnpsc-planner', group: 'state', title: 'Group I', planned: true, posted: '2027-07-14', exam: '2027-10-03' })],
@@ -26,6 +32,10 @@ const BOARD: JobBoard = {
     { key: 'district-salem', name: { en: 'Salem district administration', ta: 'சேலம் மாவட்ட நிர்வாகம்' }, districtSlug: 'salem', url: 'https://salem.nic.in', readAt: '2026-12-23T14:00:00Z' },
     { key: 'district-karur', name: { en: 'Karur district administration', ta: 'கரூர் மாவட்ட நிர்வாகம்' }, districtSlug: 'karur', url: 'https://karur.nic.in', readAt: '2026-12-21T14:00:00Z' },
     { key: 'district-theni', name: { en: 'Theni district administration', ta: 'தேனி மாவட்ட நிர்வாகம்' }, districtSlug: 'theni', url: 'https://theni.nic.in', readAt: '2026-12-23T14:00:00Z' },
+  ],
+  questions: [
+    { key: 'age', label: { en: 'Age?', ta: 'வயது?' }, type: 'number' },
+    { key: 'passed', label: { en: 'Passed?', ta: 'படிப்பு?' }, type: 'one', options: ['10', 'degree'].map((value) => ({ value, label: { en: value, ta: value } })) },
   ],
   sites: [{ name: { en: 'SSC', ta: 'SSC' }, about: { en: 'x', ta: 'x' }, url: 'https://ssc.gov.in' }],
 };
@@ -46,6 +56,31 @@ describe('government jobs', () => {
       providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: 'jobs', component: JobsComponent }, { path: 'jobs/:district', component: JobsComponent }])],
     });
     http = TestBed.inject(HttpTestingController);
+    sessionStorage.clear();
+  });
+
+  it('shows each post with its number, pay and rules, and says when a notice was not read', async () => {
+    await open('/jobs');
+    const cards = [...page().querySelectorAll('.dp-grid > li')].map((e) => e.textContent!.replace(/\s+/g, ' '));
+    expect(cards[0]).toContain('We have not read this notice yet');
+    expect(cards[1]).toContain('Counsellor2 posts · ₹20,000 a monthAny degree');
+    expect(cards[1]).toContain('Show all 3 kinds of post');
+    expect(cards[1]).not.toContain('Guard');
+    expect(cards[1]).toContain('Interview in Karur');
+    expect(cards[1]).toContain('How to apply: By post');
+  });
+
+  it('puts what fits the answers first, and keeps the answers out of the address', async () => {
+    TestBed.inject(BenefitsService).set({ age: ['30'], passed: ['10'] });
+    await open('/jobs');
+    expect(titles()[0]).toBe('Guard, Cook, Counsellor');
+    const first = page().querySelector('.dp-grid > li')!;
+    expect(first.textContent).toContain('You may apply');
+    expect([...first.querySelectorAll('app-job-posts strong')].map((e) => e.textContent)).toEqual(['Guard', 'Cook']);
+    await harness.navigateByUrl('/jobs?fit=check');
+    await harness.fixture.whenStable();
+    expect(titles()).toEqual(['Staff Nurse', 'Combined Technical Services Examination']);
+    expect(TestBed.inject(Router).url).toBe('/jobs?fit=check');
   });
 
   it('lists the open jobs with their last date, notice and form', async () => {

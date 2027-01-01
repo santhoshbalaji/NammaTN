@@ -1483,6 +1483,98 @@
         }
       }
     },
+    "/api/v1/admin/jobs/to-read": {
+      "get": {
+        "operationId": "adminJobsToRead",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Open job notices nobody has read yet, or since they changed, and the qualification codes a reading may use",
+        "parameters": [
+          {
+            "name": "all",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/jobs/{id}/reading": {
+      "put": {
+        "operationId": "adminSaveJobReading",
+        "tags": [
+          "admin"
+        ],
+        "summary": "Keep what a job notice says: its posts with degree, age and pay, and the last day printed in it",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "reading": {
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "key",
+                  "reading"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Saved"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/issues/{id}/needs-details": {
       "put": {
         "operationId": "adminSetIssueNeedsDetails",

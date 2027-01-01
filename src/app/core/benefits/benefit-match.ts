@@ -30,8 +30,21 @@ export function tidy(questions: readonly BenefitQuestion[], a: Answers): Answers
   return out;
 }
 
+/**
+ * The courses someone has: those chosen, and those a chosen degree settles (a
+ * B.Sc. nurse has the nursing course). Undefined when nobody knows.
+ */
+export function coursesOf(a: Answers, questions: readonly BenefitQuestion[]): readonly string[] | undefined {
+  const gives = questions.flatMap((q) => (q.key === 'ug' || q.key === 'pg' ? (q.options ?? []).filter((o) => a[q.key]?.includes(o.value)).flatMap((o) => o.gives ?? []) : []));
+  const own = a['training'];
+  return own?.length ? [...own, ...gives] : gives.length ? gives : undefined;
+}
+
 export function fit(need: BenefitNeed, a: Answers, questions: readonly BenefitQuestion[]): Fit {
-  const given = a[need.q];
+  const skipped = !a[need.q]?.length;
+  const given = need.q === 'training' ? coursesOf(a, questions) : a[need.q];
+  // A degree can settle a skipped question, never rule it out.
+  if (need.q === 'training' && skipped && given && !given.some((v) => need.any?.includes(v))) return 'unsure';
   if (!given?.length) {
     // Not asked because of an earlier answer (someone who does not study has no
     // class): that answer decides. Skipped: nobody knows.

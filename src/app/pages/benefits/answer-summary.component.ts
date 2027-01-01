@@ -8,7 +8,7 @@ import { PanelComponent } from '../../ui/panel.component';
 import { injectBenefitsI18n } from './benefits.i18n';
 
 /** These answers mean nothing without their question. */
-const WITH_QUESTION = ['disability', 'income', 'school', 'passed'];
+const WITH_QUESTION = ['disability', 'income', 'school', 'passed', 'ug', 'pg', 'years'];
 
 /** "Your answers": each opens its question again; the skipped ones are listed too. */
 @Component({

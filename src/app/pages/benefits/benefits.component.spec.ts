@@ -11,7 +11,7 @@ import { BenefitsComponent } from './benefits.component';
 
 const t = (en: string, ta = en) => ({ en, ta });
 const scheme = (over: Partial<BenefitScheme>): BenefitScheme => ({
-  slug: 'x', kind: 'monthly', name: t('X'), get: t('₹1,200 a month'), needs: [], steps: [t('Go to the e-Sevai centre')], office: t('Tahsildar'), sources: [{ label: t('Policy Note'), url: 'https://www.tn.gov.in/' }], ...over,
+  slug: 'x', kind: 'monthly', name: t('X'), get: t('₹1,200 a month'), needs: [], steps: [t('Go to the e-Sevai centre')], office: t('Tahsildar'), sources: [{ label: t('Policy Note'), url: 'https://www.tn.gov.in/' }], checked: '2026-12-23', ...over,
 });
 const BOOK: BenefitBook = {
   checked: '2026-12-23',
