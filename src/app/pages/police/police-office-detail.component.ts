@@ -244,7 +244,9 @@ export class PoliceOfficeDetailComponent implements OnInit {
     for (const o of sorted) {
       const key = (o.rankAbbr || o.designation || '').trim().toUpperCase();
       const title = RANK_TITLES[key] ?? (o.designation || o.rankAbbr || '');
-      const text = [o.name, o.designation, o.rankAbbr, title, o.station].join(' ').toLowerCase();
+      // The official lists say "Station House Officer"; people look for the SHO or the inspector.
+      const also = /station house/i.test(o.designation ?? '') ? 'sho inspector' : '';
+      const text = [o.name, o.designation, o.rankAbbr, title, o.station, also].join(' ').toLowerCase();
       if (!words.every((w) => text.includes(w))) continue;
       let g = groups.get(key);
       if (!g) {

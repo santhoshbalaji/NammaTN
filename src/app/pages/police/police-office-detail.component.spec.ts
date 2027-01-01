@@ -51,6 +51,8 @@ describe('PoliceOfficeDetailComponent officers', () => {
     expect(names('shanm')).toEqual(['K. SHANMUGAM']);
     expect(names('dsp jayan')).toEqual(['A. Ravi']);
     expect(names('place 13')).toEqual(['Officer 13']);
+    expect(names('inspector')).toHaveLength(20);
+    expect(names('sho place 13')).toEqual(['Officer 13']);
     expect(names('nobody')).toEqual([]);
     expect(c.found()).toBe(0);
   });
