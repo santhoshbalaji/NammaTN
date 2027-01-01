@@ -1,5 +1,5 @@
 import { Component, OnInit, PLATFORM_ID, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import {
   LucideDynamicIcon,
@@ -139,6 +139,7 @@ export class LandingComponent implements OnInit {
   private readonly appConfig = inject(AppConfigService);
   private readonly theme = inject(ThemeService);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly doc = inject(DOCUMENT);
   readonly i18n = inject(I18nService);
   readonly visitors = inject(VisitorsService);
 
@@ -382,6 +383,21 @@ export class LandingComponent implements OnInit {
     return n.toLocaleString('en-IN');
   }
 
+  /**
+   * Written into the prerendered page only: the hero picture is a CSS
+   * background, which the browser would otherwise find after the stylesheet.
+   * The phone art (tn-bg-m) and the wider art as in landing.component.css;
+   * `type` leaves browsers without AVIF to the stylesheet's own fallback.
+   */
+  private preloadHero(): void {
+    for (const [file, media] of [['tn-bg-m', '(max-width: 560px)'], ['tn-heritage-bg', '(min-width: 561px)']]) {
+      const link = this.doc.createElement('link');
+      const attrs = { rel: 'preload', as: 'image', href: `assets/illustrations/${file}.avif`, type: 'image/avif', media, fetchpriority: 'high' };
+      for (const [k, v] of Object.entries(attrs)) link.setAttribute(k, v);
+      this.doc.head.appendChild(link);
+    }
+  }
+
   ngOnInit(): void {
     this.meta.set({
       title: this.i18n.t('Report civic issues · Track your government'),
@@ -393,7 +409,10 @@ export class LandingComponent implements OnInit {
 
     // Live data needs the backend (absent during prerender) — fetch client-only.
     // Every endpoint here is public; failures degrade quietly to "—" placeholders.
-    if (!this.isBrowser) return;
+    if (!this.isBrowser) {
+      this.preloadHero();
+      return;
+    }
     this.issues.summary().subscribe({ next: (s) => this.summary.set(s), error: () => {} });
     this.issues.list({ limit: 8 }).subscribe({ next: (r) => this.recentIssues.set(r), error: () => {} });
     this.issues.categories().subscribe({ next: (c) => this.issueCategories.set(c), error: () => {} });

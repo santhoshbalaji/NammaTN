@@ -502,7 +502,7 @@ func seoStationPage(s *store.SEOStation, l seoI18n) seoPage {
 	if district != "" {
 		// Officers are promised only when the page names some.
 		tail := "{station}, {district} — location & map"
-		if s.HasOfficers {
+		if s.HasOfficers() {
 			tail = "{station}, {district} — location & officers"
 		}
 		title = l.tf(tail, map[string]string{"station": label, "district": district})
@@ -512,7 +512,7 @@ func seoStationPage(s *store.SEOStation, l seoI18n) seoPage {
 		where = " (" + p + ")"
 	}
 	what := "{station}{where}: location on the map and civic issues reported there. Independent public record on NammaTN."
-	if s.HasOfficers {
+	if s.HasOfficers() {
 		what = "{station}{where}: location, police officers in charge and civic issues reported there. Independent public record on NammaTN."
 	}
 	desc := l.tf(what, map[string]string{

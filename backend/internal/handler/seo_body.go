@@ -1,9 +1,10 @@
 package handler
 
-// The server-written body of the petition, issue, place and trip pages: nginx SSI-includes it into the
-// client-render shell's <app-root>, so the text is in the raw HTML for readers
-// and crawlers that run no JavaScript. Angular empties <app-root> when it starts
-// and renders the page itself.
+// The server-written body of the pages in seoHasBody: nginx SSI-includes it into
+// the client-render shell's <app-root>, so the text is in the raw HTML, on the
+// screen before the app has loaded, and there for readers and crawlers that run
+// no JavaScript. The app keeps it up until its own page is ready
+// (src/app/core/first-paint.ts).
 //
 // Every word of a petition or report is citizen-written: it goes through
 // html/template only. nginx does not parse this fragment for SSI commands.
@@ -25,7 +26,7 @@ import (
 func (h *SEOHeadHandler) ServeBody(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	raw := r.URL.RawQuery
-	// Every page asks; only petitions, issues, places and trips have a body, so nothing else costs a lookup.
+	// Every page asks; a page without a body never costs a lookup.
 	if r.Header.Get("X-Portal-Host") == "1" || len(raw) > 2048 || !seoHasBody(raw) {
 		w.WriteHeader(http.StatusNoContent)
 		return
@@ -49,6 +50,7 @@ func seoHasBody(requestURI string) bool {
 	// The issue list is prerendered, so only a single report has a body.
 	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
 		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
+		strings.HasPrefix(u.Path, "/police/stations/") || strings.HasPrefix(u.Path, "/police/offices/") ||
 		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
 		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/") ||
 		u.Path == seoDamHubPath || strings.HasPrefix(u.Path, seoDamHubPath+"/") ||
@@ -93,6 +95,35 @@ var seoBodyTA = map[string]string{
 	"Updates":                     "புதுப்பிப்புகள்",
 	"No updates yet.":             "இன்னும் புதுப்பிப்புகள் இல்லை.",
 	"Photo of the reported issue": "பதிவான புகாரின் புகைப்படம்",
+
+	// Police station and office pages.
+	"Police directory":                            "காவல்துறை அடைவு",
+	"Police stations":                             "காவல் நிலையங்கள்",
+	"Police office":                               "காவல் அலுவலகம்",
+	"Report a problem":                            "சிக்கலைப் புகாரளி",
+	"Officers at this station":                    "இந்த நிலையத்தில் உள்ள அதிகாரிகள்",
+	"No officers on record for this station yet.": "இந்த நிலையத்துக்கு இன்னும் அதிகாரிகள் பதிவில் இல்லை.",
+	"Senior officers":                             "மூத்த அதிகாரிகள்",
+	"Officers":                                    "அதிகாரிகள்",
+	"officers":                                    "அதிகாரிகள்",
+	"command":                                     "கட்டளை",
+	"IPS":                                         "IPS",
+	"stations mapped":                             "பதிவான நிலையங்கள்",
+	"District police":                             "மாவட்ட காவல்துறை",
+	"City commissionerate":                        "நகர காவல் ஆணையரகம்",
+	"Special unit":                                "சிறப்புப் பிரிவு",
+	"Covers":                                      "உள்ளடக்கும் பகுதிகள்",
+	"district":                                    "மாவட்டம்",
+	"Zone":                                        "மண்டலம்",
+	"Law & Order":                                 "சட்டம் & ஒழுங்கு",
+	"All-Women Police":                            "அனைத்து மகளிர் காவல்",
+	"Traffic":                                     "போக்குவரத்து",
+	"Cyber Crime":                                 "இணையக் குற்றம்",
+	"Railway":                                     "ரயில்வே",
+	"Coastal Security":                            "கடலோரப் பாதுகாப்பு",
+	"Armed Reserve":                               "ஆயுதப்படை",
+	"Outpost":                                     "புறக்காவல் நிலையம்",
+	"For a crime in progress, call 112. You can file a complaint at any/nearest station (Zero-FIR) — accurate station mapping is for guidance only.": "நடந்துகொண்டிருக்கும் குற்றத்திற்கு 112 ஐ அழைக்கவும். நீங்கள் எந்த/அருகிலுள்ள நிலையத்திலும் புகார் அளிக்கலாம் (Zero-FIR) — துல்லியமான நிலைய வரைபடம் வழிகாட்டுதலுக்கு மட்டுமே.",
 }
 
 // bt is t for the body's own strings.
@@ -266,6 +297,19 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 {{- if .Stops}}<ol>{{range .Stops}}<li>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{with .Note}} — {{.}}{{end}}</li>{{end}}</ol>{{end -}}
 </article><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
 {{- end -}}
+{{- define "record" -}}
+<div class="seo-body seo-rec">{{range .Data}}<link rel="preload" as="fetch" href="{{.}}" crossorigin="use-credentials">{{end}}<div class="sr-top"><img src="/assets/logo/logo-mark.svg?v=cs1" alt="" width="28" height="28">NammaTN</div><main>
+<nav class="sr-crumbs">{{range .Crumbs}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span>{{.Label}}</span>{{end}}{{end}}</nav>
+<h1>{{.Title}}</h1>{{with .TitleLocal}}<p class="sr-ta" lang="ta">{{.}}</p>{{end}}
+{{- if or .Place .Office.URL}}<p class="sr-meta">{{with .Place}}<span>{{.}}</span>{{end}}{{if .Office.URL}}<a href="{{.Office.URL}}">{{.Office.Label}}</a>{{end}}</p>{{end}}
+<p class="sr-badges">{{range .Badges}}<span>{{.}}</span>{{end}}</p>
+{{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}<hr>
+{{- with .Notice}}<p class="sr-note">{{.}}</p>{{end}}
+{{- if .Tiles}}<dl class="sr-tiles">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
+{{- range .Sections}}<section><h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{with .Note}}<p>{{.}}</p>{{end}}
+{{- range .Groups}}{{with .Heading}}<h3>{{.}}</h3>{{end}}<ul>{{range .Officers}}<li><span class="sr-ini" aria-hidden="true">{{.Initials}}</span><div><strong>{{.Name}}</strong><span>{{.Post}}</span><i aria-hidden="true"></i></div></li>{{end}}</ul>{{end}}</section>{{end -}}
+</main></div>
+{{- end -}}
 `))
 
 // renderSEOBody is the body fragment of a page: "" unless it is indexed and has one.
@@ -280,6 +324,8 @@ func renderSEOBody(p *seoPage) (string, error) {
 		name = "issue"
 	case *seoPlaceBodyData:
 		name = "place"
+	case *seoRecordBodyData:
+		name = "record"
 	}
 	if name == "" || p.NoIndex {
 		return "", nil

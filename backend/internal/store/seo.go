@@ -37,10 +37,33 @@ type SEOStation struct {
 	StationType  string
 	DistrictName string
 	TalukName    string
-	// HasOfficers is true when the station page names an officer: one of the
-	// station, or of the command of its police district (StationByID).
-	HasOfficers bool
+	NameLocal    string
+	UnitID       int // its police office; 0 when not confirmed
+	UnitName     string
+	DistrictID   int
+	// Named as the station page names them (StationByID): the station's own
+	// officers, and the command officers of its police office.
+	Officers []SEOOfficer
+	Contacts []SEOOfficer
 }
+
+// HasOfficers is true when the station page names an officer.
+func (s SEOStation) HasOfficers() bool { return len(s.Officers)+len(s.Contacts) > 0 }
+
+// SEOOfficer is a named post on a police page. Phone numbers are never part of
+// it: the page reads them live from the official directory.
+type SEOOfficer struct {
+	Name        string `json:"name"`
+	Designation string `json:"designation"`
+	Station     string `json:"station"`
+	RankOrder   int    `json:"rankOrder"`
+	IsCommand   bool   `json:"isCommand"`
+	IsIPS       bool   `json:"isIps"`
+}
+
+// seoOfficerJSON is one police_officers row (alias o) as an SEOOfficer.
+const seoOfficerJSON = `jsonb_build_object('name', o.name, 'designation', o.designation, 'station', COALESCE(o.station,''),
+	'rankOrder', o.rank_order, 'isCommand', o.is_command, 'isIps', o.is_ips)`
 
 // SEOPoliceOffice is a police office (police_units row) with the facts its
 // title/description use: the station and officer counts and the unit head,
@@ -55,6 +78,11 @@ type SEOPoliceOffice struct {
 	OfficerCount    int
 	HeadName        string // "" when the unit has no suitable head
 	HeadDesignation string
+	Abbreviation    string
+	Zone            string
+	DistrictID      int
+	DistrictName    string       // the revenue district it covers
+	Officers        []SEOOfficer // the whole roster, in rank order
 }
 
 type SEODistrict struct {
@@ -130,13 +158,20 @@ func (s *SEOStore) Hospital(ctx context.Context, id int) (*SEOHospital, error) {
 func (s *SEOStore) Station(ctx context.Context, id int) (*SEOStation, error) {
 	var st SEOStation
 	err := s.pool.QueryRow(ctx, `
-		SELECT ps.id, ps.name, COALESCE(ps.station_type,''), COALESCE(d.name,''), COALESCE(t.name,''),
-		       EXISTS (SELECT 1 FROM police_officers o WHERE o.police_station_id = ps.id AND o.name <> '')
-		       OR EXISTS (SELECT 1 FROM police_officers o WHERE o.unit_id = ps.unit_id AND o.is_command AND o.name <> '')
+		SELECT ps.id, ps.name, COALESCE(ps.name_local,''), COALESCE(ps.station_type,''), COALESCE(d.name,''), COALESCE(t.name,''),
+		       COALESCE(ps.unit_id,0), COALESCE(u.name,''), COALESCE(ps.district_id,0),
+		       COALESCE((SELECT jsonb_agg(x.j ORDER BY x.rank_order, x.name) FROM (
+		           SELECT `+seoOfficerJSON+` AS j, o.rank_order, o.name FROM police_officers o
+		           WHERE o.police_station_id = ps.id AND o.name <> '' ORDER BY o.rank_order, o.name LIMIT 12) x), '[]'),
+		       COALESCE((SELECT jsonb_agg(x.j ORDER BY x.rank_order, x.name) FROM (
+		           SELECT `+seoOfficerJSON+` AS j, o.rank_order, o.name FROM police_officers o
+		           WHERE o.unit_id = ps.unit_id AND o.is_command AND o.name <> '' ORDER BY o.rank_order, o.name LIMIT 6) x), '[]')
 		FROM police_stations ps
+		LEFT JOIN police_units u ON u.id = ps.unit_id
 		LEFT JOIN districts d ON d.id = ps.district_id
 		LEFT JOIN taluks    t ON t.id = ps.taluk_id
-		WHERE ps.id = $1`, id).Scan(&st.ID, &st.Name, &st.StationType, &st.DistrictName, &st.TalukName, &st.HasOfficers)
+		WHERE ps.id = $1`, id).Scan(&st.ID, &st.Name, &st.NameLocal, &st.StationType, &st.DistrictName, &st.TalukName,
+		&st.UnitID, &st.UnitName, &st.DistrictID, &st.Officers, &st.Contacts)
 	return noRow(&st, err)
 }
 
@@ -144,31 +179,23 @@ func (s *SEOStore) Station(ctx context.Context, id int) (*SEOStation, error) {
 // the same statement (idx_police_officers_unit) so the head is picked with the
 // very rule the office page uses (pickHead), without a second round-trip.
 func (s *SEOStore) PoliceOffice(ctx context.Context, id int) (*SEOPoliceOffice, error) {
-	var (
-		u      SEOPoliceOffice
-		names  []string
-		desigs []string
-		ranks  []int32
-	)
+	var u SEOPoliceOffice
 	err := s.pool.QueryRow(ctx, `
-		SELECT u.id, u.name, u.unit_type, u.display_name,
+		SELECT u.id, u.name, u.unit_type, u.display_name, u.abbreviation, u.zone,
+		       COALESCE(u.revenue_district_id,0), COALESCE(d.name,''),
 		       `+unitStationCountSQL+`,
-		       COALESCE(o.names, '{}'), COALESCE(o.desigs, '{}'), COALESCE(o.ranks, '{}')
+		       COALESCE((SELECT jsonb_agg(`+seoOfficerJSON+` ORDER BY o.rank_order, o.name)
+		                 FROM police_officers o WHERE o.unit_id = u.id AND o.name <> ''), '[]')
 		FROM police_units u
-		LEFT JOIN LATERAL (
-			SELECT array_agg(po.name ORDER BY po.rank_order, po.name)        AS names,
-			       array_agg(po.designation ORDER BY po.rank_order, po.name) AS desigs,
-			       array_agg(po.rank_order ORDER BY po.rank_order, po.name)  AS ranks
-			FROM police_officers po
-			WHERE po.unit_id = u.id AND po.name <> ''
-		) o ON TRUE
-		WHERE u.id = $1`, id).Scan(&u.ID, &u.Name, &u.UnitType, &u.DisplayName, &u.StationCount, &names, &desigs, &ranks)
+		LEFT JOIN districts d ON d.id = u.revenue_district_id
+		WHERE u.id = $1`, id).Scan(&u.ID, &u.Name, &u.UnitType, &u.DisplayName, &u.Abbreviation, &u.Zone,
+		&u.DistrictID, &u.DistrictName, &u.StationCount, &u.Officers)
 	if err != nil {
 		return noRow(&u, err)
 	}
-	officers := make([]PoliceOfficer, len(names))
-	for i := range names {
-		officers[i] = PoliceOfficer{Name: names[i], Designation: desigs[i], RankOrder: int(ranks[i])}
+	officers := make([]PoliceOfficer, len(u.Officers))
+	for i, o := range u.Officers {
+		officers[i] = PoliceOfficer{Name: o.Name, Designation: o.Designation, RankOrder: o.RankOrder}
 	}
 	u.OfficerCount = len(officers)
 	if h := pickHead(u.UnitType, officers); h != nil {

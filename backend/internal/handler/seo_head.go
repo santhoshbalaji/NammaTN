@@ -308,6 +308,7 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 			return seoNotFoundOr(err)
 		}
 		p := seoStationPage(rec, l)
+		p.Body = seoStationBody(rec, l)
 		return &p, nil
 	case len(seg) == 3 && seg[0] == "police" && seg[1] == "structure":
 		return seoPoliceStructurePage(seg[2], l), nil
@@ -321,6 +322,7 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 			return seoNotFoundOr(err)
 		}
 		p := seoPoliceOfficePage(rec, l)
+		p.Body = seoPoliceOfficeBody(rec, l)
 		return &p, nil
 	case len(seg) == 2 && seg[0] == "makkal-arangam":
 		id := seoPetitionID(seg[1])

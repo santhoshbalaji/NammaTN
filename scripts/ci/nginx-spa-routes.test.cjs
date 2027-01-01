@@ -85,6 +85,7 @@ fs.copyFileSync(path.join(repo, 'src/index.html'), shell);
 execFileSync('sh', [path.join(repo, 'nginx/ssi-shell.sh'), shell], { stdio: 'pipe' });
 const out = fs.readFileSync(shell, 'utf8');
 assert.strictEqual(out.match(/<title>/g).length, 1, 'one <title> (in the stub)');
+assert.ok(!/rel="preload" as="image"/.test(out), 'no picture is preloaded on every page (landing.component.ts does its own)');
 assert.strictEqual(out.match(/<meta name="description"/g).length, 1, 'one description (in the stub)');
 assert.ok(out.includes('<!--# block name="seo_default" --><title>NammaTN</title><meta name="description"'), 'stub holds the defaults');
 assert.ok(out.includes('<!--# include virtual="/__seo/head?$request_uri" stub="seo_default" -->'), 'include added');

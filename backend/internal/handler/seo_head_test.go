@@ -43,14 +43,22 @@ func (f *fakeSEOSource) Station(_ context.Context, id int) (*store.SEOStation, e
 	if id != 291 {
 		return nil, nil
 	}
-	return &store.SEOStation{ID: 291, Name: "Somangalam", StationType: "law_and_order", DistrictName: "Kancheepuram", TalukName: "Sriperumbudur", HasOfficers: true}, nil
+	return &store.SEOStation{ID: 291, Name: "Somangalam", StationType: "law_and_order", DistrictName: "Kancheepuram", TalukName: "Sriperumbudur",
+		NameLocal: "சோமங்கலம்", UnitID: 12, UnitName: "KANCHEEPURAM", DistrictID: 3,
+		Officers: []store.SEOOfficer{{Name: "M.HARISH <KUMAR>", Designation: "INSPECTOR OF POLICE"}},
+		Contacts: []store.SEOOfficer{{Name: "K. Shanmugam", Designation: "SUPERINTENDENT OF POLICE", IsCommand: true, IsIPS: true}}}, nil
 }
 
 func (f *fakeSEOSource) PoliceOffice(_ context.Context, id int) (*store.SEOPoliceOffice, error) {
 	switch id {
 	case 7:
 		return &store.SEOPoliceOffice{ID: 7, Name: "ARIYALUR", UnitType: "District", StationCount: 18, OfficerCount: 42,
-			HeadName: "S. Selvaraj", HeadDesignation: "SUPERINTENDENT OF POLICE"}, nil
+			HeadName: "S. Selvaraj", HeadDesignation: "SUPERINTENDENT OF POLICE", DistrictID: 1, DistrictName: "Ariyalur", Zone: "Central",
+			Officers: []store.SEOOfficer{
+				{Name: "S. Selvaraj", Designation: "SUPERINTENDENT OF POLICE", RankOrder: 1, IsCommand: true, IsIPS: true},
+				{Name: "A. Ravi", Designation: "DEPUTY SUPERINTENDENT OF POLICE", Station: "Jayankondam", RankOrder: 3, IsCommand: true},
+				{Name: "B. Mani", Designation: "INSPECTOR OF POLICE", RankOrder: 5},
+			}}, nil
 	case 8:
 		return &store.SEOPoliceOffice{ID: 8, Name: "COIMBATORE CITY", UnitType: "City", OfficerCount: 5}, nil
 	case 9:

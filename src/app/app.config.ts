@@ -79,9 +79,9 @@ export const appConfig: ApplicationConfig = {
     // Hydrate the auth session from the httpOnly cookie before the app renders,
     // so route guards see an accurate auth state on first paint.
     provideAppInitializer(() => firstValueFrom(inject(AuthService).loadSession())),
-    // Load the backend app-config (feature flags + version policy) before first
-    // paint so flag-gated UI renders correctly. Never blocks: load() can't reject.
-    provideAppInitializer(() => firstValueFrom(inject(AppConfigService).load())),
+    // Load the backend app-config (feature flags + version policy). Nothing waits
+    // for it: every reader of a flag has a default and updates when it arrives.
+    provideAppInitializer(() => { inject(AppConfigService).load().subscribe(); }),
     // Tamil readers (saved choice or ?lang=ta): load the lazy Tamil dictionary
     // chunk before the first render, so the first paint is already Tamil. A no-op
     // for English and under SSR/prerender (always English). Never rejects.

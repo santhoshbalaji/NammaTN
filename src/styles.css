@@ -187,7 +187,7 @@ body {
 }
 
 /* Text the server writes inside <app-root> (nginx SSI, /__seo/body), shown
-   until Angular starts and renders the page itself. */
+   until the app's own page is ready (core/first-paint.ts). */
 .seo-body {
   box-sizing: border-box;
   /* rem, not ch: the column must not move when the web font arrives. */
@@ -225,6 +225,83 @@ body {
     aspect-ratio: 4 / 3;
     object-fit: contain;
     margin-bottom: var(--ds-space-sm);
+  }
+}
+
+/* The app renders unseen, at its real width, while the server's text is up. */
+.app-waiting {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* A police station or office: the same places and sizes as its page on
+   ui-detail-page, so little moves when the app takes over. */
+.seo-rec {
+  max-width: none;
+  padding: 0;
+  line-height: 1.5;
+
+  > main { max-width: 105rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  .sr-top {
+    display: flex; align-items: center; gap: 0.5rem; height: 3.5rem; padding-left: 4rem;
+    background: var(--surface-card); border-bottom: 1px solid var(--border-soft); font-size: 0.9rem; font-weight: 700;
+    img { width: 1.75rem; height: 1.75rem; margin: 0; aspect-ratio: 1; }
+  }
+  a { color: var(--text-brand); font-weight: 600; text-decoration: none; }
+  .sr-crumbs {
+    margin-bottom: var(--ds-space-md); font-size: var(--ds-text-meta); line-height: 1.25rem; color: var(--text-secondary);
+    a { color: inherit; font-weight: inherit; }
+    > * + *::before { content: '›'; margin: 0 0.6rem; }
+    > span { color: var(--text-primary); }
+  }
+  h1, h2, h3, p, ul, dl { margin: 0; }
+  .sr-ta { font-size: var(--ds-text-tagline); font-weight: var(--ds-text-tagline-weight); color: var(--text-secondary); }
+  .sr-meta { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space-md); margin-top: var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
+  .sr-badges {
+    display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); margin-top: var(--ds-space-xs);
+    span { padding: 0.1rem 0.6rem; border-radius: var(--ds-radius-pill); background: var(--surface-muted); font-size: var(--ds-text-micro); font-weight: 600; }
+  }
+  .sr-act {
+    margin-top: 0.75rem;
+    a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--ds-radius-sm); background: var(--brand-fill); color: var(--primary-foreground); font-size: var(--ds-text-meta); }
+  }
+  hr { margin: 0.85rem 0 var(--ds-space-md); border: 0; border-top: 1px solid var(--border-default); }
+  .sr-note {
+    padding: 0.62rem 0.75rem 0.62rem 2.4rem; border-left: 3px solid var(--status-pending-fg); background: var(--status-pending-bg);
+    color: var(--text-secondary); font-size: var(--ds-text-meta); line-height: 1.45;
+  }
+  .sr-tiles {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--ds-space-xs);
+    div { display: flex; flex-direction: column-reverse; justify-content: center; min-height: 3.1rem; padding: 0.5rem 0.7rem; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); }
+    dt { font-size: var(--ds-text-micro); color: var(--text-secondary); }
+    dd { margin: 0; font-size: var(--ds-text-stat); font-weight: var(--ds-text-stat-weight); line-height: var(--ds-text-stat-leading); }
+  }
+  section {
+    margin-top: var(--ds-space-md); padding: var(--ds-space-md); background: var(--surface-card);
+    border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs);
+    > p { color: var(--text-secondary); font-size: var(--ds-text-meta); }
+  }
+  h2 { font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight); line-height: var(--ds-text-card-title-leading); span { color: var(--text-muted); font-weight: 500; } }
+  h3 { margin-top: var(--ds-space-md); font-size: var(--ds-text-label); font-weight: 700; }
+  ul { display: flex; flex-direction: column; gap: var(--ds-space-xs); margin-top: var(--ds-space-xs); padding: 0; list-style: none; }
+  li {
+    display: flex; gap: 0.85rem; margin: 0; padding: var(--ds-space-sm) var(--ds-space-md);
+    border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg);
+    > div { display: flex; flex-direction: column; min-width: 0; }
+    div span { color: var(--text-secondary); }
+    /* Where the phone number will be. */
+    i { width: 7rem; height: 0.8rem; margin: 0.65rem 0 0.25rem; border-radius: var(--ds-radius-sm); background: var(--surface-muted); }
+  }
+  .sr-ini { display: grid; flex: 0 0 3.25rem; place-items: center; min-height: 3.25rem; border-radius: var(--ds-radius-md); background: var(--brand-soft); color: var(--text-brand); font-weight: 700; }
+
+  @media (min-width: 1024px) {
+    /* Beside the app's side menu. */
+    padding-left: 16rem;
+    .sr-top { display: none; }
+    > main { padding: 2rem; }
   }
 }
 

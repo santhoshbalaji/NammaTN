@@ -16,13 +16,6 @@
   <!-- Loaded synchronously before Angular so browser-visible provider settings
        can be rotated by the production container without rebuilding the SPA. -->
   <script src="/runtime-config.js"></script>
-  <!-- Preload the LCP hero background so it is discovered immediately instead of
-       after CSS parse (a CSS background-image is otherwise invisible to the
-       preload scanner). Responsive: the ≤560px art (tn-bg-m) vs the wider art
-       (tn-heritage-bg); `type` guards each so non-AVIF browsers skip it and fall
-       back to the WebP/JPG in the stylesheet's image-set(). -->
-  <link rel="preload" as="image" href="assets/illustrations/tn-bg-m.avif" type="image/avif" media="(max-width: 560px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/illustrations/tn-heritage-bg.avif" type="image/avif" media="(min-width: 561px)" fetchpriority="high">
   <!-- Fonts are self-hosted (see styles.css) and the Google Sign-In script is
        loaded on demand by the login page — anonymous visitors make no
        third-party requests at all. -->
