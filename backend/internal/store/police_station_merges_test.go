@@ -181,6 +181,9 @@ func TestHidePolicePlaces(t *testing.T) {
 	if err := s.EnsureSchema(ctx); err != nil {
 		t.Fatal(err)
 	}
+	if err := NewIssueStore(pool).EnsureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
 	const key = "osm:TEST-HIDE-1"
 	list := hiddenPolicePlaces
 	cleanup := func() {
@@ -198,6 +201,12 @@ func TestHidePolicePlaces(t *testing.T) {
 	if err := pool.QueryRow(ctx, `SELECT id FROM police_stations WHERE source_key = $1`, key).Scan(&id); err != nil {
 		t.Fatal(err)
 	}
+	// A report made from it does not keep it in the directory, and is not changed.
+	var report int
+	if err := pool.QueryRow(ctx, `INSERT INTO issues (title, police_station_id) VALUES ('TEST-HIDE', $1) RETURNING id`, id).Scan(&report); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _, _ = pool.Exec(ctx, `DELETE FROM issues WHERE id = $1`, report) })
 	hiddenPolicePlaces = append([]string{key}, list...)
 	for range 2 {
 		if err := s.HidePolicePlaces(ctx); err != nil {
@@ -209,6 +218,10 @@ func TestHidePolicePlaces(t *testing.T) {
 	}
 	if d, err := s.StationByID(ctx, id); err != nil || d != nil {
 		t.Errorf("a hidden place still has a page: %+v (%v)", d, err)
+	}
+	var link int
+	if err := pool.QueryRow(ctx, `SELECT police_station_id FROM issues WHERE id = $1`, report).Scan(&link); err != nil || link != id {
+		t.Errorf("the report now points to %d (%v), want %d", link, err, id)
 	}
 	hiddenPolicePlaces = list
 	if err := s.HidePolicePlaces(ctx); err != nil {

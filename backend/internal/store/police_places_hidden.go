@@ -10,8 +10,8 @@ import (
 
 // hiddenPolicePlaces are entries of the map data that are not police stations:
 // booths, offices, quarters, camps, and places of other forces. Someone looking
-// for help must not be sent there. Checked one by one on 2027-01-01 among the
-// places no official list names; approved by the owner.
+// for help must not be sent there. Checked one by one on 2027-01-01, each against
+// the official station list and the nearest real stations; approved by the owner.
 var hiddenPolicePlaces = []string{
 	// Booths
 	"osm:node/2221603034",  // Police Assistance Booth Mugalivakam
@@ -27,7 +27,26 @@ var hiddenPolicePlaces = []string{
 	"osm:node/13127975757", // Srinagar colony police booth
 	"osm:node/4517325189",  // Help Booth, Salem
 	"osm:node/4517325190",  // Police Help Booth, Salem
+	"osm:way/1090653956",   // C1 Flower Bazaar Police Booth
+	"osm:way/1095915240",   // E3 Teynampet Police Assistance Booth
+	"osm:node/4449967759",  // J.J Nagar Police Booth (V3)
+	"osm:node/12459049285", // M5 Ennore Police Booth
+	"osm:node/8108600154",  // R6 Police Booth, Jafferkhanpet
+	"osm:node/8477523432",  // Police Help Line, Karaikudi
+	// Check posts
+	"osm:node/4584953596", // Erode district check post
+	"osm:node/7279582468", // Police Checkpost, near Kodaikanal
+	"osm:node/5601012628", // Prohibition Check Post, near Kottakuppam
 	// Offices and control rooms
+	"osm:node/2445795300",  // City Police HQ, Virudhunagar
+	"osm:way/43316417",     // Thanjavur District Police HQ
+	"osm:node/1998095213",  // Commissioner's office, Cuddalore
+	"osm:way/844760299",    // District Police Office, Vengikkal
+	"osm:node/8770991976",  // DSP office, Coonoor
+	"osm:node/12909709888", // DSP Police station, 180 m from the Kodaikanal station
+	"osm:node/11816672814", // DYSP Police station, 50 m from the Kodaikanal station
+	"osm:way/1281445046",   // Office of Deputy Superintendent of Police, Thiruvarur
+	"osm:node/1911051522",  // Krishnagiri Taluk office, fire station, Police station (both stations have their own page)
 	"osm:way/133585587",    // Commisioner Office, Coimbatore
 	"osm:node/370481197",   // Office, Police Commissioner, Chengalpattu
 	"osm:node/5079396769",  // District Commissioner Office, Tiruchirappalli
@@ -54,6 +73,10 @@ var hiddenPolicePlaces = []string{
 	"osm:node/4592158996",  // TSP Police Camp, Tiruchirappalli
 	"osm:way/1231867886",   // Police Recruit School Thiruvallur
 	"osm:way/306980743",    // Police Quarters, Sankari
+	"osm:node/5225890331",  // Police Quarters, Cuddalore
+	"osm:way/32747326",     // Police Quarters, Udhagamandalam
+	"osm:node/9104697728",  // SP Bungalow, Dindigul
+	"osm:way/1120601888",   // T.S.P. Camp, Palani
 	// Not the state police
 	"osm:node/4857137121", // CISF barracks
 	"osm:node/7060026186", // Indian Army DB AREA
@@ -64,8 +87,9 @@ var hiddenPolicePlaces = []string{
 
 // HidePolicePlaces moves the places above out of police_stations, each row kept
 // whole, so no list, map, search or nearest-station answer names them. A place
-// a report or officer points to stays. Taking a key off the list brings its row
-// back, under its old id. Idempotent.
+// an officer points to stays. A report made from such a place keeps its text and
+// its link, which no longer resolves (issueSelect shows no station). Taking a key
+// off the list brings its row back, under its old id. Idempotent.
 func (s *PoliceStore) HidePolicePlaces(ctx context.Context) error {
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
@@ -75,7 +99,6 @@ func (s *PoliceStore) HidePolicePlaces(ctx context.Context) error {
 	hidden, err := tx.Exec(ctx, `
 		WITH gone AS (
 			DELETE FROM police_stations ps WHERE source_key = ANY($1)
-				AND NOT EXISTS (SELECT 1 FROM issues i WHERE i.police_station_id = ps.id)
 				AND NOT EXISTS (SELECT 1 FROM police_officers o WHERE o.police_station_id = ps.id)
 				AND NOT EXISTS (SELECT 1 FROM police_assignments a WHERE a.station_id = ps.id)
 				AND NOT EXISTS (SELECT 1 FROM police_station_merges m WHERE m.station_id = ps.id)

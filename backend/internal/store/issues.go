@@ -1604,7 +1604,7 @@ const issueSelect = `
 		COALESCE(ac.mla_name, ''), COALESCE(ac.mla_party, ''), COALESCE(ac.mla_photo_url, ''),
 		COALESCE(i.attributes::text, '{}'),
 		COALESCE(i.hospital_id, 0), COALESCE(h.name, ''),
-		COALESCE(i.police_station_id, 0), COALESCE(ps.name, ''), COALESCE(ps.station_type, ''),
+		COALESCE(ps.id, 0), COALESCE(ps.name, ''), COALESCE(ps.station_type, ''),
 		COALESCE(i.water_asset_id, 0), COALESCE(wa.name, ''),
 		COALESCE(i.road_asset_id, 0), COALESCE(ra.name, ''),
 		COALESCE(i.wing_slug, ''),
