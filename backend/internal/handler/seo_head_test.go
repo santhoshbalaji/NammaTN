@@ -365,7 +365,7 @@ func TestSEOHeadRecordWording(t *testing.T) {
 		{"/natural-resources/assets/3?lang=ta", "<title>காவிரி ஆற்று மணல் பகுதி, கரூர் — சுரங்கப் பதிவேட்டுப் பதிவு &amp; புகார்கள் · NammaTN</title>"},
 		{"/natural-resources/assets/3?lang=ta", "குத்தகை (ஆற்று மணல்) — Karur — பொதுச் சுரங்கப் பதிவேட்டில்"},
 		{"/energy/substations/12", "<title>Perungulam Substation, Thoothukudi — capacity, feeders &amp; issues · NammaTN</title>"},
-		{"/energy/substations/12", `content="110 kV substation in Srivaikuntam, Thoothukudi — TANTRANSCO; 33 MVA capacity. Grid role, feeders and citizen-reported power issues on NammaTN."`},
+		{"/energy/substations/12", `content="110 kV substation in Srivaikuntam, Thoothukudi — TANTRANSCO; 33 MVA capacity. Complaint number for a power cut, planned cuts and reported power problems."`},
 		{"/energy/substations/12?lang=ta", "<title>Perungulam துணை மின்நிலையம், Thoothukudi — திறன், மின் பாதைகள் &amp; புகார்கள் · NammaTN</title>"},
 		{"/energy/substations/13", "<title>110/22 kV Sembatty SS — capacity, feeders &amp; issues · NammaTN</title>"},
 		{"/departments/health/dashboard", "<title>Health &amp; Family Welfare — public issue record · NammaTN</title>"},

@@ -13,6 +13,7 @@ import { AreaLinksComponent } from '../../shared/area/area-links.component';
 import { NextStepsComponent } from '../../shared/area/next-steps.component';
 import { FollowDistrictComponent, districtRef } from '../../shared/area/follow-district.component';
 import { AsyncComponent, type AsyncState } from '../../ui/async.component';
+import { DirectoryToolbarComponent } from '../../ui/directory-page.component';
 import { BreadcrumbComponent } from '../../ui/detail/breadcrumb.component';
 import { DetailPageComponent } from '../../ui/detail/detail-page.component';
 import { injectDetailI18n } from '../../ui/detail/detail.i18n';
@@ -30,8 +31,8 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
  * /police/offices/:id — one police office (district / city / special unit) on
  * `ui-detail-page`: breadcrumb, header (coverage meta line, abbreviation + type
  * badges, the red "Report a problem" for its district first, its stations), the
- * KPI strip, the officer roster as person cards (numbers fetched live from the
- * TN Police directory), the full structure of posts (filled and vacant, with
+ * KPI strip, the officer roster as person cards by rank, with a search box and
+ * jump links (numbers fetched live from the TN Police directory), the full structure of posts (filled and vacant, with
  * sub-divisions and their stations) and the right rail (head of office, its stations).
  */
 @Component({
@@ -40,7 +41,7 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
     AreaLinksComponent,
     FollowDistrictComponent,
     RouterLink, LucideChevronRight, LucideMapPin, LucideMegaphone, LucideUsers, LiveContactComponent, LiveSourceComponent,
-    HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DisplayCasePipe, ListCardComponent,
+    HlmBadge, HlmButton, AsyncComponent, BreadcrumbComponent, DetailPageComponent, DirectoryToolbarComponent, DisplayCasePipe, ListCardComponent,
     NextStepsComponent, NoticeComponent, PageHeaderComponent, PanelComponent, StatTileComponent, PoliceChainComponent, PoliceHierarchyComponent,
   ],
   template: `
@@ -84,8 +85,11 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
 
           <div class="dt-body">
             <div class="dt-main">
-              <!-- Officer roster -->
-              <ui-panel [title]="i18n.t('Officers')" [level]="2" [count]="visibleOfficers().length || null">
+              <!-- Officer roster: the whole of it, by rank, searchable by name or place -->
+              <ui-panel [title]="i18n.t('Officers')" [level]="2" [count]="u.officers.length || null">
+                @if (u.officers.length > searchFrom) {
+                  <ui-directory-toolbar [query]="query()" (queryChange)="query.set($event)" [debounce]="120" [placeholder]="i18n.t('Search by name, rank or place')" />
+                }
                 <!-- By rank (SP, Addl. SP, DSPs … / CP, DCPs, ACPs …): what people search for is "<district> DSP list". -->
                 @if (rankGroups().length > 1) {
                   <nav class="po-ranks" [attr.aria-label]="i18n.t('Officers by rank')">
@@ -96,34 +100,35 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
                     }
                   </nav>
                 }
-                <ui-async [state]="visibleOfficers().length ? 'ready' : 'empty'" [emptyText]="u.officerCount ? i18n.t('No command officers listed.') : i18n.t('police.tn.gov.in does not publish an officer list for this office. NammaTN lists officers only from the official Contact Us pages.')">
+                @if (query().trim()) {
+                  <p class="po-found" role="status">{{ found() === 1 ? i18n.t('1 officer found') : i18n.t('{n} officers found').replace('{n}', '' + found()) }}</p>
+                }
+                <ui-async [state]="u.officers.length ? 'ready' : 'empty'" [emptyText]="i18n.t('police.tn.gov.in does not publish an officer list for this office. NammaTN lists officers only from the official Contact Us pages.')">
                   @for (g of rankGroups(); track g.key) {
                     <section class="po-group" [id]="g.anchor" [attr.aria-labelledby]="g.anchor + '-h'">
                       <h3 class="po-group-h" [id]="g.anchor + '-h'">{{ g.title | displayCase }}@if (g.abbr && g.abbr !== g.title) { <span class="po-abbr"> ({{ g.abbr }})</span> } · {{ g.officers.length }}</h3>
                       <ul class="dt-list">
-                        @for (o of g.officers; track o.id) {
+                        @for (o of isOpen(g) ? g.officers : g.officers.slice(0, groupPreview); track o.id) {
                           <li>
-                            <ui-list-card dense [highlight]="o.isCommand && showAll()" [title]="o.name | displayCase"
+                            <ui-list-card dense [title]="o.name | displayCase"
                               [description]="(o.designation | displayCase) + (o.station ? ' · ' + o.station : '')" [initials]="initials(o.name)" [level]="4">
                               <ng-container badges>
                                 @if (o.rankAbbr) { <span hlmBadge variant="secondary">{{ o.rankAbbr }}</span> }
                                 @if (o.isIps) { <span hlmBadge variant="brand">IPS</span> }
-                                @if (o.isCommand && showAll()) { <span hlmBadge variant="outline">{{ i18n.t('command') }}</span> }
                               </ng-container>
                               <ng-container meta><app-live-contact class="tel-whole" [set]="contacts()" [name]="o.name" [designation]="o.designation" [phoneOnly]="true" /></ng-container>
                             </ui-list-card>
                           </li>
                         }
                       </ul>
+                      @if (!isOpen(g)) {
+                        <button hlmBtn variant="outline" size="sm" type="button" class="po-toggle" (click)="open(g.key)">
+                          <svg lucideUsers class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Show all {n}').replace('{n}', '' + g.officers.length) }}
+                        </button>
+                      }
                     </section>
                   }
                 </ui-async>
-                @if (u.officerCount > commandOfficers().length) {
-                  <button hlmBtn variant="outline" size="sm" type="button" class="po-toggle" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
-                    <svg lucideUsers class="h-4 w-4" aria-hidden="true"></svg>
-                    {{ showAll() ? i18n.t('Show command officers only') : i18n.t('Show all') + ' ' + u.officerCount + ' ' + i18n.t('officers') }}
-                  </button>
-                }
                 <app-live-source foot [set]="contacts()" />
               </ui-panel>
 
@@ -185,8 +190,9 @@ import { PoliceHierarchyComponent } from './police-hierarchy.component';
     `
       :host { display: block; }
       .po-more { padding-inline: 0; height: auto; font-weight: 600; }
-      .po-toggle { align-self: flex-start; }
-      .po-ranks { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); margin-bottom: var(--ds-space-sm); }
+      .po-toggle { margin-top: var(--ds-space-xs); min-height: 2.75rem; }
+      .po-ranks { display: flex; flex-wrap: wrap; gap: var(--ds-space-xs); }
+      .po-found { margin: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
       .po-n { font-weight: 700; color: var(--text-secondary); }
       .po-group { scroll-margin-top: 5rem; }
       .po-group + .po-group { margin-top: var(--ds-space-md); }
@@ -209,7 +215,6 @@ export class PoliceOfficeDetailComponent implements OnInit {
   readonly error = signal('');
   readonly unit = signal<PoliceUnit | null>(null);
   readonly stations = signal<PoliceStationRecord[]>([]);
-  readonly showAll = signal(false);
   readonly stationsLoading = signal(false);
   readonly initials = nameInitials;
   private readonly liveContacts = inject(LiveContactsService);
@@ -217,29 +222,47 @@ export class PoliceOfficeDetailComponent implements OnInit {
   readonly contacts = signal<LiveContactSet | null>(null);
 
   readonly state = computed<AsyncState>(() => (this.loading() ? 'loading' : this.error() ? 'error' : 'ready'));
-  readonly commandOfficers = computed<PoliceOfficer[]>(() => (this.unit()?.officers ?? []).filter((o) => o.isCommand));
-  readonly visibleOfficers = computed<PoliceOfficer[]>(() => (this.showAll() ? this.unit()?.officers ?? [] : this.commandOfficers()));
+
+  /** A roster longer than this gets a search box. */
+  readonly searchFrom = 8;
+  /** A rank opens on its first names; "Show all" and a search show the rest. */
+  readonly groupPreview = 12;
+  readonly query = signal('');
+  private readonly opened = signal<ReadonlySet<string>>(new Set());
+  readonly found = computed(() => this.rankGroups().reduce((n, g) => n + g.officers.length, 0));
 
   /**
-   * The visible officers grouped by rank, in rank order: SP, Addl. SP, DSPs,
-   * then station house officers (district); CP, Jt./Addl. CPs, DCPs, ACPs
-   * (city). The page's search demand is "<district> DSP list" / "ACP list",
-   * so each rank gets its own heading and a jump link.
+   * The officers that match the search, grouped by rank in rank order: SP,
+   * Addl. SP, DSPs, then station house officers (district); CP, Jt./Addl. CPs,
+   * DCPs, ACPs (city). The page's search demand is "<district> DSP list" /
+   * "ACP list", so each rank gets its own heading and a jump link.
    */
   readonly rankGroups = computed<RankGroup[]>(() => {
     const groups = new Map<string, RankGroup>();
-    const sorted = [...this.visibleOfficers()].sort((a, b) => (a.rankOrder ?? 99) - (b.rankOrder ?? 99));
+    const sorted = [...(this.unit()?.officers ?? [])].sort((a, b) => (a.rankOrder ?? 99) - (b.rankOrder ?? 99));
+    const words = this.query().toLowerCase().split(/\s+/).filter(Boolean);
     for (const o of sorted) {
       const key = (o.rankAbbr || o.designation || '').trim().toUpperCase();
+      const title = RANK_TITLES[key] ?? (o.designation || o.rankAbbr || '');
+      const text = [o.name, o.designation, o.rankAbbr, title, o.station].join(' ').toLowerCase();
+      if (!words.every((w) => text.includes(w))) continue;
       let g = groups.get(key);
       if (!g) {
-        g = { key, abbr: o.rankAbbr ?? '', title: RANK_TITLES[key] ?? (o.designation || o.rankAbbr || ''), anchor: rankAnchor(key), officers: [] };
+        g = { key, abbr: o.rankAbbr ?? '', title, anchor: rankAnchor(key), officers: [] };
         groups.set(key, g);
       }
       g.officers.push(o);
     }
     return [...groups.values()];
   });
+
+  isOpen(g: RankGroup): boolean {
+    return g.officers.length <= this.groupPreview || !!this.query().trim() || this.opened().has(g.key);
+  }
+
+  open(key: string): void {
+    this.opened.update((s) => new Set(s).add(key));
+  }
 
   unitLabel(u: PoliceUnit): string {
     if (u.unitType === 'District') return this.i18n.t('District police');

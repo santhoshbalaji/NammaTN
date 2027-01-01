@@ -168,12 +168,12 @@ describe('page meta builders', () => {
       districtName: 'THOOTHUKUDI', talukName: 'Srivaikuntam', openIssues: 2,
     } as unknown as SubstationDetail;
     const m = substationMeta(s, en);
-    expect(m.title).toBe('Perungulam Substation, Thoothukudi — capacity, feeders & issues');
-    expect(m.description).toBe('110 kV substation in Srivaikuntam, Thoothukudi — TANTRANSCO; 33 MVA capacity. Grid role, feeders and citizen-reported power issues on NammaTN.');
+    expect(m.title).toBe('Perungulam Substation, Thoothukudi — power cut number & details');
+    expect(m.description).toBe('110 kV substation in Srivaikuntam, Thoothukudi — TANTRANSCO; 33 MVA capacity. Complaint number for a power cut, planned cuts and reported power problems.');
     expect(m.description).not.toContain('30.1');
     expect(m.url).toBe('/energy/substations/12');
-    expect(substationMeta({ ...s, name: '110/22 KV SEMBATTY SS', districtName: '' }, en).title).toBe('110/22 kV Sembatty SS — capacity, feeders & issues');
-    expect(substationMeta(s, ta).title).toBe('Perungulam துணை மின்நிலையம், Thoothukudi — திறன், மின் பாதைகள் & புகார்கள்');
+    expect(substationMeta({ ...s, name: '110/22 KV SEMBATTY SS', districtName: '' }, en).title).toBe('110/22 kV Sembatty SS — power cut number & details');
+    expect(substationMeta(s, ta).title).toBe('Perungulam துணை மின்நிலையம், Thoothukudi — மின்தடை புகார் எண் & விவரங்கள்');
   });
 
   it('department dashboard: name-based, no counts', () => {

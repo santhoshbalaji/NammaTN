@@ -14,6 +14,11 @@ import { DETAIL_TA } from '../../ui/detail/detail.i18n';
  * never translated. The main `TA` wins on overlap.
  */
 export const POLICE_STRUCTURE_TA: Readonly<Record<string, string>> = {
+  // ── Officer roster ──
+  'Search by name, rank or place': 'பெயர், பதவி அல்லது இடத்தால் தேடுங்கள்',
+  '1 officer found': '1 அதிகாரி கிடைத்தார்',
+  '{n} officers found': '{n} அதிகாரிகள் கிடைத்தனர்',
+  'Show all {n}': 'அனைத்து {n} பேரையும் காட்டு',
   // ── Page chrome ──
   'Police structure': 'காவல்துறை அமைப்பு',
   'The official structure of Tamil Nadu Police: who heads what, from the State headquarters down to each police district, with the sanctioned strength by rank.':

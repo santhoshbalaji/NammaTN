@@ -127,12 +127,12 @@ var seoTA = map[string]string{
 	"Gravel":      "சரளை",
 	"Limestone":   "சுண்ணாம்புக்கல்",
 	"Granite":     "கிரானைட்",
-	"{substation}, {district} — capacity, feeders & issues": "{substation}, {district} — திறன், மின் பாதைகள் & புகார்கள்",
-	"{substation} — capacity, feeders & issues":             "{substation} — திறன், மின் பாதைகள் & புகார்கள்",
+	"{substation}, {district} — power cut number & details": "{substation}, {district} — மின்தடை புகார் எண் & விவரங்கள்",
+	"{substation} — power cut number & details":             "{substation} — மின்தடை புகார் எண் & விவரங்கள்",
 	"{n} MVA capacity":   "{n} MVA திறன்",
 	"{kv} kV substation": "{kv} kV துணை மின்நிலையம்",
 	"Substation":         "துணை மின்நிலையம்",
-	"{kind}{where}{facts}. Grid role, feeders and citizen-reported power issues on NammaTN.": "{kind}{where}{facts}. மின் கட்டமைப்புப் பங்கு, மின் பாதைகள் மற்றும் மக்கள் மின் புகார்கள், நம்ம TN-இல்.",
+	"{kind}{where}{facts}. Complaint number for a power cut, planned cuts and reported power problems.": "{kind}{where}{facts}. மின் தடைக்கான புகார் எண், திட்டமிட்ட மின் நிறுத்தங்கள், பதிவான மின்சாரப் பிரச்சினைகள்.",
 	"{name} — public issue record": "{name} — பொதுப் புகார் பதிவு",
 	"Citizen-reported civic issues classified to {name}: twelve-month trend, issue categories and districts. Independent public record on NammaTN.": "{name} — இத்துறைக்கு வகைப்படுத்தப்பட்ட மக்கள் புகார்கள்: பன்னிரண்டு மாதப் போக்கு, புகார் வகைகள் மற்றும் மாவட்டங்கள். நம்ம TN-இன் சுயாதீன பொதுப் பதிவு.",
 	"{name} — budget and spending": "{name} — நிதிநிலையும் செலவினமும்",
@@ -765,9 +765,9 @@ func seoSubstationPage(s *store.SEOSubstation, l seoI18n) seoPage {
 	district := seoTitleCase(s.DistrictName)
 	var title string
 	if district != "" {
-		title = l.tf("{substation}, {district} — capacity, feeders & issues", map[string]string{"substation": label, "district": district})
+		title = l.tf("{substation}, {district} — power cut number & details", map[string]string{"substation": label, "district": district})
 	} else {
-		title = l.tf("{substation} — capacity, feeders & issues", map[string]string{"substation": label})
+		title = l.tf("{substation} — power cut number & details", map[string]string{"substation": label})
 	}
 	var facts []string
 	if s.Utility != "" {
@@ -780,7 +780,7 @@ func seoSubstationPage(s *store.SEOSubstation, l seoI18n) seoPage {
 	if s.VoltageKV > 0 {
 		kind = l.tf("{kv} kV substation", map[string]string{"kv": strconv.Itoa(s.VoltageKV)})
 	}
-	desc := l.tf("{kind}{where}{facts}. Grid role, feeders and citizen-reported power issues on NammaTN.", map[string]string{
+	desc := l.tf("{kind}{where}{facts}. Complaint number for a power cut, planned cuts and reported power problems.", map[string]string{
 		"kind": kind, "where": seoWhere(l, s.TalukName, district), "facts": seoFacts(facts),
 	})
 	return seoPage{Title: title, Description: seoClip(desc, 158), Path: "/energy/substations/" + strconv.Itoa(s.ID), Type: "article",

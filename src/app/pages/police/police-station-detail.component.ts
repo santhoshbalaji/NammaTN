@@ -29,11 +29,12 @@ import { DetailPageComponent } from '../../ui/detail/detail-page.component';
 import { injectDetailI18n } from '../../ui/detail/detail.i18n';
 import { DisplayCasePipe, distinctParts, nameInitials } from '../../ui/display-text';
 import { PoliceChainComponent } from './police-chain.component';
+import { StationCallComponent } from './station-call.component';
 
 /**
  * /police/stations/:id — one station on `ui-detail-page`: breadcrumb, header
  * (the red "Report a problem" and "Follow" first, a place line that links its
- * police office, type badge), the Zero-FIR notice, main panels (officers, linked
+ * police office, type badge), a large call button, the Zero-FIR notice, main panels (officers, linked
  * issues when there are any, what to do next, jobs and benefits, senior
  * officers with live numbers from the TN Police directory or a note that the
  * office is not confirmed, the district's
@@ -67,6 +68,7 @@ import { PoliceChainComponent } from './police-chain.component';
     PanelComponent,
     PoliceChainComponent,
     StatTileComponent,
+    StationCallComponent,
   ],
   template: `
     <ui-detail-page [fallbackTitle]="state() === 'ready' ? '' : i18n.t('Police station')">
@@ -92,6 +94,9 @@ import { PoliceChainComponent } from './police-chain.component';
               <svg lucideMegaphone class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Report a problem') }}
             </a>
           </ui-page-header>
+
+          <!-- What most visitors come for -->
+          <app-station-call [station]="d" [set]="contacts()" />
 
           <!-- Zero-FIR / emergency note -->
           <ui-notice class="dt-notice" tone="warn" [icon]="alertIcon">

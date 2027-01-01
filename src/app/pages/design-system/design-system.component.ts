@@ -58,6 +58,7 @@ import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PageComponent } from '../../ui/page.component';
 import { SelectDirective } from '../../ui/select.directive';
+import { CallButtonComponent } from '../../ui/call-button.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
 import { ToastService } from '../../ui/toast.service';
 import { PanelComponent } from '../../ui/panel.component';
@@ -107,7 +108,7 @@ interface DemoRow {
 @Component({
   selector: 'app-design-system',
   imports: [
-    DatePipe, FormsModule, RouterLink,
+    CallButtonComponent, DatePipe, FormsModule, RouterLink,
     LucideSearch, LucideMapPin, LucideBuilding2, LucideCalendarClock, LucideLandmark, LucideUser,
     NgScrollbar,
     HlmAccordionImports, HlmAvatarImports, HlmBadgeImports, HlmBreadcrumbImports, HlmButtonImports,

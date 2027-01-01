@@ -348,14 +348,14 @@ export function substationMeta(s: SubstationDetail, i18n: MetaI18n): PageMeta {
   const label = pickName(i18n, hasKind ? raw : `${raw} ${i18n.t('Substation')}`, s.nameLocal);
   const district = s.districtName ? titleCase(s.districtName) : '';
   const title = district
-    ? i18n.tf('{substation}, {district} — capacity, feeders & issues', { substation: label, district })
-    : i18n.tf('{substation} — capacity, feeders & issues', { substation: label });
+    ? i18n.tf('{substation}, {district} — power cut number & details', { substation: label, district })
+    : i18n.tf('{substation} — power cut number & details', { substation: label });
   const facts: string[] = [];
   if (s.utility) facts.push(s.utility);
   const mva = Math.round(s.capacityMva ?? 0);
   if (mva > 0) facts.push(i18n.tf('{n} MVA capacity', { n: mva }));
   const where = places(s.talukName, district);
-  const description = i18n.tf('{kind}{where}{facts}. Grid role, feeders and citizen-reported power issues on NammaTN.', {
+  const description = i18n.tf('{kind}{where}{facts}. Complaint number for a power cut, planned cuts and reported power problems.', {
     kind: s.voltageKv ? i18n.tf('{kv} kV substation', { kv: s.voltageKv }) : i18n.t('Substation'),
     where: where ? i18n.tf(' in {place}', { place: where }) : '',
     facts: facts.length ? ` — ${facts.join('; ')}` : '',

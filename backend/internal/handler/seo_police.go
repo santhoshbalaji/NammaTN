@@ -1,9 +1,9 @@
 package handler
 
-// The server-written body of the police station and office pages, in the order
-// and the look of the page the app renders (police-station-detail.component.ts,
-// police-office-detail.component.ts), so a slow phone shows the name and the
-// officers at once. Phone numbers are not in it: the page reads them live from
+// The server-written body of the police station, police office and substation
+// pages, in the order and the look of the page the app renders
+// (police-station-detail, police-office-detail, substation-detail.component.ts),
+// so a slow phone shows the name and the officers at once. Officers' phone numbers are not in it: the page reads them live from
 // the official directory, and they stay out of search snippets.
 
 import (
@@ -21,11 +21,17 @@ type seoRecordBodyData struct {
 	Crumbs                           []seoLink
 	Title, TitleLocal, Place, Notice string
 	Office, Report                   seoLink
+	CallLabel, CallNumber            string
+	Plain                            bool // the notice informs, it does not warn
+	CallLater                        bool // the app will put a call button here; hold its space
 	Badges                           []string
 	Tiles                            []seoFact
 	Sections                         []seoRecordSection
 	Data                             []string // what the app will ask for first, fetched ahead of it
 }
+
+// CallDigits is the number as a phone dials it.
+func (d *seoRecordBodyData) CallDigits() string { return strings.ReplaceAll(d.CallNumber, " ", "") }
 
 type seoRecordSection struct {
 	Heading, Note string
@@ -68,20 +74,14 @@ func seoStationBody(s *store.SEOStation, l seoI18n) *seoRecordBodyData {
 	if kind == "" {
 		kind = strings.ReplaceAll(s.StationType, "_", " ")
 	}
-	place := []string{}
-	for _, p := range []string{s.TalukName, s.DistrictName} {
-		if p = seoDisplayCase(strings.TrimSpace(p)); p != "" && (len(place) == 0 || !strings.EqualFold(place[0], p)) {
-			place = append(place, p)
-		}
-	}
 	report := url.Values{"policeStationId": {strconv.Itoa(s.ID)}, "station": {s.Name}, "facility": {s.Name}, "locationText": {s.Name}}
 	if s.DistrictID > 0 {
 		report.Set("districtId", strconv.Itoa(s.DistrictID))
 	}
 	d := &seoRecordBodyData{
 		Crumbs: []seoLink{{seoHref("/government/police", l), l.bt("Police directory")}, {seoHref("/police/stations", l), l.bt("Police stations")}, {"", title}},
-		Title:  title, Place: strings.Join(place, " · "), Notice: l.bt(seoStationNotice),
-		Report: seoReportLink(report, l),
+		Title:  title, Place: seoPlace(s.TalukName, s.DistrictName), Notice: l.bt(seoStationNotice), CallLater: true,
+		Report: seoReportLink(report, "Report a problem", l),
 		Badges: []string{l.bt(kind)},
 		Data:   []string{"/api/v1/police/stations/" + strconv.Itoa(s.ID)},
 	}
@@ -149,7 +149,7 @@ func seoPoliceOfficeBody(u *store.SEOPoliceOffice, l seoI18n) *seoRecordBodyData
 	}
 	d.Place = seoJoin(" · ", zone, covers)
 	if u.DistrictID > 0 {
-		d.Report = seoReportLink(url.Values{"districtId": {strconv.Itoa(u.DistrictID)}}, l)
+		d.Report = seoReportLink(url.Values{"districtId": {strconv.Itoa(u.DistrictID)}}, "Report a problem", l)
 	}
 
 	var command []store.SEOOfficer
@@ -167,7 +167,36 @@ func seoPoliceOfficeBody(u *store.SEOPoliceOffice, l seoI18n) *seoRecordBodyData
 		{l.bt("IPS"), strconv.Itoa(ips)}, {l.bt("stations mapped"), strconv.Itoa(u.StationCount)},
 	}
 	if len(command) > 0 {
-		d.Sections = []seoRecordSection{{Heading: l.bt("Officers"), Count: len(command), Groups: seoRankGroups(command)}}
+		d.Sections = []seoRecordSection{{Heading: l.bt("Officers"), Count: len(u.Officers), Groups: seoRankGroups(command)}}
+	}
+	return d
+}
+
+const (
+	seoSubstationPrefix = "/energy/substations/"
+	// seoMinnagam mirrors MINNAGAM in src/app/core/energy/power-help.ts.
+	seoMinnagam = "94987 94987"
+)
+
+func seoSubstationBody(s *store.SEOSubstation, l seoI18n) *seoRecordBodyData {
+	title := seoDisplayCase(l.pick(s.Name, s.NameLocal))
+	kind := "Distribution substation"
+	notice := "Steps the voltage down to supply the local feeders that reach homes and businesses."
+	if s.VoltageKV >= 220 {
+		kind = "Transmission substation"
+		notice = "Carries bulk power across the state at high voltage and steps it down for regional networks."
+	}
+	d := &seoRecordBodyData{
+		Crumbs: []seoLink{{seoHref("/energy", l), l.bt("Power & energy")}, {"", title}},
+		Title:  title, Place: seoPlace(s.DistrictName, s.TalukName),
+		Report:     seoReportLink(url.Values{"category": {"electricity"}, "locationText": {title}}, "Report an issue here", l),
+		CallLabel:  l.bt("Power cut? Call Minnagam, day and night"),
+		CallNumber: seoMinnagam, Plain: true,
+		Data: []string{"/api/v1/energy/substations/" + strconv.Itoa(s.ID)},
+	}
+	if s.VoltageKV > 0 {
+		d.Badges = []string{strconv.Itoa(s.VoltageKV) + " kV", l.bt(kind)}
+		d.Notice = l.bt(notice)
 	}
 	return d
 }
@@ -211,11 +240,20 @@ func seoContactsAPI(unitID int) string {
 	return "/api/v1/contacts/police-units/" + strconv.Itoa(unitID)
 }
 
-func seoReportLink(q url.Values, l seoI18n) seoLink {
+// seoPlace is "Taluk · District" with a repeat dropped (distinctParts).
+func seoPlace(a, b string) string {
+	a, b = seoDisplayCase(strings.TrimSpace(a)), seoDisplayCase(strings.TrimSpace(b))
+	if strings.EqualFold(a, b) {
+		b = ""
+	}
+	return seoJoin(" · ", a, b)
+}
+
+func seoReportLink(q url.Values, label string, l seoI18n) seoLink {
 	if l.ta {
 		q.Set("lang", "ta")
 	}
-	return seoLink{"/report?" + q.Encode(), l.bt("Report a problem")}
+	return seoLink{"/report?" + q.Encode(), l.bt(label)}
 }
 
 // The Go side of src/app/ui/display-text.ts: displayCase and nameInitials.

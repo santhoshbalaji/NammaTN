@@ -2,6 +2,7 @@ package handler
 
 import (
 	"net/http"
+	"os"
 	"strings"
 	"testing"
 )
@@ -41,7 +42,7 @@ func TestSEOPoliceOfficeBody(t *testing.T) {
 	for _, want := range []string{
 		"<h1>Ariyalur</h1>", "Central Zone · Covers Ariyalur district", "District police", "/report?districtId=1",
 		"<dt>officers</dt><dd>3</dd>", "<dt>command</dt><dd>2</dd>", "<dt>stations mapped</dt><dd>18</dd>",
-		"Officers <span>(2)</span>", "<h3>Superintendent of Police (SP) · 1</h3>", "<h3>Deputy Superintendent of Police (DSP) · 1</h3>",
+		"Officers <span>(3)</span>", "<h3>Superintendent of Police (SP) · 1</h3>", "<h3>Deputy Superintendent of Police (DSP) · 1</h3>",
 		"Deputy Superintendent of Police · Jayankondam",
 	} {
 		if !strings.Contains(body, want) {
@@ -56,6 +57,24 @@ func TestSEOPoliceOfficeBody(t *testing.T) {
 	_, body = seoBodyGet(t, h, "/police/offices/9")
 	if !strings.Contains(body, "<h1>CB-CID</h1>") || strings.Contains(body, "/report") || strings.Contains(body, "<section>") {
 		t.Errorf("special unit:\n%s", body)
+	}
+}
+
+func TestSEOSubstationBody(t *testing.T) {
+	h, _ := newTestSEO()
+	_, body := seoBodyGet(t, h, "/energy/substations/12")
+	for _, want := range []string{"<h1>", `href="tel:9498794987"`, "<b>94987 94987</b>", "category=electricity", " kV</span>"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("missing %q in\n%s", want, body)
+		}
+	}
+	// The number is written twice; both copies must say the same.
+	src, err := os.ReadFile("../../../src/app/core/energy/power-help.ts")
+	if err != nil {
+		t.Skipf("app source not found: %v", err)
+	}
+	if !strings.Contains(string(src), "MINNAGAM = '"+seoMinnagam+"'") {
+		t.Error("seoMinnagam and power-help.ts differ")
 	}
 }
 

@@ -448,6 +448,7 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 			return seoNotFoundOr(err)
 		}
 		p := seoSubstationPage(rec, l)
+		p.Body = seoSubstationBody(rec, l)
 		return &p, nil
 	case len(seg) == 2 && seg[0] == "assemblies" && seg[1] != "":
 		a, _, err := h.lookupLists(ctx)

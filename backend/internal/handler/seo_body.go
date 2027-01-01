@@ -51,6 +51,7 @@ func seoHasBody(requestURI string) bool {
 	return u.Path == seoPetitionHubPath || strings.HasPrefix(u.Path, seoPetitionHubPath+"/") ||
 		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
 		strings.HasPrefix(u.Path, "/police/stations/") || strings.HasPrefix(u.Path, "/police/offices/") ||
+		strings.HasPrefix(u.Path, seoSubstationPrefix) ||
 		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
 		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/") ||
 		u.Path == seoDamHubPath || strings.HasPrefix(u.Path, seoDamHubPath+"/") ||
@@ -95,6 +96,15 @@ var seoBodyTA = map[string]string{
 	"Updates":                     "புதுப்பிப்புகள்",
 	"No updates yet.":             "இன்னும் புதுப்பிப்புகள் இல்லை.",
 	"Photo of the reported issue": "பதிவான புகாரின் புகைப்படம்",
+
+	// Substation pages.
+	"Power & energy":          "மின்சாரம் & ஆற்றல்",
+	"Report an issue here":    "இங்கே புகார் தெரிவி",
+	"Transmission substation": "பரிமாற்ற துணை மின்நிலையம்",
+	"Distribution substation": "விநியோக துணை மின்நிலையம்",
+	"Steps the voltage down to supply the local feeders that reach homes and businesses.":          "வீடுகள் மற்றும் வணிகங்களை அடையும் உள்ளூர் ஊட்டிகளுக்கு வழங்க மின்னழுத்தத்தைக் குறைக்கிறது.",
+	"Carries bulk power across the state at high voltage and steps it down for regional networks.": "உயர் மின்னழுத்தத்தில் மாநிலம் முழுவதும் மொத்த மின்சாரத்தை எடுத்துச்சென்று பிராந்திய வலையமைப்புகளுக்காகக் குறைக்கிறது.",
+	"Power cut? Call Minnagam, day and night":                                                      "மின் தடையா? மின்னகத்தை எந்நேரமும் அழைக்கலாம்",
 
 	// Police station and office pages.
 	"Police directory":                            "காவல்துறை அடைவு",
@@ -304,7 +314,8 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 {{- if or .Place .Office.URL}}<p class="sr-meta">{{with .Place}}<span>{{.}}</span>{{end}}{{if .Office.URL}}<a href="{{.Office.URL}}">{{.Office.Label}}</a>{{end}}</p>{{end}}
 <p class="sr-badges">{{range .Badges}}<span>{{.}}</span>{{end}}</p>
 {{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}<hr>
-{{- with .Notice}}<p class="sr-note">{{.}}</p>{{end}}
+{{- if .CallNumber}}<a class="sr-call" href="tel:{{.CallDigits}}"><i aria-hidden="true"></i><span>{{.CallLabel}}<b>{{.CallNumber}}</b></span></a>{{else if .CallLater}}<div class="sr-call" aria-hidden="true"></div>{{end}}
+{{- with .Notice}}<p class="sr-note{{if .Plain}} sr-note--plain{{end}}">{{.}}</p>{{end}}
 {{- if .Tiles}}<dl class="sr-tiles">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
 {{- range .Sections}}<section><h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{with .Note}}<p>{{.}}</p>{{end}}
 {{- range .Groups}}{{with .Heading}}<h3>{{.}}</h3>{{end}}<ul>{{range .Officers}}<li><span class="sr-ini" aria-hidden="true">{{.Initials}}</span><div><strong>{{.Name}}</strong><span>{{.Post}}</span><i aria-hidden="true"></i></div></li>{{end}}</ul>{{end}}</section>{{end -}}
