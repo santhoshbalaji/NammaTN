@@ -372,6 +372,11 @@
           <a routerLink="/open-data">{{ i18n.t('Open Data') }}</a>
         }
       </nav>
+      <nav class="foot-col" [attr.aria-label]="i18n.t('Follow us')">
+        <h3>{{ i18n.t('Follow us') }}</h3>
+        <a href="https://x.com/NammaTNin" target="_blank" rel="me noopener">{{ i18n.t('X (Twitter)') }}</a>
+        <a href="https://www.youtube.com/@NammaTNin" target="_blank" rel="me noopener">{{ i18n.t('YouTube') }}</a>
+      </nav>
     </div>
     <div class="foot-base">
       @if (visitors.stats(); as v) {
