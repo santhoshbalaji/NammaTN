@@ -1,4 +1,4 @@
-import type { Lang } from '../../core/i18n/i18n.service';
+import type { I18nService, Lang } from '../../core/i18n/i18n.service';
 import type { CalendarDay, FullMoon } from '../../core/heritage/heritage.models';
 
 /** Formats a calendar date or an Indian wall-clock time as written: no time-zone shift on any device. */
@@ -16,6 +16,22 @@ export function calendarDates(d: Pick<CalendarDay, 'from' | 'to'>, lang: Lang): 
 
 export function fullMoonTimes(m: FullMoon, lang: Lang): string {
   return `${format(m.start, lang, MOMENT)} – ${format(m.end, lang, MOMENT)}`;
+}
+
+/** "21 January 2027, 9:30 pm"; Tamil names the part of the day. Mirrors seoMoment in seo_visit.go. */
+function moment(value: string, lang: Lang): string {
+  const h = Number(value.slice(11, 13));
+  const clock = `${h % 12 || 12}:${value.slice(14, 16)}`;
+  const part = h >= 3 && h < 6 ? 'அதிகாலை' : h >= 6 && h < 12 ? 'காலை' : h >= 12 && h < 16 ? 'பிற்பகல்' : h >= 16 && h < 19 ? 'மாலை' : 'இரவு';
+  const day = [{ day: 'numeric' }, { month: 'long' }, { year: 'numeric' }].map((o) => format(value, lang, o as Intl.DateTimeFormatOptions)).join(' ');
+  return `${day}, ${lang === 'ta' ? `${part} ${clock}` : `${clock} ${h < 12 ? 'am' : 'pm'}`}`;
+}
+
+/** When the coming full moon is, or the one on now. Mirrors seoNextMoon in seo_visit.go. */
+export function nextMoon(m: FullMoon, i18n: Pick<I18nService, 'lang' | 'tf'>, now = new Date()): string {
+  const ist = new Date(now.getTime() + 330 * 60000).toISOString().slice(0, 16);
+  const when = { from: moment(m.start, i18n.lang()), to: moment(m.end, i18n.lang()) };
+  return m.start <= ist ? i18n.tf('Full moon now: {from} to {to}.', when) : i18n.tf('Next full moon: {from} to {to}.', when);
 }
 
 /** Day and short month for a calendar tile. */

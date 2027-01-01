@@ -144,6 +144,10 @@ var (
 	ppDigitRe  = regexp.MustCompile(`[0-9]`)
 	// "Thiru.Chandrakumar": an honorific with no space after its dot.
 	ppTightHonorificRe = regexp.MustCompile(`(?i)^(thiru|thirumathi|tmt|selvi|kumari|smt|dr)\.\s*`)
+	// "ThiruV. Maniyarasan": the title run into an initial (never "Thirumurugan").
+	ppGluedHonorificRe = regexp.MustCompile(`^(Thiru|Tmt|Selvi|Smt)([A-Z]\.)`)
+	// "S. AmuthaTmt. A. Nagamani": two officers in one cell.
+	ppSecondOfficerRe = regexp.MustCompile(`([a-z])(?:Thiru|Tmt|Tr)\.\s*`)
 	// RTI rows inside a post's table name a role, not an officer:
 	// "Public Information Officer | ADSP - Hqrs | <office line>".
 	ppRTIRoleRe = regexp.MustCompile(`(?i)^((assistant|first)\s+)?(public\s+information\s+officer|appellate\s+authority)$`)
@@ -171,6 +175,8 @@ func headingPost(h string) string {
 // keeping a normalised cadre tag.
 func officerDisplayName(raw string) string {
 	raw = ppTightHonorificRe.ReplaceAllString(strings.Trim(raw, " .,"), "$1. ")
+	raw = ppGluedHonorificRe.ReplaceAllString(raw, "$1. $2")
+	raw = ppSecondOfficerRe.ReplaceAllString(raw, "$1, ")
 	n := CleanOfficerName(raw)
 	if n == "" {
 		n = raw

@@ -330,11 +330,14 @@ func TestServiceFetchesAndFallsBack(t *testing.T) {
 
 func TestOfficerDisplayName(t *testing.T) {
 	for in, want := range map[string]string{
-		"Thiru . Venu":         "Venu",
-		"Thiru.Chardrakumar":   "Chardrakumar",
-		"Tmt.S. Kala":          "S. Kala",
-		"Thiru N. Devanathan ": "N. Devanathan",
-		"Aswini, IPS":          "Aswini, IPS",
+		"Thiru . Venu":                   "Venu",
+		"Thiru.Chardrakumar":             "Chardrakumar",
+		"Tmt.S. Kala":                    "S. Kala",
+		"Thiru N. Devanathan ":           "N. Devanathan",
+		"Aswini, IPS":                    "Aswini, IPS",
+		"ThiruV. Maniyarasan":            "V. Maniyarasan",
+		"Thirumurugan.K":                 "Thirumurugan.K",
+		"Tmt. S. AmuthaTmt. A. Nagamani": "S. Amutha, A. Nagamani",
 	} {
 		if got := officerDisplayName(in); got != want {
 			t.Errorf("officerDisplayName(%q) = %q, want %q", in, got, want)

@@ -15,6 +15,7 @@ import { AsyncComponent, type AsyncState } from '../../ui/async.component';
 import { BreadcrumbComponent, type Crumb } from '../../ui/detail/breadcrumb.component';
 import { DetailPageComponent } from '../../ui/detail/detail-page.component';
 import { ListCardComponent } from '../../ui/list-card.component';
+import { NoticeComponent } from '../../ui/notice.component';
 import { PageHeaderComponent } from '../../ui/page-header.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { ToastService } from '../../ui/toast.service';
@@ -22,14 +23,14 @@ import { GovToursComponent } from './gov-tours.component';
 import { RouteMapComponent } from './route-map.component';
 import { pathKm } from './trip-finder';
 import { TRIP_PHOTOS } from './trip-photos';
-import { directionsUrl, fullMoonTimes, routeUrl, shownKm, whatsappUrl } from './visit-format';
+import { directionsUrl, fullMoonTimes, nextMoon, routeUrl, shownKm, whatsappUrl } from './visit-format';
 import { injectVisitI18n } from './visit.i18n';
 
 /** `/visit/:slug` — one pilgrim circuit or day trip: the stops in order beside the route map, to tick off on the way. */
 @Component({
   selector: 'app-trip',
   imports: [
-    RouterLink, AsyncComponent, BreadcrumbComponent, DetailPageComponent, ListCardComponent, PageHeaderComponent, PanelComponent, GovToursComponent, RouteMapComponent,
+    RouterLink, AsyncComponent, BreadcrumbComponent, DetailPageComponent, ListCardComponent, NoticeComponent, PageHeaderComponent, PanelComponent, GovToursComponent, RouteMapComponent,
     HlmButton, HlmProgress, HlmProgressIndicator,
     LucideCalendarDays, LucideCheck, LucideClock, LucideListChecks, LucideListPlus, LucideMapPin, LucideMessageCircle, LucideMoon, LucideNavigation, LucideRoute, LucideTrainFront,
   ],
@@ -60,6 +61,10 @@ import { injectVisitI18n } from './visit.i18n';
               <button actions hlmBtn size="sm" class="dt-primary" type="button" (click)="addAll()"><svg lucideListPlus class="h-4 w-4" aria-hidden="true"></svg>{{ i18n.t('Add to my plan') }}</button>
             }
           </ui-page-header>
+
+          @if (moonLine(); as line) {
+            <ui-notice class="moon" tone="brand" boxed [icon]="moonIcon">{{ line }}</ui-notice>
+          }
 
           @if (photo(); as p) {
             <figure class="hero">
@@ -128,7 +133,7 @@ import { injectVisitI18n } from './visit.i18n';
               </ui-panel>
             </div>
             @if (stops().length) {
-              <aside class="dt-rail">
+              <aside class="dt-rail" [class.late]="moonLine()">
                 <div class="route-map">
                   @defer (on viewport) {
                     <app-route-map [stops]="stops()" [activeId]="active() ?? picked()" [ariaLabel]="i18n.t('Map of the stops')" (picked)="pick($event)" />
@@ -152,6 +157,7 @@ import { injectVisitI18n } from './visit.i18n';
     .hero img { width: 100%; height: clamp(11rem, 26vw, 22rem); object-fit: cover; border-radius: var(--ds-radius-lg); background: var(--surface-muted); }
     .hero figcaption { margin-top: var(--ds-space-2xs); font-size: var(--ds-text-tagline); color: var(--text-muted); overflow-wrap: anywhere; }
     .hero a { color: inherit; }
+    .moon { --nt-size: var(--ds-text-card-title); --nt-pad: var(--ds-space-sm) var(--ds-space-md); font-weight: 600; }
     .progress { display: grid; gap: var(--ds-space-2xs); }
     .progress p { margin: 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     /* The stops as a line of numbered points beside their cards. */
@@ -172,8 +178,8 @@ import { injectVisitI18n } from './visit.i18n';
     .tips { list-style: disc; padding-left: 1.1rem; }
     .route-map { height: 20rem; isolation: isolate; }
     .map-wait { height: 100%; border-radius: var(--ds-radius-lg); background: var(--surface-muted); }
-    /* Phones: the map comes before the stops. */
-    @media (max-width: 1023.98px) { .dt-rail { order: -1; } }
+    /* Phones: the map comes before the stops, but after the full moon dates. */
+    @media (max-width: 1023.98px) { .dt-rail:not(.late) { order: -1; } }
     @media (min-width: 1024px) {
       .route-body { grid-auto-columns: minmax(20rem, 28rem); }
       .dt-rail { position: sticky; top: var(--ds-space-md); }
@@ -191,6 +197,7 @@ export class TripComponent implements OnInit {
   readonly i18n = injectVisitI18n();
   readonly directions = directionsUrl;
   readonly shownKm = shownKm;
+  readonly moonIcon = LucideMoon;
 
   slug = '';
   readonly state = signal<AsyncState>('loading');
@@ -199,6 +206,12 @@ export class TripComponent implements OnInit {
   /** The stop under the pointer, and the one picked on the map. */
   readonly active = signal<string | null>(null);
   readonly picked = signal<string | null>(null);
+
+  /** The girivalam page opens with its next date. */
+  readonly moonLine = computed(() => {
+    const m = this.trip()?.fullMoons?.[0];
+    return m ? nextMoon(m, this.i18n) : '';
+  });
 
   readonly photo = computed(() => TRIP_PHOTOS[this.trip()?.slug ?? '']);
   /** Slugs of the stops that have a page of their own. */
@@ -217,7 +230,7 @@ export class TripComponent implements OnInit {
   });
   readonly share = computed(() => {
     const t = this.trip();
-    return t ? whatsappUrl([this.text(t.title), this.text(t.summary)], `/visit/${t.slug}`, this.i18n.lang()) : '';
+    return t ? whatsappUrl([this.text(t.title), this.moonLine() || this.text(t.summary)], `/visit/${t.slug}`, this.i18n.lang()) : '';
   });
 
   ngOnInit(): void {
@@ -234,7 +247,7 @@ export class TripComponent implements OnInit {
         if (slug !== this.slug) return;
         this.trip.set(t);
         this.state.set('ready');
-        this.meta.set(tripMeta(t, this.i18n));
+        this.meta.set(tripMeta(t, this.i18n, this.moonLine()));
       },
       error: (e: { status?: number }) => {
         if (slug !== this.slug) return;

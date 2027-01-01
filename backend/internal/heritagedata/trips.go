@@ -142,7 +142,7 @@ var Trips = []Trip{
 	{
 		Slug: GirivalamTrip, Kind: "pilgrim", Days: 1, For: []string{"pilgrim", "trek"},
 		Title:   Text{"Girivalam 2027: full moon dates and times, Tiruvannamalai", "கிரிவலம் 2027: திருவண்ணாமலை பௌர்ணமி நாட்களும் நேரமும்"},
-		Summary: Text{"Full moon start and end times for every month of 2027, for the 14 km walk around the Arunachala hill.", "அருணாசல மலையைச் சுற்றும் 14 கி.மீ. கிரிவலத்திற்கு, 2027-இன் ஒவ்வொரு மாதப் பௌர்ணமியின் தொடக்க, முடிவு நேரங்கள்."},
+		Summary: Text{"Full moon times for every month of 2027, for the 14 km walk around the Arunachala hill.", "அருணாசல மலையைச் சுற்றும் 14 கி.மீ. கிரிவலத்திற்கு, 2027-இன் ஒவ்வொரு மாதப் பௌர்ணமியின் தொடக்க, முடிவு நேரங்கள்."},
 		Stops: []TripStop{
 			at("annamalaiyar-temple-tiruvannamalai", "Start at the main tower and keep the hill on your right.", "ராஜகோபுரத்தில் தொடங்கி, மலை உங்கள் வலப்பக்கம் இருக்குமாறு செல்லுங்கள்."),
 		},

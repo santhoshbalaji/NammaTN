@@ -81,6 +81,34 @@ func TestCalendarDropsWhatIsOver(t *testing.T) {
 	}
 }
 
+func TestNextFullMoonComesFirst(t *testing.T) {
+	m := heritagedata.FullMoon{Start: "2027-01-21T21:30", End: "2027-01-22T17:47"}
+	for _, c := range []struct {
+		now  string
+		l    seoI18n
+		want string
+	}{
+		{"2027-01-01T10:00", seoI18n{}, "Next full moon: 21 January 2027, 9:30 pm to 22 January 2027, 5:47 pm."},
+		{"2027-01-22T10:00", seoI18n{}, "Full moon now: 21 January 2027, 9:30 pm to 22 January 2027, 5:47 pm."},
+		{"2027-01-01T10:00", seoI18n{ta: true}, "அடுத்த பௌர்ணமி: 21 ஜனவரி 2027, இரவு 9:30 முதல் 22 ஜனவரி 2027, மாலை 5:47 வரை."},
+	} {
+		if got := seoNextMoon(m, c.now, c.l); got != c.want {
+			t.Errorf("got %q, want %q", got, c.want)
+		}
+	}
+	coming := comingFullMoons(istNow())
+	if len(coming) == 0 {
+		t.Skip("the published full moons are over")
+	}
+	trip, _ := heritagedata.TripBySlug(heritagedata.GirivalamTrip)
+	p := seoTripPage("https://nammatn.in", trip, seoI18n{})
+	next := seoNextMoon(coming[0], istNow(), seoI18n{})
+	body, err := renderSEOBody(&p)
+	if err != nil || !strings.HasPrefix(p.Description, next) || !strings.Contains(body, "</h1><p>"+next+"</p>") || strings.Contains(body, "T21:30") {
+		t.Errorf("%v %q\n%s", err, p.Description, body)
+	}
+}
+
 func TestTourEndpoints(t *testing.T) {
 	h := NewHeritageHandler(nil, nil, nil)
 	get := func(query string) string {

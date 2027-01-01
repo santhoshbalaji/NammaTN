@@ -6,6 +6,7 @@ package handler
 
 import (
 	"strings"
+	"time"
 
 	"nammatn/backend/internal/heritagedata"
 	"nammatn/backend/internal/store"
@@ -63,12 +64,61 @@ func seoHeritagePage(base string, h *store.SEOHeritage, l seoI18n) seoPage {
 	return page
 }
 
+// seoNextMoon says when the coming full moon is, or the one on now. Mirrors
+// nextMoon in src/app/pages/visit/visit-format.ts.
+func seoNextMoon(m heritagedata.FullMoon, now string, l seoI18n) string {
+	if m.Start <= now {
+		return seoMoonTimes("Full moon now: {from} to {to}.", m, l)
+	}
+	return seoMoonTimes("Next full moon: {from} to {to}.", m, l)
+}
+
+func seoMoonTimes(key string, m heritagedata.FullMoon, l seoI18n) string {
+	return strings.NewReplacer("{from}", seoMoment(m.Start, l), "{to}", seoMoment(m.End, l)).Replace(l.bt(key))
+}
+
+// seoMoment writes "2027-01-21T21:30" as people say it: "21 January 2027, 9:30 pm".
+func seoMoment(at string, l seoI18n) string {
+	t, err := time.Parse("2006-01-02T15:04", at)
+	if err != nil {
+		return at
+	}
+	clock := t.Format("3:04 pm")
+	if l.ta {
+		part := "இரவு"
+		switch h := t.Hour(); {
+		case h >= 3 && h < 6:
+			part = "அதிகாலை"
+		case h >= 6 && h < 12:
+			part = "காலை"
+		case h >= 12 && h < 16:
+			part = "பிற்பகல்"
+		case h >= 16 && h < 19:
+			part = "மாலை"
+		}
+		clock = part + " " + t.Format("3:04")
+	}
+	return wardDay(at[:10], l) + ", " + clock
+}
+
 func seoTripPage(base string, t heritagedata.Trip, l seoI18n) seoPage {
 	page := seoPage{
 		Title: seoClip(l.text(t.Title), 66), Description: seoClip(l.text(t.Summary), 158),
 		Path: "/visit/" + t.Slug, Type: "article", Image: "/visit-photos/" + t.Slug + ".jpg",
 	}
-	body := &seoPlaceBodyData{Title: l.text(t.Title), Text: []string{l.text(t.Summary)}, Hub: seoLink{seoHref("/visit", l), l.t("Visit Tamil Nadu")}}
+	summary := l.text(t.Summary)
+	body := &seoPlaceBodyData{Title: l.text(t.Title), Text: []string{summary}, Hub: seoLink{seoHref("/visit", l), l.t("Visit Tamil Nadu")}}
+	if t.Slug == heritagedata.GirivalamTrip {
+		now := istNow()
+		for i, m := range comingFullMoons(now) {
+			if i == 0 {
+				next := seoNextMoon(m, now, l)
+				body.Text = []string{next, summary}
+				page.Description = seoClip(next+" "+summary, 158)
+			}
+			body.Facts = append(body.Facts, seoFact{wardDay(m.Start[:10], l), seoMoonTimes("{from} to {to}", m, l)})
+		}
+	}
 	items := []ldObject{}
 	for i, s := range tripStops(t) {
 		stop := seoStop{Label: l.text(s.Name), Note: l.text(s.Note)}
@@ -82,13 +132,8 @@ func seoTripPage(base string, t heritagedata.Trip, l seoI18n) seoPage {
 	for _, tip := range t.Tips {
 		body.Text = append(body.Text, l.text(tip))
 	}
-	if t.Slug == heritagedata.GirivalamTrip {
-		for _, m := range comingFullMoons(istNow()) {
-			body.Facts = append(body.Facts, seoFact{m.Start[:10], strings.Replace(m.Start, "T", " ", 1) + " – " + strings.Replace(m.End, "T", " ", 1)})
-		}
-	}
 	page.JSONLD = ldObject{
-		"@context": "https://schema.org", "@type": "TouristTrip", "name": body.Title, "description": body.Text[0],
+		"@context": "https://schema.org", "@type": "TouristTrip", "name": body.Title, "description": summary,
 		"url": base + page.Path, "itinerary": ldObject{"@type": "ItemList", "itemListElement": items},
 	}
 	page.Body = body

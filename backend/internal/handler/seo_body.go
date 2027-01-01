@@ -97,6 +97,11 @@ var seoBodyTA = map[string]string{
 	"No updates yet.":             "இன்னும் புதுப்பிப்புகள் இல்லை.",
 	"Photo of the reported issue": "பதிவான புகாரின் புகைப்படம்",
 
+	// The girivalam page.
+	"Next full moon: {from} to {to}.": "அடுத்த பௌர்ணமி: {from} முதல் {to} வரை.",
+	"Full moon now: {from} to {to}.":  "இப்போது பௌர்ணமி: {from} முதல் {to} வரை.",
+	"{from} to {to}":                  "{from} முதல் {to} வரை",
+
 	// Substation pages.
 	"Power & energy":          "மின்சாரம் & ஆற்றல்",
 	"Report an issue here":    "இங்கே புகார் தெரிவி",

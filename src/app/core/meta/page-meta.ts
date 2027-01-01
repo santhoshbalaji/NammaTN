@@ -377,10 +377,11 @@ export function heritageMeta(s: HeritageSite, i18n: MetaI18n): PageMeta {
 }
 
 /** `/visit/:slug` — a pilgrim circuit or day trip. Mirrors seoTripPage in seo_visit.go. */
-export function tripMeta(t: Trip, i18n: MetaI18n): PageMeta {
+/** `first` is what the search result should say before the summary: the next full moon. */
+export function tripMeta(t: Trip, i18n: MetaI18n, first = ''): PageMeta {
   return {
     title: clipTitle(pickName(i18n, t.title.en, t.title.ta), 66),
-    description: clip(pickName(i18n, t.summary.en, t.summary.ta)),
+    description: clip([first, pickName(i18n, t.summary.en, t.summary.ta)].filter(Boolean).join(' ')),
     url: `/visit/${t.slug}`,
     image: `/visit-photos/${t.slug}.jpg`,
     type: 'article',
