@@ -11,7 +11,7 @@ import (
 var keptPages []byte
 
 func TestPageLinesAndChanges(t *testing.T) {
-	lines := PageLines("<style>p{}</style><h1>Pension</h1><p>₹1,200 a&nbsp;month</p><p>Pension</p><i>12,345</i><script>x()</script>")
+	lines := PageLines("<style>p{}</style><h1>Pension</h1><p>₹1,200 a&nbsp;month</p><p>Pension</p><i>12,345</i><p>Last Updated On: 31.12.2026</p><script>x()</script>")
 	if want := []string{"Pension", "₹1,200 a month"}; !reflect.DeepEqual(lines, want) {
 		t.Fatalf("%q", lines)
 	}

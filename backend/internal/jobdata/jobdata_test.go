@@ -115,6 +115,7 @@ func TestNotJobs(t *testing.T) {
 		"Staff Nurse Recruitment –Tentative Provisional List of Selected Candidates", "Staff Nurse Recruitment-Selected Candidates 2026-2027",
 		"Submission of the List of Selected Candidates for the 06 Temporary Staff Nurse Posts", "Temporary appointment order for the post of Record Clerk",
 		"District Health Society Submission of Pending Documents by Applicants", "Staff Nurse interview call letter", "Driver recruitment cancelled", "Lab Technician – Results",
+		"List of nurses finally selected for the Comprehensive Emergency Obstetric and Newborn Care (CEmONC) centres", "List of candidates shortlisted for interview",
 	} {
 		if ns, _ := s.Parse(row(title, title, "22/12/2026", "10/01/2027", "")); len(ns) != 0 {
 			t.Errorf("%q is not a job", title)
@@ -123,6 +124,7 @@ func TestNotJobs(t *testing.T) {
 	for _, title := range []string{
 		"Applications are invited from eligible candidates to fill vacant positions", "Notification for Inclusion in the Panel of “Eminent Senior Advocates”",
 		"Theni Medical College – temporary lab technician Vacancy 12.12.2026", "Last date extended – Data Entry Operator",
+		"List of vacancies: Case Worker, Security Guard",
 	} {
 		if ns, _ := s.Parse(row(title, "", "12/12/2026", "10/01/2027", "")); len(ns) != 1 || strings.HasSuffix(ns[0].Title, "2026") {
 			t.Errorf("%q: %+v", title, ns)

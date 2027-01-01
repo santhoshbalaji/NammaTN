@@ -11,7 +11,7 @@ import (
 )
 
 // Checked is the day the rules were last compared with the notices.
-const Checked = "2026-12-23"
+const Checked = "2027-01-01"
 
 // Age is the age rule. A limit is the age one must not have reached, by
 // community; 0 is no limit below 60.

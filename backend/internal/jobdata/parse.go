@@ -47,7 +47,7 @@ var (
 	reTailed   = regexp.MustCompile(`(?i)[\s–-]+(reg\.?|\d{1,2}[.-]\d{1,2}[.-]20\d\d)$`)
 
 	// A page of the same list can also hold what comes after a recruitment.
-	reNotJob = regexp.MustCompile(`(?i)selected candidates|candidates? (?:who (?:are|were|have been) )?selected|(?:select(?:ed|ion)?|provisional|merit|rank|waiting|short\s?list(?:ed)?|eligible|ineligible) (?:candidates? )?list|list of (?:eligible|ineligible|shortlisted|selected|provisional)|\bresults?\b|appointment order|pending documents|hall ticket|admit card|certificate verification|answer key|interview (?:schedule|call|date)|call letter|cancell?(?:ed|ation)|\bcorrigendum\b|\btenders?\b|quotation|objections?\b`)
+	reNotJob = regexp.MustCompile(`(?i)selected candidates|candidates? (?:who (?:are|were|have been) )?selected|(?:select(?:ed|ion)?|provisional|merit|rank|waiting|short\s?list(?:ed)?|eligible|ineligible) (?:candidates? )?list|list of (?:eligible|ineligible|shortlisted|selected|provisional)|\blist of\b.{0,40}\b(?:selected|shortlisted)\b|\bresults?\b|appointment order|pending documents|hall ticket|admit card|certificate verification|answer key|interview (?:schedule|call|date)|call letter|cancell?(?:ed|ation)|\bcorrigendum\b|\btenders?\b|quotation|objections?\b`)
 	// Departmental exams are for people already in the service.
 	reInService = regexp.MustCompile(`(?i)\bLDCE\b|limited departmental`)
 )

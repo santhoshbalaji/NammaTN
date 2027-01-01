@@ -28,17 +28,19 @@ var (
 	reHidden = regexp.MustCompile(`(?is)<(script|style|noscript)\b.*?</(script|style|noscript)>|<!--.*?-->`)
 	reTag    = regexp.MustCompile(`(?s)<[^>]*>`)
 	reLetter = regexp.MustCompile(`\pL`)
-	reYears  = regexp.MustCompile(`_(20\d\d)_(\d\d)\.pdf$`)
+	// The day a page was last touched says nothing about its rules.
+	reTouched = regexp.MustCompile(`(?i)^(last )?(updated|modified|reviewed)\b|^last (updated|modified)`)
+	reYears   = regexp.MustCompile(`_(20\d\d)_(\d\d)\.pdf$`)
 )
 
 // PageLines are the different lines of text a page shows, in order. Lines
-// without a letter (visitor counts, clocks) are left out.
+// without a letter (visitor counts, clocks) and "last updated" are left out.
 func PageLines(page string) []string {
 	var out []string
 	seen := map[string]bool{}
 	for _, l := range strings.Split(html.UnescapeString(reTag.ReplaceAllString(reHidden.ReplaceAllString(page, "\n"), "\n")), "\n") {
 		l = strings.Join(strings.Fields(l), " ")
-		if l != "" && !seen[l] && reLetter.MatchString(l) {
+		if l != "" && !seen[l] && reLetter.MatchString(l) && !reTouched.MatchString(l) {
 			seen[l] = true
 			out = append(out, l)
 		}

@@ -7,6 +7,7 @@ import (
 	"nammatn/backend/internal/benefitdata"
 	"nammatn/backend/internal/examdata"
 	"nammatn/backend/internal/httputil"
+	"nammatn/backend/internal/store"
 )
 
 // examRow is an exam with its notices on the jobs page: those one can apply
@@ -35,12 +36,34 @@ func (h *JobHandler) Exams(w http.ResponseWriter, r *http.Request) {
 		Kinds     []benefitdata.Kind     `json:"kinds"`
 		Questions []benefitdata.Question `json:"questions"`
 		Exams     []examRow              `json:"exams"`
-	}{now[:10], examdata.Checked, examdata.Kinds(), examdata.Questions(), examRows(open, ahead)})
+	}{now[:10], examdata.Checked, examdata.Kinds(), examdata.Questions(), examRows(b, open, ahead)})
 }
 
-func examRows(open, ahead []jobRow) []examRow {
+// newerNotice is the last notice of an exam that came out after the one its
+// rules were read from; nil when the rules are the latest.
+func newerNotice(b *store.JobBoard, e *examdata.Exam) *store.JobRow {
+	if b == nil || e.NoticeDay == "" {
+		return nil
+	}
+	var last *store.JobRow
+	for i := range b.Notices {
+		n := &b.Notices[i]
+		if !n.Planned && n.Posted > e.NoticeDay && e.Matches(n.Title) && (last == nil || n.Posted > last.Posted) {
+			last = n
+		}
+	}
+	return last
+}
+
+func examRows(b *store.JobBoard, open, ahead []jobRow) []examRow {
 	out := make([]examRow, 0, len(examdata.Exams()))
 	for _, e := range examdata.Exams() {
+		if n := newerNotice(b, &e); n != nil {
+			e.Unclear = &benefitdata.Text{
+				En: "A newer notice, No. " + n.Number + ", is out. We have not read its rules yet, so check it before you apply.",
+				Ta: "புதிய அறிவிப்பு எண் " + n.Number + " வெளியாகியுள்ளது. அதன் விதிகளை நாங்கள் இன்னும் படிக்கவில்லை; விண்ணப்பிக்கும் முன் சரிபாருங்கள்.",
+			}
+		}
 		of := func(rows []jobRow) []jobRow {
 			own := []jobRow{}
 			for _, j := range rows {

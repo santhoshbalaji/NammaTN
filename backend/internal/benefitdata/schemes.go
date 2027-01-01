@@ -35,7 +35,8 @@ var (
 	apESevai  = &Link{t("e-Sevai website", "இ-சேவை இணையதளம்"), "https://www.tnesevai.tn.gov.in"}
 	apMSME    = &Link{t("MSME schemes portal", "MSME திட்ட இணையதளம்"), "https://msmeonline.tn.gov.in"}
 	apBoards  = &Link{t("Workers’ welfare boards: new registration", "தொழிலாளர் நல வாரியம்: புதிய பதிவு"), "https://tnuwwb.tn.gov.in/applications/register"}
-	apTahdco  = &Link{t("TAHDCO schemes", "தாட்கோ திட்டங்கள்"), "https://tahdco.com/schemes"}
+	apVetri   = &Link{t("TAHDCO: Vetri Thozhil Munaivor", "தாட்கோ: வெற்றித் தொழில் முனைவோர்"), "https://tahdco.com/schemes-and-services/vetri-thozhil-munaivor/"}
+	apMannin  = &Link{t("TAHDCO: land for women", "தாட்கோ: பெண்களுக்கு நிலம்"), "https://tahdco.com/schemes-and-services/nanilam-magalir-nila-udami-thittam/"}
 	apScholar = &Link{t("Tamil Nadu scholarship portal", "தமிழ்நாடு கல்வி உதவித்தொகை இணையதளம்"), "https://umisssp.tnega.org"}
 	apUMIS    = &Link{t("UMIS student portal", "UMIS மாணவர் இணையதளம்"), "https://umis.tn.gov.in"}
 	apJobs    = &Link{t("Employment exchange website", "வேலைவாய்ப்பு அலுவலக இணையதளம்"), "https://www.tnvelaivaaippu.gov.in"}
@@ -435,14 +436,15 @@ var schemes = []Scheme{
 	{
 		Slug: "vetri-thozhil-munaivor", Kind: "business", Name: t("Vetri Thozhil Munaivor: TAHDCO business help", "வெற்றித் தொழில் முனைவோர்: தாட்கோ தொழில் உதவி"),
 		Get:   t("Subsidy on the project cost and the interest", "திட்டச் செலவிலும் வட்டியிலும் மானியம்"),
+		More:  []Text{t("The project subsidy is 35%, up to ₹3.5 lakh.", "திட்டச் செலவில் 35% மானியம், ₹3.5 லட்சம் வரை.")},
 		Needs: []Need{anyOf("community", "sc", "st"), anyOf("doing", "jobless", "business"), age(18, 55), income(300000)}, Also: []Text{t("You are the first in your family to start a business.", "குடும்பத்தில் முதலில் தொழில் தொடங்குபவராக இருக்க வேண்டும்.")},
-		Docs: []Text{dCommunity, dIncome, dAadhaar, dRation, dProject}, Steps: []Text{t("Apply on the TAHDCO website, or ask at its district office.", "தாட்கோ இணையதளத்தில் விண்ணப்பியுங்கள், அல்லது மாவட்ட அலுவலகத்தில் கேளுங்கள்."), stBank}, Office: ofTahdco, Apply: apTahdco, Sources: []Link{srcSC, *apTahdco},
+		Docs: []Text{dCommunity, dIncome, dAadhaar, dRation, dProject}, Steps: []Text{t("Apply on the TAHDCO website, or ask at its district office.", "தாட்கோ இணையதளத்தில் விண்ணப்பியுங்கள், அல்லது மாவட்ட அலுவலகத்தில் கேளுங்கள்."), stBank}, Office: ofTahdco, Apply: apVetri, Sources: []Link{srcSC, *apVetri},
 	},
 	{
 		Slug: "mannin-magal", Kind: "business", Name: t("Mannin Magal: farm land for SC and ST women", "மண்ணின் மகள்: SC, ST பெண்களுக்கு விவசாய நிலம்"),
 		Get: t("Half the price of the land, up to ₹5 lakh", "நிலத்தின் விலையில் பாதி, ₹5 லட்சம் வரை"), More: []Text{t("No stamp duty or registration fee.", "முத்திரைத் தீர்வை, பதிவுக் கட்டணம் இல்லை.")},
-		Needs: []Need{anyOf("gender", "woman"), anyOf("community", "sc", "st"), anyOf("doing", "farmwork")}, Also: []Text{t("The seller is not from an SC or ST community.", "நிலத்தை விற்பவர் SC, ST பிரிவைச் சேர்ந்தவராக இருக்கக் கூடாது.")},
-		Docs: []Text{dCommunity, dIncome, dAadhaar, dRation, t("Papers of the land you want to buy", "வாங்க விரும்பும் நிலத்தின் ஆவணங்கள்")}, Steps: []Text{t("Apply on the TAHDCO website, or ask at its district office.", "தாட்கோ இணையதளத்தில் விண்ணப்பியுங்கள், அல்லது மாவட்ட அலுவலகத்தில் கேளுங்கள்.")}, Office: ofTahdco, Apply: apTahdco, Sources: []Link{srcSC, *apTahdco},
+		Needs: []Need{anyOf("gender", "woman").maybe("man"), anyOf("community", "sc", "st"), anyOf("doing", "farmwork"), age(18, 55), income(300000)}, Also: []Text{t("Your family owns no land.", "உங்கள் குடும்பத்துக்குச் சொந்த நிலம் இருக்கக் கூடாது."), t("The husband or a son can apply only if there is no woman in the family.", "குடும்பத்தில் பெண் இல்லை என்றால் மட்டும் கணவர் அல்லது மகன் விண்ணப்பிக்கலாம்."), t("The seller is not from an SC or ST community.", "நிலத்தை விற்பவர் SC, ST பிரிவைச் சேர்ந்தவராக இருக்கக் கூடாது.")},
+		Docs: []Text{dCommunity, dIncome, dAadhaar, dRation, t("Certificate that you own no land", "நிலமற்றவர் சான்றிதழ்"), t("Sale agreement, and the land papers: patta, chitta, adangal and FMB", "விற்பனை ஒப்பந்தம்; நிலத்தின் பட்டா, சிட்டா, அடங்கல், FMB"), t("Community certificate of the seller", "நிலம் விற்பவரின் சாதிச் சான்றிதழ்")}, DocsListed: true, Steps: []Text{t("Apply on the TAHDCO website, or ask at its district office.", "தாட்கோ இணையதளத்தில் விண்ணப்பியுங்கள், அல்லது மாவட்ட அலுவலகத்தில் கேளுங்கள்.")}, Office: ofTahdco, Apply: apMannin, Sources: []Link{srcSC, *apMannin},
 	},
 	{
 		Slug: "kaivinai-thittam", Kind: "business", Name: t("Kaivinai Thittam: loans for artisans", "கைவினைத் திட்டம்: கைவினைஞர்களுக்குக் கடன்"),
