@@ -6,10 +6,10 @@ import { environment } from '../../../environments/environment';
 /** Where a post sits: police roster, district collectors, departments, heads of department, constitutional heads. */
 export type OfficerSource = 'police' | 'collector' | 'department' | 'hod' | 'constitutional';
 
-/** One weekly (or manual) re-read of the official officer pages. */
+/** One daily (or manual; weekly until January 2027) re-read of the official officer pages. */
 export interface OfficerRefreshRun {
   id: number;
-  trigger: 'weekly' | 'manual' | string;
+  trigger: 'daily' | 'weekly' | 'manual' | string;
   startedAt: string;
   finishedAt?: string;
   status: 'running' | 'ok' | 'partial' | 'failed';

@@ -14,7 +14,7 @@ import (
 
 // Weekly officer refresh: who holds which post (police roster, district
 // collectors, secretaries and department officers, heads of department,
-// constitutional heads) is re-read every week from the same official public
+// constitutional heads) is re-read every day from the same official public
 // pages the manual syncs use. Each run records what changed so staff can
 // check it. Phone numbers are not part of this: they are never stored and are
 // fetched live from the official pages (6-hour cache).

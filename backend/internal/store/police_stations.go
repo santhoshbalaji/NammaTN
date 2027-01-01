@@ -117,6 +117,7 @@ func (s *PoliceStore) UpsertStations(ctx context.Context, inputs []PoliceStation
 				 latitude, longitude, geom, source, updated_at)
 			SELECT $1,$2,$3,$4,$5,$6::float8,$7::float8, ST_SetSRID(ST_MakePoint($7::float8,$6::float8),4326), $8, now()
 			WHERE NOT EXISTS (SELECT 1 FROM police_station_merges m WHERE m.old_row->>'source_key' = $1::text)
+				AND NOT EXISTS (SELECT 1 FROM police_places_hidden h WHERE h.source_key = $1::text)
 			ON CONFLICT (source_key) DO UPDATE SET
 				name         = EXCLUDED.name,
 				name_local   = EXCLUDED.name_local,

@@ -141,6 +141,15 @@ func (s *PoliceStore) EnsureSchema(ctx context.Context) error {
 			merged_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 		);
 
+		-- Places that are not police stations (police_places_hidden.go), with the
+		-- whole row, so each can come back.
+		CREATE TABLE IF NOT EXISTS police_places_hidden (
+			old_id     INTEGER PRIMARY KEY,
+			source_key TEXT NOT NULL UNIQUE,
+			old_row    JSONB NOT NULL,
+			hidden_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+		);
+
 		-- Where a removed office's page now lives (police_redirects.go): Google
 		-- keeps ranking /police/offices/<id> after the unit is gone, so the URL
 		-- answers a 301 to the office (or structure page) that covers it.

@@ -171,3 +171,52 @@ func TestReviewedStationsAreConsistent(t *testing.T) {
 		ids[r.orgID] = true
 	}
 }
+
+// A place that is not a police station leaves the directory with its row kept,
+// an import does not bring it back, and taking it off the list does.
+func TestHidePolicePlaces(t *testing.T) {
+	pool := testPool(t)
+	ctx := context.Background()
+	s := NewPoliceStore(pool)
+	if err := s.EnsureSchema(ctx); err != nil {
+		t.Fatal(err)
+	}
+	const key = "osm:TEST-HIDE-1"
+	list := hiddenPolicePlaces
+	cleanup := func() {
+		hiddenPolicePlaces = list
+		_, _ = pool.Exec(ctx, `DELETE FROM police_places_hidden WHERE source_key = $1`, key)
+		_, _ = pool.Exec(ctx, `DELETE FROM police_stations WHERE source_key = $1`, key)
+	}
+	cleanup()
+	t.Cleanup(cleanup)
+	in := []PoliceStationInput{{SourceKey: key, Name: "Test Booth", StationType: "police_station", Latitude: 11, Longitude: 78, Source: "osm"}}
+	if _, err := s.UpsertStations(ctx, in); err != nil {
+		t.Fatal(err)
+	}
+	var id int
+	if err := pool.QueryRow(ctx, `SELECT id FROM police_stations WHERE source_key = $1`, key).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	hiddenPolicePlaces = append([]string{key}, list...)
+	for range 2 {
+		if err := s.HidePolicePlaces(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := s.UpsertStations(ctx, in); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if d, err := s.StationByID(ctx, id); err != nil || d != nil {
+		t.Errorf("a hidden place still has a page: %+v (%v)", d, err)
+	}
+	hiddenPolicePlaces = list
+	if err := s.HidePolicePlaces(ctx); err != nil {
+		t.Fatal(err)
+	}
+	var back int
+	var point bool
+	if err := pool.QueryRow(ctx, `SELECT id, geom IS NOT NULL FROM police_stations WHERE source_key = $1`, key).Scan(&back, &point); err != nil || back != id || !point {
+		t.Errorf("came back as %d with a point %v (%v), want %d", back, point, err, id)
+	}
+}

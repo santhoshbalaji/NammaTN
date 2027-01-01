@@ -17,10 +17,10 @@ import (
 )
 
 // OfficerRefreshEvery is how often the officer roster is re-read.
-const OfficerRefreshEvery = 7 * 24 * time.Hour
+const OfficerRefreshEvery = 24 * time.Hour
 
 // OfficerRefresher re-reads who holds which post from the official public
-// pages every week (police roster, collectors, secretaries and department
+// pages every day (police roster, collectors, secretaries and department
 // officers, heads of department, constitutional heads) and records what
 // changed for staff to check at /admin/officer-updates.
 type OfficerRefresher struct {
@@ -114,7 +114,7 @@ func (o *OfficerRefresher) Run(ctx context.Context, trigger string) (int, error)
 	return id, nil
 }
 
-// Schedule runs a refresh when the last completed one is a week old, checking
+// Schedule runs a refresh when the last completed one is a day old, checking
 // hourly from a few minutes after boot.
 func (o *OfficerRefresher) Schedule(ctx context.Context) {
 	if err := o.st.AbandonRunning(ctx); err != nil {
@@ -131,7 +131,7 @@ func (o *OfficerRefresher) Schedule(ctx context.Context) {
 		last, err := o.st.LastCompleted(ctx)
 		if err == nil && o.now().Sub(last) >= OfficerRefreshEvery {
 			rctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
-			if _, err := o.Run(rctx, "weekly"); err != nil && !errors.Is(err, ErrRefreshBusy) {
+			if _, err := o.Run(rctx, "daily"); err != nil && !errors.Is(err, ErrRefreshBusy) {
 				slog.Warn("officer refresh failed", "err", err)
 			}
 			cancel()

@@ -22,7 +22,7 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 
 /**
- * Officer updates (`/admin/officer-updates`): every week the backend re-reads
+ * Officer updates (`/admin/officer-updates`): every day the backend re-reads
  * who holds which post from the official public pages (police.tn.gov.in
  * Contact Us, tn.gov.in) and lists what changed here, so staff can spot
  * transfers and check anything that looks wrong. Phone numbers are not part of
@@ -38,7 +38,7 @@ const SOURCE_LABEL: Record<string, string> = {
   template: `
     <ui-dashboard-page>
       <ui-page-header class="db-head" [bordered]="false" [title]="i18n.t('Officer updates')"
-        [description]="i18n.t('Every week NammaTN re-reads who holds which post from the official public pages (police.tn.gov.in and tn.gov.in) and lists what changed. Phone numbers are not stored: they are read live from the same pages.')">
+        [description]="i18n.t('Every day NammaTN re-reads who holds which post from the official public pages (police.tn.gov.in and tn.gov.in) and lists what changed. Phone numbers are not stored: they are read live from the same pages.')">
         <button actions hlmBtn variant="outline" size="sm" type="button" (click)="runNow()" [disabled]="running()">
           <svg lucideRefreshCw class="h-4 w-4" aria-hidden="true"></svg>{{ running() ? i18n.t('Refreshing…') : i18n.t('Refresh now') }}
         </button>
@@ -48,14 +48,14 @@ const SOURCE_LABEL: Record<string, string> = {
       <ui-async [state]="state()" [skeletonRows]="4" [errorText]="i18n.t('Could not load officer updates.')" (retry)="load()"
         [emptyText]="i18n.t('No refresh has run yet. The first one runs within an hour of deploy, or use Refresh now.')">
         @if (data(); as d) {
-          @if (d.nextRefresh) { <p class="ou-muted">{{ i18n.tf('Next weekly refresh: {when}', { when: when(d.nextRefresh) }) }}</p> }
+          @if (d.nextRefresh) { <p class="ou-muted">{{ i18n.tf('Next daily refresh: {when}', { when: when(d.nextRefresh) }) }}</p> }
 
           <ui-filter-chips controlled [options]="runChips()" [value]="'' + d.runId" [ariaLabel]="i18n.t('Refresh runs')" (picked)="pickRun($event)" />
 
           @if (selected(); as r) {
             <div class="ou-run">
               <span hlmBadge [variant]="statusVariant(r)">{{ i18n.t(statusLabel(r)) }}</span>
-              <span class="ou-muted">{{ i18n.t(r.trigger === 'manual' ? 'Run by staff' : 'Weekly') }} · {{ when(r.startedAt) }}</span>
+              <span class="ou-muted">{{ i18n.t(r.trigger === 'manual' ? 'Run by staff' : 'Automatic') }} · {{ when(r.startedAt) }}</span>
               @if (r.reviewedAt) {
                 <span hlmBadge variant="resolved">{{ i18n.t('Checked') }}</span>
               } @else if (r.status !== 'running' && r.changes > 0) {

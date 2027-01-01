@@ -525,6 +525,9 @@ func (s *PoliceStore) ApplyStructureMapping(ctx context.Context) (StructureMappi
 		slog.Warn("merge duplicate police stations", "err", err) // the mapping itself is saved
 	}
 	res.StationsMerged = merged
+	if err := s.HidePolicePlaces(ctx); err != nil {
+		slog.Warn("hide places that are not police stations", "err", err)
+	}
 	return res, nil
 }
 
