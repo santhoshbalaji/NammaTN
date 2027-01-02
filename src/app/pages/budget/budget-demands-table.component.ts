@@ -10,20 +10,7 @@ import { SourceNoteComponent, type SourceLink } from '../../ui/dashboard/source-
 import { DataTableCellDirective, DataTableComponent, type DataTableColumn, type DataTableSort } from '../../ui/data-table.component';
 import { PanelComponent } from '../../ui/panel.component';
 import { StatTileComponent } from '../../ui/stat-tile.component';
-
-/** Demand titles are printed in capitals in the books; show them in title case. */
-export function demandTitle(title: string): string {
-  // Many titles append the parent department in brackets; the administering
-  // department is shown separately, so keep only the demand's own name.
-  const paren = title.indexOf(' (');
-  if (paren > 0) title = title.slice(0, paren);
-  const small = new Set(['and', 'of', 'on', 'for', 'the', 'to', 'in', 'or', 'by']);
-  return title
-    .toLowerCase()
-    .split(/\s+/)
-    .map((w, i) => (i > 0 && small.has(w.replace(/[(),.]/g, '')) ? w : w.replace(/[a-z]/, (c) => c.toUpperCase())))
-    .join(' ');
-}
+import { demandName } from './budget-demand-names';
 
 /**
  * All demands for grants of the Revised Budget 2026-27, straight from the
@@ -88,7 +75,7 @@ export class BudgetDemandsTableComponent {
   readonly demands = signal<BudgetDemand[]>([]);
   readonly sort = signal<DataTableSort | null>(null);
   readonly key = (d: BudgetDemand) => String(d.demandNo);
-  readonly title = (d: BudgetDemand) => demandTitle(d.demandTitle);
+  readonly title = (d: BudgetDemand) => demandName(d.demandTitle, this.i18n.lang());
   readonly sources: SourceLink[] = [
     { label: 'Finance Department — budget publications', href: 'https://financedept.tn.gov.in/en/budget-publications/' },
   ];

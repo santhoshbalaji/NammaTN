@@ -59,6 +59,7 @@ func seoHasBody(requestURI string) bool {
 		u.Path == seoJobHubPath || strings.HasPrefix(u.Path, seoJobHubPath+"/") ||
 		u.Path == seoExamHubPath || strings.HasPrefix(u.Path, seoExamHubPath+"/") ||
 		u.Path == seoBenefitHubPath || strings.HasPrefix(u.Path, seoBenefitHubPath+"/") ||
+		strings.HasPrefix(u.Path, seoBudgetPrefix) ||
 		u.Path == seoAreaPath || strings.HasPrefix(u.Path, "/districts/")
 }
 
@@ -136,6 +137,160 @@ var seoBodyTA = map[string]string{
 	"No issues reported about this hospital yet.":                                                   "இந்த மருத்துவமனை குறித்து இதுவரை புகார்கள் இல்லை.",
 	"Beds, timings and emergency services are not published for this hospital":                      "இந்த மருத்துவமனையின் படுக்கைகள், நேரம், அவசர சேவை விவரங்கள் வெளியிடப்படவில்லை",
 	"The official facility list gives only its name, type and location. In an emergency, call 108.": "அதிகாரப்பூர்வ மருத்துவமனைப் பட்டியல் பெயர், வகை, இருப்பிடத்தை மட்டுமே தருகிறது. அவசரத்தில் 108 ஐ அழையுங்கள்.",
+
+	// Budget pages and demands for grants.
+	"Figure types:":          "எண்ணிக்கை வகைகள்:",
+	"Published estimate":     "வெளியிடப்பட்ட மதிப்பீடு",
+	"Mapped allocation":      "வரைபடமாக்கப்பட்ட ஒதுக்கீடு",
+	"Evidence-linked actual": "ஆதாரத்துடன் இணைந்த உண்மைச் செலவு",
+	"CAG compares actuals with the Interim Budget Estimates 2026-27 (February 2026), not the Revised Budget Estimates presented in August 2026.":                                                                                                 "CAG உண்மை வரவு-செலவை இடைக்கால பட்ஜெட் மதிப்பீடுகள் 2026-27 (பிப்ரவரி 2026) உடன் ஒப்பிடுகிறது; ஆகஸ்ட் 2026-ல் தாக்கல் செய்யப்பட்ட திருத்திய பட்ஜெட் மதிப்பீடுகளுடன் அல்ல.",
+	"CAG now compares actuals with the Revised Budget Estimates 2026-27 (August 2026). Its earlier monthly reports used the Interim Budget Estimates (February 2026), so the month-by-month percentages change basis part-way through the year.": "CAG இப்போது உண்மை வரவு-செலவை திருத்திய பட்ஜெட் மதிப்பீடுகள் 2026-27 (ஆகஸ்ட் 2026) உடன் ஒப்பிடுகிறது. அதன் முந்தைய மாத அறிக்கைகள் இடைக்கால பட்ஜெட் மதிப்பீடுகளை (பிப்ரவரி 2026) பயன்படுத்தின; எனவே மாதவாரி சதவீதங்களின் அடிப்படை ஆண்டின் இடையில் மாறுகிறது.",
+	"% of budget":                             "பட்ஜெட்டில் %",
+	"2026-27 RBE closing liability":           "2026-27 RBE இறுதிப் பொறுப்பு",
+	"Account heads that add up":               "கூட்டுத்தொகை பொருந்தும் கணக்குத் தலைப்புகள்",
+	"Accounts 2024-25":                        "கணக்குகள் 2024-25",
+	"Across the three works books":            "மூன்று பணிகள் புத்தகங்களிலும்",
+	"Actual to date":                          "இதுவரை உண்மை",
+	"Actuals to the end of":                   "உண்மை வரவு-செலவு — முடிவு வரை",
+	"Administered by":                         "நிர்வகிப்பது",
+	"All demands (net)":                       "அனைத்து மானியக் கோரிக்கைகள் (நிகர)",
+	"As of":                                   "தேதி வரை",
+	"Being compiled":                          "தொகுக்கப்படுகிறது",
+	"Borrowed so far":                         "இதுவரை கடன்",
+	"Borrowings and other liabilities":        "கடன்கள் மற்றும் பிற பொறுப்புகள்",
+	"Budget & spending":                       "நிதி & செலவினம்",
+	"Budget Estimate (BE)":                    "பட்ஜெட் மதிப்பீடு (BE)",
+	"Budget allocations by major sector":      "முக்கியத் துறைவாரியான பட்ஜெட் ஒதுக்கீடுகள்",
+	"Budget estimate":                         "பட்ஜெட் மதிப்பீடு",
+	"Budget for the year":                     "ஆண்டுக்கான பட்ஜெட்",
+	"Budget highlights":                       "பட்ஜெட் சிறப்பம்சங்கள்",
+	"Budgeted for the year":                   "ஆண்டுக்கான பட்ஜெட்",
+	"By major head (net)":                     "முதன்மைத் தலைப்பு வாரியாக (நிகர)",
+	"Capital":                                 "மூலதனம்",
+	"Capital expenditure":                     "மூலதனச் செலவு",
+	"Capital vs revenue budget":               "மூலதனம் மற்றும் வருவாய்ப் பட்ஜெட்",
+	"Central devolution":                      "மத்திய பங்கீடு",
+	"Change":                                  "மாற்று",
+	"Charged (not voted)":                     "சுமத்தப்பட்டது (வாக்கெடுப்பு இல்லை)",
+	"Citizen Budget":                          "குடிமக்கள் பட்ஜெட்",
+	"Commercial taxes (GST/VAT)":              "வணிக வரிகள் (GST/VAT)",
+	"Debt repayment":                          "கடன் திருப்பிச் செலுத்தல்",
+	"Demand":                                  "கோரிக்கை",
+	"Demand book":                             "மானியக் கோரிக்கை நூல்",
+	"Demands for grants 2026-27":              "மானியக் கோரிக்கைகள் 2026-27",
+	"Department programmes":                   "துறைத் திட்டங்கள்",
+	"Departments":                             "துறைகள்",
+	"Direct state liability at 31 March 2026": "31 மார்ச் 2026 நிலவரப்படி நேரடி மாநிலப் பொறுப்பு",
+	"Estimate":                                "மதிப்பீடு",
+	"Every figure on Budget & Spending is read from an official document. Download the data as CSV, or open the document it came from.":                                                            "நிதிநிலை & செலவினம் பக்கத்திலுள்ள ஒவ்வொரு எண்ணும் ஓர் அதிகாரப்பூர்வ ஆவணத்திலிருந்து படிக்கப்படுகிறது. தரவை CSV ஆகப் பதிவிறக்குங்கள், அல்லது அது வந்த ஆவணத்தைத் திறவுங்கள்.",
+	"Every headline delta is traceable to the reviewed source figures.":                                                                                                                            "ஒவ்வொரு முக்கிய மாற்றத்தையும் மறுஆய்வு செய்யப்பட்ட ஆதாரப் புள்ளிவிவரங்களுடன் சரிபார்க்கலாம்.",
+	"Every work listed in the 2026-27 works books of Public Works (buildings), Highways and Water Resources: its estimate, what was spent to 31 March 2025, and what this year’s budget gives it.": "பொதுப்பணி (கட்டடங்கள்), நெடுஞ்சாலைகள், நீர்வளத் துறைகளின் 2026-27 பணிகள் புத்தகங்களில் உள்ள ஒவ்வொரு பணியும்: அதன் மதிப்பீடு, 31 மார்ச் 2025 வரை செலவு, இந்த ஆண்டு பட்ஜெட் அதற்கு வழங்குவது.",
+	"Final RBE speech":      "இறுதி RBE உரை",
+	"Fiscal deficit":        "நிதிப் பற்றாக்குறை",
+	"Fiscal deficit (−)":    "நிதிப் பற்றாக்குறை (−)",
+	"Fiscal deficit so far": "இதுவரை நிதிப் பற்றாக்குறை",
+	"Fiscal deficit to {month}; {planned} planned for the year": "{month} வரை நிதிப் பற்றாக்குறை; ஆண்டுக்குத் திட்டமிட்டது {planned}",
+	"Fiscal health":                          "நிதி ஆரோக்கியம்",
+	"For these works, in the revised budget": "இந்தப் பணிகளுக்கு, திருத்திய பட்ஜெட்டில்",
+	"Four-year trend (net expenditure)":      "நான்கு ஆண்டுப் போக்கு (நிகரச் செலவு)",
+	"GSDP":                                   "GSDP",
+	"Grants":                                 "மானியங்கள்",
+	"Grants from the Union":                  "ஒன்றிய அரசின் மானியங்கள்",
+	"Gross borrowings planned":               "திட்டமிடப்பட்ட மொத்தக் கடன்கள்",
+	"Head of department":                     "துறைத் தலைமை",
+	"Heads of department":                    "துறைத் தலைமைகள்",
+	"How planned outlay is used":             "திட்டமிடப்பட்ட செலவு எவ்வாறு பயன்படுத்தப்படுகிறது",
+	"How ₹1 is mobilised":                    "₹1 எவ்வாறு திரட்டப்படுகிறது",
+	"IBE 2026-27":                            "இடைக்கால பட்ஜெட் 2026-27",
+	"Interest payments":                      "வட்டிச் செலுத்தல்கள்",
+	"Interim Budget 2026-27":                 "இடைக்கால பட்ஜெட் 2026-27",
+	"Item":                                   "விவரம்",
+	"Liability measures from different source periods": "வெவ்வேறு ஆதாரக் காலங்களின் பொறுப்பு அளவீடுகள்",
+	"Loan disbursals":                      "கடன் வழங்கல்கள்",
+	"Loans":                                "கடன்கள்",
+	"Loans and advances given":             "வழங்கிய கடன்கள் மற்றும் முன்பணங்கள்",
+	"Major PSU debt at 31 March 2026":      "31 மார்ச் 2026 நிலவரப்படி முக்கியப் பொதுத்துறை நிறுவனக் கடன்",
+	"Major head":                           "முதன்மைத் தலைப்பு",
+	"Mapped announcements":                 "வரைபடமாக்கப்பட்ட அறிவிப்புகள்",
+	"Metric":                               "அளவீடு",
+	"Motor vehicles":                       "மோட்டார் வாகனங்கள்",
+	"My district":                          "என் மாவட்டம்",
+	"My district budget":                   "என் மாவட்ட பட்ஜெட்",
+	"Net loans disbursed":                  "நிகர கடன் வழங்கப்பட்டது",
+	"Net public-debt increase":             "நிகரப் பொதுக்கடன் அதிகரிப்பு",
+	"Non-tax revenue":                      "வரி அல்லாத வருவாய்",
+	"Official state fiscal position":       "அதிகாரப்பூர்வ மாநில நிதி நிலை",
+	"Operations & maintenance":             "செயல்பாடுகள் & பராமரிப்பு",
+	"Others":                               "பிற",
+	"Outstanding debt":                     "நிலுவைக் கடன்",
+	"Overview":                             "மேலோட்டம்",
+	"Own non-tax":                          "சொந்த வரி அல்லாத",
+	"Own tax":                              "சொந்த வரி",
+	"Pension, interest and debt repayment": "ஓய்வூதியம், வட்டி மற்றும் கடன் திருப்பிச் செலுத்துதல்",
+	"Pensions":                             "ஓய்வூதியங்கள்",
+	"Public debt":                          "பொதுக் கடன்",
+	"Published fiscal indicators":          "வெளியிடப்பட்ட நிதிக் குறிகாட்டிகள்",
+	"Published revenue sources":            "வெளியிடப்பட்ட வருவாய் ஆதாரங்கள்",
+	"Published {stage} figures, mapped demand allocations and evidence-linked delivery updates. Unverified reports are excluded from public totals.": "வெளியிடப்பட்ட {stage} புள்ளிவிவரங்கள், வரைபடமாக்கப்பட்ட கோரிக்கை ஒதுக்கீடுகள் மற்றும் ஆதாரத்துடன் இணைந்த செயலாக்கப் புதுப்பிப்புகள். சரிபார்க்கப்படாத அறிக்கைகள் பொது மொத்தங்களில் சேர்க்கப்படுவதில்லை.",
+	"RBE 2026-27":                    "திருத்திய பட்ஜெட் 2026-27",
+	"RBE versus IBE fiscal position": "RBE மற்றும் IBE நிதி நிலை",
+	"RE 2025-26":                     "திருத்திய மதிப்பீடு 2025-26",
+	"Receipts & spending":            "வருவாய் & செலவு",
+	"Revenue":                        "வருவாய்",
+	"Revenue deficit":                "வருவாய்ப் பற்றாக்குறை",
+	"Revenue deficit (−)":            "வருவாய்ப் பற்றாக்குறை (−)",
+	"Revenue expenditure":            "வருவாய்ச் செலவு",
+	"Revenue expenditure exceeds revenue receipts by the published amount; this is a fiscal pressure indicator, not an audit finding.": "வெளியிடப்பட்ட தொகை அளவுக்கு வருவாய்ச் செலவு வருவாய் வரவுகளை விட அதிகம்; இது நிதி அழுத்தக் குறிகாட்டி, தணிக்கைக் கண்டுபிடிப்பு அல்ல.",
+	"Revenue receipts":              "வருவாய் வரவுகள்",
+	"Revenue received so far":       "இதுவரை பெற்ற வருவாய்",
+	"Revised Budget 2026-27":        "திருத்திய பட்ஜெட் 2026-27",
+	"Revised Budget Estimate (RBE)": "திருத்திய பட்ஜெட் மதிப்பீடு (RBE)",
+	"Revised Estimate 2025-26":      "திருத்திய மதிப்பீடு 2025-26",
+	"Revised budget 2026-27":        "திருத்திய பட்ஜெட் 2026-27",
+	"Revision comparison":           "திருத்த ஒப்பீடு",
+	"Salaries":                      "சம்பளங்கள்",
+	"Salaries and wages":            "சம்பளம் மற்றும் ஊதியம்",
+	"Same period last year":         "கடந்த ஆண்டு இதே காலம்",
+	"See the announcements whose speech wording names your district, including multi-district programmes, exact named-item amounts and verified works. A complete district budget is never inferred from a statewide total.": "பட்ஜெட் உரையில் உங்கள் மாவட்டத்தின் பெயர் இடம்பெறும் அறிவிப்புகளைப் பாருங்கள் — பல மாவட்டத் திட்டங்கள், பெயரிடப்பட்ட இனங்களின் சரியான தொகைகள் மற்றும் சரிபார்க்கப்பட்ட பணிகள் உட்பட. மாநில மொத்தத்திலிருந்து முழு மாவட்ட பட்ஜெட் ஒருபோதும் ஊகிக்கப்படுவதில்லை.",
+	"Shared announcements":      "பகிரப்பட்ட அறிவிப்புகள்",
+	"Sources & downloads":       "மூலங்கள் & பதிவிறக்கங்கள்",
+	"Spending so far this year": "இந்த ஆண்டு இதுவரை செலவு",
+	"Spent so far":              "இதுவரை செலவு",
+	"Spent without an Assembly vote, e.g. debt and constitutional posts": "சட்டமன்ற வாக்கெடுப்பின்றி செலவிடப்படுவது — எ.கா. கடன், அரசியலமைப்புப் பதவிகள்",
+	"Stamps & registration":             "முத்திரை & பதிவு",
+	"State excise":                      "மாநில கலால்",
+	"State's own-tax revenue breakdown": "மாநிலத்தின் சொந்த வரி வருவாய் விவரம்",
+	"Statewide charge":                  "மாநில அளவிலான செலவு",
+	"Statewide charge administered by the Finance Department":  "நிதித் துறை நிர்வகிக்கும் மாநில அளவிலான செலவு",
+	"Statewide charges administered by the Finance Department": "நிதித் துறை நிர்வகிக்கும் மாநில அளவிலான செலவுகள்",
+	"Subsidies": "மானியங்கள்",
+	"Tamil Nadu budget — where the money goes": "தமிழ்நாடு பட்ஜெட் — பணம் எங்கே செல்கிறது",
+	"Tax revenue (incl. share of Union taxes)": "வரி வருவாய் (ஒன்றிய வரிப் பங்கு உட்பட)",
+	"The selected {stage} reports this fiscal-deficit ratio. This dashboard does not independently determine statutory compliance.":                "தேர்ந்தெடுத்த {stage} இந்த நிதிப் பற்றாக்குறை விகிதத்தைத் தெரிவிக்கிறது. சட்டப்பூர்வ இணக்கத்தை இந்தத் தளம் தனியாகத் தீர்மானிப்பதில்லை.",
+	"This comparison view keeps unavailable demand-book amounts blank and marks combined parent allocations so citizens do not double-count them.": "குடிமக்கள் இருமுறை கணக்கிடாமல் இருக்க, இந்த ஒப்பீட்டுப் பார்வை கிடைக்காத கோரிக்கைப் புத்தகத் தொகைகளைக் காலியாக விட்டு, ஒருங்கிணைந்த ஒதுக்கீடுகளைக் குறிக்கிறது.",
+	"This is the selected year-end liability estimate stated in the {stage}, shown without an unsupported pass/fail threshold.":                    "இது {stage} இல் குறிப்பிடப்பட்டுள்ள தேர்ந்தெடுத்த ஆண்டின் இறுதிப் பொறுப்பு மதிப்பீடு; ஆதாரமற்ற தேர்ச்சி/தோல்வி வரம்பின்றிக் காட்டப்படுகிறது.",
+	"Total":                                      "மொத்தம்",
+	"Total (RBE 2026-27)":                        "மொத்தம் (திருத்திய பட்ஜெட் 2026-27)",
+	"Total (incl. loans and charged)":            "மொத்தம் (கடன்கள், சுமத்தப்பட்டவை உட்பட)",
+	"Track budget announcements and delivery":    "பட்ஜெட் அறிவிப்புகளையும் நிறைவேற்றத்தையும் கண்காணிக்கவும்",
+	"What changed after the interim budget?":     "இடைக்கால பட்ஜெட்டுக்குப் பின் என்ன மாறியது?",
+	"Where every figure comes from":              "ஒவ்வொரு எண்ணும் எங்கிருந்து வருகிறது",
+	"Where the money comes from & goes":          "பணம் எங்கிருந்து வருகிறது & செல்கிறது",
+	"Works":                                      "பணிகள்",
+	"Works in the budget":                        "பட்ஜெட்டில் உள்ள பணிகள்",
+	"Works listed":                               "பட்டியலிடப்பட்ட பணிகள்",
+	"Works under a head match its printed total": "ஒரு தலைப்பின் கீழ் உள்ள பணிகள் அதன் அச்சிட்ட மொத்தத்துடன் பொருந்துகின்றன",
+	"of GSDP":                          "GSDP-யில்",
+	"of budget":                        "பட்ஜெட்டில்",
+	"ratios with source-stage labels":  "ஆதார நிலைக் குறிப்புகளுடன் விகிதங்கள்",
+	"to the end of {month}":            "{month} இறுதி வரை",
+	"vs RE 2025-26":                    "திருத்திய மதிப்பீடு 2025-26 உடன் ஒப்பிட",
+	"{name} budget {year}":             "{name} — பட்ஜெட் {year}",
+	"{name} budget {year}, Tamil Nadu": "{name} — தமிழ்நாடு பட்ஜெட் {year}",
+	"{name} in the Tamil Nadu budget {year}: {amount} in the revised budget. Revenue, capital, who spends it and the change since 2024-25.": "தமிழ்நாடு பட்ஜெட் {year}-இல் {name}: திருத்திய பட்ஜெட்டில் {amount}. வருவாய், மூலதனம், யார் செலவிடுகிறார்கள், 2024-25 முதலான மாற்றம்.",
+	"{n}-district announcement and allocation coverage":  "{n} மாவட்ட அறிவிப்பு மற்றும் ஒதுக்கீட்டு உள்ளடக்கம்",
+	"{pct}% of the year’s budget, to the end of {month}": "ஆண்டு பட்ஜெட்டில் {pct}%, {month} இறுதி வரை",
+	"{stage} total outlay, {year}":                       "{stage} மொத்த ஒதுக்கீடு, {year}",
 
 	// Police station and office pages.
 	"Police directory":                            "காவல்துறை அடைவு",
@@ -338,19 +493,30 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 {{- if .Stops}}<ol>{{range .Stops}}<li>{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{with .Note}} — {{.}}{{end}}</li>{{end}}</ol>{{end -}}
 </article><p><a href="{{.Hub.URL}}">{{.Hub.Label}}</a></p></main>
 {{- end -}}
+{{- define "source" -}}
+<p class="sr-src">{{.Label}} <strong>{{.Value}}</strong>{{range .Links}} · {{if .URL}}<a href="{{.URL}}" rel="noopener noreferrer">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{end}}</p>
+{{- end -}}
 {{- define "record" -}}
-<div class="seo-body seo-rec">{{range .Data}}<link rel="preload" as="fetch" href="{{.}}" crossorigin="use-credentials">{{end}}<div class="sr-top"><img src="/assets/logo/logo-mark.svg?v=cs1" alt="" width="28" height="28">NammaTN</div><main>
+<div class="seo-body seo-rec"{{with .Until}} data-until="{{.}}"{{end}}>{{range .Data}}<link rel="preload" as="fetch" href="{{.}}" crossorigin="use-credentials">{{end}}<div class="sr-top"><img src="/assets/logo/logo-mark.svg?v=cs1" alt="" width="28" height="28">NammaTN</div><main>
 {{with .Crumbs}}<nav class="sr-crumbs">{{range .}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span>{{.Label}}</span>{{end}}{{end}}</nav>{{end}}
 <h1>{{.Title}}</h1>{{with .TitleLocal}}<p class="sr-ta" lang="ta">{{.}}</p>{{end}}
 {{- if or .Place .Office.URL}}<p class="sr-meta">{{with .Place}}<span>{{.}}</span>{{end}}{{if .Office.URL}}<a href="{{.Office.URL}}">{{.Office.Label}}</a>{{end}}</p>{{end}}
 {{- with .Intro}}<p class="sr-intro">{{.}}</p>{{end}}
+{{- with .Source}}{{template "source" .}}{{end}}
+{{- if .Link.URL}}<p class="sr-act sr-act--line"><a href="{{.Link.URL}}">{{.Link.Label}}</a></p>{{end}}
 {{- with .Badges}}<p class="sr-badges">{{range .}}<span>{{.}}</span>{{end}}</p>{{end}}
-{{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}<hr>
+{{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}
+{{- with .Tabs}}<nav class="sr-tabs">{{range .}}<a href="{{.URL}}"{{if .On}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</nav>{{else}}<hr>{{end}}
+{{- with .Lead}}<p class="sr-lead"><strong>{{$.LeadTitle}}</strong> {{.}}</p>{{end}}
 {{- if .CallNumber}}<a class="sr-call" href="tel:{{.CallDigits}}"><i aria-hidden="true"></i><span>{{.CallLabel}}<b>{{.CallNumber}}</b></span></a>{{else if .CallLater}}<div class="sr-call" aria-hidden="true"></div>{{end}}
 {{- with .Notice}}<p class="sr-note{{if $.Plain}} sr-note--plain{{end}}{{if $.Muted}} sr-note--muted{{end}}{{if $.Strip}} sr-note--icon{{end}}">{{with $.NoticeTitle}}<b>{{.}}</b>{{end}}<span>{{.}}{{with $.NoticeLink.URL}} <a href="{{.}}">{{$.NoticeLink.Label}}</a>{{end}}</span></p>{{end}}
 {{- if .Tiles}}<dl class="sr-tiles{{if .Strip}} sr-tiles--strip{{end}}">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
-{{- range .Sections}}<section><h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{with .Note}}<p>{{.}}</p>{{end}}
+{{- range .Sections}}<section{{if .Bare}} class="sr-bare"{{end}}>{{if .Heading}}<h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{end}}{{with .Note}}<p>{{.}}</p>{{end}}{{with .Notice}}<p class="sr-note sr-note--info">{{.}}</p>{{end}}
+{{- if .Tiles}}<dl class="sr-tiles">{{range .Tiles}}<div>{{with .Hint}}<dd class="sr-hint">{{.}}</dd>{{end}}<dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
+{{- range .Facts}}<h3>{{.Name}}</h3><p><strong>{{.Value}}</strong></p><p>{{.Hint}}</p>{{end}}
+{{- with .Table}}<div class="sr-table"><table>{{with .Head}}<thead><tr>{{range .}}<th scope="col">{{.}}</th>{{end}}</tr></thead>{{end}}<tbody>{{range .Rows}}<tr><th scope="row">{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}{{.Label}}{{end}}{{with .Sub}}<small>{{.}}</small>{{end}}</th>{{range .Cells}}<td>{{.}}</td>{{end}}</tr>{{end}}</tbody></table></div>{{end}}
 {{- range .Groups}}{{with .Heading}}<h3>{{.}}</h3>{{end}}<ul>{{range .Officers}}<li><span class="sr-ini" aria-hidden="true">{{.Initials}}</span><div><strong>{{.Name}}</strong><span>{{.Post}}</span><i aria-hidden="true"></i></div></li>{{end}}</ul>{{end}}</section>{{end -}}
+{{with .Foot}}{{template "source" .}}{{end -}}
 </main></div>
 {{- end -}}
 `))

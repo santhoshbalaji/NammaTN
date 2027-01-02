@@ -221,7 +221,7 @@ func TestSEOHeadMissingRecordsAreNoindex(t *testing.T) {
 	for _, uri := range []string{"/hospitals/999999", "/hospitals/abc", "/police/stations/0", "/police/offices/404", "/police/offices/x", "/issues/43", "/issues/77",
 		"/districts/atlantis", "/heritage/nowhere", "/departments/none", "/assemblies/nowhere", "/government/ministers/nobody",
 		"/water-resources/1", "/water-resources/x", "/natural-resources/assets/99", "/natural-resources/assets/0",
-		"/energy/substations/404", "/energy/substations/abc", "/departments/none/dashboard", "/departments/none/budget"} {
+		"/energy/substations/404", "/energy/substations/abc", "/departments/none/dashboard", "/departments/none/budget", "/budget/demands/abc"} {
 		code, body := seoGet(t, h, uri)
 		if code != http.StatusOK || !strings.Contains(body, `<meta name="robots" content="noindex, follow">`) {
 			t.Errorf("%s: want noindex, got %d %s", uri, code, body)
@@ -237,7 +237,7 @@ func TestSEOHeadMissingRecordsAreNoindex(t *testing.T) {
 
 func TestSEOHeadEmptyForUnknownAndLivePortal(t *testing.T) {
 	h, f := newTestSEO()
-	for _, uri := range []string{"/", "/profile", "/admin/users", "/hospitals/1/manage", "/budget/demands/abc", "not-a-path", "/nope"} {
+	for _, uri := range []string{"/", "/profile", "/admin/users", "/hospitals/1/manage", "not-a-path", "/nope"} {
 		if code, body := seoGet(t, h, uri); code != http.StatusNoContent || body != "" {
 			t.Errorf("%s: want empty 204, got %d %q", uri, code, body)
 		}
@@ -285,8 +285,6 @@ func TestSEOHeadHubsFiltersAndTamilPrerendered(t *testing.T) {
 		{"/water-resources", `content="Reservoirs, dams and tanks of Tamil Nadu on a map`},
 		{"/water-resources?lang=ta", "<title>நீர்நிலைகள் &amp; அணைகள் · NammaTN</title>"},
 		{"/budget/overview", `<link rel="canonical" href="https://nammatn.in/budget/overview">`},
-		{"/budget/demands/12", "<title>Demand for grants · NammaTN</title>"},
-		{"/budget/demands/12", `<link rel="canonical" href="https://nammatn.in/budget/demands/12">`},
 		{"/police/stations?districtId=5&page=2&utm_source=x", `<link rel="canonical" href="https://nammatn.in/police/stations?districtId=5">`},
 		{"/police/stations?districtId=5&lang=ta", `<link rel="canonical" href="https://nammatn.in/police/stations?lang=ta&amp;districtId=5">`},
 		{"/police/stations?districtId=5", `<link rel="alternate" hreflang="ta" href="https://nammatn.in/police/stations?lang=ta&amp;districtId=5">`},

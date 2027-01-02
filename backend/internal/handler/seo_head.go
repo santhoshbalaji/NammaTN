@@ -78,8 +78,10 @@ type SEOHeadHandler struct {
 	src  seoSource
 	dams seoDamSource
 	jobs seoJobSource
-	base string
-	ttl  time.Duration
+	// budget is nil until SetBudget: the pages then have a head and no body.
+	budget seoBudgetSource
+	base   string
+	ttl    time.Duration
 
 	mu    sync.Mutex
 	cache map[string]seoCacheEntry
@@ -277,6 +279,9 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		if path == seoAreaPath {
 			seoAreaBody(p, l)
 		}
+		if strings.HasPrefix(path, seoBudgetPrefix) && filters == "" {
+			h.addBudgetPage(ctx, p, path, l)
+		}
 		if path == seoHospitalHubPath && filters == "" {
 			h.addHospitalHub(ctx, p, l)
 		}
@@ -288,11 +293,10 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 	seg := strings.Split(strings.TrimPrefix(path, "/"), "/")
 	switch {
 	case len(seg) == 3 && seg[0] == "budget" && seg[1] == "demands":
-		// No per-demand wording client-side: the route title + site default.
 		if seoID(seg[2]) == 0 {
-			return nil, nil
+			return seoNotFound(), nil
 		}
-		return &seoPage{Title: l.t("Demand for grants"), Path: path, Type: "article"}, nil
+		return h.seoDemandPage(ctx, seoID(seg[2]), l)
 	case len(seg) == 2 && seg[0] == "hospitals":
 		id := seoID(seg[1])
 		if id == 0 {

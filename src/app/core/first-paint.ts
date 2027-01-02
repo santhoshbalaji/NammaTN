@@ -10,7 +10,8 @@
  */
 
 /** The app's page is there: its visible `<h1>`, or a "not found" / "could not load" box. */
-const READY = 'h1:not(.sr-only), [role="alert"], [data-slot="empty"]';
+const NOT_FOUND = '[role="alert"], [data-slot="empty"]';
+const READY = `h1:not(.sr-only), ${NOT_FOUND}`;
 /** Never keep the server's text longer than this, whatever happened to the app. */
 const MAX_WAIT_MS = 12_000;
 
@@ -34,8 +35,11 @@ export function holdServerBody(doc: Document = document): void {
     body.remove();
     root.classList.remove('app-waiting');
   };
+  // A hub's heading is there before its figures: such a page says what to wait for.
+  const until = body.getAttribute('data-until');
+  const ready = () => root.querySelector(until ? NOT_FOUND : READY) || (until && root.querySelector(until));
   const watcher = new MutationObserver(() => {
-    if (root.querySelector(READY)) done();
+    if (ready()) done();
   });
   watcher.observe(root, { childList: true, subtree: true });
   const timer = win.setTimeout(done, MAX_WAIT_MS);
@@ -46,6 +50,7 @@ export function holdServerBody(doc: Document = document): void {
  * starting instead of after it. Same `import()` as the route's own, so nothing
  * is downloaded twice.
  */
+const budgetHub = () => import('../pages/budget/budget-hub.component');
 const LANDING: readonly (readonly [RegExp, () => Promise<unknown>])[] = [
   [/^\/police\/stations\/\d+/, () => import('../pages/police/police-station-detail.component')],
   [/^\/police\/offices\/\d+/, () => import('../pages/police/police-office-detail.component')],
@@ -54,6 +59,11 @@ const LANDING: readonly (readonly [RegExp, () => Promise<unknown>])[] = [
   [/^\/energy\/substations\/\d+/, () => import('../pages/energy/substation-detail.component')],
   [/^\/hospitals$/, () => import('../pages/hospitals/hospitals-list.component')],
   [/^\/hospitals\/\d+/, () => import('../pages/hospitals/hospital-detail.component')],
+  [/^\/budget\/demands\/\d+/, () => import('../pages/budget/budget-demand-detail.component')],
+  [/^\/budget\/overview/, () => Promise.all([budgetHub(), import('../pages/budget/budget-overview.component')])],
+  [/^\/budget\/spending/, () => Promise.all([budgetHub(), import('../pages/budget/budget-spending.component')])],
+  [/^\/budget\/departments/, () => Promise.all([budgetHub(), import('../pages/budget/budget-departments.component')])],
+  [/^\/budget\//, budgetHub],
 ];
 
 export function warmLandingPage(path: string): void {
