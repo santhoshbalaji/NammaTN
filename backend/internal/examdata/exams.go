@@ -29,12 +29,13 @@ var exams = []Exam{
 	{
 		Slug: "tnpsc-group-4", Kind: "state", Name: t("TNPSC Group IV", "TNPSC குரூப் IV"),
 		Posts: t("Village administrative officer, junior assistant, typist, bill collector, forest watcher", "கிராம நிர்வாக அலுவலர், இளநிலை உதவியாளர், தட்டச்சர், வரி வசூலிப்பவர், வனக் காவலர்"),
-		Age: Age{Min: 18, Others: 30, BC: 32, SC: 35, NoLimitAbove10: true, SomeOthers: 35, SomeOwn: 40, Text: t("18 or above, and under 30. BC and MBC: under 32. SC and ST: under 35. BC, MBC, SC and ST who passed more than class 10: no limit below 60.",
-			"18 வயது நிறைந்து, 30-க்குக் கீழ். BC, MBC: 32-க்குக் கீழ். SC, ST: 35-க்குக் கீழ். 10-ஆம் வகுப்புக்கு மேல் படித்த BC, MBC, SC, ST: 60 வயது வரை வரம்பு இல்லை.")},
+		Age: Age{Min: 18, Others: 35, BC: 37, SC: 40, NoLimitAbove10: true, SomeOthers: 40, SomeOwn: 45, Text: t("18 or above, and under 35. BC and MBC: under 37. SC and ST: under 40. BC, MBC, SC and ST who passed more than class 10: no limit below 60.",
+			"18 வயது நிறைந்து, 35-க்குக் கீழ். BC, MBC: 37-க்குக் கீழ். SC, ST: 40-க்குக் கீழ். 10-ஆம் வகுப்புக்கு மேல் படித்த BC, MBC, SC, ST: 60 வயது வரை வரம்பு இல்லை.")},
 		Needs: []bd.Need{class10},
 		Also: []bd.Text{
-			t("Village administrative officer: 21 or above, and under 40 for BC, MBC, SC and ST.", "கிராம நிர்வாக அலுவலர்: 21 வயது நிறைந்திருக்க வேண்டும்; BC, MBC, SC, ST என்றால் 40-க்குக் கீழ்."),
-			t("Temple executive officer (Grade IV): 25 or above, and under 35. BC and MBC: under 37. SC and ST: under 40.", "கோயில் செயல் அலுவலர் (நிலை IV): 25 வயது நிறைந்து, 35-க்குக் கீழ். BC, MBC: 37-க்குக் கீழ். SC, ST: 40-க்குக் கீழ்."),
+			t("Village administrative officer: 21 or above, and under 45 for BC, MBC, SC and ST.", "கிராம நிர்வாக அலுவலர்: 21 வயது நிறைந்திருக்க வேண்டும்; BC, MBC, SC, ST என்றால் 45-க்குக் கீழ்."),
+			t("Temple executive officer (Grade IV): 25 or above, and under 40. BC and MBC: under 42. SC and ST: under 45.", "கோயில் செயல் அலுவலர் (நிலை IV): 25 வயது நிறைந்து, 40-க்குக் கீழ். BC, MBC: 42-க்குக் கீழ். SC, ST: 45-க்குக் கீழ்."),
+			t("These are the limits of the amendment of 4 November 2026, higher than in the first notice.", "இவை 2026 நவம்பர் 4 திருத்தத்தின் வரம்புகள்; முதல் அறிவிப்பை விடக் கூடுதல்."),
 			t("Typist and steno-typist: typing or shorthand certificates too. A few posts need a degree.", "தட்டச்சர், சுருக்கெழுத்தர்: தட்டச்சு அல்லது சுருக்கெழுத்துச் சான்றிதழும் தேவை. சில பதவிகளுக்குப் பட்டம் தேவை."),
 		},
 		Stages: []bd.Text{t("One written exam. Its Tamil part needs 40%, and its marks count.", "ஒரே எழுத்துத் தேர்வு. தமிழ்ப் பகுதியில் 40% தேவை; அந்த மதிப்பெண்ணும் சேரும்."), stCheck, t("Counselling, by rank", "தரவரிசைப்படி கலந்தாய்வு")},
