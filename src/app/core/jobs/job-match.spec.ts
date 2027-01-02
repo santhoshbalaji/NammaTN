@@ -17,13 +17,21 @@ const fit = (r: Partial<JobRoute>, a: Answers) => routeFit(route(r), a, Q);
 
 describe('job matching', () => {
   it('compares levels, and asks to check what the order cannot say', () => {
-    const at = (level: string) => ['below8', '8', '10', 'iti', '12', 'diploma', 'degree', 'pg'].map((p) => fit({ level }, { passed: [p] })[0]).join('');
-    expect(at('8')).toBe('nyyyyyyy');
-    expect(at('12')).toBe('nnnuyuyy');
-    expect(at('iti')).toBe('nnnyuuuu');
-    expect(at('diploma')).toBe('nnnnnyuu');
-    expect(at('degree')).toBe('nnnnnnyy');
+    const at = (level: string) => ['below8', '8', '10', 'iti', '12', 'diploma', 'degree', 'pg', 'phd'].map((p) => fit({ level }, { passed: [p] })[0]).join('');
+    expect(at('8')).toBe('nyyyyyyyy');
+    expect(at('12')).toBe('nnnuyuyyy');
+    expect(at('iti')).toBe('nnnyuuuuu');
+    expect(at('diploma')).toBe('nnnnnyuuu');
+    expect(at('degree')).toBe('nnnnnnyyy');
+    expect(at('below8')).toBe('yyyyyyyyy');
     expect(fit({ level: 'degree' }, {})).toBe('unsure');
+  });
+
+  it('closes a post to people who studied further when the notice does', () => {
+    const at = (passed: string) => fit({ level: '8', most: '12' }, { passed: [passed] });
+    expect(['below8', '8', 'iti', '12', 'diploma', 'degree', 'phd'].map(at)).toEqual(['no', 'yes', 'yes', 'yes', 'unsure', 'no', 'no']);
+    expect(fit({ level: '8', most: '12' }, {})).toBe('unsure');
+    expect(fit({ level: 'diploma', most: 'diploma' }, { passed: ['diploma'] })).toBe('yes');
   });
 
   it('wants the degree the notice names', () => {
@@ -68,6 +76,30 @@ describe('job matching', () => {
     expect(matchPost(post({ gender: 'woman' }), a, Q).verdict).toBe('no');
     expect(matchPost(post({ gender: 'woman' }), { ...a, gender: ['trans'] }, Q).verdict).toBe('check');
     expect(matchPost(post({ routes: null, also: [t('See the notice')] }), a, Q)).toMatchObject({ verdict: 'check', rules: [{ fit: null }] });
+  });
+
+  it('compares the speciality of a doctor, and puts it before plain MBBS', () => {
+    const obg = post({ name: t('Gynaecologist'), routes: [route({ level: 'pg', ug: ['mbbs'], pg: ['medicine-pg'], speciality: ['obg'] })] });
+    const any = post({ name: t('Medical officer'), routes: [route({ level: 'degree', ug: ['mbbs'] })] });
+    const a = { passed: ['pg'], ug: ['mbbs'], pg: ['medicine-pg'] };
+    expect(matchPost(obg, { ...a, speciality: ['ent'] }, Q).verdict).toBe('no');
+    expect(matchPost(obg, a, Q).verdict).toBe('check');
+    const m = matchJob({ id: 'j', read: { posts: [any, obg] } } as unknown as JobRow, { ...a, speciality: ['obg'] }, Q);
+    expect(m.posts.map((p) => p.post.name.en)).toEqual(['Gynaecologist', 'Medical officer']);
+  });
+
+  it('asks for all the courses needed besides', () => {
+    const p = post({ routes: [route({ level: '10', with: ['typing-tamil', 'typing-english'] })] });
+    expect(matchPost(p, { passed: ['10'], training: ['typing-english'] }, Q).verdict).toBe('no');
+    expect(matchPost(p, { passed: ['10'], training: ['typing-english', 'typing-tamil'] }, Q).verdict).toBe('may');
+    expect(matchPost(p, { passed: ['10'] }, Q).verdict).toBe('check');
+  });
+
+  it('leaves open what has no answer of its own', () => {
+    const p = post({ routes: [route({ level: 'iti', training: ['iti-fitter'] })] });
+    expect(matchPost(p, { passed: ['iti'], training: ['iti-other'] }, Q).verdict).toBe('check');
+    expect(matchPost(p, { passed: ['iti'], training: ['iti-welder'] }, Q).verdict).toBe('no');
+    expect(matchPost(post({ routes: [route({ level: 'degree', check: true })] }), { passed: ['degree'] }, Q).verdict).toBe('check');
   });
 
   it('puts the post that names the degree before one that asks for less', () => {

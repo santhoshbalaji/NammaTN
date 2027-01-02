@@ -449,8 +449,8 @@ export function jobsMeta(district: { slug: string; name: string } | null, i18n: 
 export function examsMeta(exam: { slug: string; name: string; posts: string } | null, i18n: MetaI18n): PageMeta {
   if (!exam) {
     return {
-      title: i18n.t('Which government jobs suit me? Age limit and qualification'),
-      description: i18n.t('Answer a few questions and see the Tamil Nadu government exams you may write: TNPSC Group I, II and IV, police, teachers and nurses, with the rules.'),
+      title: i18n.t('Government jobs by degree: which posts can I apply for?'),
+      description: i18n.t('Answer a few questions and see the Tamil Nadu and Union government posts open to your degree, diploma or class, with the age limit and the official rule.'),
       url: '/exams',
     };
   }

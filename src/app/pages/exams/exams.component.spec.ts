@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { BenefitsService } from '../../core/benefits/benefits.service';
+import type { Career, CareerBook } from '../../core/careers/careers.models';
 import type { Exam, ExamBook } from '../../core/exams/exams.models';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { ExamComponent } from './exam.component';
@@ -29,6 +30,24 @@ const BOOK: ExamBook = {
     exam({ slug: 'constable', kind: 'police', name: t('Constable'), age: { min: 18, others: 26, bc: 28, sc: 31, text: t('18 to 26') } }),
   ],
 };
+const career = (over: Partial<Career>): Career => ({
+  id: 'x', board: 'tnpsc', group: 'engineering', department: t('Public Works Department'), name: t('X'), routes: [], source: { title: 'Notice', url: 'https://tnpsc.gov.in/c.pdf', day: '2025-05-27' }, ...over,
+});
+const CAREERS: CareerBook = {
+  checked: '2027-01-02',
+  questions: [
+    BOOK.questions[0],
+    { ...BOOK.questions[1], options: ['10', 'degree', 'pg'].map((value) => ({ value, label: t(value) })) },
+    { key: 'ug', label: t('Which degree?'), type: 'many', when: { q: 'passed', any: ['degree', 'pg'] }, options: [{ value: 'civil', label: t('Civil engineering') }, { value: 'mbbs', label: t('Medicine (MBBS)') }] },
+  ],
+  groups: [{ key: 'engineering', name: t('Engineering') }, { key: 'health', name: t('Health') }, { key: 'office', name: t('Office work') }],
+  boards: [{ key: 'tnpsc', name: t('TNPSC'), url: 'https://tnpsc.gov.in' }, { key: 'upsc', name: t('UPSC'), union: true, url: 'https://upsc.gov.in' }],
+  careers: [
+    career({ id: 'clerk', group: 'office', name: t('Clerk'), routes: [{ level: '10', text: t('Class 10') }] }),
+    career({ id: 'ae', name: t('Assistant Engineer'), routes: [{ level: 'degree', ug: ['civil'], text: t('B.E. Civil') }], until: '2027-01-20' }),
+    career({ id: 'surgeon', board: 'upsc', group: 'health', name: t('Medical Officer'), routes: [{ level: 'degree', ug: ['mbbs'], text: t('M.B.B.S.') }] }),
+  ],
+};
 
 describe('which government jobs suit me', () => {
   let http: HttpTestingController;
@@ -38,6 +57,7 @@ describe('which government jobs suit me', () => {
   const open = async (url: string) => {
     harness = await RouterTestingHarness.create(url);
     http.expectOne((r) => r.url.endsWith('/exams')).flush(BOOK);
+    http.match((r) => r.url.endsWith('/careers')).forEach((r) => r.flush(CAREERS));
     await harness.fixture.whenStable();
   };
 
@@ -50,8 +70,53 @@ describe('which government jobs suit me', () => {
   });
   afterEach(() => http.verify());
 
-  it('lists every exam by kind, with its next date, before a question is answered', async () => {
+  const titles = () => [...page().querySelectorAll('.ui-lc-title')].map((e) => e.textContent!.trim());
+
+  it('lists every post with what it asks for, before a question is answered', async () => {
     await open('/exams');
+    expect(titles()).toEqual(['Clerk', 'Assistant Engineer', 'Medical Officer']);
+    expect(page().textContent).toMatch(/You can apply until 20 January 2027/);
+    expect([...page().querySelectorAll('a')].map((a) => a.getAttribute('href'))).toContain('https://tnpsc.gov.in/c.pdf');
+  });
+
+  it('puts the posts for the own degree first, then those open to many, and keeps the rest apart', async () => {
+    TestBed.inject(BenefitsService).set({ age: ['24'], passed: ['degree'], ug: ['civil'] });
+    await open('/exams');
+    expect(titles()).toEqual(['Assistant Engineer', 'Clerk']);
+    await harness.navigateByUrl('/exams?fit=no');
+    await harness.fixture.whenStable();
+    expect(titles()).toEqual(['Medical Officer']);
+    expect(page().querySelector('[data-fit="no"]')!.textContent).toContain('M.B.B.S.');
+  });
+
+  it('finds posts by the name of a degree and by who recruits', async () => {
+    await open('/exams?q=civil%20eng');
+    expect(titles()).toEqual(['Assistant Engineer']);
+    await harness.navigateByUrl('/exams?by=union');
+    await harness.fixture.whenStable();
+    expect(titles()).toEqual(['Medical Officer']);
+  });
+
+  it('downloads the posts in the language of the page, and not at all for the big exams', async () => {
+    const asked = () => http.match((r) => r.url.endsWith('/careers')).map((r) => { r.flush(CAREERS); return r.request.params.get('lang'); });
+    harness = await RouterTestingHarness.create('/exams?show=exams');
+    http.expectOne((r) => r.url.endsWith('/exams')).flush(BOOK);
+    await harness.fixture.whenStable();
+    expect(asked()).toEqual([]);
+    await harness.navigateByUrl('/exams');
+    expect(asked()).toEqual(['en']);
+    const i18n = TestBed.inject(I18nService);
+    i18n.toggle();
+    await vi.waitFor(() => expect(i18n.lang()).toBe('ta'));
+    await harness.fixture.whenStable();
+    expect(asked()).toEqual(['ta']);
+    i18n.toggle();
+    await harness.fixture.whenStable();
+    expect(asked()).toEqual(['en']);
+  });
+
+  it('lists every exam by kind, with its next date, before a question is answered', async () => {
+    await open('/exams?show=exams');
     expect(section('state')).toEqual(['Group IV', 'Group I']);
     expect(section('police')).toEqual(['Constable']);
     expect(page().textContent).toMatch(/Notice planned for 6 April 2027/);
@@ -61,7 +126,7 @@ describe('which government jobs suit me', () => {
 
   it('sorts by the answers and says why an exam does not fit', async () => {
     TestBed.inject(BenefitsService).set({ age: ['30'], passed: ['10'], community: ['bc'], life: ['widow'] });
-    await open('/exams');
+    await open('/exams?show=exams');
     expect(section('may')).toEqual(['Group IV']);
     expect(section('no')).toEqual(['Group I', 'Constable']);
     const why = [...page().querySelectorAll('[aria-labelledby="ex-no"] [data-fit]')].map((e) => [e.getAttribute('data-fit'), e.textContent]);
@@ -73,7 +138,7 @@ describe('which government jobs suit me', () => {
   it('starts again without losing the answers of the benefits finder', async () => {
     const answers = TestBed.inject(BenefitsService);
     answers.set({ age: ['30'], life: ['widow'] });
-    await open('/exams');
+    await open('/exams?show=exams');
     [...page().querySelectorAll('button')].find((b) => b.textContent!.includes('Start again'))!.click();
     await harness.fixture.whenStable();
     expect(page().textContent).toContain('Question 1 of 3');
@@ -82,7 +147,7 @@ describe('which government jobs suit me', () => {
 
   it('counts answers to other questions as none', async () => {
     TestBed.inject(BenefitsService).set({ life: ['widow'] });
-    await open('/exams');
+    await open('/exams?show=exams');
     expect(section('state').length).toBe(2);
   });
 
@@ -115,7 +180,7 @@ describe('which government jobs suit me', () => {
     const i18n = TestBed.inject(I18nService);
     i18n.toggle();
     await vi.waitFor(() => expect(i18n.lang()).toBe('ta'));
-    await open('/exams');
+    await open('/exams?show=exams');
     expect(page().querySelector('h1')!.textContent).toContain('எனக்கு ஏற்ற அரசு வேலைகள் எவை?');
     expect(section('state')[0]).toBe('குரூப் IV');
     i18n.toggle();

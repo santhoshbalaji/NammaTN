@@ -123,6 +123,7 @@ object ApiEndpoints {
     val getBudgetYears = ApiEndpoint("GET", "/budget/years")
     val getCadrePost = ApiEndpoint("GET", "/cadre-posts/{id}")
     val getCadrePosts = ApiEndpoint("GET", "/cadre-posts")
+    val getCareers = ApiEndpoint("GET", "/careers")
     val getConstituencyPortal = ApiEndpoint("GET", "/constituency-portal/{slug}")
     val getConstituencyPortals = ApiEndpoint("GET", "/constituency-portals")
     val getConsultation = ApiEndpoint("GET", "/consultations/{id}")

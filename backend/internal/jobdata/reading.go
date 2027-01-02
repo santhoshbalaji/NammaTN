@@ -70,18 +70,32 @@ type Age struct {
 	SC     *int `json:"sc,omitempty"`     // SC and ST; nil: as Others, 0: no limit
 	// Relaxed: the notice allows more for some communities without a number.
 	Relaxed bool `json:"relaxed,omitempty"`
+	Women   int  `json:"women,omitempty"` // a higher limit for women of any community
+	// Some: above the limit some others are still taken, up to this age: those
+	// who retired from an office, those with a higher degree. Also says who.
+	Some int `json:"some,omitempty"`
 }
 
 // Route is one way to qualify; all its parts are needed.
 type Route struct {
-	Level    string   `json:"level,omitempty"`    // least level passed
+	Level    string   `json:"level,omitempty"`    // least level passed; "below8": no school pass is asked
+	Most     string   `json:"most,omitempty"`     // highest level allowed; "" when there is no such limit
 	UG       []string `json:"ug,omitempty"`       // first degree in any of these
 	PG       []string `json:"pg,omitempty"`       // postgraduate degree in any of these
+	PhD      []string `json:"phd,omitempty"`      // doctorate in any of these
 	Training []string `json:"training,omitempty"` // any of these courses
+	// With: courses needed besides, all of them: typing in both languages, a
+	// teacher eligibility test after the B.Ed.
+	With []string `json:"with,omitempty"`
+	// Speciality of a doctor: any of these, by a degree or diploma as the route says.
+	Speciality []string `json:"speciality,omitempty"`
 	// Similar: the notice also takes an equal or related subject or course.
 	Similar bool `json:"similar,omitempty"`
 	Years   int  `json:"years,omitempty"` // of experience
-	Text    Text `json:"text"`            // the rule in words, years and marks too
+	// Open: the route also needs something that the finder does not ask, such
+	// as a rare certificate or present service, so it can only say "check".
+	Open bool `json:"check,omitempty"`
+	Text Text `json:"text"` // the rule in words, years and marks too
 }
 
 // Key changes when an office changes what a notice says or links, so that it is read again.
@@ -98,7 +112,9 @@ var (
 	reOnlyCode = regexp.MustCompile(`^[A-Za-z0-9 .,()/&+-]+$`)
 )
 
-func checkText(what string, x Text, most int) error {
+// CheckText refuses words that are missing in one language, too long, or hold a
+// phone number or an address.
+func CheckText(what string, x Text, most int) error {
 	en, ta := strings.TrimSpace(x.En), strings.TrimSpace(x.Ta)
 	switch {
 	case en == "" || ta == "":
@@ -130,7 +146,7 @@ func checkCodes(what string, codes []string, known func(string) bool) error {
 }
 
 func (a *Age) check() error {
-	for _, n := range []*int{&a.Min, &a.Others, a.BC, a.SC} {
+	for _, n := range []*int{&a.Min, &a.Others, a.BC, a.SC, &a.Women, &a.Some} {
 		if n != nil && *n != 0 && (*n < 14 || *n > 75) {
 			return fmt.Errorf("age %d", *n)
 		}
@@ -140,6 +156,9 @@ func (a *Age) check() error {
 			return fmt.Errorf("age %d is not above %d", *n, a.Min)
 		}
 	}
+	if a.Women != 0 && a.Women <= a.Others || a.Some != 0 && a.Some <= a.Others || a.Others == 0 && a.Women+a.Some != 0 {
+		return fmt.Errorf("age: a limit for some that is not higher")
+	}
 	if a.Min == 0 && a.Others == 0 {
 		return fmt.Errorf("age: no limit in it; leave it out")
 	}
@@ -147,8 +166,11 @@ func (a *Age) check() error {
 }
 
 func (r *Route) check() error {
-	if r.Level != "" && !slices.Contains(qualdata.Levels[1:], r.Level) {
+	if r.Level != "" && !slices.Contains(qualdata.Levels, r.Level) {
 		return fmt.Errorf("level %q is not in the list", r.Level)
+	}
+	if r.Most != "" && slices.Index(qualdata.Levels, r.Most) < max(1, slices.Index(qualdata.Levels, r.Level)) {
+		return fmt.Errorf("most %q is not in the list, or below the level", r.Most)
 	}
 	if err := checkCodes("ug", r.UG, func(c string) bool { s := qualdata.SubjectByCode(c); return s != nil && s.UG }); err != nil {
 		return err
@@ -156,24 +178,38 @@ func (r *Route) check() error {
 	if err := checkCodes("pg", r.PG, func(c string) bool { s := qualdata.SubjectByCode(c); return s != nil && s.PG }); err != nil {
 		return err
 	}
+	if err := checkCodes("phd", r.PhD, func(c string) bool { s := qualdata.SubjectByCode(c); return s != nil && s.PG }); err != nil {
+		return err
+	}
 	if err := checkCodes("training", r.Training, func(c string) bool { return qualdata.CourseByCode(c) != nil }); err != nil {
 		return err
 	}
+	if err := checkCodes("with", append(slices.Clone(r.Training), r.With...), func(c string) bool { return qualdata.CourseByCode(c) != nil }); err != nil {
+		return err
+	}
+	if err := checkCodes("speciality", r.Speciality, func(c string) bool { return qualdata.SpecialityByCode(c) != nil }); err != nil {
+		return err
+	}
 	switch {
-	case len(r.UG) > 0 && r.Level != "degree" && r.Level != "pg":
+	case len(r.Speciality) > 0 && !slices.Contains(r.UG, "mbbs"):
+		return fmt.Errorf("speciality: needs the degree mbbs")
+	case len(r.UG) > 0 && !slices.Contains([]string{"degree", "pg", "phd"}, r.Level):
 		return fmt.Errorf("ug: needs the level degree")
-	case len(r.PG) > 0 && r.Level != "pg":
+	case len(r.PG) > 0 && r.Level != "pg" && r.Level != "phd":
 		return fmt.Errorf("pg: needs the level pg")
-	case r.Level == "" && len(r.Training) == 0 && r.Years == 0:
+	case len(r.PhD) > 0 && r.Level != "phd":
+		return fmt.Errorf("phd: needs the level phd")
+	case r.Level == "" && len(r.Training) == 0 && len(r.With) == 0 && r.Years == 0:
 		return fmt.Errorf("a route that asks for nothing")
 	case r.Years < 0 || r.Years > 30:
 		return fmt.Errorf("years %d", r.Years)
 	}
-	return checkText("text", r.Text, 320)
+	return CheckText("text", r.Text, 320)
 }
 
-func (p *Post) check() error {
-	if err := checkText("name", p.Name, 120); err != nil {
+// Check refuses a post that is incomplete or cannot be right.
+func (p *Post) Check() error {
+	if err := CheckText("name", p.Name, 120); err != nil {
 		return err
 	}
 	if p.Vacancies < 0 || p.Vacancies > 20000 {
@@ -204,7 +240,7 @@ func (p *Post) check() error {
 		}
 	}
 	for _, x := range p.Also {
-		if err := checkText("also", x, 320); err != nil {
+		if err := CheckText("also", x, 320); err != nil {
 			return err
 		}
 	}
@@ -240,12 +276,12 @@ func (r *Reading) Check(n *Notice) error {
 		return err
 	}
 	if r.Note != nil {
-		if err := checkText("note", *r.Note, 320); err != nil {
+		if err := CheckText("note", *r.Note, 320); err != nil {
 			return err
 		}
 	}
 	for i := range r.Posts {
-		if err := r.Posts[i].check(); err != nil {
+		if err := r.Posts[i].Check(); err != nil {
 			return fmt.Errorf("post %d (%s): %w", i+1, r.Posts[i].Name.En, err)
 		}
 	}
@@ -266,7 +302,7 @@ func (a *Age) Rule() *examdata.Age {
 		}
 		return *n
 	}
-	out := &examdata.Age{Min: a.Min, Others: a.Others, BC: or(a.BC), SC: or(a.SC)}
+	out := &examdata.Age{Min: a.Min, Others: a.Others, BC: or(a.BC), SC: or(a.SC), Women: a.Women, SomeOthers: a.Some, SomeOwn: a.Some}
 	if a.Relaxed {
 		out.SomeOwn = anyAge
 	}
@@ -300,6 +336,12 @@ func (a *Age) Rule() *examdata.Age {
 		if out.SC != a.Others {
 			add("SC and ST", "SC, ST", out.SC)
 		}
+	}
+	if a.Women != 0 {
+		add("Women", "பெண்கள்", a.Women)
+	}
+	if a.Some != 0 {
+		add("In some cases", "சிலருக்கு", a.Some)
 	}
 	if a.Relaxed {
 		en, ta = append(en, "Some communities get a higher limit: see the notice"), append(ta, "சில பிரிவினருக்கு வரம்பு கூடுதல்: அறிவிப்பைப் பார்க்கவும்")

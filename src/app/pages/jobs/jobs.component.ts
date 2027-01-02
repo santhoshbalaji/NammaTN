@@ -7,8 +7,7 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { map } from 'rxjs';
 import { BenefitsService } from '../../core/benefits/benefits.service';
-import type { Verdict } from '../../core/benefits/benefit-match';
-import { type JobMatch, byFit, matchJob } from '../../core/jobs/job-match';
+import { type JobMatch, type Place, byFit, matchJob, placeOfJob } from '../../core/jobs/job-match';
 import type { JobBoard, JobRow } from '../../core/jobs/jobs.models';
 import { JobsService } from '../../core/jobs/jobs.service';
 import { MetaService } from '../../core/meta/meta.service';
@@ -97,9 +96,9 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
             <ui-filter-chips class="dp-chips" controlled [options]="kinds()" [value]="list.get('kind') || 'all'" [ariaLabel]="i18n.t('Kind of work')"
               (picked)="list.setFilters({ kind: $event === 'all' ? '' : $event })" />
             @if (answered()) {
-              <ui-filter-chips class="dp-chips" controlled [options]="fits()" [value]="fitPicked() || 'all'" [ariaLabel]="i18n.t('How well it fits')"
-                (picked)="list.setFilters({ fit: $event === 'all' ? '' : $event })" />
-              <p class="lead">{{ i18n.t('By your answers. The office decides; read the notice before you apply.') }}</p>
+              <ui-filter-chips class="dp-chips" controlled [options]="fits()" [value]="fitPicked()" [ariaLabel]="i18n.t('How well it fits')"
+                (picked)="list.setFilters({ fit: $event === 'may' ? '' : $event })" />
+              <p class="lead">{{ i18n.t('By your answers. The office decides; read the notice before you apply.') }} <a routerLink="/exams">{{ i18n.t('See every post you can aim for') }}</a></p>
             }
           }
           <ui-directory-toolbar class="dp-toolbar" [query]="list.get('q')" (queryChange)="list.setFilters({ q: $event }, { replace: true })"
@@ -124,14 +123,14 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
           @if (page().total) {
             <ui-result-count class="dp-count" [start]="page().start" [end]="page().end" [total]="page().total" [noun]="i18n.t('jobs')" />
           } @else {
-            <p class="none" role="status">{{ i18n.t('No job matches. Try another word or see all kinds.') }}</p>
+            <p class="none" role="status">{{ i18n.t(fitPicked() === 'may' ? 'No open job fits all your answers now. Look under “To check”, or see the posts you can aim for.' : 'No job matches. Try another word or see all kinds.') }}</p>
           }
           <ul class="dp-grid" data-grid="people">
             @for (m of page().items; track m.job.id) {
               @let j = m.job;
               <li><ui-list-card dense fullDescription [title]="heading(m)" [description]="subtitle(j)" [trailing]="view() === 'open' ? left(j) : ''">
                 <ng-container badges>
-                  @if (answered() && view() === 'open') { <span hlmBadge [variant]="badge[m.verdict]">{{ i18n.t(said[m.verdict]) }}</span> }
+                  @if (answered() && view() === 'open') { <span hlmBadge [variant]="badge[placeOfJob(m)]">{{ i18n.t(said[placeOfJob(m)]) }}</span> }
                   @if (j.new) { <span hlmBadge variant="brand">{{ i18n.t('New') }}</span> }
                   @if (j.contract) { <span hlmBadge variant="outline">{{ i18n.t('Contract or temporary') }}</span> }
                   @if (view() === 'ahead') { <span hlmBadge variant="outline">{{ i18n.t(j.planned ? 'Planned' : 'Applications closed') }}</span> }
@@ -191,6 +190,7 @@ const englishName = (slug: string) => slug.split('-').map((w) => w.charAt(0).toU
     .private { display: flex; align-items: flex-start; gap: var(--ds-space-xs); margin: var(--ds-space-sm) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
     .private svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.15rem; }
     .lead { margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-meta); color: var(--text-secondary); }
+    .lead a { color: var(--text-brand); font-weight: 600; }
     .views { margin-top: var(--ds-space-sm); align-self: flex-start; }
     .none { margin: var(--ds-space-lg) 0; color: var(--text-secondary); }
     .when { display: flex; align-items: center; gap: var(--ds-space-xs); margin: var(--ds-space-xs) 0 0; font-size: var(--ds-text-body); font-weight: 600; color: var(--text-primary); }
@@ -233,8 +233,9 @@ export class JobsComponent implements OnInit {
   readonly asking = signal(false);
   readonly first = signal('');
   readonly answered = computed(() => this.answers.answered(this.board()?.questions ?? []));
-  readonly badge: Record<Verdict, 'resolved' | 'pending' | 'outline'> = { may: 'resolved', check: 'pending', no: 'outline' };
-  readonly said: Record<Verdict, string> = { may: 'You may apply', check: 'To check', no: 'Does not fit' };
+  readonly placeOfJob = placeOfJob;
+  readonly badge: Record<Place, 'resolved' | 'pending' | 'outline'> = { own: 'resolved', any: 'resolved', check: 'pending', no: 'outline' };
+  readonly said: Record<Place, string> = { own: 'For your degree or course', any: 'You may apply', check: 'To check', no: 'Does not fit' };
   readonly list = urlListState({ q: '', kind: '', sort: '', view: '', fit: '' }, { pageSize: 24, pageSizes: this.sizes, keepScroll: true });
   readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('district') ?? '')), { initialValue: '' });
 
@@ -278,17 +279,19 @@ export class JobsComponent implements OnInit {
     const a = this.answered() ? this.answers.answers() : null;
     return this.searched().filter((j) => !kind || j.group === kind).map((j) => matchJob(j, a, this.board()?.questions ?? []));
   });
-  readonly fitPicked = computed(() => (this.answered() && this.view() === 'open' ? this.list.get('fit') : ''));
+  /** With answers only the jobs a person may apply for are shown, until they ask for the others. */
+  readonly fitPicked = computed(() => (this.answered() && this.view() === 'open' ? this.list.get('fit') || 'may' : ''));
   readonly fits = computed(() => {
     const rows = this.matched();
     return [
+      { value: 'may', label: this.i18n.t('You may apply'), count: rows.filter((m) => m.verdict === 'may').length },
+      ...(['own', 'check', 'no'] as const).map((v) => ({ value: v, label: this.i18n.t(this.said[v]), count: rows.filter((m) => placeOfJob(m) === v).length })),
       { value: 'all', label: this.i18n.t('Any fit'), count: rows.length },
-      ...(['may', 'check', 'no'] as const).map((v) => ({ value: v, label: this.i18n.t(this.said[v]), count: rows.filter((m) => m.verdict === v).length })),
     ];
   });
   readonly page = computed(() => {
     const fit = this.fitPicked();
-    const rows = this.matched().filter((m) => !fit || m.verdict === fit);
+    const rows = this.matched().filter((m) => !fit || fit === 'all' || m.verdict === fit || placeOfJob(m) === fit);
     if (this.view() === 'open') {
       if (this.list.get('sort') === 'new') rows.sort((a, b) => (b.job.posted ?? '').localeCompare(a.job.posted ?? ''));
       else if (this.answered() && this.list.get('sort') !== 'date') rows.sort(byFit);

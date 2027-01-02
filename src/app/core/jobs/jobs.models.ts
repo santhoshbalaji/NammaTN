@@ -8,10 +8,19 @@ import type { ExamAge } from '../exams/exams.models';
 export interface JobRoute {
   /** Least level passed. */
   level?: string;
-  /** First degree, postgraduate degree, course: any of each list. */
+  /** Highest level allowed: some helper posts are closed to people with a degree. */
+  most?: string;
+  /** First degree, postgraduate degree, doctorate, course: any of each list. */
   ug?: string[];
   pg?: string[];
+  phd?: string[];
   training?: string[];
+  /** Courses needed besides, all of them. */
+  with?: string[];
+  /** Of a doctor: any of these. */
+  speciality?: string[];
+  /** Needs something that the finder does not ask. */
+  check?: boolean;
   /** The notice also takes an equal or related subject or course. */
   similar?: boolean;
   /** Of experience. */

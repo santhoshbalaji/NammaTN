@@ -24,6 +24,7 @@ type Age struct {
 	SC     int `json:"sc,omitempty"` // SC, SC(A) and ST
 	// NoLimitAbove10: BC, MBC, SC and ST who passed more than class 10 have no limit.
 	NoLimitAbove10 bool `json:"noLimitAbove10,omitempty"`
+	Women          int  `json:"women,omitempty"` // a higher limit for women of any community
 	// Above the limit some posts are still open, up to these ages: for others,
 	// and for BC, MBC, SC and ST.
 	SomeOthers int     `json:"someOthers,omitempty"`

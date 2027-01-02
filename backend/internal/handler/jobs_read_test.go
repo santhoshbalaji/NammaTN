@@ -40,7 +40,7 @@ func TestJobQuestions(t *testing.T) {
 	for _, q := range jobQuestions() {
 		keys += q.Key + " "
 	}
-	if keys != "age passed ug pg training years gender community " {
+	if keys != "age passed ug pg phd speciality training years gender community " {
 		t.Error(keys)
 	}
 }

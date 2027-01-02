@@ -237,7 +237,7 @@ export const routes: Routes = [
       { path: 'jobs/:district', title: 'Government jobs open now', loadComponent: () => import('./pages/jobs/jobs.component').then((m) => m.JobsComponent) },
 
       // ── The big recruitment exams and who may write them; the answers stay in the browser. ──
-      { path: 'exams', title: 'Which government jobs suit me? Age limit and qualification', data: { description: 'Answer a few questions and see the Tamil Nadu government exams you may write: TNPSC Group I, II and IV, police, teachers and nurses, with the rules.' }, loadComponent: () => import('./pages/exams/exams.component').then((m) => m.ExamsComponent) },
+      { path: 'exams', title: 'Government jobs by degree: which posts can I apply for?', data: { description: 'Answer a few questions and see the Tamil Nadu and Union government posts open to your degree, diploma or class, with the age limit and the official rule.' }, loadComponent: () => import('./pages/exams/exams.component').then((m) => m.ExamsComponent) },
       { path: 'exams/:slug', title: 'Age limit, qualification, stages', loadComponent: () => import('./pages/exams/exam.component').then((m) => m.ExamComponent) },
 
       // ── Which government benefits a person may get; the answers stay in the browser. ──

@@ -21,20 +21,31 @@ func ptr(x bd.Text) *bd.Text { return &x }
 // Studies are the questions about what someone studied. The answers stay in
 // the browser, like all others.
 func Studies() []bd.Question {
-	ug := bd.Question{Key: QUG, Type: "many", When: when(QPassed, "degree", "pg"),
+	ug := bd.Question{Key: QUG, Type: "many", When: when(QPassed, "degree", "pg", "phd"),
 		Label: t("What was your first degree in?", "உங்கள் இளநிலைப் பட்டம் எந்தப் பாடத்தில்?"),
 		Help:  ptr(t("Choose all your first degrees.", "உங்கள் இளநிலைப் பட்டங்கள் அனைத்தையும் தேர்ந்தெடுங்கள்."))}
-	pg := bd.Question{Key: QPG, Type: "many", When: when(QPassed, "pg"),
+	pg := bd.Question{Key: QPG, Type: "many", When: when(QPassed, "pg", "phd"),
 		Label: t("What was your postgraduate degree in?", "உங்கள் முதுநிலைப் பட்டம் எந்தப் பாடத்தில்?"),
 		Help:  ptr(t("Choose all your postgraduate degrees.", "உங்கள் முதுநிலைப் பட்டங்கள் அனைத்தையும் தேர்ந்தெடுங்கள்."))}
+	phd := bd.Question{Key: QPhD, Type: "many", When: when(QPassed, "phd"),
+		Label: t("What is your Ph.D. in?", "உங்கள் முனைவர் பட்டம் (Ph.D.) எந்தப் பாடத்தில்?"),
+		Help:  ptr(t("Choose the nearest subject.", "மிக நெருக்கமான பாடத்தைத் தேர்ந்தெடுங்கள்."))}
 	for _, s := range subjects {
 		if s.UG {
 			ug.Options = append(ug.Options, opt(s.Code, s.Name, s.Field, s.Gives))
 		}
 		if s.PG {
 			pg.Options = append(pg.Options, opt(s.Code, s.Name, s.Field, s.Gives))
+			phd.Options = append(phd.Options, opt(s.Code, s.Name, s.Field, nil))
 		}
 	}
+	sp := bd.Question{Key: QSpeciality, Type: "many", When: when(QUG, "mbbs"),
+		Label: t("What is your medical speciality?", "உங்கள் மருத்துவச் சிறப்புத் துறை எது?"),
+		Help:  ptr(t("That of your MD, MS, DNB, DM, M.Ch. or diploma.", "உங்கள் MD, MS, DNB, DM, M.Ch. அல்லது டிப்ளோமாவின் துறை."))}
+	for _, s := range specialities {
+		sp.Options = append(sp.Options, bd.Option{Value: s.Code, Label: s.Name})
+	}
+	sp.Options = append(sp.Options, bd.Option{Value: bd.None, Label: t("None, I have MBBS only", "எதுவும் இல்லை, MBBS மட்டும்")})
 	tr := bd.Question{Key: QTraining, Type: "many",
 		Label: t("Do you have any of these courses, certificates or licences?", "இந்தப் படிப்பு, சான்றிதழ், உரிமங்களில் எது உங்களிடம் உள்ளது?"),
 		Help:  ptr(t("Choose all that apply.", "பொருந்துபவை அனைத்தையும் தேர்ந்தெடுக்கவும்."))}
@@ -42,7 +53,7 @@ func Studies() []bd.Question {
 		tr.Options = append(tr.Options, opt(c.Code, c.Name, c.Field, nil))
 	}
 	tr.Options = append(tr.Options, bd.Option{Value: bd.None, Label: t("None of these", "எதுவும் இல்லை")})
-	return []bd.Question{bd.Passed(), ug, pg, tr}
+	return []bd.Question{bd.Passed(), ug, pg, phd, sp, tr}
 }
 
 // Years asks for working experience; the answer is the least number of years.

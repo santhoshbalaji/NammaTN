@@ -116,6 +116,44 @@
         }
       }
     },
+    "/api/v1/careers": {
+      "get": {
+        "operationId": "getCareers",
+        "tags": [
+          "jobs"
+        ],
+        "summary": "The posts that government bodies recruit, open now or not, with who may apply; answers are compared in the browser",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "description": "Words in this language only; left out, both",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en",
+                "ta"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/exams": {
       "get": {
         "operationId": "getExams",

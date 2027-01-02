@@ -121,6 +121,7 @@ export const Endpoints = {
   getBudgetYears: { method: 'GET', path: '/budget/years' },
   getCadrePost: { method: 'GET', path: '/cadre-posts/{id}' },
   getCadrePosts: { method: 'GET', path: '/cadre-posts' },
+  getCareers: { method: 'GET', path: '/careers' },
   getConstituencyPortal: { method: 'GET', path: '/constituency-portal/{slug}' },
   getConstituencyPortals: { method: 'GET', path: '/constituency-portals' },
   getConsultation: { method: 'GET', path: '/consultations/{id}' },

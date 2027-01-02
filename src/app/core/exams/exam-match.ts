@@ -5,10 +5,18 @@ import type { Exam, ExamAge } from './exams.models';
 
 /** "No limit" is below 60: fine at 59, not at 60. */
 const NO_LIMIT = 59.5;
-const ABOVE_10 = ['12', 'iti', 'diploma', 'degree', 'pg'];
+const ABOVE_10 = ['12', 'iti', 'diploma', 'degree', 'pg', 'phd'];
 
 /** The limits that may apply, by what was answered. */
 function limits(age: ExamAge, a: Answers): number[] {
+  const may = byCommunity(age, a);
+  if (!age.women) return may;
+  const women = may.map((n) => Math.max(n, age.women!));
+  const gender = a['gender']?.[0];
+  return gender === 'man' ? may : gender === 'woman' ? women : [...may, ...women];
+}
+
+function byCommunity(age: ExamAge, a: Answers): number[] {
   const others = age.others || NO_LIMIT;
   const community = a['community']?.[0];
   if (community === 'other') return [others];

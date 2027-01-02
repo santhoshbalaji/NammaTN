@@ -34,7 +34,8 @@ func TestReadingCheck(t *testing.T) {
 		"\"lawyer\"":           func(r *Reading) { r.Posts[0].Routes[0].UG = []string{"lawyer"} },
 		"needs the level pg":   func(r *Reading) { r.Posts[0].Routes[0].PG = []string{"law"} },
 		"needs the level deg":  func(r *Reading) { r.Posts[0].Routes[0].Level = "12" },
-		"level \"below8\"":     func(r *Reading) { r.Posts[0].Routes[0].Level = "below8" },
+		"level \"below10\"":    func(r *Reading) { r.Posts[0].Routes[0].Level = "below10" },
+		"most \"8\"":           func(r *Reading) { r.Posts[0].Routes[0].Most = "8" },
 		"asks for nothing":     func(r *Reading) { r.Posts[0].Routes[0] = Route{Text: r.Posts[0].Name} },
 		"no rule":              func(r *Reading) { r.Posts[0].Routes = nil },
 		"pay":                  func(r *Reading) { r.Posts[0].Pay.Per = "year" },
@@ -64,6 +65,12 @@ func TestAgeRule(t *testing.T) {
 	}
 	if a := (&Age{Min: 25, Relaxed: true}).Rule(); a.SomeOwn != anyAge || !strings.HasPrefix(a.Text.En, "Age 25 or above. Some communities") {
 		t.Errorf("%+v", a)
+	}
+	if a := (&Age{Others: 36, Women: 46, Some: 40}).Rule(); a.Women != 46 || a.SomeOthers != 40 || a.Text.En != "Age up to 35. Women: up to 45. In some cases: up to 39" {
+		t.Errorf("%+v", a)
+	}
+	if (&Age{Others: 36, Women: 30}).check() == nil {
+		t.Error("a lower limit for women")
 	}
 	if (*Age)(nil).Rule() != nil {
 		t.Error("no limit")

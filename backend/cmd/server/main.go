@@ -2764,6 +2764,7 @@ func buildRouter(deps routerDeps) *chi.Mux {
 			// Government jobs open now and the exams ahead.
 			r.Get("/jobs", deps.jobs.List)
 			r.Get("/exams", deps.jobs.Exams)
+			r.Get("/careers", deps.jobs.Careers)
 
 			// The benefits finder's questions and schemes; answers stay in the browser.
 			r.Get("/benefits", handler.Benefits)

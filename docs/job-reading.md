@@ -47,16 +47,32 @@ they cannot get, or hides one they can, so **write only what the notice says**.
   reached**: "not above 42" or "42 years maximum" is `43`; "below 42" and
   "not completed 42" are `42`. Leave out `bc` and `sc` when the same as
   `others`; `0` is "no limit". `relaxed: true` when the notice allows some
-  communities more without a number. No age in the notice: no `age`.
+  communities more without a number. `women`: the limit for women when theirs is
+  higher. `some`: a higher limit that others also get in a case no question asks
+  (retired officers, a higher degree); say in `also` who. No age in the notice: no `age`.
 - **routes**: each is a full way to qualify, and any one is enough. All parts in
   a route are needed.
-  - `level`: the least level: `8`, `10`, `iti`, `12`, `diploma`, `degree`, `pg`.
+  - `level`: the least level: `8`, `10`, `iti`, `12`, `diploma`, `degree`, `pg`, `phd`.
+    `below8` only when the notice says that no school pass is needed.
+  - `most`: the highest level allowed, when the notice shuts out people who
+    studied further ("no qualification above class 12": `12`).
   - `ug`, `pg`: the subjects the notice names, as codes. Any one is enough. "Any
     degree": level `degree` and no `ug`. A notice that says "degree in Social
     Work, Sociology or Psychology" has all three codes.
   - `training`: courses, certificates, licences, as codes. Any one is enough, so
     when two are needed (D.M.L.T. *and* typing), put the main one here and the
-    other in `also`.
+    other in `with`.
+  - `speciality`: for doctors (with `ug: ["mbbs"]`): what the MD, MS, DNB, DM or
+    diploma must be in. An MD or MS is `pg: ["medicine-pg"]` with level `pg`; a
+    DM or M.Ch. is `medicine-super`; a diploma (DGO, DCH) is level `degree` with
+    `training: ["medical-diploma"]`, as a route of its own.
+  - `check: true` when the route also needs something the questions do not ask
+    and few people have: a rare certificate, present service. The page then says
+    "check", never "you may apply". Not for what every applicant of the kind has
+    (registration with a council, an internship).
+  - `with`: courses needed *besides*, all of them: typing in both languages is
+    `with: ["typing-tamil", "typing-english"]`; B.Ed. and the eligibility test
+    are `training: ["bed"]` and `with: ["tet2"]`.
   - `similar: true` when the notice also takes other subjects that it does not
     name ("or any related subject"), or names one that has no code. Everyone
     with another degree is then told to check, so do not use it for a plain "or
@@ -80,3 +96,15 @@ Plain English (B1) and plain, correct Tamil (என்ன, எங்கே ஒ�
 Each `en` has a `ta` in Tamil script; short codes such as "BSMS" may be the same in both.
 No phone numbers, email or web addresses: people open the notice for those. No
 single quote marks or double spaces. Numbers as digits, rupees as `₹15,000`.
+
+## Posts that are not open now
+
+`/exams` lists every post that government bodies recruit from the public, from
+`backend/internal/careerdata` (`boards.json`, `posts/*.json`), in the same shape
+plus `board`, `group`, `department`, `selection` and `source`. `source` names the
+newest official notice for the post, with the rule word for word in `quote`.
+
+- When a newer notice changes a rule, change the post and its `source`, and set
+  `Checked` in `careerdata.go`.
+- A new post: add it. A post that is no longer recruited: take it out.
+- Never from a news or coaching site.

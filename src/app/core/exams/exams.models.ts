@@ -11,6 +11,8 @@ export interface ExamAge {
   sc?: number;
   /** BC, MBC, SC and ST who passed more than class 10 have no limit. */
   noLimitAbove10?: boolean;
+  /** A higher limit for women of any community. */
+  women?: number;
   /** Above the limit some posts are still open, up to these ages: for others, and for BC, MBC, SC and ST. */
   someOthers?: number;
   someOwn?: number;

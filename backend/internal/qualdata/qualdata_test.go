@@ -39,6 +39,10 @@ func TestLists(t *testing.T) {
 	for _, c := range courses {
 		check(c.Code, c.Field, c.Name)
 	}
+	clear(seen)
+	for _, c := range specialities {
+		check(c.Code, c.Field, c.Name)
+	}
 	for f, n := range field {
 		if n == 0 {
 			t.Errorf("field %s is empty", f)

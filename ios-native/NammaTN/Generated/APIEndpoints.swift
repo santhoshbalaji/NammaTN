@@ -121,6 +121,7 @@ enum APIEndpoints {
     static let getBudgetYears = (method: "GET", path: "/budget/years")
     static let getCadrePost = (method: "GET", path: "/cadre-posts/{id}")
     static let getCadrePosts = (method: "GET", path: "/cadre-posts")
+    static let getCareers = (method: "GET", path: "/careers")
     static let getConstituencyPortal = (method: "GET", path: "/constituency-portal/{slug}")
     static let getConstituencyPortals = (method: "GET", path: "/constituency-portals")
     static let getConsultation = (method: "GET", path: "/consultations/{id}")

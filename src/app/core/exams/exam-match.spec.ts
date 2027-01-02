@@ -9,6 +9,12 @@ const fits = (age: ExamAge, community: string | null, passed: string | null, age
 describe('exam age limits', () => {
   const group4: ExamAge = { min: 18, others: 32, bc: 34, sc: 37, noLimitAbove10: true, text: t('') };
 
+  it('gives women their own higher limit', () => {
+    const age = { min: 18, others: 36, bc: 39, sc: 41, women: 46, text: { en: '', ta: '' } };
+    const at = (n: string, gender?: string) => ageFit(age, { age: [n], community: ['bc'], ...(gender && { gender: [gender] }) } as Answers);
+    expect([at('44', 'woman'), at('44', 'man'), at('44'), at('30'), at('47', 'woman')]).toEqual(['yes', 'no', 'unsure', 'yes', 'no']);
+  });
+
   it('uses the limit of the community, and asks to check at the edge', () => {
     expect(fits(group4, 'other', '10', [16, 17, 18, 31, 32, 33])).toEqual(['no', 'unsure', 'yes', 'yes', 'unsure', 'no']);
     expect(fits(group4, 'bc', '10', [33, 34, 35])).toEqual(['yes', 'unsure', 'no']);

@@ -7,9 +7,9 @@ import (
 )
 
 var (
-	class10 = need("passed", t("Class 10 (SSLC) passed", "10-ஆம் வகுப்பு (SSLC) தேர்ச்சி"), "10", "12", "iti", "diploma", "degree", "pg")
-	degree  = need("passed", t("A degree", "இளநிலைப் பட்டம்"), "degree", "pg")
-	pgOnly  = need("passed", t("A postgraduate degree with 50% marks, in the same subject as the degree", "இளநிலைப் பட்டத்தின் அதே பாடத்தில் 50% மதிப்பெண்ணுடன் முதுநிலைப் பட்டம்"), "pg")
+	class10 = need("passed", t("Class 10 (SSLC) passed", "10-ஆம் வகுப்பு (SSLC) தேர்ச்சி"), "10", "12", "iti", "diploma", "degree", "pg", "phd")
+	degree  = need("passed", t("A degree", "இளநிலைப் பட்டம்"), "degree", "pg", "phd")
+	pgOnly  = need("passed", t("A postgraduate degree with 50% marks, in the same subject as the degree", "இளநிலைப் பட்டத்தின் அதே பாடத்தில் 50% மதிப்பெண்ணுடன் முதுநிலைப் பட்டம்"), "pg", "phd")
 
 	otr       = link("Apply on the TNPSC website", "TNPSC இணையதளத்தில் விண்ணப்பிக்க", "https://apply.tnpscexams.in/")
 	applyTNU  = link("Police recruitment board (TNUSRB)", "சீருடைப் பணியாளர் தேர்வு வாரியம் (TNUSRB)", "https://tnusrb.tn.gov.in/")
@@ -98,7 +98,7 @@ var exams = []Exam{
 		Posts: t("Teacher in government primary schools", "அரசு தொடக்கப் பள்ளி ஆசிரியர்"),
 		Age:   ageTRB,
 		Needs: []bd.Need{
-			{Q: "passed", Any: []string{"12", "degree", "pg"}, Maybe: []string{"diploma", "iti"}, Text: t("Class 12 with at least 50% marks", "12-ஆம் வகுப்பில் குறைந்தது 50% மதிப்பெண்")},
+			{Q: "passed", Any: []string{"12", "degree", "pg", "phd"}, Maybe: []string{"diploma", "iti"}, Text: t("Class 12 with at least 50% marks", "12-ஆம் வகுப்பில் குறைந்தது 50% மதிப்பெண்")},
 			need("training", t("Diploma in Elementary Education", "தொடக்கக் கல்வி டிப்ளோமா"), "deled"),
 			need("training", t("Passed the teacher eligibility test, TNTET Paper I", "ஆசிரியர் தகுதித் தேர்வு TNTET தாள் I தேர்ச்சி"), "tet1"),
 		},
@@ -144,7 +144,7 @@ var exams = []Exam{
 			"18 முதல் 42 வரை. BC, MBC, SC, ST: 60 வயது வரை வரம்பு இல்லை. மாற்றுத்திறனாளிகள்: 52 வரை. ஆதரவற்ற விதவை: 59 வரை.")},
 		Needs: []bd.Need{
 			{Q: "gender", Any: []string{"woman"}, Maybe: []string{"trans"}, Text: t("For women", "பெண்களுக்கு")},
-			{Q: "passed", Any: []string{"12", "degree", "pg"}, Maybe: []string{"10", "iti", "diploma"}, Text: t("Class 12 passed", "12-ஆம் வகுப்புத் தேர்ச்சி")},
+			{Q: "passed", Any: []string{"12", "degree", "pg", "phd"}, Maybe: []string{"10", "iti", "diploma"}, Text: t("Class 12 passed", "12-ஆம் வகுப்புத் தேர்ச்சி")},
 			need("training", t("Two-year health worker (female) or ANM course, and registration with the Tamil Nadu Nurses and Midwives Council", "இரண்டு ஆண்டு சுகாதாரப் பணியாளர் (பெண்) அல்லது ANM பயிற்சி, தமிழ்நாடு செவிலியர் மன்றப் பதிவு"), "anm"),
 		},
 		Also:   []bd.Text{t("Class 10 is enough with the 18-month course, if class 10 was passed before 15 November 2012.", "18 மாதப் பயிற்சி பெற்று, 15 நவம்பர் 2012-க்கு முன் 10-ஆம் வகுப்பு தேர்ச்சி பெற்றிருந்தால் அதுவே போதும்.")},

@@ -36,7 +36,7 @@ func (h *JobHandler) Exams(w http.ResponseWriter, r *http.Request) {
 		Kinds     []benefitdata.Kind     `json:"kinds"`
 		Questions []benefitdata.Question `json:"questions"`
 		Exams     []examRow              `json:"exams"`
-	}{now[:10], examdata.Checked, examdata.Kinds(), examdata.Questions(), examRows(b, open, ahead)})
+	}{now[:10], examdata.Checked, examdata.Kinds(), jobQuestions(), examRows(b, open, ahead)})
 }
 
 // newerNotice is the last notice of an exam that came out after the one its

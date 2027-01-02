@@ -131,6 +131,7 @@ var passed = Question{Key: "passed", Type: "one", Label: t("What is the highest 
 	opt("diploma", t("Diploma", "டிப்ளோமா"), nil),
 	opt("degree", t("A degree", "இளநிலைப் பட்டம்"), nil),
 	opt("pg", t("A postgraduate degree", "முதுநிலைப் பட்டம்"), nil),
+	opt("phd", t("A doctorate (Ph.D.)", "முனைவர் பட்டம் (Ph.D.)"), nil),
 }}
 
 // Passed asks how far someone studied.

@@ -4,14 +4,18 @@ package handler
 // Titles and descriptions mirror examsMeta in src/app/core/meta/page-meta.ts.
 
 import (
+	"slices"
+	"strings"
+
 	"nammatn/backend/internal/benefitdata"
+	"nammatn/backend/internal/careerdata"
 	"nammatn/backend/internal/examdata"
 )
 
 const (
 	seoExamHubPath        = "/exams"
-	seoExamHubTitle       = "Which government jobs suit me? Age limit and qualification"
-	seoExamHubDescription = "Answer a few questions and see the Tamil Nadu government exams you may write: TNPSC Group I, II and IV, police, teachers and nurses, with the rules."
+	seoExamHubTitle       = "Government jobs by degree: which posts can I apply for?"
+	seoExamHubDescription = "Answer a few questions and see the Tamil Nadu and Union government posts open to your degree, diploma or class, with the age limit and the official rule."
 	seoExamTitle          = "{exam}: age limit, qualification, stages"
 	seoExamDesc           = "{exam}: {posts}. Age limit, qualification, stages and how to apply, from the official notice."
 )
@@ -20,6 +24,18 @@ func seoExamHubBody(page *seoPage, l seoI18n) {
 	body := &seoPlaceBodyData{Title: l.t("Which government jobs suit me?"), Text: []string{page.Description}, Hub: seoLink{seoHref(seoJobHubPath, l), l.t("Government jobs open now")}}
 	for _, e := range examdata.Exams() {
 		body.Stops = append(body.Stops, seoStop{seoHref(seoExamHubPath+"/"+e.Slug, l), benefitText(e.Name, l), benefitText(e.Posts, l)})
+	}
+	// The names of the posts, so that a search for one finds the page.
+	for _, g := range careerdata.Groups {
+		var names []string
+		for _, c := range careerdata.Careers() {
+			if name := benefitText(benefitdata.Text(c.Name), l); c.Group == g.Key && !slices.Contains(names, name) {
+				names = append(names, name)
+			}
+		}
+		if len(names) > 0 {
+			body.Facts = append(body.Facts, seoFact{benefitText(benefitdata.Text(g.Name), l), strings.Join(names, "; ")})
+		}
 	}
 	page.Body = body
 }
