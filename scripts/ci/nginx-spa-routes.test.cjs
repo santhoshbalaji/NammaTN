@@ -102,3 +102,13 @@ const embed = locs.find((l) => l.match === '^~ /embed/');
 assert.ok(embed && /try_files\s+\$uri\s+\/index\.csr\.html\s+=404\s*;/.test(embed.body), '/embed/ must serve the shell in-location (an internal redirect drops its framing headers)');
 assert.ok(!/security-headers\.inc/.test(embed.body), '/embed/ must not include the frame-denying security headers');
 console.log('nginx-ssi-shell: ok (ssi only on the shell; head + body includes and stubs in place)');
+
+// --- No third-party analytics -----------------------------------------------
+// The privacy page promises none, so no page may allow Cloudflare's script.
+const headers = fs.readFileSync(path.join(repo, 'nginx/security-headers.inc'), 'utf8');
+const policies = (nginx + headers).match(/Content-Security-Policy "[^"]*"/g) ?? [];
+assert.ok(policies.length >= 2, `expected the page and embed policies, found ${policies.length}`);
+for (const p of policies) {
+  assert.ok(!p.includes('cloudflareinsights'), 'a Content-Security-Policy allows cloudflareinsights.com');
+}
+console.log(`nginx-csp: ok (${policies.length} policies, no third-party analytics)`);
