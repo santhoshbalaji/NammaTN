@@ -309,7 +309,7 @@ func TestSEOPetitionHub(t *testing.T) {
 
 func TestSEOBodyAnswersEmptyElsewhere(t *testing.T) {
 	h, f := newTestSEO()
-	for _, uri := range []string{"", "/", "/hospitals/1280", "/issues", "/makkal-arangam/4/x", "/makkal-arangamx", "not-a-path"} {
+	for _, uri := range []string{"", "/", "/privacy", "/issues", "/makkal-arangam/4/x", "/makkal-arangamx", "not-a-path"} {
 		if code, body := seoBodyGet(t, h, uri); code != http.StatusNoContent || body != "" {
 			t.Errorf("%s: want empty 204, got %d %q", uri, code, body)
 		}

@@ -52,6 +52,7 @@ func seoHasBody(requestURI string) bool {
 		strings.HasPrefix(u.Path, seoIssueHubPath+"/") ||
 		strings.HasPrefix(u.Path, "/police/stations/") || strings.HasPrefix(u.Path, "/police/offices/") ||
 		strings.HasPrefix(u.Path, seoSubstationPrefix) ||
+		u.Path == seoHospitalHubPath || strings.HasPrefix(u.Path, seoHospitalHubPath+"/") ||
 		strings.HasPrefix(u.Path, "/heritage/") || u.Path == seoVisitPath || strings.HasPrefix(u.Path, seoVisitPath+"/") ||
 		u.Path == seoWardHubPath || strings.HasPrefix(u.Path, seoWardHubPath+"/") ||
 		u.Path == seoDamHubPath || strings.HasPrefix(u.Path, seoDamHubPath+"/") ||
@@ -110,6 +111,31 @@ var seoBodyTA = map[string]string{
 	"Steps the voltage down to supply the local feeders that reach homes and businesses.":          "வீடுகள் மற்றும் வணிகங்களை அடையும் உள்ளூர் ஊட்டிகளுக்கு வழங்க மின்னழுத்தத்தைக் குறைக்கிறது.",
 	"Carries bulk power across the state at high voltage and steps it down for regional networks.": "உயர் மின்னழுத்தத்தில் மாநிலம் முழுவதும் மொத்த மின்சாரத்தை எடுத்துச்சென்று பிராந்திய வலையமைப்புகளுக்காகக் குறைக்கிறது.",
 	"Power cut? Call Minnagam, day and night":                                                      "மின் தடையா? மின்னகத்தை எந்நேரமும் அழைக்கலாம்",
+
+	// Hospital pages.
+	"Hospitals":        "மருத்துவமனைகள்",
+	"Districts":        "மாவட்டங்கள்",
+	"Medical Colleges": "மருத்துவக் கல்லூரிகள்",
+	"PHCs":             "ஆரம்ப சுகாதார நிலையங்கள்",
+	"Tamil Nadu government hospitals — Medical Colleges, District Headquarters, Taluk Hospitals, PHCs, ESI, and AYUSH facilities across all 38 districts.":                                           "தமிழ்நாடு அரசு மருத்துவமனைகள் — 38 மாவட்டங்களிலும் மருத்துவக் கல்லூரிகள், மாவட்டத் தலைமையக மருத்துவமனைகள், வட்ட மருத்துவமனைகள், ஆரம்ப சுகாதார நிலையங்கள், ESI மற்றும் ஆயுஷ் வசதிகள்.",
+	"Official facility names and locations were reviewed on 13 October 2026. The GIS source does not publish a survey date; it does not verify current staffing, bed availability or opening hours.": "அதிகாரப்பூர்வ மருத்துவமனைப் பெயர்களும் இருப்பிடங்களும் 13 அக்டோபர் 2026 அன்று சரிபார்க்கப்பட்டன. GIS ஆதாரம் கணக்கெடுப்புத் தேதியை வெளியிடவில்லை; தற்போதைய பணியாளர்கள், படுக்கை இருப்பு அல்லது திறப்பு நேரங்களை அது உறுதிப்படுத்தவில்லை.",
+	"Source dates and coverage": "ஆதாரத் தேதிகளும் உள்ளடக்கமும்",
+	"Medical College":           "மருத்துவக் கல்லூரி",
+	"District":                  "மாவட்டம்",
+	"Taluk":                     "வட்டம்",
+	"CHC":                       "சமூக சுகாதார மையம்",
+	"PHC":                       "ஆரம்ப சுகாதார நிலையம்",
+	"AYUSH":                     "ஆயுஷ்",
+	"Government Hospital":       "அரசு மருத்துவமனை",
+	"Total Beds":                "மொத்த படுக்கைகள்",
+	"Beds Available":            "கிடைக்கும் படுக்கைகள்",
+	"24 Hours":                  "24 மணி நேரம்",
+	"Emergency":                 "அவசரம்",
+	"Yes":                       "ஆம்",
+	"Reported issues":           "தெரிவிக்கப்பட்ட புகார்கள்",
+	"No issues reported about this hospital yet.":                                                   "இந்த மருத்துவமனை குறித்து இதுவரை புகார்கள் இல்லை.",
+	"Beds, timings and emergency services are not published for this hospital":                      "இந்த மருத்துவமனையின் படுக்கைகள், நேரம், அவசர சேவை விவரங்கள் வெளியிடப்படவில்லை",
+	"The official facility list gives only its name, type and location. In an emergency, call 108.": "அதிகாரப்பூர்வ மருத்துவமனைப் பட்டியல் பெயர், வகை, இருப்பிடத்தை மட்டுமே தருகிறது. அவசரத்தில் 108 ஐ அழையுங்கள்.",
 
 	// Police station and office pages.
 	"Police directory":                            "காவல்துறை அடைவு",
@@ -314,14 +340,15 @@ var seoBodyTemplates = template.Must(template.New("body").Parse(`
 {{- end -}}
 {{- define "record" -}}
 <div class="seo-body seo-rec">{{range .Data}}<link rel="preload" as="fetch" href="{{.}}" crossorigin="use-credentials">{{end}}<div class="sr-top"><img src="/assets/logo/logo-mark.svg?v=cs1" alt="" width="28" height="28">NammaTN</div><main>
-<nav class="sr-crumbs">{{range .Crumbs}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span>{{.Label}}</span>{{end}}{{end}}</nav>
+{{with .Crumbs}}<nav class="sr-crumbs">{{range .}}{{if .URL}}<a href="{{.URL}}">{{.Label}}</a>{{else}}<span>{{.Label}}</span>{{end}}{{end}}</nav>{{end}}
 <h1>{{.Title}}</h1>{{with .TitleLocal}}<p class="sr-ta" lang="ta">{{.}}</p>{{end}}
 {{- if or .Place .Office.URL}}<p class="sr-meta">{{with .Place}}<span>{{.}}</span>{{end}}{{if .Office.URL}}<a href="{{.Office.URL}}">{{.Office.Label}}</a>{{end}}</p>{{end}}
-<p class="sr-badges">{{range .Badges}}<span>{{.}}</span>{{end}}</p>
+{{- with .Intro}}<p class="sr-intro">{{.}}</p>{{end}}
+{{- with .Badges}}<p class="sr-badges">{{range .}}<span>{{.}}</span>{{end}}</p>{{end}}
 {{- if .Report.URL}}<p class="sr-act"><a href="{{.Report.URL}}" rel="nofollow">{{.Report.Label}}</a></p>{{end}}<hr>
 {{- if .CallNumber}}<a class="sr-call" href="tel:{{.CallDigits}}"><i aria-hidden="true"></i><span>{{.CallLabel}}<b>{{.CallNumber}}</b></span></a>{{else if .CallLater}}<div class="sr-call" aria-hidden="true"></div>{{end}}
-{{- with .Notice}}<p class="sr-note{{if $.Plain}} sr-note--plain{{end}}">{{.}}</p>{{end}}
-{{- if .Tiles}}<dl class="sr-tiles">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
+{{- with .Notice}}<p class="sr-note{{if $.Plain}} sr-note--plain{{end}}{{if $.Muted}} sr-note--muted{{end}}{{if $.Strip}} sr-note--icon{{end}}">{{with $.NoticeTitle}}<b>{{.}}</b>{{end}}<span>{{.}}{{with $.NoticeLink.URL}} <a href="{{.}}">{{$.NoticeLink.Label}}</a>{{end}}</span></p>{{end}}
+{{- if .Tiles}}<dl class="sr-tiles{{if .Strip}} sr-tiles--strip{{end}}">{{range .Tiles}}<div><dt>{{.Name}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl>{{end}}
 {{- range .Sections}}<section><h2>{{.Heading}}{{if .Count}} <span>({{.Count}})</span>{{end}}</h2>{{with .Note}}<p>{{.}}</p>{{end}}
 {{- range .Groups}}{{with .Heading}}<h3>{{.}}</h3>{{end}}<ul>{{range .Officers}}<li><span class="sr-ini" aria-hidden="true">{{.Initials}}</span><div><strong>{{.Name}}</strong><span>{{.Post}}</span><i aria-hidden="true"></i></div></li>{{end}}</ul>{{end}}</section>{{end -}}
 </main></div>

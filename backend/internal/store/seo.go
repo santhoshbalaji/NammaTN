@@ -29,6 +29,13 @@ type SEOHospital struct {
 	Is24h        bool
 	IsEmergency  bool
 	Specialties  []string
+
+	NameLocal     string
+	DistrictID    int
+	BedsAvailable *int // nil when nobody has recorded it
+	Accreditation []string
+	Lat, Lng      *float64
+	Issues        int // public reports about it
 }
 
 type SEOStation struct {
@@ -148,11 +155,19 @@ func (s *SEOStore) Hospital(ctx context.Context, id int) (*SEOHospital, error) {
 	err := s.pool.QueryRow(ctx, `
 		SELECT id, name, COALESCE(hospital_type,''), COALESCE(district_name,''), COALESCE(taluk_name,''),
 		       COALESCE(beds_total,0), COALESCE(is_24h,false), COALESCE(is_emergency,false),
-		       COALESCE(specialties,'{}')
+		       COALESCE(specialties,'{}'), COALESCE(name_local,''), COALESCE(district_id,0), beds_available,
+		       COALESCE(accreditation,'{}'), latitude, longitude,
+		       (SELECT count(*) FROM issues i WHERE i.hospital_id = hospitals.id AND i.is_public)
 		FROM hospitals WHERE id = $1`, id).Scan(
 		&h.ID, &h.Name, &h.HospitalType, &h.DistrictName, &h.TalukName,
-		&h.BedsTotal, &h.Is24h, &h.IsEmergency, &h.Specialties)
+		&h.BedsTotal, &h.Is24h, &h.IsEmergency, &h.Specialties,
+		&h.NameLocal, &h.DistrictID, &h.BedsAvailable, &h.Accreditation, &h.Lat, &h.Lng, &h.Issues)
 	return noRow(&h, err)
+}
+
+// HospitalTotals are the counts at the top of the hospital list.
+func (s *SEOStore) HospitalTotals(ctx context.Context) (*HospitalStats, error) {
+	return (&HospitalStore{pool: s.pool}).Stats(ctx)
 }
 
 func (s *SEOStore) Station(ctx context.Context, id int) (*SEOStation, error) {

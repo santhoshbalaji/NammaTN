@@ -52,6 +52,7 @@ const LANDING: readonly (readonly [RegExp, () => Promise<unknown>])[] = [
   [/^\/police\/structure\/./, () => import('../pages/police/police-structure-node.component')],
   [/^\/police\/stations$/, () => import('../pages/police/police-stations-list.component')],
   [/^\/energy\/substations\/\d+/, () => import('../pages/energy/substation-detail.component')],
+  [/^\/hospitals$/, () => import('../pages/hospitals/hospitals-list.component')],
   [/^\/hospitals\/\d+/, () => import('../pages/hospitals/hospital-detail.component')],
 ];
 

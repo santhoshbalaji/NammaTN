@@ -439,7 +439,7 @@ func seoHospitalPage(h *store.SEOHospital, l seoI18n) seoPage {
 	desc := l.tf("{kind}{where}{facts}. Departments, facilities and patient issues on NammaTN.", map[string]string{
 		"kind": l.t(kind), "where": where, "facts": factStr,
 	})
-	return seoPage{Title: title, Description: seoClip(desc, 158), Path: "/hospitals/" + strconv.Itoa(h.ID), Type: "article"}
+	return seoPage{Title: title, Description: seoClip(desc, 158), Path: "/hospitals/" + strconv.Itoa(h.ID), Type: "article", Body: seoHospitalBody(h, l)}
 }
 
 // seoPoliceOfficePage mirrors page-meta.ts policeOfficeMeta.

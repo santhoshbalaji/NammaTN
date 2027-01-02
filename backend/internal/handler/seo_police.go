@@ -1,7 +1,7 @@
 package handler
 
 // The server-written body of the police station, police office and substation
-// pages, in the order and the look of the page the app renders
+// pages (hospitals: seo_hospital.go), in the order and the look of the page the app renders
 // (police-station-detail, police-office-detail, substation-detail.component.ts),
 // so a slow phone shows the name and the officers at once. Officers' phone numbers are not in it: the page reads them live from
 // the official directory, and they stay out of search snippets.
@@ -20,9 +20,13 @@ import (
 type seoRecordBodyData struct {
 	Crumbs                           []seoLink
 	Title, TitleLocal, Place, Notice string
+	Intro, NoticeTitle               string
+	NoticeLink                       seoLink
 	Office, Report                   seoLink
 	CallLabel, CallNumber            string
 	Plain                            bool // the notice informs, it does not warn
+	Muted                            bool // the notice is the soft box (ui-notice tone="muted")
+	Strip                            bool // a list page (ui-directory-page): notice with an icon, tiles in one row
 	CallLater                        bool // the app will put a call button here; hold its space
 	Badges                           []string
 	Tiles                            []seoFact

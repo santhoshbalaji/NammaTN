@@ -260,6 +260,7 @@ body {
   h1, h2, h3, p, ul, dl { margin: 0; }
   .sr-ta { font-size: var(--ds-text-tagline); font-weight: var(--ds-text-tagline-weight); color: var(--text-secondary); }
   .sr-meta { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space-md); margin-top: var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
+  .sr-intro { max-width: 68ch; margin-top: var(--ds-space-2xs); font-size: var(--ds-text-body); line-height: var(--ds-text-body-leading); color: var(--text-secondary); }
   .sr-badges {
     display: flex; flex-wrap: wrap; gap: var(--ds-space-2xs); margin-top: var(--ds-space-xs);
     span { padding: 0.1rem 0.6rem; border-radius: var(--ds-radius-pill); background: var(--surface-muted); font-size: var(--ds-text-micro); font-weight: 600; }
@@ -281,12 +282,22 @@ body {
     color: var(--text-secondary); font-size: var(--ds-text-meta); line-height: 1.45;
   }
   .sr-note--plain { padding-left: 0.75rem; border-color: var(--civic); background: var(--civic-soft); }
+  .sr-note--muted {
+    padding: 0.5rem 0.85rem; border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); background: var(--surface-muted);
+    font-size: var(--ds-text-label); font-weight: 400; line-height: var(--ds-text-label-leading);
+    b { display: block; margin-bottom: 0.1rem; color: var(--text-primary); }
+    /* A hair taller than the app's, so the same text drawn again never counts as a later "largest paint". */
+    span { display: block; line-height: 1.55; }
+  }
+  .sr-note--icon { margin-top: 0.85rem; padding-left: 2.35rem; }
   .sr-tiles {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--ds-space-xs);
     div { display: flex; flex-direction: column-reverse; justify-content: center; min-height: 3.1rem; padding: 0.5rem 0.7rem; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); }
     dt { font-size: var(--ds-text-micro); color: var(--text-secondary); }
     dd { margin: 0; font-size: var(--ds-text-stat); font-weight: var(--ds-text-stat-weight); line-height: var(--ds-text-stat-leading); }
   }
+  /* One row that scrolls sideways, as on the app's list pages. */
+  .sr-tiles--strip { display: flex; padding: 0.85rem 0 0.4rem; overflow-x: auto; scrollbar-width: none; div { flex: 1 0 auto; } }
   section {
     margin-top: var(--ds-space-md); padding: var(--ds-space-md); background: var(--surface-card);
     border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs);

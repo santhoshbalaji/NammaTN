@@ -21,6 +21,7 @@ import (
 // lookups return (nil, nil) when the record does not exist.
 type seoSource interface {
 	Hospital(ctx context.Context, id int) (*store.SEOHospital, error)
+	HospitalTotals(ctx context.Context) (*store.HospitalStats, error)
 	Station(ctx context.Context, id int) (*store.SEOStation, error)
 	PoliceOffice(ctx context.Context, id int) (*store.SEOPoliceOffice, error)
 	District(ctx context.Context, slug string) (*store.SEODistrict, error)
@@ -275,6 +276,9 @@ func (h *SEOHeadHandler) resolve(ctx context.Context, path, filters string, l se
 		}
 		if path == seoAreaPath {
 			seoAreaBody(p, l)
+		}
+		if path == seoHospitalHubPath && filters == "" {
+			h.addHospitalHub(ctx, p, l)
 		}
 		return p, nil
 	}

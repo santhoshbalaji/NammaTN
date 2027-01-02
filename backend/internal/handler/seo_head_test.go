@@ -39,6 +39,13 @@ func (f *fakeSEOSource) Hospital(_ context.Context, id int) (*store.SEOHospital,
 	}, nil
 }
 
+func (f *fakeSEOSource) HospitalTotals(context.Context) (*store.HospitalStats, error) {
+	if f.err != nil {
+		return nil, f.err
+	}
+	return &store.HospitalStats{Total: 2621, Districts: 38, MedicalColleges: 41, PHCs: 1852}, nil
+}
+
 func (f *fakeSEOSource) Station(_ context.Context, id int) (*store.SEOStation, error) {
 	if id != 291 {
 		return nil, nil
