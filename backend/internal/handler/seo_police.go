@@ -31,6 +31,11 @@ type seoRecordBodyData struct {
 	Badges                           []string
 	Tiles                            []seoFact
 	Sections                         []seoRecordSection
+	LeadTitle, Lead                  string // a tab's one-paragraph introduction
+	Tabs                             []seoTab
+	Link                             seoLink // the page's outlined button
+	Source, Foot                     *seoSourceLine
+	Until                            string   // what the app must have drawn before this text goes (first-paint.ts)
 	Data                             []string // what the app will ask for first, fetched ahead of it
 }
 
@@ -39,8 +44,35 @@ func (d *seoRecordBodyData) CallDigits() string { return strings.ReplaceAll(d.Ca
 
 type seoRecordSection struct {
 	Heading, Note string
+	Notice        string // ui-notice at the top of the section
 	Count         int
 	Groups        []seoOfficerGroup
+	Bare          bool      // no card and no heading: the tiles the page opens with
+	Tiles, Facts  []seoTile // Facts are a figure with a sentence under it
+	Table         *seoTable
+}
+
+type seoTile struct{ Name, Value, Hint string }
+
+type seoTab struct {
+	seoLink
+	On bool
+}
+
+type seoTable struct {
+	Head []string
+	Rows []seoRow
+}
+
+type seoRow struct {
+	Label, URL, Sub string
+	Cells           []string
+}
+
+// seoSourceLine is ui-source-note: as of when, and the official documents.
+type seoSourceLine struct {
+	Label, Value string
+	Links        []seoLink
 }
 
 type seoOfficerGroup struct {

@@ -304,29 +304,31 @@ export const routes: Routes = [
         }),
       },
 
+      // ── One demand for grants — before the hub, which would otherwise claim /budget/*. ──
+      { path: 'budget/demands/:demandNo', title: 'Demand for grants', loadComponent: () => import('./pages/budget/budget-demand-detail.component').then((m) => m.BudgetDemandDetailComponent) },
+
       // ── State budget — hub with four tab pages (Overview · Spending · Fiscal Health · Departments). ──
       {
         path: 'budget',
         loadComponent: () => import('./pages/budget/budget-hub.component').then((m) => m.BudgetHubComponent),
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'overview' },
-          { path: 'overview', title: 'Budget overview', data: { description: 'The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-overview.component').then((m) => m.BudgetOverviewComponent) },
-          { path: 'spending', title: 'Receipts & spending', data: { description: 'Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-spending.component').then((m) => m.BudgetSpendingComponent) },
-          { path: 'fiscal-health', title: 'Fiscal health', data: { description: 'Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-fiscal-health.component').then((m) => m.BudgetFiscalHealthComponent) },
-          { path: 'departments', title: 'Department allocations', data: { description: 'Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-departments.component').then((m) => m.BudgetDepartmentsComponent) },
-          { path: 'demands/:demandNo', title: 'Demand for grants', loadComponent: () => import('./pages/budget/budget-demand-detail.component').then((m) => m.BudgetDemandDetailComponent) },
-          { path: 'revisions', title: 'RBE versus IBE', data: { description: 'Revised budget estimates (RBE) compared with interim budget estimates (IBE) for Tamil Nadu, with the official demand books behind them, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-revisions.component').then((m) => m.BudgetRevisionsComponent) },
+          { path: 'overview', title: 'Tamil Nadu budget: overview', data: { description: 'The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-overview.component').then((m) => m.BudgetOverviewComponent) },
+          { path: 'spending', title: 'Tamil Nadu budget: receipts & spending', data: { description: 'Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-spending.component').then((m) => m.BudgetSpendingComponent) },
+          { path: 'fiscal-health', title: 'Tamil Nadu budget: deficit, debt & fiscal health', data: { description: 'Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-fiscal-health.component').then((m) => m.BudgetFiscalHealthComponent) },
+          { path: 'departments', title: 'Tamil Nadu budget by department', data: { description: 'Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-departments.component').then((m) => m.BudgetDepartmentsComponent) },
+          { path: 'revisions', title: 'Tamil Nadu budget: RBE versus IBE', data: { description: 'Revised budget estimates (RBE) compared with interim budget estimates (IBE) for Tamil Nadu, with the official demand books behind them, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-revisions.component').then((m) => m.BudgetRevisionsComponent) },
           {
             path: 'announcements',
             redirectTo: () => inject(Router).createUrlTree(['/announcements'], { queryParams: { type: 'budget' } }),
           },
-          { path: 'sources', title: 'Budget sources & downloads', data: { description: 'Every official document behind Tamil Nadu’s budget figures on NammaTN — Finance Department publications, CAG accounts and audit reports, Policy Notes — and the data as CSV downloads.' }, loadComponent: () => import('./pages/budget/budget-sources.component').then((m) => m.BudgetSourcesComponent) },
-          { path: 'works', title: 'Budget works', data: { description: 'Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-works.component').then((m) => m.BudgetWorksComponent) },
+          { path: 'sources', title: 'Tamil Nadu budget: sources & downloads', data: { description: 'Every official document behind Tamil Nadu’s budget figures on NammaTN — Finance Department publications, CAG accounts and audit reports, Policy Notes — and the data as CSV downloads.' }, loadComponent: () => import('./pages/budget/budget-sources.component').then((m) => m.BudgetSourcesComponent) },
+          { path: 'works', title: 'Tamil Nadu budget: list of works', data: { description: 'Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-works.component').then((m) => m.BudgetWorksComponent) },
           {
             path: 'delivery',
             redirectTo: () => inject(Router).createUrlTree(['/announcements'], { queryParams: { type: 'budget' } }),
           },
-          { path: 'local', title: 'My district budget', data: { description: 'The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-local.component').then((m) => m.BudgetLocalComponent) },
+          { path: 'local', title: 'Tamil Nadu budget by district', data: { description: 'The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.' }, loadComponent: () => import('./pages/budget/budget-local.component').then((m) => m.BudgetLocalComponent) },
         ],
       },
 

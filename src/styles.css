@@ -269,6 +269,16 @@ body {
     margin-top: 0.75rem;
     a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--ds-radius-sm); background: var(--brand-fill); color: var(--primary-foreground); font-size: var(--ds-text-meta); }
   }
+  /* An outlined button, as the dashboard pages' secondary links. */
+  .sr-act--line a { min-height: 2.25rem; padding: 0 0.75rem; background: var(--surface-card); border: 1px solid var(--border-default); color: var(--text-primary); }
+  .sr-src { margin-top: var(--ds-space-xs); font-size: var(--ds-text-meta); color: var(--text-secondary); }
+  .sr-tabs {
+    display: flex; gap: var(--ds-space-md); margin: var(--ds-space-md) 0; overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid var(--border-default); font-size: var(--ds-text-meta); white-space: nowrap;
+    a { padding: 0.6rem 0.25rem; color: var(--text-secondary); }
+    a[aria-current] { color: var(--text-primary); box-shadow: inset 0 -2px var(--brand); }
+  }
+  .sr-lead { max-width: 72ch; color: var(--text-secondary); strong { color: var(--text-primary); } }
   hr { margin: 0.85rem 0 var(--ds-space-md); border: 0; border-top: 1px solid var(--border-default); }
   .sr-call {
     display: flex; align-items: center; gap: var(--ds-space-sm); min-height: 3.5rem; margin-bottom: var(--ds-space-md); padding: var(--ds-space-xs) var(--ds-space-sm);
@@ -282,6 +292,7 @@ body {
     color: var(--text-secondary); font-size: var(--ds-text-meta); line-height: 1.45;
   }
   .sr-note--plain { padding-left: 0.75rem; border-color: var(--civic); background: var(--civic-soft); }
+  section > .sr-note--info { margin-top: var(--ds-space-sm); border-color: var(--civic); background: var(--civic-soft); font-size: var(--ds-text-label); line-height: 1.55; }
   .sr-note--muted {
     padding: 0.5rem 0.85rem; border: 1px solid var(--border-default); border-radius: var(--ds-radius-md); background: var(--surface-muted);
     font-size: var(--ds-text-label); font-weight: 400; line-height: var(--ds-text-label-leading);
@@ -296,12 +307,24 @@ body {
     dt { font-size: var(--ds-text-micro); color: var(--text-secondary); }
     dd { margin: 0; font-size: var(--ds-text-stat); font-weight: var(--ds-text-stat-weight); line-height: var(--ds-text-stat-leading); }
   }
+  .sr-tiles .sr-hint { font-size: var(--ds-text-micro); font-weight: 400; line-height: 1.4; color: var(--text-muted); }
   /* One row that scrolls sideways, as on the app's list pages. */
   .sr-tiles--strip { display: flex; padding: 0.85rem 0 0.4rem; overflow-x: auto; scrollbar-width: none; div { flex: 1 0 auto; } }
   section {
     margin-top: var(--ds-space-md); padding: var(--ds-space-md); background: var(--surface-card);
     border: 1px solid var(--border-default); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-xs);
     > p { color: var(--text-secondary); font-size: var(--ds-text-meta); }
+  }
+  section.sr-bare { margin-top: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  section .sr-tiles { margin-top: var(--ds-space-sm); }
+  .sr-bare .sr-tiles { margin-top: 0; }
+  .sr-table {
+    margin-top: var(--ds-space-sm); overflow-x: auto;
+    table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-body); }
+    th, td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border-soft); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    th:first-child { min-width: 11rem; padding-left: 0; text-align: left; white-space: normal; font-weight: 500; }
+    thead th { font-size: var(--ds-text-meta); color: var(--text-secondary); }
+    small { display: block; font-size: var(--ds-text-meta); font-weight: 400; color: var(--text-secondary); }
   }
   h2 { font-size: var(--ds-text-card-title); font-weight: var(--ds-text-card-title-weight); line-height: var(--ds-text-card-title-leading); span { color: var(--text-muted); font-weight: 500; } }
   h3 { margin-top: var(--ds-space-md); font-size: var(--ds-text-label); font-weight: 700; }

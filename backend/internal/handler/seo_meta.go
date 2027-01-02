@@ -246,21 +246,23 @@ var seoTA = map[string]string{
 	"Industries & Investment Observatory": "தொழில்கள் மற்றும் முதலீட்டு கண்காணிப்பகம்",
 	"Industries and investment in Tamil Nadu — district economies, evidence-linked investment MoUs, implementation stages and industrial land, on NammaTN.": "தமிழ்நாட்டின் தொழில்கள் மற்றும் முதலீடுகள் — மாவட்டப் பொருளாதாரம், ஆதாரத்துடன் கூடிய முதலீட்டுப் புரிந்துணர்வு ஒப்பந்தங்கள், செயலாக்க நிலைகள் மற்றும் தொழில் நிலங்கள், நம்ம TN-இல்.",
 	"Government workforce": "அரசு பணியாளர்கள்",
-	"Tamil Nadu government workforce — All India Services cadre, state establishment and key-post eligibility by department, on NammaTN.": "தமிழ்நாடு அரசுப் பணியாளர்கள் — அகில இந்தியப் பணிகள் தொகுப்பு, மாநிலப் பணியிடங்கள் மற்றும் துறை வாரியாக முக்கியப் பதவிகளுக்கான தகுதி, நம்ம TN-இல்.",
-	"Budget overview": "பட்ஜெட் மேலோட்டம்",
-	"The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.": "தமிழ்நாடு மாநில பட்ஜெட் ஒரு பார்வையில் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து வருவாய், செலவு, பற்றாக்குறை மற்றும் கடன், நம்ம TN-இல்.",
-	"Receipts & spending": "வருவாய் & செலவு",
-	"Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.": "தமிழ்நாட்டின் வருவாய் எங்கிருந்து வருகிறது, எங்கே செலவாகிறது — மாநில பட்ஜெட்டிலிருந்து வருவாய் மற்றும் செலவு, நம்ம TN-இல்.",
-	"Fiscal health": "நிதி ஆரோக்கியம்",
-	"Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.": "தமிழ்நாட்டின் நிதி ஆரோக்கியம் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து பற்றாக்குறை, கடன் மற்றும் முக்கிய நிதிக் குறியீடுகள், நம்ம TN-இல்.",
-	"Department allocations": "துறை ஒதுக்கீடுகள்",
-	"Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.": "துறை வாரியான தமிழ்நாடு பட்ஜெட் ஒதுக்கீடுகள் மற்றும் மானியக் கோரிக்கைகள் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து, நம்ம TN-இல்.",
-	"RBE versus IBE": "RBE மற்றும் IBE ஒப்பீடு",
+	"Tamil Nadu government workforce — All India Services cadre, state establishment and key-post eligibility by department, on NammaTN.":                                                    "தமிழ்நாடு அரசுப் பணியாளர்கள் — அகில இந்தியப் பணிகள் தொகுப்பு, மாநிலப் பணியிடங்கள் மற்றும் துறை வாரியாக முக்கியப் பதவிகளுக்கான தகுதி, நம்ம TN-இல்.",
+	"Every official document behind Tamil Nadu’s budget figures on NammaTN — Finance Department publications, CAG accounts and audit reports, Policy Notes — and the data as CSV downloads.": "நம்ம TN-இல் உள்ள தமிழ்நாடு பட்ஜெட் எண்ணிக்கைகளின் அதிகாரப்பூர்வ ஆவணங்கள் அனைத்தும் — நிதித்துறை வெளியீடுகள், CAG கணக்குகள் மற்றும் தணிக்கை அறிக்கைகள், கொள்கை விளக்கக் குறிப்புகள் — தரவுகளின் CSV பதிவிறக்கங்களுடன்.",
+	"Tamil Nadu budget: overview":                      "தமிழ்நாடு பட்ஜெட்: மேலோட்டம்",
+	"Tamil Nadu budget: receipts & spending":           "தமிழ்நாடு பட்ஜெட்: வருவாய் & செலவு",
+	"Tamil Nadu budget: deficit, debt & fiscal health": "தமிழ்நாடு பட்ஜெட்: பற்றாக்குறை, கடன் & நிதி ஆரோக்கியம்",
+	"Tamil Nadu budget by department":                  "தமிழ்நாடு பட்ஜெட்: துறை வாரியாக",
+	"Tamil Nadu budget: RBE versus IBE":                "தமிழ்நாடு பட்ஜெட்: RBE மற்றும் IBE ஒப்பீடு",
+	"Tamil Nadu budget: list of works":                 "தமிழ்நாடு பட்ஜெட்: பணிகளின் பட்டியல்",
+	"Tamil Nadu budget by district":                    "தமிழ்நாடு பட்ஜெட்: மாவட்ட வாரியாக",
+	"Tamil Nadu budget: sources & downloads":           "தமிழ்நாடு பட்ஜெட்: ஆதாரங்கள் & பதிவிறக்கங்கள்",
+	"The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.":                         "தமிழ்நாடு மாநில பட்ஜெட் ஒரு பார்வையில் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து வருவாய், செலவு, பற்றாக்குறை மற்றும் கடன், நம்ம TN-இல்.",
+	"Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.":                                    "தமிழ்நாட்டின் வருவாய் எங்கிருந்து வருகிறது, எங்கே செலவாகிறது — மாநில பட்ஜெட்டிலிருந்து வருவாய் மற்றும் செலவு, நம்ம TN-இல்.",
+	"Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.":                                   "தமிழ்நாட்டின் நிதி ஆரோக்கியம் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து பற்றாக்குறை, கடன் மற்றும் முக்கிய நிதிக் குறியீடுகள், நம்ம TN-இல்.",
+	"Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.":                                      "துறை வாரியான தமிழ்நாடு பட்ஜெட் ஒதுக்கீடுகள் மற்றும் மானியக் கோரிக்கைகள் — அதிகாரப்பூர்வ பட்ஜெட் ஆவணங்களிலிருந்து, நம்ம TN-இல்.",
 	"Revised budget estimates (RBE) compared with interim budget estimates (IBE) for Tamil Nadu, with the official demand books behind them, on NammaTN.": "தமிழ்நாட்டின் திருத்திய பட்ஜெட் மதிப்பீடுகள் (RBE) மற்றும் இடைக்கால பட்ஜெட் மதிப்பீடுகள் (IBE) ஒப்பீடு — அவற்றுக்கான அதிகாரப்பூர்வ மானியக் கோரிக்கை நூல்களுடன், நம்ம TN-இல்.",
-	"Budget works": "பட்ஜெட் பணிகள்",
-	"Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.": "தமிழ்நாடு பட்ஜெட் பணி நூல்களில் இடம்பெற்ற பணிகள் — ஆதாரத்துடன் கூடிய இருப்பிடங்களுடன், நம்ம TN-இல்.",
-	"My district budget": "என் மாவட்ட பட்ஜெட்",
-	"The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.": "உங்கள் மாவட்டத்துக்கான தமிழ்நாடு பட்ஜெட் — ஒவ்வொரு மாவட்டத்துக்குமான முக்கிய எண்ணிக்கைகள் மற்றும் பட்ஜெட் அறிவிப்புகள், நம்ம TN-இல்.",
+	"Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.":                                                    "தமிழ்நாடு பட்ஜெட் பணி நூல்களில் இடம்பெற்ற பணிகள் — ஆதாரத்துடன் கூடிய இருப்பிடங்களுடன், நம்ம TN-இல்.",
+	"The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.":                                   "உங்கள் மாவட்டத்துக்கான தமிழ்நாடு பட்ஜெட் — ஒவ்வொரு மாவட்டத்துக்குமான முக்கிய எண்ணிக்கைகள் மற்றும் பட்ஜெட் அறிவிப்புகள், நம்ம TN-இல்.",
 	"NammaTN Makkal Arangam": "நம்ம TN மக்கள் அரங்கம்",
 	"NammaTN Makkal Arangam — start or sign a public petition for Tamil Nadu and see replies recorded from departments. Independent: not the Government’s portal.": "நம்ம TN மக்கள் அரங்கம் — தமிழ்நாட்டுக்கான பொது மனுவைத் தொடங்குங்கள் அல்லது கையெழுத்திடுங்கள், துறைகளிடமிருந்து பதிவான பதில்களைப் பாருங்கள். சுயாதீனத் தளம்: அரசின் இணையதளம் அல்ல.",
 	"Share feedback":    "கருத்தைப் பகிரவும்",
@@ -296,7 +298,11 @@ func (l seoI18n) t(key string) string {
 var seoPlaceholder = regexp.MustCompile(`\{(\w+)\}`)
 
 func (l seoI18n) tf(key string, params map[string]string) string {
-	return seoPlaceholder.ReplaceAllStringFunc(l.t(key), func(m string) string {
+	return seoFill(l.t(key), params)
+}
+
+func seoFill(text string, params map[string]string) string {
+	return seoPlaceholder.ReplaceAllStringFunc(text, func(m string) string {
 		if v, ok := params[m[1:len(m)-1]]; ok {
 			return v
 		}
@@ -942,13 +948,14 @@ var seoHubs = map[string]seoHub{
 	"/energy":                 {"Power & energy", "Tamil Nadu’s power sector in public view — grid indicators, generation mix, substations and citizen-reported power issues, on NammaTN.", false},
 	"/industries":             {"Industries & Investment Observatory", "Industries and investment in Tamil Nadu — district economies, evidence-linked investment MoUs, implementation stages and industrial land, on NammaTN.", false},
 	"/workforce":              {"Government workforce", "Tamil Nadu government workforce — All India Services cadre, state establishment and key-post eligibility by department, on NammaTN.", false},
-	"/budget/overview":        {"Budget overview", "The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.", false},
-	"/budget/spending":        {"Receipts & spending", "Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.", false},
-	"/budget/fiscal-health":   {"Fiscal health", "Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.", false},
-	"/budget/departments":     {"Department allocations", "Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.", false},
-	"/budget/revisions":       {"RBE versus IBE", "Revised budget estimates (RBE) compared with interim budget estimates (IBE) for Tamil Nadu, with the official demand books behind them, on NammaTN.", false},
-	"/budget/works":           {"Budget works", "Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.", false},
-	"/budget/local":           {"My district budget", "The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.", false},
+	"/budget/overview":        {"Tamil Nadu budget: overview", "The Tamil Nadu state budget at a glance — receipts, spending, deficits and debt from official budget documents, on NammaTN.", false},
+	"/budget/spending":        {"Tamil Nadu budget: receipts & spending", "Where Tamil Nadu’s money comes from and where it goes — receipts and spending from the state budget, on NammaTN.", false},
+	"/budget/fiscal-health":   {"Tamil Nadu budget: deficit, debt & fiscal health", "Tamil Nadu’s fiscal health — deficits, debt and key fiscal indicators from official budget documents, on NammaTN.", false},
+	"/budget/departments":     {"Tamil Nadu budget by department", "Tamil Nadu budget allocations by department and demand for grants, from official budget documents, on NammaTN.", false},
+	"/budget/revisions":       {"Tamil Nadu budget: RBE versus IBE", "Revised budget estimates (RBE) compared with interim budget estimates (IBE) for Tamil Nadu, with the official demand books behind them, on NammaTN.", false},
+	"/budget/works":           {"Tamil Nadu budget: list of works", "Works listed in Tamil Nadu’s budget works books, with their source-backed locations, on NammaTN.", false},
+	"/budget/local":           {"Tamil Nadu budget by district", "The Tamil Nadu budget for your district — key figures and the budget announcements for each district, on NammaTN.", false},
+	"/budget/sources":         {"Tamil Nadu budget: sources & downloads", "Every official document behind Tamil Nadu’s budget figures on NammaTN — Finance Department publications, CAG accounts and audit reports, Policy Notes — and the data as CSV downloads.", false},
 	"/makkal-arangam":         {"NammaTN Makkal Arangam", "NammaTN Makkal Arangam — start or sign a public petition for Tamil Nadu and see replies recorded from departments. Independent: not the Government’s portal.", false},
 	"/feedback":               {"Share feedback", "", false},
 }

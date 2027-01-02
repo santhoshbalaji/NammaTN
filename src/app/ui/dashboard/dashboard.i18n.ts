@@ -15,6 +15,10 @@ export const DASHBOARD_TA: Readonly<Record<string, string>> = {
   'opens in a new tab': 'புதிய தாவலில் திறக்கும்',
   'Related': 'தொடர்புடையவை',
   'Chart legend': 'வரைபடக் குறிப்பு',
+  // One demand for grants (/budget/demands/:no)
+  '{name} budget {year}': '{name} — பட்ஜெட் {year}',
+  '{name} budget {year}, Tamil Nadu': '{name} — தமிழ்நாடு பட்ஜெட் {year}',
+  '{name} in the Tamil Nadu budget {year}: {amount} in the revised budget. Revenue, capital, who spends it and the change since 2024-25.': 'தமிழ்நாடு பட்ஜெட் {year}-இல் {name}: திருத்திய பட்ஜெட்டில் {amount}. வருவாய், மூலதனம், யார் செலவிடுகிறார்கள், 2024-25 முதலான மாற்றம்.',
   // Budget hub
   'Track budget announcements and delivery': 'பட்ஜெட் அறிவிப்புகளையும் நிறைவேற்றத்தையும் கண்காணிக்கவும்',
   'Figure types:': 'எண்ணிக்கை வகைகள்:',

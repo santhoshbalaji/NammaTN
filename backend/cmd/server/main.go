@@ -1514,6 +1514,7 @@ func main() {
 	sitemapHandler := handler.NewSitemapHandler(pool, districtProfiles, publicDashboards)
 	sitemapHandler.SetDams(dams)
 	seoHeadHandler := handler.NewSEOHeadHandler(store.NewSEOStore(pool), publicDashboards, constituencies)
+	seoHeadHandler.SetBudget(budget, budgetTransparency)
 	seoHeadHandler.SetDams(dams)
 	seoHeadHandler.SetJobs(jobs)
 

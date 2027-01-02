@@ -351,7 +351,7 @@ func TestSEOBodyTamilMatchesClient(t *testing.T) {
 	line := regexp.MustCompile(`(?m)^\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"):\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"),?\s*$`)
 	dict := map[string]string{}
 	for _, path := range []string{"../../../src/app/core/i18n/translations.ts", "../../../src/app/pages/makkal-arangam/petitions.i18n.ts",
-		"../../../src/app/ui/detail/detail.i18n.ts", "../../../src/app/pages/police/police-structure.i18n.ts",
+		"../../../src/app/ui/dashboard/dashboard.i18n.ts", "../../../src/app/ui/detail/detail.i18n.ts", "../../../src/app/pages/police/police-structure.i18n.ts",
 		"../../../src/app/pages/energy/substation-detail.component.ts", "../../../src/app/pages/visit/visit.i18n.ts"} {
 		b, err := os.ReadFile(path)
 		if err != nil {

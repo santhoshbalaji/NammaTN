@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/go-chi/chi/v5"
@@ -73,7 +74,7 @@ var sitemapStatic = []string{
 	"/tamil-nadu/districts", "/tamil-nadu/map",
 	"/water-resources", "/roads", "/natural-resources", "/energy", "/industries", "/workforce",
 	"/budget/overview", "/budget/spending", "/budget/fiscal-health", "/budget/departments",
-	"/budget/revisions", "/budget/works", "/budget/local",
+	"/budget/revisions", "/budget/works", "/budget/local", "/budget/sources",
 	"/makkal-arangam",
 	"/about", "/privacy", "/terms", "/disclaimer",
 }
@@ -225,6 +226,15 @@ func (h *SitemapHandler) entries(ctx context.Context, section string) []sitemapE
 			for _, slug := range slugs {
 				add("/departments/"+url.PathEscape(slug)+"/budget", "")
 			}
+		}
+		if rows, err := h.pool.Query(ctx, `SELECT DISTINCT demand_no FROM budget_demands WHERE fiscal_year = $1 AND version = 'RBE' AND demand_no > 0 ORDER BY 1`, seoDemandYear); err == nil {
+			for rows.Next() {
+				var no int
+				if rows.Scan(&no) == nil {
+					add(seoBudgetDemandPrefix+strconv.Itoa(no), "")
+				}
+			}
+			rows.Close()
 		}
 		for _, t := range heritagedata.Trips {
 			add("/visit/"+t.Slug, "")
